@@ -129,6 +129,7 @@ What to expect, in order:
 2. **Questions, once.** One message with every question and a proposed answer for each, taken from your material. Reply with corrections only; "ok" accepts the rest. Questions that only you can answer (what is new, which papers to cite, why you want the role) come without a proposal.
 3. **Storyline.** One page: the main claim, the order of sections, and the evidence for each. Change it now; changing it after the draft costs a rewrite.
 4. **Draft, checks, review.** The agent then works without stopping. Anything it could not support stays in the draft as `[ASK AUTHOR: …]` or `[VERIFY: …]` and is listed in an open-questions file.
+5. **Step log.** `steps.md`, beside the brief, has one line per step: done or skipped, and why. The final reply names any skipped step.
 
 - **Skip the interview:** say "use your proposals" and the agent keeps its proposed answers and marks the questions it could not propose.
 - **Run one step again:** name the skill, for example "run the claim check again on section 4".

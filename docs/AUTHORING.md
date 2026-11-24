@@ -59,6 +59,7 @@ A new skill or command needs three things. Put them in the pull request descript
    - Write the `description` so it triggers only when the command is named: "Use when the user's message contains /grant or $grant, or asks by name for the guided grant command, and at no other time." End it with "Not for a request made without the command, even for a whole …" and name the skill that handles the plain request. A description that leads with what the command builds gets loaded on ordinary requests.
    - Fill the `Pipeline` table: one row per step, the skill that does the work in backticks, and the two stops (`wait for answers`, `wait for approval`).
    - Write one `Workflow` item per row: what to hand the skill and what to take back.
+   - Keep the paragraph under the table that tells the agent to write one line per step to `steps.md`. A test requires it, because without the log a skipped check or review leaves no trace.
    - Leave the `Interview` section exactly as it is. Every command shares it, and a test compares it with the template.
 3. Write `references/interview.md`: eight to twelve questions. For each one give where a proposal comes from and which step uses the answer. List what is never proposed because only the author can know it.
 4. Write `eval.md` and fill `agents/openai.yaml`, keeping `allow_implicit_invocation: false`.
