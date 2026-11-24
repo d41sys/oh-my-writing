@@ -41,6 +41,8 @@ Not for: a small task of the same kind (ask in plain words; the single skill tak
 
 At each step load the named skill and follow its workflow. This file says only what to hand that skill and what to take back. If a skill is not installed, tell the author and do the step from this file alone.
 
+After each step, add one line to `steps.md` beside `brief.md`: the step, done or skipped, and what it changed or why it was skipped. The check, voice and review steps each get their own line; they are not part of drafting, and a step with no line did not happen.
+
 ## Workflow
 
 <!-- One numbered item per pipeline row: what to hand the skill and what to take back. -->
@@ -73,7 +75,7 @@ The questions are in [the interview](references/interview.md). Run them this way
 
 ## Output
 
-The files written and where, then the reply: assumed answers, open questions, what was not checked.
+The files written and where (always `brief.md` and `steps.md`), then the reply: assumed answers, open questions, what was not checked, and the steps that were skipped with the reason for each.
 
 ## Reference files
 

@@ -176,6 +176,7 @@ def test_command_pipeline_names_installed_skills(command):
     assert not missing, f"pipeline names skills that do not exist: {missing}"
     assert not [n for n in named if is_command(SKILLS / n)], "a command does not call another command"
     assert "wait for answers" in table and "wait for approval" in table
+    assert "`steps.md`" in table, "the command keeps a step log, so a skipped check or review is visible"
 
 
 def test_command_interview_is_the_shared_protocol(command):
