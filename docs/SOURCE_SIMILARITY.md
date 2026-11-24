@@ -25,16 +25,16 @@ Longest shared prose runs (words) and code runs (5+ lines), for a human to check
 
 | kind | length | our file | source file |
 |---|---:|---|---|
-| prose | 13 words | `skills/anti-slop-editing/references/pattern-catalog.md:92-92` | `conorbronsdon__avoid-ai-writing/references/patterns.md:549-549` |
-| prose | 12 words | `skills/anti-slop-editing/references/pattern-catalog.md:92-92` | `conorbronsdon__avoid-ai-writing/references/patterns.md:449-449` |
-| prose | 12 words | `skills/anti-slop-editing/references/pattern-catalog.md:250-250` | `conorbronsdon__avoid-ai-writing/references/patterns.md:452-452` |
-| prose | 11 words | `skills/post-writing/references/repurposing.md:103-103` | `affaan-m__everything-claude-code/skills/crosspost/SKILL.md:97-99` |
-| prose | 10 words | `skills/technical-docs/references/readme-and-pr.md:145-145` | `coreyhaines31__marketingskills/skills/launch/references/shipped-changes.md:84-84` |
-| prose | 10 words | `skills/report-writing/references/comparisons-and-recommendations.md:129-129` | `K-Dense-AI__scientific-agent-skills/skills/market-research-reports/references/evidence_model.md:61-61` |
+| prose | 13 words | `skills/anti-slop-editing/references/pattern-catalog.md:104-104` | `conorbronsdon__avoid-ai-writing/references/patterns.md:657-657` |
+| prose | 12 words | `skills/anti-slop-editing/references/pattern-catalog.md:104-104` | `conorbronsdon__avoid-ai-writing/references/patterns.md:548-548` |
+| prose | 12 words | `skills/anti-slop-editing/references/pattern-catalog.md:262-262` | `conorbronsdon__avoid-ai-writing/references/patterns.md:551-551` |
+| prose | 11 words | `skills/post-writing/references/repurposing.md:117-117` | `affaan-m__everything-claude-code/skills/crosspost/SKILL.md:97-99` |
+| prose | 10 words | `skills/technical-docs/references/readme-and-pr.md:156-156` | `coreyhaines31__marketingskills/skills/launch/references/shipped-changes.md:84-84` |
+| prose | 10 words | `skills/report-writing/references/comparisons-and-recommendations.md:142-142` | `K-Dense-AI__scientific-agent-skills/skills/market-research-reports/references/evidence_model.md:61-61` |
 | prose | 10 words | `skills/structured-drafting/references/shapes.md:117-117` | `mattpocock__skills/skills/in-progress/writing-shape/SKILL.md:66-66` |
-| prose | 9 words | `skills/anti-slop-editing/references/pattern-catalog.md:217-217` | `conorbronsdon__avoid-ai-writing/references/patterns.md:328-328` |
-| prose | 9 words | `skills/anti-slop-editing/references/pattern-catalog.md:98-98` | `conorbronsdon__avoid-ai-writing/references/patterns.md:533-533` |
-| prose | 9 words | `skills/anti-slop-editing/references/preservation-check.md:28-28` | `conorbronsdon__avoid-ai-writing/skills/preservation-verifier/SKILL.md:75-75` |
+| prose | 9 words | `skills/anti-slop-editing/references/pattern-catalog.md:229-229` | `conorbronsdon__avoid-ai-writing/references/patterns.md:400-400` |
+| prose | 9 words | `skills/anti-slop-editing/references/pattern-catalog.md:110-110` | `conorbronsdon__avoid-ai-writing/references/patterns.md:641-641` |
+| prose | 9 words | `skills/anti-slop-editing/references/preservation-check.md:39-39` | `conorbronsdon__avoid-ai-writing/skills/preservation-verifier/SKILL.md:75-75` |
 
 
 Single code lines found in a source, commonest first (judge for yourself whether they are idioms or borrowed logic):
@@ -53,35 +53,35 @@ Share of our sentences whose best sentence has embedding cosine at or above 0.75
 
 | skill | one source, at the cut (source) | one source, upper estimate | any source: at the cut | any source: estimate |
 |---|---|---|---:|---:|
-| anti-slop-editing | 2.2% (avoid-ai-writing) | 7.6% (avoid-ai-writing) | 3.7% | 16.0% |
-| author-voice | 0.6% (humanizer) | 6.1% (K-Dense) | 2.4% | 13.7% |
-| career-documents | 1.7% (ResumeSkills) | 6.2% (K-Dense) | 4.7% | 18.4% |
-| evidence-grounded-writing | 4.3% (K-Dense) | 16.4% (K-Dense) | 7.0% | 21.8% |
-| independent-review | 1.7% (ARIS) | 9.1% (K-Dense) | 3.8% | 17.8% |
-| post-writing | 1.6% (marketingskills) | 7.3% (marketingskills) | 3.9% | 16.5% |
-| project-report | 1.1% (K-Dense) | 11.8% (K-Dense) | 1.3% | 16.2% |
-| report-writing | 3.7% (K-Dense) | 13.4% (K-Dense) | 6.0% | 20.0% |
-| results-visualization | 1.3% (K-Dense) | 11.8% (K-Dense) | 1.3% | 14.3% |
-| structured-drafting | 1.4% (mattpocock) | 6.8% (K-Dense) | 4.3% | 18.1% |
-| technical-docs | 2.8% (K-Dense) | 11.9% (K-Dense) | 7.0% | 22.1% |
-| *control: median-size unrelated pool* (mean, max over skills) | 0.1%, 0.2% | 0.5%, 1.1% | n/a | n/a |
+| anti-slop-editing | 2.2% (avoid-ai-writing) | 8.0% (avoid-ai-writing) | 3.8% | 16.7% |
+| author-voice | 0.7% (ECC) | 6.1% (K-Dense) | 2.8% | 14.7% |
+| career-documents | 1.7% (ResumeSkills) | 6.2% (K-Dense) | 5.2% | 19.0% |
+| evidence-grounded-writing | 4.5% (K-Dense) | 16.6% (K-Dense) | 7.2% | 22.4% |
+| independent-review | 1.7% (ARIS) | 9.1% (K-Dense) | 3.8% | 18.6% |
+| post-writing | 1.9% (marketingskills) | 8.5% (marketingskills) | 4.2% | 17.3% |
+| project-report | 1.1% (K-Dense) | 11.9% (K-Dense) | 1.4% | 16.6% |
+| report-writing | 3.7% (K-Dense) | 13.4% (K-Dense) | 6.0% | 20.2% |
+| results-visualization | 1.3% (K-Dense) | 11.8% (K-Dense) | 1.3% | 14.7% |
+| structured-drafting | 1.4% (mattpocock) | 6.8% (K-Dense) | 4.7% | 18.7% |
+| technical-docs | 2.8% (K-Dense) | 11.9% (K-Dense) | 7.1% | 22.6% |
+| *control: median-size unrelated pool* (mean, max over skills) | 0.1%, 0.2% | 0.6%, 1.7% | n/a | n/a |
 | *control: whole unrelated pool* (mean, max over skills) | 0.1%, 0.3% | 1.2%, 2.9% | n/a | n/a |
 
 ## Rule inventory
 
 | our skill | source | source rules covered by our skill (firm / firm+likely) | covered by any of our skills | our rules that trace to the source (firm / firm+likely) |
 |---|---|---|---|---|
-| anti-slop-editing | avoid-ai-writing (92 rules) | 69.6% / 82.6% | 77.2% / 91.3% | 61.0% / 73.2% of 82 |
-| author-voice | humanizer (26 rules) | 15.4% / 26.9% | 65.4% / 88.5% | 11.9% / 31.0% of 42 |
-| career-documents | jezweb resume-cover-letter (32 rules) | 78.1% / 100.0% | 81.2% / 100.0% | 27.0% / 40.3% of 159 |
-| evidence-grounded-writing | K-Dense scientific-writing, citation-management (641 rules) | 25.0% / 39.6% | 41.0% / 60.4% | 51.0% / 71.7% of 145 |
-| independent-review | ARIS rebuttal, Orchestra ml-paper-writing (404 rules) | 20.3% / 31.2% | 47.8% / 67.3% | 40.4% / 54.3% of 94 |
-| post-writing | marketingskills social (269 rules) | 26.8% / 39.0% | 39.0% / 57.2% | 27.0% / 34.1% of 267 |
-| project-report | K-Dense markdown-mermaid-writing (754 rules) | 16.7% / 25.3% | 54.1% / 69.2% | 48.2% / 65.8% of 114 |
-| report-writing | K-Dense market-research-reports (154 rules) | 51.9% / 66.2% | 64.3% / 77.3% | 50.0% / 65.0% of 120 |
+| anti-slop-editing | avoid-ai-writing (100 rules) | 68.0% / 83.0% | 75.0% / 91.0% | 62.2% / 72.0% of 82 |
+| author-voice | humanizer (26 rules) | 15.4% / 23.1% | 69.2% / 88.5% | 14.3% / 28.6% of 42 |
+| career-documents | jezweb resume-cover-letter (32 rules) | 78.1% / 100.0% | 81.2% / 100.0% | 27.2% / 40.7% of 162 |
+| evidence-grounded-writing | K-Dense scientific-writing, citation-management (641 rules) | 25.0% / 39.6% | 41.2% / 60.4% | 52.0% / 72.3% of 148 |
+| independent-review | ARIS rebuttal, Orchestra ml-paper-writing (404 rules) | 20.5% / 31.4% | 48.0% / 68.1% | 42.7% / 55.2% of 96 |
+| post-writing | marketingskills social (347 rules) | 27.4% / 39.5% | 41.2% / 58.8% | 34.8% / 43.7% of 270 |
+| project-report | K-Dense markdown-mermaid-writing (754 rules) | 16.8% / 25.5% | 54.2% / 69.2% | 49.1% / 66.4% of 116 |
+| report-writing | K-Dense market-research-reports (154 rules) | 51.9% / 66.2% | 64.3% / 77.3% | 51.2% / 65.9% of 123 |
 | results-visualization | Orchestra academic-plotting (135 rules) | 26.7% / 39.3% | 50.4% / 72.6% | 48.6% / 67.6% of 37 |
-| structured-drafting | mattpocock writing skills (in-progress) (59 rules) | 28.8% / 45.8% | 45.8% / 59.3% | 15.2% / 27.7% of 112 |
-| technical-docs | K-Dense markdown-mermaid-writing (754 rules) | 30.8% / 44.7% | 54.1% / 69.2% | 59.0% / 69.9% of 173 |
+| structured-drafting | mattpocock writing skills (in-progress) (31 rules) | 51.6% / 74.2% | 64.5% / 83.9% | 13.4% / 22.3% of 112 |
+| technical-docs | K-Dense markdown-mermaid-writing (754 rules) | 30.8% / 44.7% | 54.2% / 69.2% | 59.7% / 70.5% of 176 |
 
 A source rule is *covered* when one unit of our files (a section, list item or table row) has cosine at or above the cut with it or a heading there names the same thing; an *our rule traces* when the same holds in the source's files. *Firm* is the precise cut, *likely* adds the lower cut. The first two rows compare catalogued patterns; the other nine compare topic headings of the source skill folder(s) that our sentences match most often, with cuts that were calibrated on the first two rows only.
 
