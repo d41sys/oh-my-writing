@@ -80,7 +80,7 @@ Prose:
 - **State each claim once, at its true scope, then write plainly.** The setting and conditions go in the sentence that makes the claim ("for ResNet-50 on ImageNet, the schedule cuts training time by a third"). After that, do not re-qualify it. Stock qualifiers repeated through the text ("it should be noted", "may potentially", "further study is needed") read as doubt about your own data and bury the finding.
 - **Limits live in one section and are shorter than the results.** A limit that changes how one number should be read (three seeds, one dataset) also sits beside that number, once.
 - **Do not defend against claims nobody made.** Replace "we do not claim X" with what the paper does show.
-- **Describe the study as one design.** The paper reports the final set of experiments. It does not narrate which runs came first, what the repository held, or what was added while writing.
+- **Describe the study as one design.** The paper reports the final set of experiments. It drops the chronology: which runs came first, what the repository held, what was added while writing. It keeps what changes how a result is read: an analysis chosen after seeing results is still labelled exploratory, and unequal seed counts are still stated.
 - **Method is design, not a code walk.** Explain each choice and why it was made. Function names, loader calls and library defaults belong in an implementation paragraph or the appendix.
 - **Results against the story stay in.** Every run and every seed is reported. A result that weakens a claim is stated neutrally, and the claim is narrowed to fit.
 
