@@ -1,4 +1,4 @@
-Load when: running step 2 of `/paper`, or filling `brief.md`.
+Load when: running step 3 of `/paper`, or filling `brief.md`.
 
 # /paper interview
 
@@ -8,39 +8,42 @@ Twelve questions. Each row gives the question, where a proposal usually comes fr
 
 | # | Question | Propose from | Used by |
 |---|---|---|---|
-| 1 | What problem does this solve, for whom, and why is it hard or timely? | README, docstrings, notes | Storyline; introduction |
+| 1 | What problem does this solve, for whom, and why is it hard or timely? | README, docstrings, notes; the motivation the closest papers give | Storyline; introduction |
 | 2 | What kind of paper is it? (see "Pick the argument" in the paper spine) | Shape of the code: a method with baselines, a dataset builder, an analysis | Storyline |
-| 3 | What are the one to three contributions, each as a sentence someone could dispute? | Result files and what the experiments compare | Evidence map; abstract; contribution list |
-| 4 | Which earlier work is closest, and what differs here? | Never proposed. Citations in the notes are listed as leads only | Related work; novelty wording |
+| 3 | What is the contribution in one sentence a reader could dispute? Which supporting claims go with it? | Two or three framings from the result files, strongest first | Evidence map; abstract; contribution list |
+| 4 | Which earlier work is closest, and what differs here? Has the main claim been published already? | The literature step: the nearest papers with links, and what the search found for the claim itself | Related work; kind of paper; novelty wording |
 
 ## The evidence
 
 | # | Question | Propose from | Used by |
 |---|---|---|---|
-| 5 | Which experiment supports each contribution: baselines, datasets, metrics, number of runs? | Configs, experiment scripts, result tables, logs | Evidence map; experiments |
-| 6 | What was not done, did not work, or cuts against the story? | Failed or partial runs, TODO notes, settings absent from the configs | Limitations; claim wording |
+| 5 | Which experiment supports each claim: baselines, datasets, metrics, number of runs? | Configs, experiment scripts, result tables, logs | Evidence map; experiments |
+| 6 | What was not done, did not work, or cuts against the story? | Failed or partial runs, TODO notes, settings absent from the configs | Gaps; limitations |
 | 7 | Which figures and tables must the paper have? What should Figure 1 show? | Saved figures, plotting scripts, the main result table | `results-visualization`; storyline |
+| 8 | May I run the code here to add experiments? For how long, on what hardware, and may a reviewer model outside this session read the draft? | Never proposed. State what one run cost when it was timed | Experiments step; review loop |
 
 ## The frame
 
 | # | Question | Propose from | Used by |
 |---|---|---|---|
-| 8 | Venue, template, page limit, deadline. Is review double-blind? Is a checklist required? | A template or style file in the repository; otherwise open | Storyline length; anonymity rule; checklist |
-| 9 | Who is the reader: a specialist in the subfield or a general ML audience? | The venue | Background depth; terms defined |
-| 10 | Which of your earlier papers should this sound like? Is notation or terminology already fixed? | Earlier drafts or papers in the material | `author-voice`; notation |
-| 11 | Authors, acknowledgements, funding, code and data release, compute used, any required statement on AI assistance? | Never proposed, except compute from logs. Skipped for an anonymous submission apart from compute and release | Front matter; checklist |
-| 12 | How do you want to work: the whole draft or named sections, and which existing text must stay as it is? | An existing draft | Draft step scope |
+| 9 | Venue, page limit, deadline. Is review double-blind? Is a checklist required? | A template or style file in the repository; otherwise name two venues that publish the closest papers | Template; page budget; anonymity rule |
+| 10 | Who is the reader: a specialist in the subfield or a general ML audience? | The venue | Background depth; terms defined |
+| 11 | Which of your earlier papers should this sound like? Is notation or terminology already fixed? | Earlier drafts or papers in the material | `author-voice`; notation |
+| 12 | Authors, acknowledgements, funding, code and data release, any required statement on AI assistance? Which existing text must stay as it is? | Never proposed. Skipped for an anonymous submission apart from release | Front matter; checklist; draft scope |
 
 ## Asking
 
 Send one numbered list, open questions first. A proposal reads like this:
 
-> 3. Contributions (proposed from `results/main.csv` and `train.py`): (a) the method reaches the baseline's accuracy with a third of the labels on the two datasets tested; (b) the gain comes from the sampling step, shown by the ablation in `results/ablation.csv`. Confirm, or correct?
+> 3. Contribution (proposed from `results/main.csv` and `train.py`): (a) "the method reaches the baseline's accuracy with a third of the labels on both datasets"; (b) a narrower one, "the sampling step alone accounts for the gain", which the ablation in `results/ablation.csv` supports. I would lead with (a). Confirm, pick, or correct?
+
+> 4. Closest work (found by search, log in `paper/work/literature.md`): Chen et al. 2023 study the same question on vision models only [link]; Okafor and Lind 2024 use the same sampling step for a different goal [link]. I found no paper reporting (a). Did the search miss one you know?
 
 Keep each proposal to three lines. When a proposal rests on a result the files do not show was run, say so in the proposal.
 
 ## Never proposed
 
-- The closest prior work, any citation, and whether the idea is new.
+- That the idea is new. The search log is evidence; the author decides.
+- Permission to run code, a time budget, or permission to send the draft to another model.
 - Authors, affiliations, funding and acknowledgements.
 - A number, baseline or dataset the material does not contain.

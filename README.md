@@ -32,7 +32,7 @@ A command is for a whole document. Type it with your request, for example `/pape
 
 | Command | Builds | Asks you about |
 |---|---|---|
-| `/paper` | An ML or CS research paper in LaTeX, from code, results or notes | Problem, contributions, evidence for each claim, figures, venue, voice |
+| `/paper` | An ML or CS research paper in LaTeX, from code, results or notes. It also searches the related literature, proposes the experiments a reviewer would ask for, runs the ones you approve, and revises against a scored review | Problem, contribution, closest work, venue, what it may run |
 | `/report` | A report or decision memo, from notes, data or a folder of documents | Decision, reader, recommendation, evidence, format, voice |
 | `/post` | A blog post, newsletter issue, social post or announcement | Reader, takeaway, channel, real material, voice |
 | `/docs` | Documentation for a code repository | Reader, their task, which pages, what may be run |

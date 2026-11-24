@@ -1,4 +1,4 @@
-Load when: building the storyline (step 4) or drafting sections (step 6) of `/paper`.
+Load when: building the storyline (step 5) or drafting sections (step 8) of `/paper`.
 
 # Paper spine (empirical ML and CS)
 
@@ -6,8 +6,10 @@ These are defaults for conference papers with experiments. The venue's own instr
 
 ## Contents
 
+- The story
 - Pick the argument
 - Claims
+- Page budget
 - Abstract
 - Introduction
 - Figure 1
@@ -15,8 +17,26 @@ These are defaults for conference papers with experiments. The venue's own instr
 - Method
 - Experiments and results
 - Limitations and conclusion
+- Prose
 - Checklist items
-- LaTeX layout
+- Template and layout
+
+## The story
+
+Write these six lines into the storyline before any outline. If one cannot be written, the paper is not ready and the verdict says which line is missing.
+
+1. **Gap.** What is not known or not possible today, shown by the closest earlier work.
+2. **Question.** The one question that gap raises.
+3. **Idea or finding.** The answer this work gives, in one sentence a reader could dispute. This is the contribution.
+4. **Consequence.** What must be true if the answer is right, and so what the experiments test.
+5. **Evidence.** The result that decides it, with its number.
+6. **Implication.** What a reader should now do or believe differently.
+
+Tests for the storyline:
+
+- The contribution fits in one sentence. Two unrelated contributions are two papers.
+- The story is built around the strongest thing the evidence shows, which is not always what the project set out to show. When the results cannot carry the planned story, rebuild the story; do not defend the plan.
+- A reader who sees only the title, abstract, Figure 1 and the first page can repeat the contribution.
 
 ## Pick the argument
 
@@ -37,9 +57,23 @@ Write the kind into the storyline. If the work fits none, state the argument in 
 
 ## Claims
 
-- One to three, each a sentence a reader could dispute, and all on one theme. Material that serves no claim goes to the appendix or out.
-- Word each claim to the strength of its evidence: one case shown ("there is a setting where"), shown across settings ("across the five datasets"), suggestive ("the results are consistent with"), or bounded ("for models under this size"). The wording table is in `evidence-grounded-writing`.
-- Say what is new and what is not. Name the closest earlier work and the difference in one sentence; the author supplies both.
+- One main claim and up to two supporting ones, each a sentence a reader could dispute, all on one theme. Material that serves no claim goes to the appendix or out.
+- Fit each claim to its evidence once, when it is written: one case shown ("there is a setting where"), shown across settings ("across the five datasets"), suggestive ("the results are consistent with"), or bounded ("for models under this size"). The wording table is in `evidence-grounded-writing`. A claim scoped this way is then stated without further hedging.
+- Say what is new and what is not. Name the closest earlier work from the literature step and the difference in one sentence.
+
+## Page budget
+
+Take the page limit from the venue's current call, and record the link and date in `brief.md`. Give every section a share before drafting, summing to the limit. Defaults for an empirical paper, as shares of the counted pages:
+
+| Section | Share |
+|---|---|
+| Introduction, with Figure 1 | 12 to 15% |
+| Related work | 10 to 12% |
+| Method or setup | 20 to 25% |
+| Experiments and analysis | 35 to 40% |
+| Limitations and conclusion | 8 to 10% |
+
+A short paper keeps the same order with related work folded into the introduction. Details, extra tables and proofs go to an appendix, which most venues do not count.
 
 ## Abstract
 
@@ -55,7 +89,9 @@ Do not open with the importance of the field.
 
 ## Introduction
 
-About one page.
+Follows its share of the page budget; about a page at conference length. The method starts by page two or three.
+
+The first paragraph is specific to this paper. An opening that could begin any paper in the field is deleted.
 
 1. What was achieved and why it matters, a little fuller than the abstract.
 2. The approach, and how it differs from the nearest earlier work.
@@ -71,14 +107,17 @@ Many readers look at Figure 1 before any prose. It shows the main idea or the ma
 ## Background and related work
 
 - Background holds only what passes three tests: needed to follow the paper, not new here, not known to most readers. The rest goes to an appendix.
-- Related work is organised by approach or assumption, not paper by paper. Each paragraph ends with how this paper differs.
+- Related work comes from the literature step: two to four paragraphs, one per group, organised by approach or by question and never paper by paper. Each paragraph says what that line of work established and ends with how this paper differs.
+- A related-work section with no citations, or with a placeholder, is not a draft. If the search could not be run, the section is built from the author's papers and the reply says the search is outstanding.
 - Credit earlier work fully. A paper strong enough to publish does not need earlier work made smaller.
 
 ## Method
 
 - A reader who accepts the problem and trusts the experiments can reimplement the idea from this section.
+- Write the design and the reason for each choice: why this model, this comparison, this control. A list of what the code calls, in the order it calls them, is not a method section.
 - Present the final design. Alternatives that were tried go to an appendix with the evidence for the choice.
-- It starts by page two or three. Define each symbol once.
+- Implementation details (library, exact defaults, hardware, run time) take one paragraph at the end or go to the appendix.
+- Define each symbol once.
 
 ## Experiments and results
 
@@ -102,8 +141,16 @@ Re-read each description of a figure against the data. A sentence that misdescri
 
 ## Limitations and conclusion
 
-- Limitations get their own section: assumptions, settings not tested, what the evidence does not show, where the method fails. Future work is written here, as a limit of this work.
-- The conclusion is two or three sentences and adds no claim.
+- Limitations get their own section: assumptions, settings not tested, what the evidence does not show, where the method fails. It is shorter than the results. Future work is written here, as a limit of this work.
+- The conclusion is two or three sentences: what was shown and why it matters. It adds no claim and no new caveat.
+
+## Prose
+
+- Lead each paragraph with its point; the first sentences of the paragraphs, read in order, tell the story.
+- State what a figure or table shows before pointing at it, and say it again in the caption. Do not leave the reader to find the finding in the numbers.
+- A claim that was scoped when written is then stated plainly. Cut stock qualifiers ("it should be noted", "to some extent", "may potentially"), and cut sentences that deny claims the paper never made.
+- Order results by the argument, not by the order the experiments were run. A control or ablation sits beside the claim it tests.
+- Give the number with its unit and comparison ("2.7 points above the tuned baseline"), not "significantly better".
 
 ## Checklist items
 
@@ -119,9 +166,11 @@ Venues commonly ask authors to answer these. Map each to an answer in `brief.md`
 - Are licences of existing code, data and models named, and new assets documented?
 - Are societal impact, misuse safeguards, human subjects and AI-assistance statements covered where they apply?
 
-## LaTeX layout
+## Template and layout
 
+- Use the venue's official author kit for the current year, fetched from the venue's site or supplied by the author. Compile it unchanged first, then replace its content. Never edit the style file. With no venue chosen, use the kit of the venue the author named as most likely, and say so.
+- Citation commands follow the template (`\citep` and `\citet` with natbib; `\cite` for numeric styles). Do not mix them.
 - `main.tex` loads the venue template and inputs `sections/01-introduction.tex` and so on, in reading order.
-- `refs.bib` holds only entries the author supplied or confirmed.
+- `refs.bib` holds only cited entries, each fetched as the literature step describes.
 - Figures live in `figures/` as vector files, with the script or spec that made each one beside it.
 - Labels use `sec:`, `fig:` and `tab:` prefixes. Every figure and table is referenced in the text.
