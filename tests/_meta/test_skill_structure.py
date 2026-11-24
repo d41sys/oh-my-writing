@@ -79,11 +79,23 @@ def test_every_reference_is_reached_from_skill_md(skill):
 
 
 def test_long_references_open_with_contents(skill):
-    """A partial read of a long file still shows everything it holds."""
+    """A partial read of a long file still shows everything it holds, and the list matches the headings."""
     for f in sorted((skill / "references").glob("*.md")):
         lines = f.read_text(encoding="utf-8").splitlines()
-        if len(lines) > 100:
-            assert any(line.startswith(("## Contents", "Contents:")) for line in lines[:30]), f"{f.name}: add Contents"
+        if len(lines) <= 100:
+            continue
+        headings = [l[3:].strip() for l in lines if l.startswith("## ") and l != "## Contents"]
+        inline = next((l for l in lines[:30] if l.startswith("Contents:")), None)
+        if inline:
+            listed = re.findall(r"\[([^\]]+)\]", inline)
+        else:
+            assert "## Contents" in lines[:30], f"{f.name}: add Contents"
+            listed = []
+            for l in lines[lines.index("## Contents") + 2:]:
+                if not l.startswith("- "):
+                    break
+                listed.append(l[2:].strip())
+        assert listed == headings, f"{f.name}: Contents differs from the ## headings"
 
 
 def test_eval_and_codex_metadata(skill):
