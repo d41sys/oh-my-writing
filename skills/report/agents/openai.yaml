@@ -1,0 +1,6 @@
+interface:
+  display_name: "/report"
+  short_description: "Guided report pipeline: interview, storyline, draft, claim check and review."
+  default_prompt: "Use $report to write the report from these notes and data."
+policy:
+  allow_implicit_invocation: false

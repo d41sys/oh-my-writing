@@ -1,6 +1,6 @@
 # Install Oh My Writing v2
 
-Oh My Writing v2 is the eleven skills in `skills/`. Claude Code, Codex and omp all load them from the same two folders.
+Oh My Writing v2 is the sixteen folders in `skills/`: eleven skills and five commands. Claude Code, Codex and omp all load them from the same two folders.
 
 Time: about 1 minute with npx, about 5 minutes by hand.
 
@@ -12,7 +12,7 @@ Needs Node 18 or newer and git.
 npx github:d41sys/oh-my-writing
 ```
 
-Copies the eleven skills to `~/.oh-my-writing/skills/` and links them into `~/.agents/skills` (Codex, omp) and `~/.claude/skills` (Claude Code, omp). If published to npm later, `npx oh-my-writing` does the same.
+Copies the skills and commands to `~/.oh-my-writing/skills/` and links them into `~/.agents/skills` (Codex, omp) and `~/.claude/skills` (Claude Code, omp). If published to npm later, `npx oh-my-writing` does the same.
 
 Flags (add them after the command, for example `npx github:d41sys/oh-my-writing install --dry-run`):
 
@@ -47,7 +47,7 @@ git clone https://github.com/d41sys/oh-my-writing.git ~/oh-my-writing
 git -C ~/oh-my-writing checkout v2.3.0
 ```
 
-### 2. Link the eleven skills
+### 2. Link the skills and commands
 
 ```bash
 mkdir -p ~/.agents/skills ~/.claude/skills
@@ -80,7 +80,7 @@ Without it, `project-report` falls back to Mermaid diagrams.
 ### 4. Check it works
 
 ```bash
-ls -l ~/.agents/skills ~/.claude/skills | grep oh-my-writing   # eleven links in each
+ls -l ~/.agents/skills ~/.claude/skills | grep oh-my-writing   # sixteen links in each
 ```
 
 Then, in a new session of Claude Code, Codex or omp, ask: `Make this paragraph sound less like AI, keep every fact` and paste a paragraph. The reply should come from `anti-slop-editing`. In omp, the skill read shows as `skill://anti-slop-editing`.

@@ -13,7 +13,9 @@ import yaml
 REPO = Path(__file__).resolve().parents[2]
 SKILLS = REPO / "skills"
 SKILL_DIRS = sorted(p for p in SKILLS.iterdir() if p.is_dir()) if SKILLS.is_dir() else []
-IDS = [p.name for p in SKILL_DIRS]
+# The copyable templates are held to the same contract, so a contributor starts from files that pass.
+TEMPLATE_DIRS = sorted(p for p in (REPO / "templates").iterdir() if p.is_dir())
+IDS = [p.name for p in SKILL_DIRS + TEMPLATE_DIRS]
 
 ALLOWED_KEYS = {"name", "description", "license", "compatibility", "allowed-tools", "metadata"}
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -41,7 +43,7 @@ def skill_files(skill: Path):
     return [p for p in skill.rglob("*") if p.is_file()]
 
 
-@pytest.fixture(params=SKILL_DIRS, ids=IDS)
+@pytest.fixture(params=SKILL_DIRS + TEMPLATE_DIRS, ids=IDS)
 def skill(request):
     return request.param
 
@@ -142,6 +144,54 @@ def test_license_is_mit_except_diataxis_adaptation(skill):
     raw, _ = split_frontmatter(skill / "SKILL.md")
     expected = "CC-BY-SA-4.0" if skill.name == "technical-docs" else "MIT"
     assert yaml.safe_load(raw).get("license") == expected
+
+
+# ---- commands: pipeline skills a user runs by name (metadata.kind: command) -------------------------------------
+
+def is_command(skill: Path) -> bool:
+    raw, _ = split_frontmatter(skill / "SKILL.md")
+    return (yaml.safe_load(raw).get("metadata") or {}).get("kind") == "command"
+
+
+def section(skill: Path, heading: str) -> str:
+    body = (skill / "SKILL.md").read_text(encoding="utf-8")
+    assert f"\n## {heading}\n" in body, f"{skill.name}: SKILL.md needs a '## {heading}' section"
+    return body.split(f"\n## {heading}\n", 1)[1].split("\n## ", 1)[0]
+
+
+COMMAND_DIRS = [p for p in SKILL_DIRS + TEMPLATE_DIRS if is_command(p)]
+
+
+@pytest.fixture(params=COMMAND_DIRS, ids=[p.name for p in COMMAND_DIRS])
+def command(request):
+    return request.param
+
+
+def test_command_pipeline_names_installed_skills(command):
+    """Every step is assigned to a skill that ships, and the two stops for the author are in the table."""
+    table = section(command, "Pipeline")
+    named = set(re.findall(r"`([a-z0-9-]+)`", table))
+    assert named, "the pipeline assigns no skill to any step"
+    missing = sorted(n for n in named if not (SKILLS / n / "SKILL.md").is_file())
+    assert not missing, f"pipeline names skills that do not exist: {missing}"
+    assert not [n for n in named if is_command(SKILLS / n)], "a command does not call another command"
+    assert "wait for answers" in table and "wait for approval" in table
+
+
+def test_command_interview_is_the_shared_protocol(command):
+    """One interview protocol for every command: the template holds it, and each command carries it unchanged."""
+    assert (command / "references" / "interview.md").is_file()
+    assert section(command, "Interview") == section(REPO / "templates" / "command-template", "Interview")
+
+
+def test_command_runs_only_when_named(command):
+    """A command starts an interview, so an ordinary writing request must not trigger it."""
+    raw, _ = split_frontmatter(command / "SKILL.md")
+    description = yaml.safe_load(raw)["description"]
+    assert f"/{command.name}" in description or "command" in description
+    assert "Not for" in description, "say what the command is not for, so plain requests go to the single skills"
+    policy = yaml.safe_load((command / "agents" / "openai.yaml").read_text(encoding="utf-8")).get("policy") or {}
+    assert policy.get("allow_implicit_invocation") is False
 
 
 def test_plugin_manifests_agree():

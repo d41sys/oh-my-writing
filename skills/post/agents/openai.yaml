@@ -1,0 +1,6 @@
+interface:
+  display_name: "/post"
+  short_description: "Guided post pipeline: interview, storyline with hook options, draft, claim check and review."
+  default_prompt: "Use $post to write a blog post about this release."
+policy:
+  allow_implicit_invocation: false

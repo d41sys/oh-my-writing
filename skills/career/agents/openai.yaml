@@ -1,0 +1,6 @@
+interface:
+  display_name: "/career"
+  short_description: "Guided application pipeline: interview, positioning, résumé and letter, truth check and review."
+  default_prompt: "Use $career to tailor my résumé and write a cover letter for this posting."
+policy:
+  allow_implicit_invocation: false

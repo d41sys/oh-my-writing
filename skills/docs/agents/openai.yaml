@@ -1,0 +1,6 @@
+interface:
+  display_name: "/docs"
+  short_description: "Guided docs pipeline: interview, doc plan, pages from the code, verified commands and review."
+  default_prompt: "Use $docs to write the documentation for this repository."
+policy:
+  allow_implicit_invocation: false

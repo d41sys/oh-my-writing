@@ -24,6 +24,10 @@ python3 evals/grade.py --validate
 
 You need Python 3.10+, [uv](https://docs.astral.sh/uv/) and Node 18+.
 
+## Add a skill or a command
+
+Copy `templates/skill-template/` or `templates/command-template/` into `skills/` and follow [docs/AUTHORING.md](docs/AUTHORING.md). The templates pass the same tests as the shipped skills, so you start from a green state.
+
 ## Change a skill
 
 Each skill is `skills/<name>/`, laid out like this:

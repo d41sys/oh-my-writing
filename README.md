@@ -1,6 +1,6 @@
 # Oh My Writing
 
-Writing skills for AI agents that draft and edit **without AI slop, invented facts, or a flattened author voice**. Eleven [Agent Skills](https://agentskills.io/specification) for Claude Code, Codex and omp: anti-slop editing, author voice, drafting from notes, evidence checks, independent review, posts, reports, technical docs, career documents, project reports with designed diagrams, and result charts for papers.
+Writing skills for AI agents that draft and edit **without AI slop, invented facts, or a flattened author voice**. Eleven [Agent Skills](https://agentskills.io/specification) for Claude Code, Codex and omp: anti-slop editing, author voice, drafting from notes, evidence checks, independent review, posts, reports, technical docs, career documents, project reports with designed diagrams, and result charts for papers. Five commands (`/paper`, `/report`, `/post`, `/docs`, `/career`) chain those skills into a guided run from raw material to a finished document.
 
 ```bash
 npx github:d41sys/oh-my-writing
@@ -25,6 +25,27 @@ The installer links the skills for every host. Manual install, plugin install an
 | `results-visualization` | Plot experiment results as paper-ready charts in one consistent style, read from the result files |
 
 Ask in plain words, for example "edit this so it doesn't read like AI, keep every fact" or "make a project report from these documents". The matching skill loads on its own. Anything missing from your material comes back as `[ASK AUTHOR: …]` or `[VERIFY: …]`, never as a guess.
+
+## Commands
+
+A command is for a whole document. Type it with your request, for example `/paper write the paper for this repository` (Claude Code, omp) or `$paper …` (Codex).
+
+| Command | Builds | Asks you about |
+|---|---|---|
+| `/paper` | An ML or CS research paper in LaTeX, from code, results or notes | Problem, contributions, evidence for each claim, figures, venue, voice |
+| `/report` | A report or decision memo, from notes, data or a folder of documents | Decision, reader, recommendation, evidence, format, voice |
+| `/post` | A blog post, newsletter issue, social post or announcement | Reader, takeaway, channel, real material, voice |
+| `/docs` | Documentation for a code repository | Reader, their task, which pages, what may be run |
+| `/career` | A résumé or CV, letter and outreach for one target | Target, evidence for each strength, story, constraints, voice |
+
+Every command runs the same way:
+
+1. It reads your material first.
+2. It asks its questions in one message, each with a proposed answer taken from the material. You confirm, correct or skip. It does not propose what only you know (what is new in your work, citations, your reasons); a skipped answer becomes a visible marker, not an invented one.
+3. It shows a one-page storyline and waits for your approval.
+4. It drafts, checks every claim against your material, fits your voice, and reviews as a reader without your context. Each step is done by the skill named in the command's `Pipeline` table.
+
+To add a skill or a command of your own, see [docs/AUTHORING.md](docs/AUTHORING.md).
 
 **Usage guide:** [docs/USAGE.md](docs/USAGE.md) covers what to ask, what you get, combining skills, the helper scripts and troubleshooting.
 
@@ -88,6 +109,8 @@ Oh My Writing was inspired by these open-source projects, which we used as refer
 ### Research and evaluation reading
 
 Further background: [Agent Skills specification](https://agentskills.io/specification), [skill evaluation](https://agentskills.io/skill-creation/evaluating-skills), [Anthropic context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [agent evaluations](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), and the community site [claude.dev](https://claude.dev/). Community commentary is not an official product contract or measured result for this library.
+
+The `/paper` command follows published advice on writing machine-learning papers, restated in our own words: Sebastian Farquhar's [How to Write ML Papers](https://sebastianfarquhar.com/on-research/2024/11/04/how_to_write_ml_papers), Neel Nanda's [Highly Opinionated Advice on How to Write ML Papers](https://www.alignmentforum.org/posts/eJGptPbbFPZGLpjsp/highly-opinionated-advice-on-how-to-write-ml-papers), the [NeurIPS Paper Checklist](https://neurips.cc/public/guides/PaperChecklist), and Neel Guha's [Templates for ML Research Papers](https://neelguha.github.io/blog/2026/templates).
 
 ### Foundational writing and detector reading
 

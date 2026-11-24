@@ -1,11 +1,12 @@
 # Using Oh My Writing
 
-Eleven skills that load on their own when your request matches them. You do not name a skill or run a command. Ask in plain words, and give the agent your material: notes, files, drafts, samples. This guide covers what to ask, what you get back, and how to combine skills.
+Eleven skills that load on their own when your request matches them, and five commands you type when you want a whole document built step by step. For the skills you do not name anything: ask in plain words, and give the agent your material (notes, files, drafts, samples). This guide covers what to ask, what you get back, and how to combine skills.
 
 - [How the skills behave](#how-the-skills-behave)
 - [Skill by skill](#skill-by-skill)
 - [Combining skills](#combining-skills)
 - [The helper scripts](#the-helper-scripts)
+- [Commands](#commands)
 - [Getting good results](#getting-good-results)
 - [Troubleshooting](#troubleshooting)
 
@@ -109,6 +110,28 @@ Every skill follows four rules:
 - **You get:** PDF and PNG figures, the script or JSON spec that rebuilds them, a caption and the one-sentence finding for the text.
 - **Rule:** numbers come from the result files. A zoomed axis, unit mismatch or unreadable bubble size is fixed or stated in the caption.
 - **Needs** matplotlib and numpy. With [uv](https://docs.astral.sh/uv/): `uv run --with matplotlib --with numpy python …`. LaTeX text is used when `latex` is installed.
+
+## Commands
+
+A command chains the skills for one whole document. It runs only when you type it: `/paper …` in Claude Code and omp, `$paper …` in Codex. Without the command, the same request goes to the single skills as before.
+
+| Command | Builds | Written to |
+|---|---|---|
+| `/paper` | An ML or CS research paper in LaTeX | `paper/` |
+| `/report` | A report or decision memo | `report/` |
+| `/post` | A blog post, newsletter issue, social post or announcement | `post/` |
+| `/docs` | Documentation for a code repository | the repository's own doc paths, plan in `docs-plan.md` |
+| `/career` | A résumé or CV, letter and outreach for one target | `career/` |
+
+What to expect, in order:
+
+1. **Reading.** The agent reads the folder or files you point at. Say which ones if the folder holds more than the project.
+2. **Questions, once.** One message with every question and a proposed answer for each, taken from your material. Reply with corrections only; "ok" accepts the rest. Questions that only you can answer (what is new, which papers to cite, why you want the role) come without a proposal.
+3. **Storyline.** One page: the main claim, the order of sections, and the evidence for each. Change it now; changing it after the draft costs a rewrite.
+4. **Draft, checks, review.** The agent then works without stopping. Anything it could not support stays in the draft as `[ASK AUTHOR: …]` or `[VERIFY: …]` and is listed in an open-questions file.
+
+- **Skip the interview:** say "use your proposals" and the agent keeps its proposed answers and marks the questions it could not propose.
+- **Run one step again:** name the skill, for example "run the claim check again on section 4".
 
 ## Combining skills
 

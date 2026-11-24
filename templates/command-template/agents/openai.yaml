@@ -1,0 +1,6 @@
+interface:
+  display_name: "/command-template"
+  short_description: "One line a user sees in the skill list."
+  default_prompt: "Use $command-template to build the document from this material."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Template"
+  short_description: "One line a user sees in the skill list."
+  default_prompt: "Use $skill-template to do the task this skill covers."
