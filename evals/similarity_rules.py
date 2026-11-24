@@ -225,7 +225,8 @@ FOLDER_PAIRS = [
      ("K-Dense-AI__scientific-agent-skills/skills/market-research-reports",)),
     ("results-visualization", "Orchestra academic-plotting",
      ("Orchestra-Research__AI-Research-SKILLs/20-ml-paper-writing/academic-plotting",)),
-    ("structured-drafting", "mattpocock writing skills (in-progress)", ("mattpocock__skills/skills/in-progress",)),
+    ("structured-drafting", "mattpocock writing skills (in-progress)",
+     tuple(f"mattpocock__skills/skills/in-progress/writing-{n}" for n in ("beats", "fragments", "shape"))),
     ("technical-docs", "K-Dense markdown-mermaid-writing",
      ("K-Dense-AI__scientific-agent-skills/skills/markdown-mermaid-writing",)),
 ]
