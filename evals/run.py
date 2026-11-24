@@ -652,8 +652,8 @@ def parse_omp(log: str) -> str:
 
 
 def parse_usage(host: str, log: str) -> dict | None:
-    """Tokens a run used, summed over the host's events: input, output, cache_read, cache_write (Claude and omp) and
-    cost_usd where the host reports it. None when the log holds no usage, for example a run that died at start."""
+    """Tokens a run used, summed over the host's events: input (uncached), output, cache_read, cache_write and cost_usd
+    where the host reports them. None when the log holds no usage, for example a run that died at start."""
     total: dict = {}
 
     def add(**fields):
@@ -680,9 +680,11 @@ def parse_usage(host: str, log: str) -> dict | None:
             add(input=u.get("input_tokens"), output=u.get("output_tokens"),
                 cache_read=u.get("cache_read_input_tokens"), cache_write=u.get("cache_creation_input_tokens"),
                 cost_usd=event.get("total_cost_usd"))
-        elif host == "codex" and event.get("type") == "turn.completed":
+        elif host == "codex" and event.get("type") == "turn.completed":  # its input_tokens include the cached ones
             u = event.get("usage") or {}
-            add(input=u.get("input_tokens"), output=u.get("output_tokens"), cache_read=u.get("cached_input_tokens"))
+            cached = u.get("cached_input_tokens") or 0
+            add(input=(u.get("input_tokens") or 0) - cached, output=u.get("output_tokens"), cache_read=cached,
+                cache_write=u.get("cache_write_input_tokens"))
     if "cost_usd" in total:
         total["cost_usd"] = round(total["cost_usd"], 6)
     return total or None

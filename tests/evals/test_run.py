@@ -301,3 +301,6 @@ def test_usage_sums_omp_turns_and_takes_claude_totals():
                              "total_cost_usd": 0.01})
     assert run.parse_usage("claude", claude_log) == {"input": 7, "output": 9, "cost_usd": 0.01}
     assert run.parse_usage("codex", "boom") is None
+    codex_log = json.dumps({"type": "turn.completed", "usage": {"input_tokens": 1000, "cached_input_tokens": 600,
+                                                                "cache_write_input_tokens": 0, "output_tokens": 5}})
+    assert run.parse_usage("codex", codex_log) == {"input": 400, "output": 5, "cache_read": 600, "cache_write": 0}
