@@ -34,8 +34,6 @@ def errs(**kw):
     return grade.validate_case(make_case(**kw))
 
 
-# ---------------------------------------------------------------- mechanism
-
 def test_pass_control_passes_and_fail_control_is_caught():
     case = make_case()
     good, trap = (grade.grade_control(case, c) for c in case["controls"])
@@ -45,7 +43,7 @@ def test_pass_control_passes_and_fail_control_is_caught():
 
 def test_fail_control_with_wrong_fails_type_is_reported():
     case = make_case()
-    case["controls"][1]["fails"] = ["not_contains"]  # the trap trips preserves, not this one
+    case["controls"][1]["fails"] = ["not_contains"]
     got = grade.grade_control(case, case["controls"][1])
     assert not got["ok"] and "not_contains" in got["problem"]
 
@@ -95,7 +93,7 @@ def test_case_files_and_fixtures_are_in_the_control_workspace():
         {"name": "good", "expect": "pass", "output": GOOD, "reply": ""},
         {"name": "bad", "expect": "fail", "fails": ["output_present"], "output": None, "reply": ""},
     ])
-    assert grade.grade_control(case, case["controls"][0])["ok"]  # draft.md written from case["files"]
+    assert grade.grade_control(case, case["controls"][0])["ok"]
     fx = next(c for c in grade.load_cases() if c.get("fixtures"))
     ws = grade._control_workspace(fx, {"output": None})
     try:
@@ -125,8 +123,6 @@ def test_cli_controls_flag_takes_an_optional_glob(monkeypatch, capsys):
     assert grade.main(["--controls"]) == 0 and grade.main(["--controls", "style/*"]) == 0
     assert seen == [["*"], ["style/*"]]
 
-
-# ---------------------------------------------------------------- validation
 
 def test_valid_controls_validate():
     assert errs() == []
@@ -177,8 +173,6 @@ def test_fails_may_name_output_present():
     case["controls"][1].update(fails=["output_present"], output=None)
     assert grade.validate_real_case(case) == []
 
-
-# ---------------------------------------------------------------- the real cases
 
 def test_every_control_of_every_case_behaves(capsys):
     code = grade.run_controls(["*"])

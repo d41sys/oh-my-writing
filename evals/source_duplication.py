@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKIP_NAMES = {"readme.md", "license", "license.md", "license.txt", "changelog.md", "contributing.md", "eval.md",
               "code_of_conduct.md", "security.md", "notice", "notice.md"}
 SKIP_DIRS = {"tests", "test", ".git", ".github", "node_modules", "__pycache__", "evals", "examples-output", "docs"}
-COPY_SHARE = 0.8  # a file whose 8-word runs mostly occur in its sibling files is a whole-file copy (a bundle)
+COPY_SHARE = 0.8
 TEXT_SUFFIXES = {".md", ".txt", ".markdown"}
 FENCE = re.compile(r"^```.*?^```", re.S | re.M)
 WORD = re.compile(r"[a-z0-9']+")
@@ -145,7 +145,7 @@ def units() -> dict[str, dict[str, list[Path]]]:
                 if any(part in SKIP_DIRS for part in skill_md.relative_to(folder).parts[:-1]):
                     continue
                 side[skill_md.parent.name if skill_md.parent != repo else name] = skill_files(skill_md.parent)
-            if not any(folder.rglob("SKILL.md")) and folder.is_dir():  # shared material a skill reads
+            if not any(folder.rglob("SKILL.md")) and folder.is_dir():
                 side[f"{item['from']} (shared)"] = skill_files(folder)
         if side:
             sides[name] = side

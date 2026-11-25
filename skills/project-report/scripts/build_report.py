@@ -96,10 +96,6 @@ class BuildError(Exception):
     pass
 
 
-# --------------------------------------------------------------------------
-# Inline Markdown
-# --------------------------------------------------------------------------
-
 def esc(text: str) -> str:
     return html.escape(text, quote=True)
 
@@ -153,7 +149,6 @@ def inline(text: str, ctx: Context) -> str:
 
     text = re.sub(r"(`+)(.+?)\1", lambda m: keep(f"<code>{esc(m.group(2).strip())}</code>"), text)
     text = MARKER_RE.sub(lambda m: keep(ctx.marker(m.group(0))), text)
-    # "Figure [[fig:x]]", "figure [[fig:x]]" and "Fig. [[fig:x]]" render once, as "Figure N".
     text = re.sub(r"(?<![\w-])(?:[Ff]igure|[Ff]ig\.?)[ \t]+(?=\[\[fig:)", "", text)
     text = re.sub(r"\[\[fig:([\w-]+)\]\]", lambda m: keep(f"\x01{m.group(1)}\x01"), text)
     text = esc(text)
@@ -191,10 +186,6 @@ def slugify(text: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
     return slug or "section"
 
-
-# --------------------------------------------------------------------------
-# CSS and SVG handling for embedded diagrams
-# --------------------------------------------------------------------------
 
 def _skip_string(css: str, i: int) -> int:
     quote = css[i]
@@ -372,7 +363,6 @@ def prepare_diagram(page: str, index: int, caption: str, ctx: Context, name: str
     page_css = re.sub(r"/\*.*?\*/", "", page_css, flags=re.S)
 
     prefix = f"f{index}-"
-    # root tag bookkeeping before renaming
     root_tag = re.match(r"<svg\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*>", svg, re.I).group(0)
     new_root = root_tag
     for attr in ("width", "height"):
@@ -387,7 +377,6 @@ def prepare_diagram(page: str, index: int, caption: str, ctx: Context, name: str
     if not re.search(r"\sxmlns\s*=", new_root):
         svg = svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
 
-    # move @import fonts out of inner style blocks
     def strip_import(m):
         body = m.group(2)
         for url in re.findall(r"@import\s+url\(\s*['\"]?([^'\")\s]+)", body):
@@ -401,7 +390,6 @@ def prepare_diagram(page: str, index: int, caption: str, ctx: Context, name: str
     scoped = scope_rules(page_css, root_id, imports)
     ctx.font_links.extend(imports)
     svg, scoped, _ = rename_ids(svg, scoped, prefix)
-    # scope selectors were written with the un-prefixed root id and renamed by rename_ids
     if re.search(r"https?://(?!www\.w3\.org/)", re.sub(r"<style\b.*?</style>", "", svg, flags=re.S)):
         ctx.warnings.append(f"{name}: diagram references an external URL")
     return svg, scoped
@@ -439,17 +427,13 @@ def numbers_missing(labels: list[str], reference: str) -> list[tuple[str, str]]:
     known = {norm_num(t) for t in NUM_RE.findall(reference)}
     bad = []
     for label in labels:
-        if label.strip() == "0":  # a zero baseline needs no source; every other printed number does
+        if label.strip() == "0":
             continue
         for tok in NUM_RE.findall(label):
             if norm_num(tok) not in known:
                 bad.append((label, tok))
     return bad
 
-
-# --------------------------------------------------------------------------
-# Block Markdown
-# --------------------------------------------------------------------------
 
 def indent_of(line: str) -> int:
     expanded = line.expandtabs(4)
@@ -627,7 +611,7 @@ def embed_figure(caption: str, target: str, source: str, ctx: Context) -> str:
 def add_heading(level: int, raw: str, ctx: Context) -> str:
     text = inline(raw, ctx)
     if level == 1 and ctx.title is not None and plain(text) == ctx.title:
-        return ""  # the title block already shows it
+        return ""
     if level == 1 and ctx.title is None:
         ctx.title = plain(text)
         return ""
@@ -750,10 +734,6 @@ def parse_front_matter(text: str) -> tuple[dict[str, str], str]:
             return meta, "\n".join(lines[end + 1:])
     return {}, text
 
-
-# --------------------------------------------------------------------------
-# Assembly
-# --------------------------------------------------------------------------
 
 def wrap_appendix(main_html: str) -> str:
     """Wrap everything from the first appendix heading on in one compact section."""

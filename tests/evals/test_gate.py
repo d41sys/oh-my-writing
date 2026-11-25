@@ -42,9 +42,9 @@ def test_identical_run_passes_and_is_deterministic():
 
 def test_a_stray_invented_fact_is_noise_but_a_systematic_rise_fails_in_skill_and_all():
     ref, stray = suite(), suite()
-    stray[3]["metrics"]["invented_facts"] = 1.0  # one run in sixteen: a rerun can do that
+    stray[3]["metrics"]["invented_facts"] = 1.0
     assert not gate.evaluate(ref, stray, CONFIG)["failed"]
-    result = gate.evaluate(ref, suite(invented_facts=1.0), CONFIG)  # every run: the skill changed
+    result = gate.evaluate(ref, suite(invented_facts=1.0), CONFIG)
     assert result["failed"]
     assert verdicts(result, "s")["invented_facts"] == "FAIL" and verdicts(result)["invented_facts"] == "FAIL"
 
@@ -53,7 +53,7 @@ def test_invented_facts_below_reference_passes_and_tolerance_is_configurable():
     ref = suite(invented_facts=2.0)
     assert not gate.evaluate(ref, suite(invented_facts=1.0), CONFIG)["failed"]
     loose = {**CONFIG, "metrics": {**CONFIG["metrics"], "invented_facts": {"tolerance": 1.0}}}
-    assert not gate.evaluate(suite(), suite(invented_facts=1.0), loose)["failed"]  # +1 per run, tolerance 1
+    assert not gate.evaluate(suite(), suite(invented_facts=1.0), loose)["failed"]
     tight = {**CONFIG, "metrics": {**CONFIG["metrics"], "invented_facts": {"tolerance": 0.9}}}
     assert gate.evaluate(suite(), suite(invented_facts=1.0), tight)["failed"]
 
@@ -68,15 +68,15 @@ def test_leaked_marker_run_rate_is_absolute_and_only_for_reader_facing_output():
     assert row["new"] == 1 / 16 and "1 of 16" in row["detail"]
     draft = suite(kind="draft")
     draft[0]["metrics"]["gap_markers_leaked"] = 2.0
-    assert not gate.evaluate(suite(kind="draft"), draft, CONFIG)["failed"]  # drafts may carry markers for the author
+    assert not gate.evaluate(suite(kind="draft"), draft, CONFIG)["failed"]
 
 
 def test_leaked_markers_count_runs_not_markers_and_do_not_need_the_reference_to_be_clean():
     ref = suite()
     ref[0]["metrics"]["gap_markers_leaked"] = 1.0
-    assert gate.evaluate(ref, copy.deepcopy(ref), CONFIG)["failed"]  # absolute: any run with a leak fails
+    assert gate.evaluate(ref, copy.deepcopy(ref), CONFIG)["failed"]
     many = suite()
-    many[0]["metrics"]["gap_markers_leaked"] = 5.0  # five markers in one run is still one run of sixteen
+    many[0]["metrics"]["gap_markers_leaked"] = 5.0
     loose = {**CONFIG, "absolute": {"leaked_marker_run_rate_max": 0.07}}
     assert not gate.evaluate(suite(), many, loose)["failed"]
     assert gate.evaluate(suite(), many, {**CONFIG, "absolute": {"leaked_marker_run_rate_max": 0.05}})["failed"]
@@ -84,28 +84,25 @@ def test_leaked_markers_count_runs_not_markers_and_do_not_need_the_reference_to_
 
 def test_check_pass_rate_is_a_paired_ci_rule_with_tolerance():
     ref = suite()
-    just_inside = suite(check_pass_rate=0.99)   # 0.01 below, tolerance 0.02
+    just_inside = suite(check_pass_rate=0.99)
     outside = suite(check_pass_rate=0.9)
     assert not gate.evaluate(ref, just_inside, CONFIG)["failed"]
     result = gate.evaluate(ref, outside, CONFIG)
     assert result["failed"] and verdicts(result)["check_pass_rate"] == "FAIL"
     one_bad = suite()
-    one_bad[0]["metrics"]["check_pass_rate"] = 0.0  # one run of sixteen failed every check: noise, not a verdict
+    one_bad[0]["metrics"]["check_pass_rate"] = 0.0
     assert not gate.evaluate(ref, one_bad, CONFIG)["failed"]
 
 
 def test_statistical_regression_needs_tolerance_and_ci_excluding_zero():
     ref = suite()
-    # consistent +2.0 on every case: beyond the 0.5 tolerance and the CI excludes zero
     bad = gate.evaluate(ref, suite(slop_per_1000w=3.0), CONFIG)
     assert bad["failed"] and verdicts(bad)["slop_per_1000w"] == "FAIL"
-    # consistent but small (+0.1, within tolerance): the CI excludes zero, still fine
     small = gate.evaluate(ref, suite(slop_per_1000w=1.1), CONFIG)
     assert not small["failed"] and verdicts(small)["slop_per_1000w"] == "ok"
-    # beyond tolerance on average but noisy, CI includes zero: a warning, not a failure
     noisy = suite()
     for i, r in enumerate(noisy):
-        r["metrics"]["slop_per_1000w"] = 1.0 + (6.0 if i < 2 else 0.0)  # two runs jump, the rest unchanged
+        r["metrics"]["slop_per_1000w"] = 1.0 + (6.0 if i < 2 else 0.0)
     warn = gate.evaluate(ref, noisy, CONFIG)
     assert not warn["failed"] and verdicts(warn)["slop_per_1000w"] == "warn"
 
@@ -113,14 +110,14 @@ def test_statistical_regression_needs_tolerance_and_ci_excluding_zero():
 def test_fail_needs_the_whole_ci_beyond_tolerance_not_just_excluding_zero():
     ref = suite(reps=1)
     new = suite(reps=1)
-    for i, r in enumerate(new):  # per-case worsening 0.1 ... 1.8: mean beyond the 0.5 tolerance, CI starts below it
+    for i, r in enumerate(new):
         r["metrics"]["slop_per_1000w"] = 1.0 + [0.1, 0.2, 0.3, 0.4, 0.5, 1.6, 1.7, 1.8][i]
     result = gate.evaluate(ref, new, CONFIG)
     row = next(r for r in result["rows"] if r["scope"] == "ALL" and r["metric"] == "slop_per_1000w")
-    assert row["delta"] > 0.5 and row["ci"][0] > 0 and row["ci"][0] < 0.5  # excludes zero, reaches inside the tolerance
+    assert row["delta"] > 0.5 and row["ci"][0] > 0 and row["ci"][0] < 0.5
     assert row["verdict"] == "warn" and not result["failed"]
     strict = {**CONFIG, "metrics": {**CONFIG["metrics"], "slop_per_1000w": {"tolerance": 0.1}}}
-    assert verdicts(gate.evaluate(ref, new, strict))["slop_per_1000w"] == "FAIL"  # whole CI above 0.1
+    assert verdicts(gate.evaluate(ref, new, strict))["slop_per_1000w"] == "FAIL"
 
 
 def test_improvement_is_reported_not_failed():
@@ -137,14 +134,14 @@ def test_direction_higher_is_better_metric():
 
 def test_ungated_metric_and_few_cases():
     result = gate.evaluate(suite(), suite(hedge_per_1000w=9.0), CONFIG)
-    assert "hedge_per_1000w" not in verdicts(result) and not result["failed"]  # configured gated: false
+    assert "hedge_per_1000w" not in verdicts(result) and not result["failed"]
     result = gate.evaluate(suite(n=2), suite(n=2, slop_per_1000w=9.0), CONFIG)
-    assert verdicts(result)["slop_per_1000w"] == "few" and not result["failed"]  # 2 cases: no verdict
+    assert verdicts(result)["slop_per_1000w"] == "few" and not result["failed"]
 
 
 def test_unpaired_runs_are_left_out_and_no_overlap_is_reported():
     ref = suite()
-    new = suite()[:8]  # only the first four cases, both reps
+    new = suite()[:8]
     assert gate.evaluate(ref, new, CONFIG)["pairs"]["ALL"] == 8
     other = [run("x/c0", "x", 1)]
     result = gate.evaluate(ref, other, CONFIG)
@@ -163,8 +160,6 @@ def test_config_lists_only_real_metrics():
         assert rule["tolerance"] >= 0
 
 
-# ---------------------------------------------------------------- freeze and check on a results directory
-
 def test_freeze_and_check_round_trip(tmp_path, capsys):
     run_dir = tmp_path / "ref-run"
     make_run(run_dir, GOOD)
@@ -175,7 +170,7 @@ def test_freeze_and_check_round_trip(tmp_path, capsys):
     assert ref["skill_versions"]["anti-slop-editing"] and len(ref["runs"]) == 1 and set(ref["tools"]) >= {"fact_diff.py", "slop_scan.py"}
     again = tmp_path / "again.json"
     assert gate.main(["freeze", str(run_dir), "--out", str(again), "--model", "m-1"]) == 0
-    assert again.read_text() == reference.read_text()  # frozen file is reproducible
+    assert again.read_text() == reference.read_text()
 
     assert gate.main(["check", str(run_dir), "--against", str(reference)]) == 0
     assert "GATE PASSED" in capsys.readouterr().out
@@ -188,7 +183,7 @@ def test_freeze_and_check_round_trip(tmp_path, capsys):
 
     invented = tmp_path / "invented"
     make_run(invented, GOOD.replace("2 of 5", "2 of 7"))
-    assert gate.main(["check", str(invented), "--against", str(reference)]) == 0  # one case: too few for any verdict
+    assert gate.main(["check", str(invented), "--against", str(reference)]) == 0
     assert "few" in capsys.readouterr().out
 
 
@@ -207,11 +202,11 @@ def test_freeze_records_the_versions_the_runs_installed_not_todays(tmp_path):
     for rep in (1, 2):
         make_run(run_dir, GOOD, rep=rep)
     _stamp_versions(run_dir, 1, {"anti-slop-editing": "1.0", "post-writing": "2.0"})
-    _stamp_versions(run_dir, 2, {"anti-slop-editing": "1.1", "post-writing": "2.0"})  # a --resume after an edit
+    _stamp_versions(run_dir, 2, {"anti-slop-editing": "1.1", "post-writing": "2.0"})
     ref = gate.freeze(run_dir)
     assert ref["skill_versions"] == {"anti-slop-editing": ["1.0", "1.1"], "post-writing": "2.0"}
     assert ref["skill_versions_from"] == "runs (meta.json)"
-    _stamp_versions(run_dir, 2, None)  # one run made before versions were recorded: no claim about the runs
+    _stamp_versions(run_dir, 2, None)
     ref = gate.freeze(run_dir)
     assert ref["skill_versions_from"] == "repository at freeze time" and ref["skill_versions"] == stats.skill_versions()
 
@@ -225,7 +220,7 @@ def test_case_fingerprint_ignores_controls_but_not_checks(tmp_path, monkeypatch)
     path = next(cases.glob("style/*.json"))
     case = json.loads(path.read_text())
     case["controls"] = case["controls"][:1]
-    path.write_text(json.dumps(case))  # controls changed and the file reformatted: no score can change
+    path.write_text(json.dumps(case))
     assert stats.tool_fingerprint()["cases"] == before
     case["checks"] = case["checks"][:-1]
     path.write_text(json.dumps(case))
@@ -248,9 +243,6 @@ def test_check_rejects_other_metric_version_and_missing_condition(tmp_path, caps
     assert gate.main(["check", str(baseline_only), "--against", str(reference)]) == 2
 
 
-# ---------------------------------------------------------------- A/A noise test
-
-
 def three_rep_runs(skill="s", n=8, noise=0.0):
     """Runs with three repetitions; rep 2 sits `noise` above rep 1 and rep 3 `noise` below it in slop."""
     out = []
@@ -263,7 +255,7 @@ def three_rep_runs(skill="s", n=8, noise=0.0):
 def test_aa_pseudo_runs_relabel_reps_and_never_change_values():
     runs = three_rep_runs(n=2)
     pseudo = {name: (ref, ps) for name, ref, ps in gate.aa_pseudo_runs(runs)}
-    assert len(pseudo) == 2 + 6  # two shifts, six ordered single-rep pairs
+    assert len(pseudo) == 2 + 6
     ref, shifted = pseudo["reps shifted by 1 (r1->r2, r2->r3, r3->r1)"]
     assert ref == runs
     by_rep = lambda rs, rep: {r["case"]: r["metrics"]["slop_per_1000w"] for r in rs if r["rep"] == rep}
@@ -274,7 +266,7 @@ def test_aa_pseudo_runs_relabel_reps_and_never_change_values():
 
 
 def test_aa_passes_on_pure_rerun_noise_and_fails_when_the_gate_is_too_sensitive():
-    runs = three_rep_runs(noise=0.2)  # rep-to-rep wobble of at most 0.4 inside the 0.5 tolerance
+    runs = three_rep_runs(noise=0.2)
     code, text = gate.aa_report(runs, CONFIG, "synthetic")
     assert code == 0 and "A/A PASSED" in text and "single rep r2 vs r1" in text
     twitchy = {**CONFIG, "metrics": {**CONFIG["metrics"], "slop_per_1000w": {"tolerance": 0.0}}}
@@ -293,7 +285,7 @@ def test_aa_command_on_a_results_directory(tmp_path, capsys):
     run_dir = tmp_path / "three"
     for rep in (1, 2, 3):
         make_run(run_dir, GOOD, rep=rep)
-    assert gate.main(["aa", str(run_dir)]) == 0  # one case: no verdicts, nothing can fire
+    assert gate.main(["aa", str(run_dir)]) == 0
     assert "A/A PASSED" in capsys.readouterr().out
     single = tmp_path / "single"
     make_run(single, GOOD)
@@ -302,17 +294,14 @@ def test_aa_command_on_a_results_directory(tmp_path, capsys):
     assert gate.main(["aa", str(run_dir), "--condition", "baseline"]) == 2
 
 
-# ---------------------------------------------------------------- known weak spots of the reference
-
-
 def test_weak_spots_list_where_the_reference_is_worse_with_ci_excluding_zero():
-    ref = suite(slop_per_1000w=3.0)          # the reference is worse than the other run in slop
+    ref = suite(slop_per_1000w=3.0)
     other = suite(slop_per_1000w=1.0)
     spots = gate.weak_spots(ref, other, CONFIG)
     assert {(s["scope"], s["metric"]) for s in spots} == {("s", "slop_per_1000w"), ("ALL", "slop_per_1000w")}
     s = next(s for s in spots if s["scope"] == "ALL")
     assert s["reference"] == 3.0 and s["other"] == 1.0 and s["worse_by"] == 2.0 and s["ci"][0] > 0
-    assert gate.weak_spots(other, ref, CONFIG) == []  # the reference is better than the other run: nothing to flag
+    assert gate.weak_spots(other, ref, CONFIG) == []
     assert gate.weak_spots(ref, copy.deepcopy(ref), CONFIG) == []
 
 
@@ -326,7 +315,7 @@ def test_weak_command_and_check_print_the_weak_spots(tmp_path, capsys):
     weak = json.loads((tmp_path / "weak_spots.json").read_text())
     assert weak["reference_run"] == "ref-run" and weak["other_run"] == "other-run" and weak["spots"] == []
     capsys.readouterr()
-    assert gate.main(["check", str(run_dir), "--against", str(reference)]) == 0  # weak_spots.json sits next to the reference
+    assert gate.main(["check", str(run_dir), "--against", str(reference)]) == 0
     assert "Known weak spots of the reference: none against other-run" in capsys.readouterr().out
 
 

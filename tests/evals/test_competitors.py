@@ -84,7 +84,7 @@ def test_competitor_workspace_has_only_their_skill_not_ours(cache):
         assert not (folder / "humanizer" / "scripts" / "__pycache__").exists()
         assert not any(p.is_symlink() for p in ws.rglob("*"))
         (folder / "humanizer" / "SKILL.md").write_text("changed")
-        assert "changed" not in (cache / "owner__humanizer" / "SKILL.md").read_text()  # a copy, no write-through
+        assert "changed" not in (cache / "owner__humanizer" / "SKILL.md").read_text()
     finally:
         shutil.rmtree(ws)
 
@@ -97,7 +97,7 @@ def test_support_folders_are_installed_beside_the_skill(cache):
     finally:
         shutil.rmtree(ws)
     spec = run.load_competitors()["cover"]
-    assert run.competitor_skill_names(spec) == ["cover-letter"]  # 'shared' holds no SKILL.md
+    assert run.competitor_skill_names(spec) == ["cover-letter"]
 
 
 def test_missing_cache_fails_clearly(cache, tmp_path, capsys):
@@ -122,9 +122,9 @@ def test_competitor_runs_only_on_mapped_cases_and_style(cache):
     spec = run.load_competitors()
     assert run.condition_applies("competitor-humanizer", case_of(), spec)
     assert not run.condition_applies("competitor-humanizer", case_of("post-writing", "post-writing/x"), spec)
-    assert run.condition_applies("competitor-humanizer", case_of("post-writing", "style/x"), spec)  # style: true
+    assert run.condition_applies("competitor-humanizer", case_of("post-writing", "style/x"), spec)
     assert not run.condition_applies("competitor-cover", case_of("post-writing", "style/x"), spec)
-    assert run.condition_applies("competitor-cover", case_of("career-documents", "style/cover"), spec)  # its own skill
+    assert run.condition_applies("competitor-cover", case_of("career-documents", "style/cover"), spec)
     assert run.condition_applies("skill", case_of("post-writing", "post-writing/x"), spec)
     assert run.condition_applies("baseline", case_of("post-writing", "post-writing/x"), spec)
 
@@ -150,7 +150,6 @@ def test_resolve_pairs(cache):
     assert run.resolve_pairs(["skill:humanizer,baseline:competitor:cover"], conds, spec)[0] == [
         ("skill", "competitor-humanizer"), ("baseline", "competitor-cover")]
     assert run.resolve_pairs(["competitor:humanizer:skill"], conds, spec)[0] == [("competitor-humanizer", "skill")]
-    # one rerun judges the baseline pair and every competitor pair; repeats and comma lists mix and never duplicate
     assert run.resolve_pairs(["skill:baseline,skill:competitor"], conds, spec) == (
         [("skill", "baseline"), ("skill", "competitor-humanizer"), ("skill", "competitor-cover")], None)
     assert run.resolve_pairs(["skill:baseline, skill:competitor", "skill:baseline"], conds, spec)[0] == [
@@ -158,7 +157,6 @@ def test_resolve_pairs(cache):
     assert run.resolve_pairs(["skill:baseline,skill:humanizer"], ["skill", "baseline"], spec)[0] == [
         ("skill", "baseline"), ("skill", "competitor-humanizer")]
     assert "A:B" in run.resolve_pairs(["skill:baseline,skill"], conds, spec)[1]
-    # judging an existing run: the named competitor need not run now
     assert run.resolve_pairs(["skill:humanizer"], ["skill"], spec)[0] == [("skill", "competitor-humanizer")]
     assert "no competitor condition" in run.resolve_pairs(["skill:competitor"], ["skill", "baseline"], spec)[1]
     assert "unknown pair side" in run.resolve_pairs(["skill:ghost"], conds, spec)[1]
@@ -174,7 +172,6 @@ def test_competitor_loaded_by_folder_name_on_each_host(cache):
     assert not run.condition_loaded("omp", "competitor-humanizer", c, "skills/ours/SKILL.md skill://ours")
     assert not run.condition_loaded("omp", "baseline", c, "skill://humanizer")
     assert run.condition_loaded("omp", "skill", c, "skills/anti-slop-editing/SKILL.md")
-    # a support folder is not a skill: only cover-letter counts for the cover competitor
     assert run.condition_loaded("omp", "competitor-cover", c, "skill://cover-letter")
     assert not run.condition_loaded("omp", "competitor-cover", c, "skill://shared")
 
@@ -199,7 +196,7 @@ def test_run_record_has_commit_and_license(cache):
     spec = run.load_competitors()
     record = run.competitor_record(spec["humanizer"])
     assert record["commit"] == "abc123def456" and record["license"] == "MIT" and record["skills"] == ["humanizer"]
-    assert run.competitor_record(spec["cover"])["commit"] is None  # not listed in SHAS.txt
+    assert run.competitor_record(spec["cover"])["commit"] is None
     assert run.competitor_record(spec["cover"])["license_file"] is None
 
 
@@ -223,16 +220,13 @@ def test_judge_pair_between_skill_and_competitor(cache, tmp_path, monkeypatch):
     entry = run.judge_pair(case, "omp", 1, tmp_path, args(), ("skill", "competitor-humanizer"))
     assert entry["winner"] == "skill" and entry["pair"] == "skill:competitor-humanizer"
     assert {c[1] for c in calls} | {c[2] for c in calls} == {"skill text", "competitor-humanizer text"}
-    assert all("skill-vs-competitor-humanizer" in c[0] for c in calls)  # separate judge folder per pair
+    assert all("skill-vs-competitor-humanizer" in c[0] for c in calls)
     default = run.judge_pair(case, "omp", 1, tmp_path, args())
     assert "pair" not in default and default["winner"] == "skill"
-    # competitor wins when it is the side the judge prefers
     monkeypatch.setattr(run, "judge_once", lambda *a, **k: ("A" if a[1].startswith("competitor") else "B", "r", {}))
     assert run.judge_pair(case, "omp", 1, tmp_path, args(),
                           ("skill", "competitor-humanizer"))["winner"] == "competitor-humanizer"
-    # a side that never ran gives no verdict
     assert run.judge_pair(case, "omp", 1, tmp_path, args(), ("skill", "competitor-cover")) is None
-    # an errored side (isolation, model fallback) gives no verdict even though its text exists
     meta = tmp_path / "runs" / run.slug_of(case, "omp", "baseline", 1, 1) / "meta.json"
     meta.write_text(json.dumps({"error": "model fallback: other-model"}))
     assert run.judge_pair(case, "omp", 1, tmp_path, args()) is None
@@ -248,8 +242,6 @@ def test_style_judge_between_skill_and_competitor(cache, tmp_path, monkeypatch):
     assert entry["pair"] == "skill:competitor-humanizer"
 
 
-# ---------------------------------------------------------------- grading
-
 def result(case, cond, passed, score=None, loaded=False, error=None, skill="anti-slop-editing", rep=1):
     return {"case": case, "skill": skill, "host": "omp", "condition": cond, "rep": rep, "skill_loaded": loaded,
             "exit_code": 0, "duration_s": 1, "error": error, "deliverables": {},
@@ -264,7 +256,7 @@ def three_condition_runs():
                             "a/4": (True, True, None)}.items():
         runs.append(result(case, "skill", s, loaded=True))
         runs.append(result(case, "baseline", b))
-        if c is not None:  # the competitor ran only two of the four cases
+        if c is not None:
             runs.append(result(case, "competitor-humanizer", c, loaded=True))
     return runs
 
@@ -286,7 +278,7 @@ def test_competitor_is_paired_with_baseline_and_with_skill_separately():
 def test_competitor_host_failure_drops_only_its_own_pairs():
     runs = three_condition_runs()
     runs[2] = result("a/1", "competitor-humanizer", False, error="timeout", loaded=False)
-    runs[2]["checks"][0]["passed"] = False  # no output: a host error
+    runs[2]["checks"][0]["passed"] = False
     by = grade.summarize(runs, [])["by"]["omp/ALL"]
     assert by["skill_n"] == 4 and by["excluded"] == 0
     assert by["competitors"]["humanizer"]["vs_baseline"]["n"] == 1
@@ -321,7 +313,7 @@ def test_judge_pairs_are_tallied_apart_from_skill_vs_baseline():
     assert info["style"]["human"]["skill"] == 1 and info["style"]["faithful"]["tie"] == 1
     report = grade.render_report({"run": {}, "runs": [], "judge": judge, "summary": summary})
     assert "## Blind judge: skill vs competitor-humanizer" in report
-    assert report.count("## Blind pairwise judge") == 1  # the default section stays skill vs baseline only
+    assert report.count("## Blind pairwise judge") == 1
 
 
 def test_report_shows_competitor_table_cases_column_and_provenance():
@@ -332,8 +324,8 @@ def test_report_shows_competitor_table_cases_column_and_provenance():
     report = grade.render_report(results)
     assert "owner__humanizer @ abc123def4, MIT" in report
     assert "## Competitors" in report and "ours minus competitor" in report
-    assert "| competitor-humanizer |" in report  # extra column in the case table
+    assert "| competitor-humanizer |" in report
     case_row = next(l for l in report.splitlines() if l.startswith("| a/3 |"))
-    assert case_row.rstrip().endswith("| - |")  # competitor did not run this case
+    assert case_row.rstrip().endswith("| - |")
     plain = grade.render_report({"run": {}, "runs": runs[:2], "judge": [], "summary": grade.summarize(runs[:2], [])})
     assert "## Competitors" not in plain

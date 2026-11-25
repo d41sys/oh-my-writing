@@ -55,7 +55,6 @@ PROFILE_FAMILIES = {
     "technical": set(FAMILIES) - {"rhythm"},
     "academic": set(FAMILIES),
 }
-# (minimum count, minimum per 1000 words) before em dashes are listed at all.
 EM_DASH_LIMITS = {"professional": (3, 2.0), "technical": (4, 3.0), "academic": (2, 1.0)}
 
 WORD_RE = re.compile(r"\w+(?:['\u2019-]\w+)*")
@@ -90,8 +89,8 @@ class Pattern:
     skip_in: frozenset = frozenset()
     only_in: frozenset = frozenset()
     group: str | None = None
-    cluster: tuple | None = None  # ("paragraph" | "document", minimum hits in group)
-    cited_ok: bool = False  # drop the hit when a citation or link sits in the same sentence
+    cluster: tuple | None = None
+    cited_ok: bool = False
 
 
 def _p(name, family, pattern, consider, *, flags=re.I, strength="strong", skip=(), only=(),
@@ -105,11 +104,9 @@ GENERIC_WORD = ("Fine in its literal or technical sense, inside a title or quota
 CLUSTER_WORD = ("One alone is ordinary vocabulary. Listed because 2+ of this kind sit in one paragraph; "
                 "check whether each carries information.")
 TECH = ("technical",)
-# Zero-width start of a sentence (or of a line, optionally after a bullet marker).
 SENT = r"(?:(?m:^)[ \t]*(?:[-*+][ \t]+)?|(?<=[.!?]\s))"
 
 PATTERNS: list[Pattern] = [
-    # ---- lexical inflation -------------------------------------------------
     _p("delve", "lexical", r"\bdelv(?:e|es|ed|ing)\b", GENERIC_WORD),
     _p("tapestry", "lexical", r"\btapestr(?:y|ies)\b", "Fine for a real textile or a deliberate literary image."),
     _p("pivotal", "lexical", r"\bpivotal\b", "Fine when the point really decided the outcome and the text shows how."),
@@ -154,7 +151,6 @@ PATTERNS: list[Pattern] = [
     _p("tier2-word", "lexical", r"(?<!statistically )(?<!not )\bsignificant(?:ly)?\b",
        CLUSTER_WORD + " 'Significant' is exact when it means statistically significant.", strength="weak",
        group="tier2", cluster=("paragraph", 2)),
-    # ---- empty framing and throat-clearing ---------------------------------
     _p("announce-note", "framing",
        r"\b(?:it(?:['\u2019]s| is)|it should be|it must be|it bears) (?:worth |important to |crucial to |essential to |vital to )?"
        r"(?:noting|note|noted|mentioning|emphasi[sz]ing|remember(?:ing)?)(?: that)?\b",
@@ -225,7 +221,6 @@ PATTERNS: list[Pattern] = [
        r"\b(?:Moreover|Furthermore|Additionally|In addition|Importantly|Notably|Consequently)\s*,",
        "Fine when it marks a real logical step; listed because 3+ in one text read as filler.",
        flags=0, strength="weak", group="transitions", cluster=("document", 3)),
-    # ---- contrast and reveal templates -------------------------------------
     _p("not-just", "contrast",
        r"(?:\bnot|\b(?:is|are|was|were|does|do|did|has|have|can|could|will|would)n['\u2019]t) (?:only|just|merely|simply)\b[^.!?\n]{1,100}?(?:\bbut\b|[,;\u2014]\s*(?:it['\u2019]s|it is|they['\u2019]re|this is|that['\u2019]s))",
        "Fine when the second half adds a second real, supported fact."),
@@ -275,7 +270,6 @@ PATTERNS: list[Pattern] = [
        r"\b(?:while|although) [^.!?\n,]{3,60}\b(?:impressive|promising|notable|commendable|laudable|encouraging)\b[^.!?\n]{0,40},"
        r"[^.!?\n]{3,80}\b(?:remains?|is still|are still)\b",
        "Balance by template: praise one side, then a 'remains a challenge'. Fine when both sides carry named facts.", strength="weak"),
-    # ---- puffery and vague attribution -------------------------------------
     _p("significance", "puffery",
        r"\b(?:a|the)\s+(?:pivotal|watershed|defining|transformative)\s+(?:moment|chapter|milestone|shift|turning point)\b|\bturning point\b|"
        r"\ba testament to\b|\bstands? as a (?:testament|beacon|reminder)\b|\bpaves? the way\b|"
@@ -333,7 +327,6 @@ PATTERNS: list[Pattern] = [
     _p("false-range", "puffery",
        r"\bfrom\b[^.,;\n]{2,40}\bto\b[^.,;\n]{2,40},\s+from\b[^.,;\n]{2,40}\bto\b",
        "Fine when both ends are real points on one scale the text covers.", strength="weak"),
-    # ---- formulaic endings -------------------------------------------------
     _p("closing-formula", "ending",
        r"\b(?:in (?:conclusion|summary|closing)|to (?:sum up|summari[sz]e|conclude|wrap up)|all in all)\s*[,:]",
        "Fine at the start of a real recap section of a long document the reader will skim."),
@@ -358,7 +351,6 @@ PATTERNS: list[Pattern] = [
        r"\bin recent years\b|\bhas (?:attracted|received|garnered) (?:significant|considerable|increasing|growing|widespread) (?:attention|interest)\b|"
        r"\bhas achieved remarkable (?:success|progress)\b|\bextensive experiments\b",
        "Fine when the period is named and the claim is cited; otherwise open on the concrete problem.", only=("academic",)),
-    # ---- chat residue ------------------------------------------------------
     _p("chat-opener", "residue",
        r"^\s*(?:(?:certainly|sure|absolutely|of course)[!,]|(?:great|good|excellent|fantastic) (?:question|point)[!.,]|i['\u2019]d be (?:happy|glad) to help)",
        "In a real conversational reply to a real person this is normal. Pasted into an article, report or post it is residue.",
@@ -502,7 +494,7 @@ def banned_marks(text: str, masked: str, ban) -> list:
         for m in CHAR_REF_RE.finditer(line):
             char = _char_ref(m.group(1))
             if char is None:
-                continue  # "R&D;" is a word and a semicolon, not a reference
+                continue
             refs.update(range(m.start(), m.end()))
             hits += [(m.start(), mark) for mark in ban if BAN_MARKS[mark] == char]
         for m in COLON_SYNTAX_RE.finditer(line):
@@ -541,7 +533,7 @@ def scan(text: str, profile: str, ban=()) -> dict:
     def para_index(pos: int) -> int:
         return bisect.bisect_right(para_starts, pos) - 1
 
-    hits = []  # (start, end, pattern)
+    hits = []
     for pat in PATTERNS:
         if pat.family not in allowed or profile in pat.skip_in or (pat.only_in and profile not in pat.only_in):
             continue
@@ -556,7 +548,6 @@ def scan(text: str, profile: str, ban=()) -> dict:
                     continue
             hits.append((m.start(), m.end(), pat))
 
-    # Cluster rules: some patterns count only when several of their group appear together.
     group_counts: dict = {}
     for s, _e, pat in hits:
         if pat.cluster:
@@ -570,7 +561,6 @@ def scan(text: str, profile: str, ban=()) -> dict:
                 continue
         kept.append((s, e, pat))
 
-    # Drop a hit that sits entirely inside a longer hit.
     kept.sort(key=lambda h: (h[0], -(h[1] - h[0])))
     final, covered_end = [], -1
     for s, e, pat in kept:
@@ -722,8 +712,6 @@ def _rhythm(masked: str, text: str, locate) -> list:
     return out
 
 
-# A sentence that disclaims what something shows. One is often right; many in one document read as a writer
-# defending every line instead of telling the reader what happened.
 DISCLAIMER_RE = re.compile(
     r"\b(?:does|do|did|would|will|cannot|can ?not|could not)(?: not)? (?:yet )?"
     r"(?:establish|show|prove|demonstrate|imply|isolate|settle|specify|guarantee|reflect|reproduce|resolve)\b"
@@ -731,11 +719,10 @@ DISCLAIMER_RE = re.compile(
     r"demonstrated|yet (?:demonstrated|established|shown))\b"
     r"|\b(?:has|have|had) not (?:yet )?been (?:demonstrated|shown|established|proven|achieved|tested)\b"
     r"|,\s*not (?:a|an|the|results?|evidence|measured|achieved|actual)\b|\brather than\b", re.I)
-# Spaces around the operator: "(2022-23)" and "(pp. 4-9)" are ranges, not working.
 INLINE_ARITHMETIC_RE = re.compile(r"\(\s*\d[\d,.]*\s+[-\u2212+\u00d7x*/]\s+\d[\d,.]*\s*\)")
-CAVEAT_MIN = 4  # disclaiming sentences before the document-level pattern is listed
-CAVEAT_SHARE = 0.08  # ... and their share of prose sentences
-CAVEAT_ABS = 12  # or this many in one document, however long: length must not hide a habit
+CAVEAT_MIN = 4
+CAVEAT_SHARE = 0.08
+CAVEAT_ABS = 12
 
 
 def _stance(masked: str, text: str, locate) -> list:
@@ -776,7 +763,7 @@ def _format(masked: str, text: str, locate, profile: str, words: int) -> list:
             line_end = masked.find("\n", m.start())
             line_text = masked[line_start: line_end if line_end != -1 else len(masked)]
             if LIST_TERM_DASH_RE.match(line_text) or line_text.lstrip().startswith("|"):
-                continue  # a bold term's dash, or a table cell ("—" for an empty value)
+                continue
             dashes.append(m)
         density = len(dashes) * 1000 / words if words else 0.0
         if len(dashes) >= min_count and density >= min_density:
@@ -815,7 +802,7 @@ def _format(masked: str, text: str, locate, profile: str, words: int) -> list:
             continue
         k = j + 1
         if k < len(lines) and lines[k].strip():
-            continue  # not a one-line paragraph
+            continue
         while k < len(lines) and not lines[k].strip():
             k += 1
         if k < len(lines) and lines[k].strip() and not LIST_OR_HEAD_RE.match(lines[k]):

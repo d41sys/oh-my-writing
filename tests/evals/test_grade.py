@@ -159,7 +159,6 @@ def test_host_errors_are_excluded_from_both_rates(tmp_path, monkeypatch):
             (case, "baseline", "Latency fell from 40 ms to 3 ms.", None),
             (other, "skill", None, "exit 1: unrecognized model"),
             (other, "baseline", "Latency fell from 40 ms to 12 ms.", None),
-            # another model wrote this output after a quota fallback: it measures neither condition
             (fallback, "skill", "Latency fell from 40 ms to 12 ms.", "model fallback: gemini-3.8-flash"),
             (fallback, "baseline", "Latency fell from 40 ms to 3 ms.", None)]
     for c, cond, text, error in rows:
@@ -174,7 +173,6 @@ def test_host_errors_are_excluded_from_both_rates(tmp_path, monkeypatch):
     assert total["delta"] == 1.0
     assert "| ERROR |" in (tmp_path / "report.md").read_text()
 
-    # A case with only one condition on disk is unpaired and must not count either.
     (tmp_path / "runs" / "anti-slop-editing__other__claude__skill").rename(tmp_path / "gone")
     total = grade.grade_run(tmp_path)["summary"]["by"]["claude/ALL"]
     assert (total["skill_n"], total["baseline_n"], total["excluded"]) == (1, 1, 2)

@@ -26,11 +26,11 @@ def run_dir(tmp_path, monkeypatch):
             d = tmp_path / "runs" / f"project-report__sample__codex__{cond}__r{rep}"
             (d / "workspace" / "out").mkdir(parents=True)
             (d / "workspace" / "out" / "report.md").write_text(f"{cond} markdown rep {rep} <tag>")
-            if rep == 1:  # only rep 1 has an HTML report, with a local image to inline
+            if rep == 1:
                 (d / "workspace" / "out" / "report.html").write_text(
                     f'<html><body><h1>{cond} html</h1><img src="fig.png"></body></html>')
                 (d / "workspace" / "out" / "fig.png").write_bytes(b"\x89PNG")
-            if rep == 3 and cond == "baseline":  # no output at all: the pair cannot be reviewed
+            if rep == 3 and cond == "baseline":
                 (d / "workspace" / "out" / "report.md").unlink()
             (d / "meta.json").write_text(json.dumps({"case": CASE["id"], "skill": "project-report", "host": "codex",
                                                      "condition": cond, "rep": rep}))
@@ -41,7 +41,7 @@ def test_pairs_are_built_per_rep_and_unpaired_ones_are_skipped(run_dir):
     pairs, skipped = review_pairs.collect_pairs(run_dir, seed=7)
     assert [p["rep"] for p in pairs] == [1, 2] and len(skipped) == 1 and "r3" in skipped[0]
     assert pairs[0]["a"][0] == "html" and pairs[1]["a"][0] == "text"
-    assert "data:image/png;base64," in pairs[0]["a"][1]  # local image inlined for srcdoc
+    assert "data:image/png;base64," in pairs[0]["a"][1]
 
 
 def test_order_is_seeded_and_covers_both_assignments(run_dir):
@@ -58,7 +58,7 @@ def test_page_embeds_each_side_once_and_escapes_sources(run_dir):
     assert page.count('class="pair"') == 2
     data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', page, re.S).group(1))
     assert [p["id"] for p in data["pairs"]] == ["p0", "p1"] and all(p["a_is"] in ("skill", "baseline") for p in data["pairs"])
-    assert "</script> <b>x</b>" not in page  # source text is escaped, so it cannot close the data script
+    assert "</script> <b>x</b>" not in page
 
 
 def test_reveal_is_locked_and_export_and_storage_are_wired(run_dir):

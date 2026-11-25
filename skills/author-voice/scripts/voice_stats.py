@@ -79,7 +79,6 @@ STOPWORDS = frozenset(
     her hers they them their theirs what which who whom whose when where why how also just
     very too up out off""".split()
 )
-# Common English function words used only to judge whether the sample is English.
 ENGLISH_FUNCTION_WORDS = frozenset(
     """the a an and or of to in is are was it that this for on with as be not but at by from
     have has had i you we they he she his her their our will would can could do does""".split()

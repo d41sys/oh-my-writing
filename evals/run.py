@@ -51,8 +51,7 @@ SKILLS = sorted(p for p in grade.SKILLS_DIR.iterdir() if (p / "SKILL.md").is_fil
 SKILL_FOLDER = {"codex": ".agents/skills", "claude": ".claude/skills", "omp": ".agents/skills"}
 USER_SKILL_DIRS = [Path.home() / ".agents" / "skills", Path.home() / ".claude" / "skills",
                    Path.home() / ".omp" / "agent" / "skills"]
-QUOTA_HIT: set[str] = set()  # hosts that refused a run for usage limits during this invocation
-# a refusal for usage, rate or capacity: the rest of this invocation would fail the same way, so --resume does them
+QUOTA_HIT: set[str] = set()
 QUOTA_RE = re.compile(r"usage limit|rate limit|quota|\b429\b|no available channel", re.I)
 
 
@@ -112,8 +111,6 @@ def contaminated(names: list[str] | None = None) -> list[str]:
     return [str(d / n) for d in USER_SKILL_DIRS for n in wanted if (d / n).exists()]
 
 
-# ---------------------------------------------------------------- competitors
-
 COMPETITORS_FILE = Path(__file__).resolve().parent / "competitors.json"
 COMPETITOR_PREFIX = "competitor-"
 DEFAULT_PAIR = ("skill", "baseline")
@@ -164,12 +161,10 @@ def condition_applies(condition: str, case: dict, specs: dict[str, dict]) -> boo
     return True if name is None else competitor_applies(specs[name], case)
 
 
-# ---------------------------------------------------------------- variants: our skills at another git ref
-
 VARIANT_PREFIX = "variant-"
 VARIANT_CACHE = REPO / ".cache" / "variants"
 VARIANT_NAME = re.compile(r"[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*")
-VARIANTS: dict[str, dict] = {}  # name -> export_variant() record of the variants of this invocation
+VARIANTS: dict[str, dict] = {}
 
 
 def variant_condition(name: str) -> str:
@@ -214,7 +209,7 @@ def export_variant(name: str, ref: str, repo: Path | None = None, cache: Path | 
     root = cache / sha
     if not (root / "skills").is_dir():
         cache.mkdir(parents=True, exist_ok=True)
-        tmp = Path(tempfile.mkdtemp(prefix=f".{sha[:10]}-", dir=cache))  # complete only once renamed
+        tmp = Path(tempfile.mkdtemp(prefix=f".{sha[:10]}-", dir=cache))
         try:
             archive = subprocess.run(["git", "archive", "--format=tar", sha, "skills"], cwd=repo, capture_output=True)
             if archive.returncode:
@@ -222,7 +217,7 @@ def export_variant(name: str, ref: str, repo: Path | None = None, cache: Path | 
             subprocess.run(["tar", "-x", "-C", str(tmp), "-f", "-"], input=archive.stdout, check=True)
             try:
                 tmp.rename(root)
-            except OSError:  # another invocation exported the same commit meanwhile
+            except OSError:
                 if not (root / "skills").is_dir():
                     raise
         finally:
@@ -251,12 +246,10 @@ def variant_of(condition: str) -> dict | None:
     return VARIANTS[name]
 
 
-# ---------------------------------------------------------------- placebo: same skills, generic content
-
-PLACEBO_NAME = "placebo"  # the variant is variant-placebo, so reports, judge pairs, stats and the gate need no changes
+PLACEBO_NAME = "placebo"
 PLACEBO_CACHE = REPO / ".cache" / "placebo"
 PLACEBO_SOURCE = Path(__file__).resolve().parent / "placebo" / "generic-advice.md"
-PLACEBO_VERSION = "2"  # bump when the generator changes, so the identity of earlier placebos stays distinct
+PLACEBO_VERSION = "2"
 PLACEBO_PARAGRAPH_WORDS = 70
 
 
@@ -355,7 +348,7 @@ def export_placebo(skills: list[Path] | None = None, cache: Path | None = None, 
                     dest.write_text((front + "\n" if front else "") + text, encoding="utf-8")
             try:
                 tmp.rename(root)
-            except OSError:  # a concurrent run built it first
+            except OSError:
                 shutil.rmtree(tmp, ignore_errors=True)
         except BaseException:
             shutil.rmtree(tmp, ignore_errors=True)
@@ -423,7 +416,7 @@ def relabel_judge(run_dir: Path, src: str, dst: str) -> None:
         if not judge_dir.is_dir():
             continue
         stem = e["case"].replace("/", "__")
-        for rep in ("", f"__r{e.get('rep', 1)}"):  # the repetition suffix is there when the run had --repeat > 1
+        for rep in ("", f"__r{e.get('rep', 1)}"):
             old_tail = f"{e['host']}{rep}" + ("" if old_key == pair_key(DEFAULT_PAIR) else f"__{x}-vs-{y}")
             new_tail = f"{e['host']}{rep}__{_swap(x, src, dst)}-vs-{_swap(y, src, dst)}"
             for suffix in ("order1", "order2", "shots"):
@@ -431,7 +424,7 @@ def relabel_judge(run_dir: Path, src: str, dst: str) -> None:
                 target = judge_dir / f"{stem}__{new_tail}__{suffix}"
                 if old.is_dir() and not target.exists():
                     old.rename(target)
-                    for shot in target.glob("*.png"):  # screenshots are named after the condition they show
+                    for shot in target.glob("*.png"):
                         if shot.name.startswith(f"{src}-"):
                             shot.rename(shot.with_name(dst + shot.name[len(src):]))
     judge_file.write_text(json.dumps(out, indent=2), encoding="utf-8")
@@ -477,7 +470,7 @@ def install_competitor(spec: dict, folder: Path) -> None:
     problems = competitor_problems(spec)
     if problems:
         raise RuntimeError("; ".join(problems))
-    for item in spec["install"]:  # copies, like our own skills
+    for item in spec["install"]:
         shutil.copytree(spec["root"] / item["from"], folder / item["to"],
                         ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc", ".DS_Store", "node_modules"))
 
@@ -573,7 +566,7 @@ def make_workspace(case: dict, host: str, condition: str) -> Path:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
     root = grade.fixture_root(case)
-    if root is not None:  # verbatim, binary-safe, keeps relative paths and modification times
+    if root is not None:
         shutil.copytree(root, ws, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store"))
     (ws / Path(case["output"]).parent).mkdir(parents=True, exist_ok=True)
     if condition == "skill" or competitor_name(condition) or variant_name(condition):
@@ -584,7 +577,6 @@ def make_workspace(case: dict, host: str, condition: str) -> Path:
         else:
             source = variant_of(condition)["root"] if variant_name(condition) else None
             for skill in (SKILLS if source is None else sorted(p for p in source.iterdir() if (p / "SKILL.md").is_file())):
-                # copies: a link would let the agent write through to the repo and reveal its path
                 shutil.copytree(skill, folder / skill.name,
                                 ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"))
     subprocess.run(["git", "init", "-q"], cwd=ws, check=True)
@@ -606,9 +598,6 @@ def host_command(host: str, prompt: str, ws: Path, reply_file: Path, args, read_
             cmd += ["-i", str(image)]
         return cmd if images else cmd + [prompt]
     if host == "omp":
-        # Rules, sessions and extensions off so the user's own rules, history and plugin hooks (which inject
-        # instructions into every prompt) cannot reach any condition; the overlay turns off the advisor, memory,
-        # user-level and plugin skills (only diagram-design is re-added, for every condition).
         cmd = ["omp", "-p", "--mode", "json", "--no-session", "--no-rules", "--no-lsp", "--no-extensions",
                "--auto-approve", "--config", str(omp_isolation_config()), "--model", omp_model or args.omp_model]
         if args.omp_thinking:
@@ -674,13 +663,13 @@ def parse_usage(host: str, log: str) -> dict | None:
             if u:
                 add(input=u.get("input"), output=u.get("output"), cache_read=u.get("cacheRead"),
                     cache_write=u.get("cacheWrite"), cost_usd=(u.get("cost") or {}).get("total"))
-        elif host == "claude" and event.get("type") == "result":  # the result event carries the session totals
+        elif host == "claude" and event.get("type") == "result":
             u = event.get("usage") or {}
             total.clear()
             add(input=u.get("input_tokens"), output=u.get("output_tokens"),
                 cache_read=u.get("cache_read_input_tokens"), cache_write=u.get("cache_creation_input_tokens"),
                 cost_usd=event.get("total_cost_usd"))
-        elif host == "codex" and event.get("type") == "turn.completed":  # its input_tokens include the cached ones
+        elif host == "codex" and event.get("type") == "turn.completed":
             u = event.get("usage") or {}
             cached = u.get("cached_input_tokens") or 0
             add(input=(u.get("input_tokens") or 0) - cached, output=u.get("output_tokens"), cache_read=cached,
@@ -733,7 +722,7 @@ def omp_isolation_config() -> Path:
                    "skills": {"enableAgentsUser": False, "enablePiUser": False, "enableClaudeUser": False,
                               "enableCodexUser": False, "customDirectories": [str(skills)]}}
         path = root / "config.yml"
-        path.write_text(json.dumps(overlay, indent=2), encoding="utf-8")  # JSON is valid YAML
+        path.write_text(json.dumps(overlay, indent=2), encoding="utf-8")
         _OMP_ISOLATION = path
     return _OMP_ISOLATION
 
@@ -758,8 +747,6 @@ def isolation_problems(host: str, condition: str, case: dict | None, log: str) -
     problems = []
     if re.search(r'"type":\s*"advisor', log):
         problems.append("advisor events in log")
-    # Streamed tool arguments leave cut-off names in the log ("skill://career-" before "skill://career-documents"),
-    # so a name that only starts another name in the log is a fragment, not a skill.
     named = set(re.findall(r"skill://([A-Za-z0-9_.-]+)", log))
     opened = {n for n in named if not any(o != n and o.startswith(n) for o in named)} - allowed_skills(condition, case)
     if opened:
@@ -770,7 +757,7 @@ def isolation_problems(host: str, condition: str, case: dict | None, log: str) -
 def execute(host: str, prompt: str, ws: Path, out_dir: Path, args, read_only=False, timeout: int | None = None,
             images: list[Path] | None = None, omp_model: str | None = None) -> dict:
     timeout = timeout or args.timeout
-    reply_file = (out_dir / "reply.md").resolve()  # hosts run with the workspace as cwd
+    reply_file = (out_dir / "reply.md").resolve()
     cmd = host_command(host, prompt, ws, reply_file, args, read_only, images, omp_model)
     stdin_text = prompt if host == "codex" and images else None
     start = time.monotonic()
@@ -790,8 +777,6 @@ def execute(host: str, prompt: str, ws: Path, out_dir: Path, args, read_only=Fal
         code, error = None, f"timeout after {timeout}s"
     (out_dir / "log.txt").write_text(log, encoding="utf-8")
     if host == "omp" and error is None:
-        # omp silently switches to the user's fallback chain when the requested model is out of quota; such a run
-        # measures another model, so it is an error, not a result
         wanted = bare_model(omp_model or args.omp_model)
         other = sorted({m for m in re.findall(r'"model":\s*"([^"]+)"', log) if bare_model(m) != wanted})
         if other:
@@ -820,7 +805,7 @@ def run_one(case: dict, host: str, condition: str, rep: int, run_dir: Path, args
     variant = variant_of(condition)
     if args.resume and finished(out_dir):
         kept = json.loads((out_dir / "meta.json").read_text(encoding="utf-8"))
-        if variant is None or kept.get("variant_sha") == variant["sha"]:  # a run of another commit is not this variant
+        if variant is None or kept.get("variant_sha") == variant["sha"]:
             return kept
     shutil.rmtree(out_dir, ignore_errors=True)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -830,9 +815,9 @@ def run_one(case: dict, host: str, condition: str, rep: int, run_dir: Path, args
         base["competitor"] = competitor_name(condition)
     if variant:
         base.update({"variant": variant["name"], "variant_sha": variant["sha"]})
-    if condition == "skill":  # the versions this run installed; a --resume after an edit can mix versions in one run
+    if condition == "skill":
         base["skill_versions"] = {s.name: skill_version(s / "SKILL.md") for s in SKILLS}
-    if host in QUOTA_HIT:  # do not burn timeouts once the host has refused for quota; --resume picks these up
+    if host in QUOTA_HIT:
         meta = {**base, "skill_loaded": False, "exit_code": None, "error": "skipped: host usage limit reached",
                 "duration_s": 0}
         (out_dir / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
@@ -856,8 +841,6 @@ def run_one(case: dict, host: str, condition: str, rep: int, run_dir: Path, args
     return meta
 
 
-# ---------------------------------------------------------------- versions
-
 def diagram_design_version() -> str | None:
     """metadata.version of the user-level diagram-design skill both conditions can see."""
     path = grade.DIAGRAM_SKILL / "SKILL.md"
@@ -877,8 +860,6 @@ def cli_version(cmd: str) -> str | None:
     out = proc.stdout.strip().splitlines()
     return out[0].split()[-1] if proc.returncode == 0 and out else None
 
-
-# ---------------------------------------------------------------- screenshots for the visual judge
 
 def find_chrome() -> str | None:
     for candidate in [os.environ.get("CHROME"), *CHROME_PATHS, shutil.which("google-chrome"),
@@ -902,14 +883,14 @@ def render_pages(html: Path, dest: Path, prefix: str, pages: int = SCREENSHOT_PA
         old.unlink()
     pdf = dest / f"{prefix}.pdf"
     pdf.unlink(missing_ok=True)
-    with tempfile.TemporaryDirectory(prefix="omw-chrome-") as profile:  # own profile: works while Chrome is open
+    with tempfile.TemporaryDirectory(prefix="omw-chrome-") as profile:
         cmd = [chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--hide-scrollbars",
                f"--user-data-dir={profile}", "--virtual-time-budget=5000", f"--print-to-pdf={pdf}",
                html.resolve().as_uri()]
         try:
             subprocess.run(cmd, capture_output=True, timeout=120, stdin=subprocess.DEVNULL)
         except subprocess.TimeoutExpired:
-            pass  # Chrome sometimes lingers after writing the PDF; the file decides
+            pass
     if not pdf.is_file() or pdf.stat().st_size == 0:
         return [], "Chrome produced no PDF"
     proc = subprocess.run([pdftoppm, "-r", str(dpi), "-png", "-f", "1", "-l", str(pages), str(pdf),
@@ -918,8 +899,6 @@ def render_pages(html: Path, dest: Path, prefix: str, pages: int = SCREENSHOT_PA
     pngs = sorted(dest.glob(f"{prefix}-*.png"), key=lambda p: int(re.search(r"-(\d+)\.png$", p.name).group(1)))
     return (pngs, None) if pngs else ([], f"pdftoppm produced no pages: {proc.stderr.strip()[:150]}")
 
-
-# ---------------------------------------------------------------- judging
 
 JUDGE_PROMPT = """You are judging two responses to the same writing task. You do not know how either was produced.
 
@@ -1220,7 +1199,7 @@ def side_text(case: dict, ws: Path) -> str | None:
     if path.is_file():
         text = path.read_text(encoding="utf-8", errors="replace")
         inputs = set(case.get("files", {}))
-        siblings = sorted(path.parent.iterdir()) if path.parent != ws else []  # the root holds the inputs
+        siblings = sorted(path.parent.iterdir()) if path.parent != ws else []
         for page in siblings:
             rel = page.relative_to(ws).as_posix()
             if (page == path or not page.is_file() or page.suffix not in SIDE_PAGE_EXT
@@ -1229,13 +1208,13 @@ def side_text(case: dict, ws: Path) -> str | None:
             text += f"\n\n<page name=\"{rel}\">\n{page.read_text(encoding='utf-8', errors='replace')}\n</page>"
         return text
     render = case.get("judge", {}).get("render")
-    if render and (ws / render).is_file():  # a visual case whose agent wrote only the HTML
+    if render and (ws / render).is_file():
         return grade._inventory().html_to_text((ws / render).read_text(encoding="utf-8", errors="replace"))[0]
     return None
 
 
 FIGURE_EXT = {".svg", ".html", ".png", ".jpg", ".jpeg"}
-FIGURE_LIMIT = 4  # per side; a report's first figures carry its argument, and every image costs judge context
+FIGURE_LIMIT = 4
 
 
 def linked_figures(case: dict, ws: Path) -> list[Path]:
@@ -1279,7 +1258,7 @@ def judge_pair(case, host, rep, run_dir, args, pair: tuple[str, str] = DEFAULT_P
     x, y = pair
     workspaces = {cond: run_dir / "runs" / slug_of(case, host, cond, rep, args.repeat) / "workspace"
                   for cond in pair}
-    for ws in workspaces.values():  # an errored run (isolation, model fallback) is not a fair side to judge
+    for ws in workspaces.values():
         meta = ws.parent / "meta.json"
         if meta.is_file() and json.loads(meta.read_text(encoding="utf-8")).get("error"):
             return None
@@ -1378,7 +1357,7 @@ def register_prereg(run_dir: Path, source: Path | None, resume: bool) -> tuple[d
         old = json.loads((run_dir / "run.json").read_text(encoding="utf-8")).get("prereg")
     if source is None:
         if not resume:
-            kept.unlink(missing_ok=True)  # a fresh run does not inherit an old registration
+            kept.unlink(missing_ok=True)
         return (old if resume and kept.is_file() else None), None
     digest = sha256_of(source)
     if resume and kept.is_file():
@@ -1493,8 +1472,6 @@ def main(argv=None) -> int:
                   "measure the bare model", file=sys.stderr)
     VARIANTS.clear()
     VARIANTS.update(exported)
-    # The omp host runs with user-level skills switched off (omp_isolation_config), so only other hosts, as writer
-    # or as judge, can leak.
     unisolated = (set(args.host) | ({args.judge} if args.judge else set())) - {"omp"}
     dirty = contaminated([*(s for name in used for s in competitor_skill_names(specs[name])),
                           *(s for v in exported.values() for s in v["skills"])]) if unisolated else []
@@ -1518,7 +1495,7 @@ def main(argv=None) -> int:
         print(prereg_error, file=sys.stderr)
         return 2
     adopted = []
-    if args.resume and (run_dir / "run.json").is_file():  # a rerun of the same command must not adopt twice
+    if args.resume and (run_dir / "run.json").is_file():
         adopted = json.loads((run_dir / "run.json").read_text(encoding="utf-8")).get("adopted", [])
     for src, dst in adoptions:
         if any(a["from"] == src and a["to"] == dst for a in adopted):
@@ -1569,7 +1546,6 @@ def main(argv=None) -> int:
         judge_file.write_text(json.dumps(verdicts, indent=2), encoding="utf-8")
 
     results = grade.grade_run(run_dir)
-    # grade_run puts the pre-registered text (prereg.md) at the top of report.md
     for key, v in results["summary"]["by"].items():
         if key.endswith("/ALL"):
             print(f"{key}: with skills {grade._pct(v['skill_pass'])}, baseline {grade._pct(v['baseline_pass'])}, "

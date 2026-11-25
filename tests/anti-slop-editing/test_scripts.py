@@ -39,9 +39,6 @@ def patterns(result):
     return {f["pattern"] for f in result["findings"]}
 
 
-# ---------------------------------------------------------------- slop_scan
-
-
 def test_true_positives_cover_the_families():
     result = scan_json(FIX / "slop_sample.md")
     families = {f["family"] for f in result["findings"]}
@@ -359,9 +356,6 @@ def test_help_exits_zero():
         assert proc.returncode == 0 and "usage" in proc.stdout.lower()
 
 
-# ---------------------------------------------------------------- fact_diff
-
-
 def diff_json(before, after, *args, stdin=None):
     proc = run(DIFF, "--json", *args, str(before), str(after), stdin=stdin)
     return proc, (json.loads(proc.stdout) if proc.stdout.strip() else None)
@@ -480,7 +474,7 @@ def test_section_numbers_in_headings_are_not_figures(tmp_path):
         assert proc.returncode == 0 and not added_items(report, "numbers"), (heading, report["categories"]["numbers"])
     for heading in ("## 2024 results", "## 2.5 million users", "## 1.5 Billion Rows"):
         _, report = diff_json(before, write(tmp_path, "a.md", f"{heading}\n\nRevenue was 120 in March.\n"))
-        assert added_items(report, "numbers"), heading  # a figure in a heading is still a figure
+        assert added_items(report, "numbers"), heading
 
 
 def test_comparison_idioms_are_not_scope_claims(tmp_path):
@@ -490,7 +484,7 @@ def test_comparison_idioms_are_not_scope_claims(tmp_path):
         assert not lost_items(report, "scope"), (old, report["categories"]["scope"])
     _, report = diff_json(write(tmp_path, "b.md", "It failed more than twice.\n"),
                           write(tmp_path, "a.md", "It failed twice.\n"))
-    assert lost_items(report, "scope") == {"more than"}  # a bound on a count is still scope
+    assert lost_items(report, "scope") == {"more than"}
 
 
 def test_lost_name_url_code_and_quote_are_caught(tmp_path):
@@ -681,7 +675,6 @@ def test_exact_calculation_from_source_figures_is_derived_not_added(tmp_path):
     _, report = diff_json(before, after)
     derived = {i["item"]: i["from"] for i in report["categories"]["numbers"].get("derived", [])}
     assert set(derived) == {"6412 eur", "1820 eur"}
-    # a round guess, a bare count and a year are not calculations
     assert {"6500 eur", "92", "2027"} <= added_items(report, "numbers")
 
 
@@ -693,12 +686,10 @@ def test_rate_times_volume_and_the_gap_between_two_costs_are_derived(tmp_path):
     _, report = diff_json(before, after)
     derived = {i["item"] for i in report["categories"]["numbers"].get("derived", [])}
     assert derived == {"1680", "2040", "360"}
-    # annualising assumes a 365-day year the source never states: still flagged
     assert {"131400", "365 day"} <= added_items(report, "numbers")
 
 
 def test_round_fraction_or_time_unit_times_a_count_is_not_a_calculation(tmp_path):
-    # 0.5 x 4,000 and 30 min x 100 land on round figures by chance; inventing 2,000 or 3,000 min must stay flagged
     before = write(tmp_path, "before.md", "Ratio 0.5 across 4,000 tickets. Calls last 30 min; 100 calls a week.\n")
     after = write(tmp_path, "after.md", "That is 2,000 tickets and 3,000 min of calls.\n")
     _, report = diff_json(before, after)
@@ -713,7 +704,7 @@ def test_bare_restatement_of_a_figure_the_source_gives_with_a_unit_is_not_added(
     _, report = diff_json(before, after)
     added = added_items(report, "numbers")
     assert "90" not in added and "180" not in added
-    assert {"12", "70"} <= added  # a percent stays strict; an unrelated bare figure stays flagged
+    assert {"12", "70"} <= added
 
 
 def test_thread_position_counters_are_not_figures_but_a_mid_sentence_ratio_is(tmp_path):
@@ -723,7 +714,7 @@ def test_thread_position_counters_are_not_figures_but_a_mid_sentence_ratio_is(tm
     _, report = diff_json(before, after)
     added = added_items(report, "numbers")
     assert not {"1/3", "2/3", "3/3"} & added
-    assert added  # the 2/5 inside the sentence is a stated figure
+    assert added
 
 
 def test_a_date_is_one_fact_in_any_format_and_a_moved_date_is_still_flagged(tmp_path):
@@ -732,8 +723,8 @@ def test_a_date_is_one_fact_in_any_format_and_a_moved_date_is_still_flagged(tmp_
                                         "Training starts on 9 April.\n")
     _, report = diff_json(before, after)
     numbers = report["categories"]["numbers"]
-    assert {"date:--04-09"} == added_items(report, "numbers")  # an invented day is still a new fact
-    assert numbers["lost"] == []  # 2026-04-06 -> 6 April and 3 March 2026 -> March 3, 2026 are the same dates
+    assert {"date:--04-09"} == added_items(report, "numbers")
+    assert numbers["lost"] == []
 
 
 def test_day_ranges_and_a_year_inside_an_iso_date_are_source_facts(tmp_path):
@@ -750,8 +741,8 @@ def test_an_ordinal_day_of_a_source_date_and_a_table_header_are_not_new_facts(tm
                                         "Then 17 people came on the 3rd.\n\n| Quote | Smallest fix |\n|---|---|\n"
                                         "| Dana | to ask |\n")
     _, report = diff_json(before, after)
-    assert added_items(report, "numbers") == {"17", "date:--??-03"}  # a count and an unknown day still flag
-    assert added_items(report, "names") == {"Dana"}  # a header cell is a label; a name in a body cell is not
+    assert added_items(report, "numbers") == {"17", "date:--??-03"}
+    assert added_items(report, "names") == {"Dana"}
 
 
 def test_a_small_gap_is_a_calculation_only_when_its_operands_sit_beside_it(tmp_path):
@@ -762,7 +753,7 @@ def test_a_small_gap_is_a_calculation_only_when_its_operands_sit_beside_it(tmp_p
     _, report = diff_json(before, after)
     numbers = report["categories"]["numbers"]
     assert {d["item"] for d in numbers.get("derived", [])} == {"10 ms"}
-    assert "70 ms" in added_items(report, "numbers")  # operands not beside it: still a figure to check
+    assert "70 ms" in added_items(report, "numbers")
 
 
 def test_template_field_labels_and_words_after_a_colon_are_not_new_names(tmp_path):
@@ -773,7 +764,7 @@ def test_template_field_labels_and_words_after_a_colon_are_not_new_names(tmp_pat
     _, report = diff_json(before, after)
     names = added_items(report, "names")
     assert not {"VERDICT", "Reviewer-Model", "Return", "Keep"} & names
-    assert "Marisol Okafor" in names  # a new person mid-sentence is still flagged
+    assert "Marisol Okafor" in names
 
 
 def test_stacked_disclaimers_are_listed_but_a_single_limit_is_not(tmp_path):

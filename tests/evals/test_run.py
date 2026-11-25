@@ -50,7 +50,7 @@ def test_workspace_copies_fixtures_and_skills_without_links(case):
         assert not (ws / ".agents" / "skills" / "demo" / "scripts" / "__pycache__").exists()
         assert not any(p.is_symlink() for p in ws.rglob("*"))
         (ws / ".agents" / "skills" / "demo" / "SKILL.md").write_text("changed")
-        assert "changed" not in (run.SKILLS[0] / "SKILL.md").read_text()  # no write-through to the source
+        assert "changed" not in (run.SKILLS[0] / "SKILL.md").read_text()
     finally:
         import shutil
         shutil.rmtree(ws)
@@ -94,10 +94,10 @@ def test_run_one_uses_case_timeout_rep_slug_and_resume(case, tmp_path, monkeypat
     assert not (out / "workspace" / ".agents").exists() and (out / "workspace" / "docs" / "report.pdf").is_file()
     assert json.loads((out / "meta.json").read_text())["rep"] == 2
     run.run_one(case, "codex", "baseline", 1, run_dir, args(repeat=2))
-    assert seen[1]["timeout"] == 600  # no case timeout: the command-line value
+    assert seen[1]["timeout"] == 600
     again = run.run_one(case, "codex", "skill", 2, run_dir, args(repeat=2, resume=True))
-    assert again["rep"] == 2 and len(seen) == 2  # finished run reused, not executed again
-    assert not Path(seen[0]["ws"]).exists()  # temporary workspace removed
+    assert again["rep"] == 2 and len(seen) == 2
+    assert not Path(seen[0]["ws"]).exists()
 
 
 def test_host_error_reads_omp_error_fields_and_spots_provider_limits():
@@ -109,11 +109,10 @@ def test_host_error_reads_omp_error_fields_and_spots_provider_limits():
     event = '{"type": "error", "message": "You have hit your usage limit"}\n'
     for log in (capacity, rate, event):
         assert run.host_error(log, "")[1]
-    # the fallback chain ends with a generic error after the refusal: the refusal still counts and is the one kept
     assert run.host_error(rate + crash, "") == (run.host_error(rate, "")[0], True)
     assert run.host_error(rate, "")[0].startswith("Cloud Code Assist API error (429)")
-    assert run.host_error(crash + other_crash, "") == ("Tool failed", False)  # no refusal: the last error
-    assert run.host_error('{"errorMessage":""}\n', "Boom\n") == ("Boom", False)  # an empty field is not a message
+    assert run.host_error(crash + other_crash, "") == ("Tool failed", False)
+    assert run.host_error('{"errorMessage":""}\n', "Boom\n") == ("Boom", False)
     assert run.host_error("no json here", "Traceback ...\nBoom\n") == ("Traceback ...\nBoom", False)
 
 
@@ -121,18 +120,15 @@ def test_only_the_requested_models_refusal_stops_the_host():
     def err(model, text):
         return '{"type":"message_end","message":{"model":"%s","stopReason":"error","errorMessage":"%s"}}\n' % (model, text)
 
-    def retry(text):  # omp's auto_retry_start repeats the last error without naming a model
+    def retry(text):
         return '{"type":"auto_retry_start","errorMessage":"%s"}\n' % text
 
-    # gpt-6-sol drops a connection; omp falls back to models that refuse: a plain host error, not a quota stop
     dropped = err("gpt-6-sol", "ECONNRESET: socket closed") + err("gpt-5.6-luna", "503 No available channel") + \
         retry("503 No available channel") + err("gemini-3.8-flash", "Cloud Code Assist API error (429)")
     assert run.host_error(dropped, "", "gpt-6-sol") == ("ECONNRESET: socket closed", False)
-    # the requested model's own usage limit stops it, named with or without a provider prefix, retried or not
     limited = err("gpt-6-sol", "You have hit your ChatGPT usage limit") + err("gpt-5.6-luna", "503 No available channel")
     assert run.host_error(limited, "", "openai/gpt-6-sol") == ("You have hit your ChatGPT usage limit", True)
-    assert run.host_error(retry("You have hit your usage limit"), "", "gpt-6-sol")[1]  # before any model is named
-    # without a requested model (codex, claude) every refusal counts, as before
+    assert run.host_error(retry("You have hit your usage limit"), "", "gpt-6-sol")[1]
     assert run.host_error(dropped, "")[1]
 
 
@@ -172,7 +168,6 @@ def test_judge_pairs_each_rep_and_stores_visual_scores(case, tmp_path, monkeypat
 
     def judge_once(case_, a, b, host, run_dir, tag, a_args, shots=None, shot_note="", figures=None):
         calls.append((tag, a, b, shots is not None))
-        # order 1 and 2 swap sides; the skill report always gets the higher scores
         a_is_skill = a.startswith("skill")
         return ("A" if a_is_skill else "B"), "ok", {"A": {"accuracy": 5 if a_is_skill else 3},
                                                     "B": {"accuracy": 3 if a_is_skill else 5}}
@@ -219,7 +214,6 @@ def test_text_judge_shows_the_figure_files_a_report_links(case, tmp_path, monkey
         "skill text\n![Schedule](diagrams/s.svg)\n![remote](https://example.org/a.png)\n"
         "![outside](../../../../outside.png)\n![gone](missing.svg)\n![again](diagrams/s.svg \"title\")\n"
         "![photo](<photo.png>)\n[a link, not an image](diagrams/s.svg)\n")
-    # only local, existing files inside the workspace, shown as images, once each, in reading order
     assert run.linked_figures(case, out.parent) == [(out / "diagrams" / "s.svg").resolve(), (out / "photo.png").resolve()]
 
     rendered = tmp_path / "rendered.png"
@@ -240,11 +234,9 @@ def test_text_judge_shows_the_figure_files_a_report_links(case, tmp_path, monkey
         side = images[0][0]
         other = "B" if side == "A" else "A"
         assert f"Response {other}: links no figure file" in prompt
-        # the figures are listed before the judging instructions, which still end the prompt
         assert prompt.index(f"Response {side}: {side}-fig1.png") < prompt.index("Judge which response")
         assert prompt.rstrip().endswith("VERDICT: TIE")
 
-    # no linked figure on either side: the prompt is the plain text prompt
     (out / "report.md").write_text("skill text\n")
     seen.clear()
     run.judge_pair(case, "codex", 1, tmp_path, args(repeat=2))

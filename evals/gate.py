@@ -54,14 +54,11 @@ REFERENCE = GATE_DIR / "reference.json"
 CONFIG = GATE_DIR / "config.json"
 WEAK_SPOTS = GATE_DIR / "weak_spots.json"
 SCHEMA = 1
-VARIANT_PREFIX = "variant-"  # run.py's A/B condition: our skills at another git ref
+VARIANT_PREFIX = "variant-"
 
 
 def _round(v):
     return None if v is None else round(v, 6)
-
-
-# ---------------------------------------------------------------- freeze
 
 
 def _gated_records(records: list[dict], condition: str) -> list[dict]:
@@ -98,15 +95,10 @@ def freeze(run_dir: Path, condition: str = "skill", model: str | None = None, ho
                 "hosts": sorted({r["host"] for r in runs}), "cases": len({r["case"] for r in runs}),
                 "repeat": info.get("repeat"), "host_versions": {k: v for k, v in info.items() if k.endswith("_version")},
                 "models": info.get("models") or {}, "model": model or "host default"},
-        # the versions the frozen runs installed; runs made before run.py recorded them fall back to the repository's
-        # versions at freeze time, which match only when the reference is frozen right after its run
         "skill_versions": versions or stats.skill_versions(),
         "skill_versions_from": "runs (meta.json)" if versions else "repository at freeze time",
         "runs": runs,
     }
-
-
-# ---------------------------------------------------------------- evaluate
 
 
 def _index(runs: list[dict], metric: str) -> dict[tuple, float]:
@@ -167,7 +159,6 @@ def evaluate(reference: list[dict], new: list[dict], config: dict) -> dict:
         common = ({(r["host"], r["case"], r["rep"]) for r in ref_runs} & {(r["host"], r["case"], r["rep"]) for r in new_runs})
         pairs[scope] = len(common)
 
-        # absolute: gap markers left in reader-facing output, as a share of those runs (new run alone)
         readers = [r for r in new_runs if r["kind"] == "reader"]
         leaking = [r for r in readers if (r["metrics"].get("gap_markers_leaked") or 0) > 0]
         ref_readers = [r for r in ref_runs if r["kind"] == "reader"]
@@ -195,9 +186,6 @@ def evaluate(reference: list[dict], new: list[dict], config: dict) -> dict:
                 continue
             rows.append(_paired_rule(scope, metric, rule, {k: a[k] for k in keys}, {k: b[k] for k in keys}, min_cases))
     return {"rows": rows, "failed": any(r["verdict"] == "FAIL" for r in rows), "pairs": pairs}
-
-
-# ---------------------------------------------------------------- weak spots of the reference
 
 
 def weak_spots(reference: list[dict], other: list[dict], config: dict) -> list[dict]:
@@ -230,9 +218,6 @@ def weak_spots(reference: list[dict], other: list[dict], config: dict) -> list[d
 def weak_spots_report(ref: dict, other_runs: list[dict], other_id: str, config: dict) -> dict:
     return {"schema": SCHEMA, "metrics_version": stats.METRICS_VERSION, "reference_run": ref["run"]["id"],
             "other_run": other_id, "spots": weak_spots(ref["runs"], other_runs, config)}
-
-
-# ---------------------------------------------------------------- output
 
 
 def _fmt(v, digits=3):
@@ -356,9 +341,6 @@ def check_in_run(run_dir: Path, reference_condition: str, config_path: Path, sho
     return (1 if result["failed"] else 0), render(result, ref_meta, {"id": f"{run_id} / {condition}"}, show_all)
 
 
-# ---------------------------------------------------------------- A/A noise test
-
-
 def aa_pseudo_runs(runs: list[dict]) -> list[tuple[str, list[dict], list[dict]]]:
     """(name, reference side, pseudo-run) built from the repetitions of one run. Every pseudo-run holds outputs the
     reference holds too, only attached to another repetition number, so any difference is rerun noise."""
@@ -370,11 +352,11 @@ def aa_pseudo_runs(runs: list[dict]) -> list[tuple[str, list[dict], list[dict]]]
     def relabel(rs, mapping):
         return [{**r, "rep": mapping[r["rep"]]} for r in rs if r["rep"] in mapping]
 
-    for k in range(1, len(reps)):  # shifted: r1->r2, r2->r3, r3->r1 for k = 1
+    for k in range(1, len(reps)):
         mapping = {reps[i]: reps[(i + k) % len(reps)] for i in range(len(reps))}
         arrow = ", ".join(f"r{a}->r{b}" for a, b in mapping.items())
         out.append((f"reps shifted by {k} ({arrow})", runs, relabel(runs, mapping)))
-    for a in reps:  # one repetition of the reference against one other repetition, as a single-repetition rerun
+    for a in reps:
         for b in reps:
             if a != b:
                 out.append((f"single rep r{b} vs r{a}", [r for r in runs if r["rep"] == a],
@@ -393,7 +375,6 @@ def aa_report(runs: list[dict], config: dict, run_id: str, condition: str = "ski
     own_defects: dict[str, str] = {}
     for name, ref, pseudo in cases:
         result = evaluate(ref, pseudo, config)
-        # the absolute rule has no noise to test: a leak in the run's own outputs is a defect of that run, listed below
         for r in result["rows"]:
             if r["rule"] == "absolute" and r["verdict"] == "FAIL" and r["scope"] == "ALL":
                 own_defects.setdefault(r["metric"], r["detail"])
@@ -421,9 +402,6 @@ def aa(run_dir: Path, config_path: Path, condition: str = "skill") -> tuple[int,
     if not runs:
         return 2, f"no '{condition}' runs in {run_dir}"
     return aa_report(runs, config, info.get("id", run_dir.name), condition)
-
-
-# ---------------------------------------------------------------- command line
 
 
 def main(argv=None) -> int:

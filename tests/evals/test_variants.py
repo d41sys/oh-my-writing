@@ -49,7 +49,7 @@ def repo(tmp_path, monkeypatch):
     git(root, "add", "-A")
     git(root, "commit", "-q", "-m", "new")
     new = git(root, "rev-parse", "HEAD")
-    write_skill(root, "structured-drafting", "9.9", "uncommitted body")  # must never reach a variant
+    write_skill(root, "structured-drafting", "9.9", "uncommitted body")
     monkeypatch.setattr(run, "REPO", root)
     monkeypatch.setattr(run, "VARIANT_CACHE", tmp_path / "cache")
     monkeypatch.setattr(run, "USER_SKILL_DIRS", [])
@@ -69,27 +69,25 @@ def args(**kw):
     return argparse.Namespace(**{**base, **kw})
 
 
-# ---------------------------------------------------------------- export
-
 def test_export_variant_holds_the_skills_of_the_ref_only(repo, tmp_path):
     v = run.export_variant("pre", repo["old"][:8])
-    assert v["sha"] == repo["old"] and v["ref"] == repo["old"][:8]  # the full sha is recorded, the ref as given
+    assert v["sha"] == repo["old"] and v["ref"] == repo["old"][:8]
     assert v["root"] == tmp_path / "cache" / repo["old"] / "skills"
     assert v["skills"] == ["structured-drafting"] and v["versions"] == {"structured-drafting": "1.0"}
     assert "old body" in (v["root"] / "structured-drafting" / "SKILL.md").read_text()
-    assert (v["root"] / "structured-drafting" / "extra.md").is_file()  # a file the newer commit deleted
-    assert not list((tmp_path / "cache").glob(".*"))  # no half-written temp folder left behind
+    assert (v["root"] / "structured-drafting" / "extra.md").is_file()
+    assert not list((tmp_path / "cache").glob(".*"))
     new = run.export_variant("cur", "HEAD")
     assert new["sha"] == repo["new"] and new["versions"] == {"structured-drafting": "1.1", "second": "2.0"}
-    assert "new body" in (new["root"] / "structured-drafting" / "SKILL.md").read_text()  # not the uncommitted working tree
+    assert "new body" in (new["root"] / "structured-drafting" / "SKILL.md").read_text()
 
 
 def test_export_is_cached_per_full_sha(repo):
     first = run.export_variant("a", repo["old"])
     marker = first["root"] / "structured-drafting" / "marker.txt"
     marker.write_text("kept")
-    again = run.export_variant("b", repo["old"][:10])  # another name, another spelling of the same commit
-    assert again["root"] == first["root"] and marker.read_text() == "kept"  # reused, not exported again
+    again = run.export_variant("b", repo["old"][:10])
+    assert again["root"] == first["root"] and marker.read_text() == "kept"
 
 
 def test_export_rejects_unknown_ref_and_ref_without_skills(repo):
@@ -112,8 +110,6 @@ def test_parse_variants():
     assert "twice" in run.parse_variants(["a=x", "a=y"])[1]
 
 
-# ---------------------------------------------------------------- conditions and workspace
-
 def test_condition_names_and_slug():
     assert run.variant_condition("pre") == "variant-pre" and run.variant_name("variant-pre") == "pre"
     assert run.variant_name("skill") is None and run.variant_name("competitor-x") is None
@@ -132,11 +128,11 @@ def test_variant_workspace_has_the_exported_skills_not_the_working_tree(repo):
     ws = run.make_workspace(case_of(), "omp", "variant-pre")
     skill = ws / ".agents" / "skills" / "structured-drafting"
     assert "old body" in (skill / "SKILL.md").read_text() and (skill / "extra.md").is_file()
-    assert sorted(p.name for p in (ws / ".agents" / "skills").iterdir()) == ["structured-drafting"]  # 'second' did not exist then
+    assert sorted(p.name for p in (ws / ".agents" / "skills").iterdir()) == ["structured-drafting"]
     assert not skill.is_symlink()
     claude = run.make_workspace(case_of(), "claude", "variant-pre")
     assert (claude / ".claude" / "skills" / "structured-drafting" / "SKILL.md").is_file()
-    plain = run.make_workspace(case_of(), "omp", "skill")  # the plain skill condition still copies the current skills
+    plain = run.make_workspace(case_of(), "omp", "skill")
     assert sorted(p.name for p in (plain / ".agents" / "skills").iterdir()) == ["second", "structured-drafting"]
     assert "uncommitted body" in (plain / ".agents" / "skills" / "structured-drafting" / "SKILL.md").read_text()
 
@@ -151,7 +147,7 @@ def test_variant_loaded_like_skill_and_isolation_allows_our_skill_names(repo):
     c = case_of("structured-drafting")
     assert run.condition_loaded("omp", "variant-pre", c, "skill://structured-drafting")
     assert run.condition_loaded("claude", "variant-pre", c, "read skills/structured-drafting/SKILL.md")
-    assert not run.condition_loaded("omp", "variant-pre", c, "skill://second")  # only the case's own skill counts
+    assert not run.condition_loaded("omp", "variant-pre", c, "skill://second")
     assert not run.isolation_problems("omp", "variant-pre", c, "skill://structured-drafting skill://second skill://" + run.grade.DIAGRAM_SKILL.name)
     assert "skills outside the condition: stranger" in run.isolation_problems("omp", "variant-pre", c, "skill://stranger")[0]
     assert "skills outside" in run.isolation_problems("omp", "baseline", c, "skill://structured-drafting")[0]
@@ -161,9 +157,9 @@ def test_resolve_conditions_with_variants():
     v = {"pre": "21cd881", "iso": "f0a07bf"}
     assert run.resolve_conditions(None, False, {}, v) == (["skill", "baseline", "variant-pre", "variant-iso"], None)
     assert run.resolve_conditions(["skill"], False, {}, v)[0] == ["skill", "variant-pre", "variant-iso"]
-    assert run.resolve_conditions(["variant:pre"], False, {}, {"pre": "x"}) == (["variant-pre"], None)  # only the variant
+    assert run.resolve_conditions(["variant:pre"], False, {}, {"pre": "x"}) == (["variant-pre"], None)
     assert "unknown variant" in run.resolve_conditions(["variant:nope"], False, {}, v)[1]
-    assert run.resolve_conditions(None, False, {}) == (["skill", "baseline"], None)  # nothing declared: as before
+    assert run.resolve_conditions(None, False, {}) == (["skill", "baseline"], None)
 
 
 def test_resolve_pairs_with_variants():
@@ -193,12 +189,12 @@ def test_run_one_records_variant_and_resume_checks_the_commit(repo, tmp_path, mo
     c = case_of("structured-drafting")
     meta = run.run_one(c, "omp", "variant-pre", 2, tmp_path, args(repeat=3))
     assert meta["condition"] == "variant-pre" and meta["variant"] == "pre" and meta["variant_sha"] == repo["old"]
-    assert meta["skill_loaded"] is True and meta["error"] is None  # no isolation error
+    assert meta["skill_loaded"] is True and meta["error"] is None
     out = tmp_path / "runs" / (run.slug_of(c, "omp", "variant-pre", 2, 3))
     assert (out / "workspace" / "out" / "a.md").read_text() == "done text" and not (out / "workspace" / ".agents").exists()
     run.run_one(c, "omp", "variant-pre", 2, tmp_path, args(repeat=3, resume=True))
-    assert len(calls) == 1 and "old body" in calls[0]  # finished run of the same commit is reused
-    run.VARIANTS["pre"] = run.export_variant("pre", repo["new"])  # the name now means another commit
+    assert len(calls) == 1 and "old body" in calls[0]
+    run.VARIANTS["pre"] = run.export_variant("pre", repo["new"])
     run.run_one(c, "omp", "variant-pre", 2, tmp_path, args(repeat=3, resume=True))
     assert len(calls) == 2 and "new body" in calls[1]
 
@@ -207,8 +203,6 @@ def test_run_json_record_has_ref_sha_and_versions(repo):
     v = run.export_variant("pre", repo["old"][:7])
     assert run.variant_record(v) == {"ref": repo["old"][:7], "sha": repo["old"], "skills": {"structured-drafting": "1.0"}}
 
-
-# ---------------------------------------------------------------- adopting finished runs
 
 def fake_run(run_dir, repeat=3):
     """Finished skill + baseline + competitor runs of one case with their judge verdicts and folders."""
@@ -254,7 +248,7 @@ def test_adopt_runs_relabels_runs_meta_and_judge(repo, tmp_path):
     judge = json.loads((tmp_path / "judge.json").read_text())
     pairs = [j.get("pair") for j in judge[:4]]
     assert pairs == ["variant-iso:baseline", "variant-iso:competitor-humanizer", "variant-iso:competitor-humanizer",
-                     "baseline:competitor-humanizer"]  # the default verdict got its pair; the baseline-only one is untouched
+                     "baseline:competitor-humanizer"]
     assert judge[0]["winner"] == "variant-iso" and judge[0]["picks"] == ["variant-iso", "variant-iso"]
     assert judge[1]["winner"] == "competitor-humanizer" and judge[1]["picks"] == ["competitor-humanizer", "tie"]
     assert judge[2]["human"] == "variant-iso" and judge[2]["faithful"] == "tie"
@@ -262,14 +256,13 @@ def test_adopt_runs_relabels_runs_meta_and_judge(repo, tmp_path):
     assert judge[3]["winner"] == "baseline"
 
     folders = {p.name for p in (tmp_path / "judge").iterdir()}
-    assert f"{stem}__omp__r1__variant-iso-vs-baseline__order1" in folders  # the default pair's folders
+    assert f"{stem}__omp__r1__variant-iso-vs-baseline__order1" in folders
     assert f"{stem}__omp__r1__variant-iso-vs-baseline__shots" in folders
     assert f"{stem}__omp__r2__variant-iso-vs-competitor-humanizer__order1" in folders
-    assert f"{stem}__omp__r1__baseline-vs-competitor-humanizer__order1" in folders  # unrelated pair kept
+    assert f"{stem}__omp__r1__baseline-vs-competitor-humanizer__order1" in folders
     assert f"{stem}__omp__r1__order1" not in folders and not any("__skill-vs-" in n for n in folders)
     shots = tmp_path / "judge" / f"{stem}__omp__r1__variant-iso-vs-baseline__shots"
     assert sorted(p.name for p in shots.iterdir()) == ["baseline-1.png", "variant-iso-1.png"]
-    # a new skill:baseline verdict is now missing, so a resumed run judges it again
     assert not [j for j in judge if run.pair_key(run.DEFAULT_PAIR) == (j.get("pair") or "skill:baseline")]
 
 
@@ -278,7 +271,7 @@ def test_adopt_refuses_when_the_target_exists_and_changes_nothing(repo, tmp_path
     variant = run.export_variant("iso", repo["old"])
     assert run.adopt_runs(tmp_path, "skill", "variant-iso", variant) == 1
     fake_skill = tmp_path / "runs" / sorted(p.name for p in (tmp_path / "runs").iterdir())[0]
-    (tmp_path / "runs" / "post-writing__a__omp__skill").mkdir()  # a new skill run next to the adopted one
+    (tmp_path / "runs" / "post-writing__a__omp__skill").mkdir()
     (tmp_path / "runs" / "post-writing__a__omp__skill" / "meta.json").write_text(json.dumps(
         {"case": "post-writing/a", "skill": "post-writing", "host": "omp", "condition": "skill", "rep": 1}))
     before = sorted(p.name for p in (tmp_path / "runs").iterdir())
@@ -338,7 +331,7 @@ def test_main_adopts_once_runs_the_new_skill_and_judges_the_new_pairs(repo, tmp_
            "--variant", f"pre={repo['new']}", "--adopt-runs", "skill=variant-iso", "--resume", "--out", str(out),
            "--judge", "omp", "--judge-pairs", "skill:baseline,skill:variant-iso,skill:variant-pre"]
     assert run.main(cmd) == 0
-    assert sorted(executed) == [f"{stem}__omp__skill", f"{stem}__omp__variant-pre"]  # baseline and variant-iso were not rerun
+    assert sorted(executed) == [f"{stem}__omp__skill", f"{stem}__omp__variant-pre"]
     info = json.loads((out / "run.json").read_text())
     assert info["conditions"] == ["skill", "baseline", "variant-iso", "variant-pre"]
     assert info["variants"]["iso"] == {"ref": repo["old"], "sha": repo["old"], "skills": {"structured-drafting": "1.0"}}
@@ -349,8 +342,8 @@ def test_main_adopts_once_runs_the_new_skill_and_judges_the_new_pairs(repo, tmp_
     judge = json.loads((out / "judge.json").read_text())
     assert sorted(j.get("pair", "skill:baseline") for j in judge) == [
         "skill:baseline", "skill:variant-iso", "skill:variant-pre", "variant-iso:baseline"]
-    assert next(j for j in judge if j.get("pair") == "variant-iso:baseline")["winner"] == "variant-iso"  # the old verdict
-    assert len(judged) == 6  # three new pairs x two orders
+    assert next(j for j in judge if j.get("pair") == "variant-iso:baseline")["winner"] == "variant-iso"
+    assert len(judged) == 6
     report = (out / "report.md").read_text()
     assert "## A/B: skill vs variant-iso" in report and "## A/B: skill vs variant-pre" in report
     assert "## Blind judge: skill vs variant-pre" in report and "## Blind judge: variant-iso vs baseline" in report
@@ -358,7 +351,7 @@ def test_main_adopts_once_runs_the_new_skill_and_judges_the_new_pairs(repo, tmp_
     executed.clear()
     judged.clear()
     assert run.main(cmd) == 0
-    assert not executed and not judged  # same command again: nothing adopted twice, nothing rerun
+    assert not executed and not judged
     assert json.loads((out / "run.json").read_text())["adopted"] == info["adopted"]
     assert "already adopted" in capsys.readouterr().out
 
@@ -367,13 +360,11 @@ def test_main_rejects_bad_variant_options(repo, tmp_path, capsys):
     base = ["--host", "omp", "--cases", CASE_ID, "--out", str(tmp_path / "o")]
     assert run.main([*base, "--variant", "pre=no-such-ref"]) == 2
     assert "not a commit" in capsys.readouterr().err
-    assert run.main([*base, "--adopt-runs", "skill=variant-iso", "--resume"]) == 2  # variant not declared
+    assert run.main([*base, "--adopt-runs", "skill=variant-iso", "--resume"]) == 2
     assert "declare the variant" in capsys.readouterr().err
     assert run.main([*base, "--variant", f"iso={repo['old']}", "--adopt-runs", "skill=variant-iso"]) == 2
     assert "--out DIR and --resume" in capsys.readouterr().err
 
-
-# ---------------------------------------------------------------- grading
 
 def result(case, cond, passed, loaded=False, error=None, skill="post-writing", rep=1, score=None):
     return {"case": case, "skill": skill, "host": "omp", "condition": cond, "rep": rep, "skill_loaded": loaded,
@@ -390,7 +381,7 @@ def ab_runs():
         runs.append(result(case, "skill", s, loaded=True))
         runs.append(result(case, "baseline", b))
         for cond, value in (("variant-pre", v), ("variant-iso", w)):
-            if value is not None:  # the variants ran only some of the cases (resumed or errored)
+            if value is not None:
                 runs.append(result(case, cond, value, loaded=(cond == "variant-pre")))
     return runs
 
@@ -409,11 +400,11 @@ def test_variants_are_paired_with_skill_on_host_case_rep_and_do_not_unpair_the_m
 def test_variant_pairing_uses_reps_and_drops_host_errors():
     runs = [result("a/1", "skill", True, loaded=True, rep=r) for r in (1, 2)]
     runs += [result("a/1", "variant-pre", False, loaded=True, rep=1), result("a/1", "variant-pre", True, rep=2, error="timeout")]
-    runs[-1]["checks"][0]["passed"] = False  # no output: a host error, drops only its pair
+    runs[-1]["checks"][0]["passed"] = False
     pre = grade.summarize(runs, [])["by"]["omp/ALL"]["variants"]["pre"]
     assert pre["n"] == 1 and pre["skill_pass"] == 1.0 and pre["variant_pass"] == 0.0
     alone = grade.summarize([r for r in ab_runs() if r["condition"] != "skill"], [])["by"]["omp/ALL"]
-    assert "variants" not in alone  # no skill side, nothing to compare
+    assert "variants" not in alone
 
 
 def test_judge_pairs_with_variants_are_tallied_and_reported_like_competitor_pairs():
@@ -426,7 +417,7 @@ def test_judge_pairs_with_variants_are_tallied_and_reported_like_competitor_pair
          "mode": "style", "winner": "style", "human": "skill", "faithful": "variant-pre"},
     ]
     summary = grade.summarize([], judge)
-    assert summary["judge"]["skill"] == 1  # the default tally is skill:baseline only
+    assert summary["judge"]["skill"] == 1
     info = summary["judge_pairs"]["skill:variant-pre"]
     assert info["verdicts"]["variant-pre"] == 1 and info["verdicts"]["skill"] == 1 and info["verdicts"]["tie"] == 1
     assert info["style"]["human"]["skill"] == 1 and info["style"]["faithful"]["variant-pre"] == 1
@@ -444,13 +435,11 @@ def test_report_shows_ab_table_cases_column_and_provenance():
     assert "| host / skill | skill | variant-pre | skill minus variant | n | skill loaded | variant loaded |" in report
     row = next(l for l in report.splitlines() if l.startswith("| **omp/ALL** |") and "| 3 |" in l)
     assert "67% (0.83)" in row and "+0 pts" in row
-    assert "| variant-pre |" in report and "| variant-iso |" in report  # case-table columns
+    assert "| variant-pre |" in report and "| variant-iso |" in report
     assert "## Competitors" not in report
     plain = grade.render_report({"run": {}, "runs": runs[:2], "judge": [], "summary": grade.summarize(runs[:2], [])})
     assert "## A/B" not in plain
 
-
-# ---------------------------------------------------------------- same-run gate
 
 def ab_dir(tmp_path, skill_text, variant_text=GOOD, **info):
     root = tmp_path / "ab"
@@ -467,14 +456,13 @@ def test_gate_check_against_a_variant_of_the_same_run(tmp_path, capsys):
     assert gate.main(["check", str(root), "--reference-condition", "variant-pre"]) == 0
     out = capsys.readouterr().out
     assert "GATE PASSED" in out and "variant-pre = 21cd881 @ 21cd881cc6" in out
-    assert "Known weak spots" not in out  # a frozen reference's list does not apply to a run-internal reference
-    assert "ab / skill" in out  # the revision under test is the skill side
+    assert "Known weak spots" not in out
+    assert "ab / skill" in out
 
     leaky = ab_dir(tmp_path / "x", GOOD.replace("Sam", "[Your name]"))
-    assert gate.main(["check", str(leaky), "--reference-condition", "variant-pre"]) == 1  # same rules: a leaked marker fails
+    assert gate.main(["check", str(leaky), "--reference-condition", "variant-pre"]) == 1
     out = capsys.readouterr().out
     assert "GATE FAILED" in out and "leaked marker run rate" in out
-    # the other way round the variant is the one that leaks, which is not the revision under test
     ok = ab_dir(tmp_path / "y", GOOD, GOOD.replace("Sam", "[Your name]"))
     assert gate.main(["check", str(ok), "--reference-condition", "variant-pre"]) == 0
 
@@ -489,7 +477,7 @@ def test_gate_in_run_uses_the_same_tolerance_config(tmp_path, capsys):
     path.write_text(json.dumps(config))
     leaky = ab_dir(tmp_path / "x", GOOD.replace("Sam", "[Your name]"))
     assert gate.check_in_run(leaky, "variant-pre", gate.CONFIG)[0] == 1
-    assert gate.check_in_run(leaky, "variant-pre", path)[0] == 0  # --config tolerances apply
+    assert gate.check_in_run(leaky, "variant-pre", path)[0] == 0
 
 
 def test_gate_in_run_errors(tmp_path):

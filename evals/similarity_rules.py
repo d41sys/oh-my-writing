@@ -23,14 +23,14 @@ QUOTED = re.compile(r"`([^`]{3,40})`|[\"“]([^\"”]{4,50})[\"”]|\*\*([^*]{3,
 @dataclass
 class Unit:
     heading: str
-    text: str           # heading and first words of the body, markdown marks removed
-    full: str           # everything the unit says, for quoted examples
+    text: str
+    full: str
     rel: str
     line: int
-    kind: str           # section | item | row
-    level: int = 0      # heading level for sections
-    parent: str = ""    # nearest heading above
-    bold: bool = False  # item that opens with a bold name
+    kind: str
+    level: int = 0
+    parent: str = ""
+    bold: bool = False
 
     @property
     def label(self) -> str:
@@ -90,7 +90,7 @@ def units_of(path: Path, rel: str) -> list[Unit]:
         if ln.lstrip().startswith("|") and not re.fullmatch(r"[\s|:\-]+", ln):
             cells = [c.strip() for c in ln.strip().strip("|").split("|")]
             nxt = lines[i + 1] if i + 1 < len(lines) else ""
-            if not re.fullmatch(r"[\s|:\-]+", nxt) and len(plain(ln).split()) >= 6:   # skip header rows
+            if not re.fullmatch(r"[\s|:\-]+", nxt) and len(plain(ln).split()) >= 6:
                 ctx = f"{parent}. " if parent else ""
                 out.append(Unit(plain(cells[0]), first_words(f"{ctx}{plain(ln)}"), plain(ln), rel, i + 1, "row", 0, parent))
         i += 1
@@ -130,8 +130,6 @@ def same_heading(rule: str, other: str) -> bool:
     return False
 
 
-# ---------------------------------------------------------------- what counts as a rule
-
 GENERIC_HEADINGS = {"formatting", "sentence structure", "words and phrases to replace", "what to remove or fix"}
 
 
@@ -168,11 +166,6 @@ def trait_rows(units: list[Unit]) -> list[Unit]:
     return [u for u in units if u.kind == "row" and u.parent.startswith(("Measured traits", "Move traits"))]
 
 
-# Cosine cuts (embedding backend, TF-IDF fallback). `strong` or a same-named heading marks a firm match, `ok` a likely
-# one. Set on 70 hand-labelled rule/best-match pairs (39 of them truly covered): firm matches alone were right 27 of 29
-# times and found 27 of the 39; firm or likely found 35 of the 39 and were right 35 of 41 times. The labels were made
-# before the cuts were fixed and the same pairs were used to fix them, so the figures are in-sample. The TF-IDF cuts are
-# not calibrated.
 CUTS = {"embed": (0.55, 0.50), "tfidf": (0.35, 0.30)}
 
 
@@ -181,8 +174,8 @@ class Match:
     rule: Unit
     best: Unit | None
     cos: float
-    named: bool = False     # a heading on the other side names the same thing
-    grade: str = "no"       # strong | covered | no
+    named: bool = False
+    grade: str = "no"
 
 
 def match_rules(backend, rules: list[Unit], pool: list[Unit], strong: float, ok: float) -> list[Match]:
@@ -201,15 +194,11 @@ def match_rules(backend, rules: list[Unit], pool: list[Unit], strong: float, ok:
     return out
 
 
-# ---------------------------------------------------------------- the two pairs
-
 THEIRS = {
     "avoid-ai-writing": ("conorbronsdon__avoid-ai-writing", ("skills/avoid-ai-writing/SKILL.md", "references/patterns.md")),
     "humanizer": ("blader__humanizer", ("SKILL.md",)),
 }
 PAIRS = [("anti-slop-editing", "avoid-ai-writing"), ("author-voice", "humanizer")]
-# The other nine skills against the source skill folder(s) that hold most of their sentence-level best matches
-# (cosine >= 0.60), chosen by hand from that count. Rules on both sides are topic headings, not catalogued patterns.
 FOLDER_PAIRS = [
     ("career-documents", "jezweb resume-cover-letter", ("jezweb__claude-skills/plugins/writing/skills/resume-cover-letter",)),
     ("evidence-grounded-writing", "K-Dense scientific-writing, citation-management",

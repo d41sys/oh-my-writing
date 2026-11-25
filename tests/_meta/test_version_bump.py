@@ -33,7 +33,7 @@ def test_changed_skills_bump_their_version():
     for name in sorted({p.split("/")[1] for p in changed if p.count("/") >= 2}):
         skill_md = REPO / "skills" / name / "SKILL.md"
         old = git("show", f"{BASE}:skills/{name}/SKILL.md")
-        if not skill_md.is_file() or old.returncode != 0:  # removed or new skill
+        if not skill_md.is_file() or old.returncode != 0:
             continue
         if version(old.stdout) == version(skill_md.read_text(encoding="utf-8")):
             stale.append(name)

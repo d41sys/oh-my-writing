@@ -31,7 +31,6 @@ def test_a_method_looks_the_same_in_every_panel_even_when_series_order_differs()
     left, right = (_line_props(ax) for ax in fig.axes)
     assert left == right
     assert left["Ours"][1] == ps.HIGHLIGHT_MARKER
-    # the highlighted method is drawn last, on top of the baselines
     assert fig.axes[0].get_lines()[-1].get_label() == "Ours"
 
 
@@ -60,7 +59,7 @@ def test_stacked_parts_sit_on_top_of_each_other():
     fig, warnings = ps.stacked_bars([{"categories": ["x", "y"], "parts": {"p1": [2, 3], "p2": [5, 1]}}])
     ax = fig.axes[0]
     tops = sorted(round(r.get_y() + r.get_height(), 9) for r in ax.patches)
-    assert tops == [2.0, 3.0, 4.0, 7.0]  # x: 2 then 2+5; y: 3 then 3+1
+    assert tops == [2.0, 3.0, 4.0, 7.0]
     assert ax.get_ylim()[0] == 0 and warnings == []
 
 
@@ -70,7 +69,7 @@ def test_confusion_shading_makes_errors_in_a_small_class_visible():
     shade = fig.axes[0].images[0].get_array()
     assert shade[1, 0] == pytest.approx(0.5) and shade[0, 0] == pytest.approx(1.0)
     texts = {t.get_text() for t in fig.axes[0].texts}
-    assert "90,000" in texts  # the cell still shows the count
+    assert "90,000" in texts
 
 
 def test_count_shading_on_imbalanced_classes_warns():
@@ -97,7 +96,6 @@ def test_bubble_area_is_proportional_to_count_and_has_a_size_key():
 
 @pytest.mark.parametrize("missing", ["latex", "dvipng", "type1cm", "type1ec"])
 def test_partial_tex_install_falls_back_instead_of_crashing(monkeypatch, missing):
-    # usetex with latex but no cm-super (BasicTeX) makes every render raise, so detection needs every piece
     monkeypatch.setattr(ps.shutil, "which", lambda name: None if name == missing else f"/bin/{name}")
     monkeypatch.setattr(ps, "_has_tex_package", lambda name: name != missing)
     assert ps.tex_available() is False
@@ -139,14 +137,13 @@ def test_share_axis_stops_at_one_and_keeps_markers_whole():
     ax = fig.axes[0]
     assert ax.get_ylim()[1] == 1.0
     assert not ax.get_lines()[0].get_clip_on()
-    # a metric that is not a share keeps its autoscaled headroom
     fig, _ = ps.method_lines([{"x": [1, 2], "series": {"loss": [0.5, 1.4]}}])
     assert fig.axes[0].get_ylim()[1] > 1.4
 
 
 def test_bubble_key_works_without_apply_style():
     import matplotlib
-    matplotlib.rcParams.update(matplotlib.rcParamsDefault)  # legend.fontsize is the string "medium" here
+    matplotlib.rcParams.update(matplotlib.rcParamsDefault)
     fig, _ = ps.bubble_matrix(["a"], [0, 1], [[5, 50]], "x", "y")
     assert fig.axes[0].get_legend() is not None
 
@@ -171,7 +168,7 @@ def test_grouped_bars_keep_each_method_look_across_panels_and_start_at_zero():
         looks.append({c.get_label(): (c.patches[0].get_facecolor(), c.patches[0].get_hatch()) for c in ax.containers})
         assert ax.get_ylim()[0] == 0
     assert looks[0]["Ours"] == looks[1]["Ours"] and looks[0]["Base"] == looks[1]["Base"]
-    assert looks[0]["Ours"][1] == "///" and looks[0]["Base"][1] not in (None, "///")  # greyscale-safe cue
+    assert looks[0]["Ours"][1] == "///" and looks[0]["Base"][1] not in (None, "///")
     assert warnings == []
 
 
@@ -203,9 +200,8 @@ def test_tex_escaping_leaves_math_alone():
 def test_missing_runs_are_gaps_with_a_caption_check_not_a_crash(tmp_path, capsys):
     fig, warnings = ps.method_lines([{"x": [1, 2, 3], "series": {"A": [0.5, None, 0.7], "B": [0.6, 0.7, 0.8]}}])
     a = next(l for l in fig.axes[0].get_lines() if l.get_label() == "A")
-    assert np.isnan(a.get_ydata()[1]) and a.get_ydata()[2] == 0.7  # nothing interpolated or shifted
+    assert np.isnan(a.get_ydata()[1]) and a.get_ydata()[2] == 0.7
     assert len(warnings) == 1 and "A: 1 missing value" in warnings[0]
-    # the same gap from an empty CSV cell, through the command line
     (tmp_path / "r.csv").write_text("round,A,B\n1,0.5,0.6\n2,,0.7\n3,0.7,NA\n", encoding="utf-8")
     spec = {"type": "lines", "panels": [{"csv": "r.csv", "x": "round", "series": ["A", "B"], "ylim": [0, 1]}]}
     (tmp_path / "spec.json").write_text(json.dumps(spec), encoding="utf-8")
@@ -244,7 +240,7 @@ def test_value_labels_in_a_panel_share_one_number_of_decimals():
                              value_labels=True)
     assert {t.get_text() for t in fig.axes[0].texts} == {"21.0", "22.8", "1.2", "3.0"}
     fig, _ = ps.grouped_bars([{"categories": ["a"], "series": {"A": [12], "B": [7]}}], value_labels=True)
-    assert {t.get_text() for t in fig.axes[0].texts} == {"12", "7"}  # counts stay whole
+    assert {t.get_text() for t in fig.axes[0].texts} == {"12", "7"}
 
 
 def test_stacked_bars_read_parts_from_csv(tmp_path):

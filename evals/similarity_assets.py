@@ -44,8 +44,8 @@ SKIP_FILE_NAMES = ("package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.l
 class Extract:
     kind: str
     prose: str = ""
-    code: list = field(default_factory=list)       # (line number, normalised line)
-    code_kind: str = ""                            # kind label for the code lines (differs from `kind` for md-fence)
+    code: list = field(default_factory=list)
+    code_kind: str = ""
 
 
 def kind_of(path: Path) -> str:

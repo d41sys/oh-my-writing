@@ -29,7 +29,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 EVALS = Path(__file__).resolve().parent
 sys.path.insert(0, str(EVALS))
-import grade  # noqa: E402  (loads fact_diff and slop_scan with bytecode off; reused here)
+import grade  # noqa: E402
 
 REPO = grade.REPO
 METRICS_VERSION = "2"
@@ -37,12 +37,7 @@ BOOTSTRAP_SEED = 20261017
 BOOTSTRAP_RESAMPLES = 2000
 CONFIDENCE = 0.95
 SHORT_TEXT_WORDS = 400
-# Fewer paired cases than this and there is no verdict ('few'). At 3 to 5 cases the interval is only indicative: three
-# same-signed case differences always exclude 0, and the sign test cannot reach p < 0.05 below 6 cases.
 MIN_CASES = 3
-
-# ---------------------------------------------------------------- metric table
-# direction: "lower" or "higher" is better; None is reported but has no better/worse (it depends on the case).
 
 METRICS: dict[str, dict] = {
     "invented_facts": {
@@ -219,12 +214,6 @@ METRICS: dict[str, dict] = {
         "why": "Context for every rate."},
 }
 
-# What kind of text a case's output is. Rules about it live here (versioned with the metrics):
-#   reader   finished text that goes to another person as it is. A gap marker left in it is a leak.
-#   draft    text the author must still finish or read (reports with open gaps, drafts whose case requires gap
-#            markers): a marker is intended, so it is counted but never fails the gate.
-#   analysis text about text (audits, reviews, triage, voice profiles, reviewer prompts): it quotes the patterns and
-#            talks about its own review, so slop, stock-phrase, rhythm and process-talk metrics do not apply.
 CASE_KIND: dict[str, str] = {
     "anti-slop-editing/clean-text-no-edit": "reader",
     "anti-slop-editing/detect-only-report": "analysis",
@@ -329,8 +318,6 @@ def case_kind(case: dict) -> str:
     return CASE_KIND.get(case["id"], "draft")
 
 
-# ---------------------------------------------------------------- lexicons
-
 STOCK_PHRASES = [
     r"in today's (?:fast-paced|digital|ever-changing|ever-evolving|rapidly (?:evolving|changing)) (?:world|landscape|age|environment)",
     r"in the (?:ever-evolving|ever-changing|rapidly evolving) (?:world|landscape) of",
@@ -402,7 +389,6 @@ these they they'd they'll they're they've this those through to too under until 
 we've were weren't what what's when when's where where's which while who who's whom why why's will with won't would wouldn't
 yet you you'd you'll you're you've your yours yourself yourselves""".split())
 
-# Opening of a sentence that ties it to the one before: connectives and referential words.
 LINK_OPENER_RE = re.compile(
     r"^\W*(?:but|and|so|yet|or|nor|then|also|still|instead|however|therefore|thus|hence|meanwhile|otherwise|besides|"
     r"similarly|likewise|conversely|nevertheless|nonetheless|moreover|furthermore|additionally|consequently|accordingly|"
@@ -410,7 +396,6 @@ LINK_OPENER_RE = re.compile(
     r"after|before|until|when|while|as a result|in addition|for example|for instance|on the other hand|by contrast|"
     r"in contrast|that said|even so|so far|at the same time|in turn|in short|in other words|of course|at first|"
     r"in the end|this time|it|its|this|that|these|those|they|them|their|he|she|his|her|such|both|here|there)\b", re.I)
-# Stock transitions: announce a link without making one.
 STOCK_TRANSITION_RE = re.compile(
     r"^\W*(?:moreover|furthermore|additionally|in addition|consequently|notably|importantly|indeed|overall|ultimately|"
     r"in conclusion|in summary|to summari[sz]e|to conclude|in essence|subsequently|accordingly|essentially|crucially|"
@@ -434,7 +419,6 @@ PASSIVE_RE = re.compile(
     r"((?:[a-z]{2,}ed|" + IRREGULAR_PARTICIPLES + r"))\b", re.I)
 PASSIVE_NOT = frozenset("need indeed hundred speed seed feed proceed exceed succeed bleed breed greed weed shed embed".split())
 
-# Uncertainty phrases beyond HEDGES that a repeated caveat can be made of.
 CAVEAT_PHRASES = [
     r"not (?:yet )?(?:verified|confirmed|known|measured|tested)", r"unverified", r"unconfirmed", r"unclear", r"unknown",
     r"not yet", r"no evidence", r"cannot be (?:confirmed|verified)", r"can'?t be (?:confirmed|verified)",
@@ -449,8 +433,6 @@ MIN_TRIGRAMS = 20
 NEAR_DUP_JACCARD = 0.5
 NEAR_DUP_MIN_STEMS = 5
 COPY_NGRAM = 8
-
-# ---------------------------------------------------------------- text primitives
 
 
 def words_of(text: str) -> int:
@@ -589,9 +571,6 @@ def placeholder_count(text: str, sources: str = "") -> int:
 
 def process_talk_count(text: str, sources: str = "") -> int:
     return count_matches(PROCESS_RES, strip_code(text), sources.lower())
-
-
-# ---------------------------------------------------------------- flow and duplication
 
 
 def stem(word: str) -> str:
@@ -759,9 +738,6 @@ def source_copy_rate(text: str, sources: str) -> float | None:
 
 
 
-# ---------------------------------------------------------------- facts
-
-
 def _case_checks(case: dict, kind: str) -> list[dict]:
     return [c for c in case["checks"] if c["type"] == kind]
 
@@ -823,9 +799,6 @@ def length_target(case: dict) -> float | None:
         if "min" in c and "max" in c:
             return (c["min"] + c["max"]) / 2
     return None
-
-
-# ---------------------------------------------------------------- per-run metrics
 
 
 def text_metrics(case: dict, output: str) -> dict:
@@ -902,9 +875,6 @@ def read_run(run_dir: Path, hosts: set[str] | None = None) -> tuple[dict, list[d
     info_path = run_dir / "run.json"
     info = json.loads(info_path.read_text(encoding="utf-8")) if info_path.is_file() else {}
     return info, records
-
-
-# ---------------------------------------------------------------- statistics
 
 
 def percentile(sorted_values: list[float], q: float) -> float:
@@ -1053,9 +1023,7 @@ def compare_runs(a: list[dict], b: list[dict], condition: str) -> dict:
     return out
 
 
-# ---------------------------------------------------------------- skill minus competitor
-
-COMPARED_PREFIXES = ("competitor-", "variant-")  # third-party skills, and our own skills from another git ref
+COMPARED_PREFIXES = ("competitor-", "variant-")
 
 
 def competitor_conditions(records: list[dict]) -> list[str]:
@@ -1098,9 +1066,6 @@ def skill_minus_competitor(records: list[dict], loaded_only: bool = False) -> di
     return out
 
 
-# ---------------------------------------------------------------- tool fingerprint and skill versions
-
-
 def file_digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
@@ -1137,14 +1102,11 @@ def skill_versions() -> dict:
     return out
 
 
-# ---------------------------------------------------------------- output
-
-
 def _num(v, digits=2):
     if v is None:
         return "n/a"
     s = f"{v:.{digits}f}"
-    return s[1:] if s.startswith("-") and not s.strip("-0.") else s  # no "-0.00"
+    return s[1:] if s.startswith("-") and not s.strip("-0.") else s
 
 
 def _ci(ci, digits=2):

@@ -63,7 +63,6 @@ STRAIGHT_QUOTE_RE = re.compile(r'(?<![\w])"(?=\S)([^"]{1,600}?)(?<=\S)"(?!\w)')
 CURLY_QUOTE_RE = re.compile("\u201c([^\u201d]{1,600})\u201d")
 LOCATOR_RE = re.compile(r"\b[\w./-]+\.(?:md|txt|pdf|docx?|csv|tsv|json|ya?ml|toml|py|tex|html?|xlsx?|log)"
                         r"(?::|#L|,? lines? )\d+(?:\s?[-–]\s?L?\d+)?")
-# "3/7" opening or closing a line of a thread numbers the post, it states no figure
 THREAD_COUNTER_RE = re.compile(r"(?m)^[ \t>*-]*\(?\d{1,2}/\d{1,2}\)?(?=[\s.:)]|$)|(?<=\s)\(?\d{1,2}/\d{1,2}\)?[ \t]*$")
 
 NUMBER_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
@@ -117,16 +116,12 @@ def _match_dates(lost: list, added: list, before_items: dict, after_items: dict)
     return lost, added
 
 
-TABLE_RULE_RE = re.compile(r"[ \t]*\|?[ \t]*:?-{3,}")  # the |---| line under a table's header row
+TABLE_RULE_RE = re.compile(r"[ \t]*\|?[ \t]*:?-{3,}")
 
-FIELD_LABEL_RE = re.compile(r"[A-Z]{3,}|[A-Z][a-z]+(?:-[A-Z][a-z]+)+")  # VERDICT, Reviewer-Model
-# List markers and heading section numbers ("## 2.1 Method", "## 1. Summary") are layout, not figures. A section
-# number without a closing dot or bracket needs a sub-number and a capitalised title word after it, so headings that
-# carry a figure ("## 2024 results", "## 2.5 million users", "## 1.5 Billion Rows") keep it.
+FIELD_LABEL_RE = re.compile(r"[A-Z]{3,}|[A-Z][a-z]+(?:-[A-Z][a-z]+)+")
 LIST_MARKER_RE = re.compile(
     r"^[ \t]*(?:#{1,6}[ \t]+(?:\d+(?:\.\d+)*[.)]|\d+(?:\.\d+)+(?=[ \t]+[A-Z])"
     r"(?![ \t]+(?:Million|Billion|Trillion|Thousand|Percent|Hundred)\b))|\d+[.)]|[-*+])[ \t]+", re.M)
-# Markers this skill tells the editor to insert; their wording is a question, not a fact.
 MARKER_RE = re.compile(r"\[(?:ASK AUTHOR|VERIFY|CONFIRM|UNTESTED|CITATION NEEDED)\b[^\]\n]*\]", re.I)
 CURRENCY = {"$": "usd", "\u20ac": "eur", "\u00a3": "gbp", "\u00a5": "jpy"}
 UNIT_CANON = {
@@ -147,8 +142,6 @@ UNIT_CANON = {
     "\u00b0c": "\u00b0c", "\u00b0f": "\u00b0f", "\u00b0": "\u00b0",
     "gb/s": "gb/s", "mb/s": "mb/s", "kb/s": "kb/s",
 }
-# A spelled number takes the same units as a digit ("six minutes" equals "6 minutes"); only known units are
-# consumed so that "two three" still yields both numbers.
 _WORD_UNITS = "|".join(sorted((u for u in UNIT_CANON if u.isalpha()), key=len, reverse=True))
 WORD_NUM_RE = re.compile(r"\b(?P<word>" + "|".join(NUMBER_WORDS) + r")\b(?:[\s-]?(?P<unit>%|percent\b|per cent\b|(?:"
                          + _WORD_UNITS + r")\b))?", re.I)
@@ -160,7 +153,6 @@ CERTAINTY = {"may", "might", "could", "must", "should", "shall", "would", "likel
              "always", "never", "guaranteed", "proves", "proven", "demonstrates"}
 SCOPE = {"all", "every", "each", "most", "some", "many", "few", "several", "only", "often", "usually", "sometimes",
          "rarely", "generally", "typically", "approximately", "roughly", "nearly", "almost", "entire"}
-# "more than ever", "less than ideal": comparison idioms, not a bound on a quantity.
 SCOPE_PHRASE_RE = re.compile(r"\b(?:no more than|no fewer than|more than|less than|fewer than|at least|at most|up to)\b"
                              r"(?!\s+(?:ever|enough|anything|anyone|anybody|ideal|perfect|stellar)\b)", re.I)
 CONTRACTION_BASES = {"can't": "can", "won't": "will", "shan't": "shall"}
@@ -170,7 +162,6 @@ CAP = r"[A-Z][A-Za-z0-9&'\u2019-]*"
 NAME_RE = re.compile(r"\b" + CAP + r"(?:[ \t]+(?:(?:of|de|van|von|der|la|le|del)[ \t]+)?" + CAP + r")*")
 ACRONYM_RE = re.compile(r"^(?:[A-Z]{2,}[A-Za-z0-9]*|(?:[A-Z]\.){2,})$")
 CAMEL_RE = re.compile(r"^[A-Za-z]*[a-z][A-Z][A-Za-z0-9]*$|^[A-Z][a-z]+[A-Z][A-Za-z0-9]*$")
-# Words that start a capitalised run without being part of a name.
 SALUTATIONS = {"dear", "mr", "mrs", "ms", "dr", "prof", "professor", "hi", "hello"}
 PRONOUN_CONTRACTION_RE = re.compile(r"^(?:i|you|he|she|it|we|they|that|there|here|who|what|let)['\u2019](?:m|s|d|ll|ve|re)$", re.I)
 POSSESSIVE_RE = re.compile(r"['\u2019](?:s|m|d|ll|ve|re)$", re.I)
@@ -251,11 +242,8 @@ class Extraction:
                 self.add("citations", flat(m.group(0)), m.start())
                 spans.append((m.start(), m.end()))
         work = mask(work, spans)
-        # notes.md:93-108 points at a place in the source and 3/7 numbers a thread post; neither is a figure
         work = mask(work, [(m.start(), m.end()) for rx in (LOCATOR_RE, THREAD_COUNTER_RE) for m in rx.finditer(work)])
 
-        # Quotes form their own category, but the numbers, words and names inside them are still facts
-        # of the text: a figure quoted in the source and restated unquoted is not invented.
         facts = LIST_MARKER_RE.sub(lambda m: " " * len(m.group(0)), work)
         spans = []
         for rx in (STRAIGHT_QUOTE_RE, CURLY_QUOTE_RE):
@@ -272,7 +260,6 @@ class Extraction:
         self._names(facts)
 
     def _numbers(self, work: str) -> None:
-        # A date is one fact, not three numbers: "2026-04-06", "6 April 2026" and "April 6" all become one item
         spans = []
         for m in DATE_RE.finditer(work):
             for item in _date_items(m):
@@ -288,7 +275,7 @@ class Extraction:
             cur = CURRENCY.get(m.group("cur") or "", "")
             canon = canon or cur
             if unit in ("st", "nd", "rd", "th") and num.isdigit() and 1 <= int(num) <= 31:
-                self.add("numbers", f"date:--??-{int(num):02d}", m.start())  # "the 17th": a day of a month the text does not name
+                self.add("numbers", f"date:--??-{int(num):02d}", m.start())
                 continue
             self.add("numbers", f"{num}{canon}" if canon == "%" else (f"{num} {canon}" if canon else num), m.start())
         for m in WORD_NUM_RE.finditer(work):
@@ -328,11 +315,10 @@ class Extraction:
             if not tokens:
                 continue
             prefix = work[: m.start()].rstrip(" \t")
-            # "VERDICT: ready" and "Reviewer-Model: <id>" are field labels of a template, not names
             if work[m.end(): m.end() + 1] == ":" and len(tokens) == 1 and FIELD_LABEL_RE.fullmatch(tokens[0]):
                 continue
             if prefix.endswith("|") and TABLE_RULE_RE.match(work, work.find("\n", m.end()) + 1) and "\n" in work[m.end():]:
-                continue  # a header cell labels a column; body cells are still read for names
+                continue
             at_start = (not prefix) or prefix[-1] in ".!?:\n\"\u201c(-*\u2022>#"
             if at_start:
                 while tokens and tokens[0].lower() in COMMON_START:
@@ -423,7 +409,7 @@ def compare(before: Extraction, after: Extraction, ignore: set[str]) -> dict:
     return cats
 
 
-STRICT_UNITS = {"%", "pp", "bps", "x", "×"}  # adding these changes the meaning: 12 -> 12% is not a restatement
+STRICT_UNITS = {"%", "pp", "bps", "x", "×"}
 
 
 def _num_value(item: str) -> tuple[str, str]:
@@ -466,9 +452,9 @@ def _drop_unit_echoes(added: list, before_items: dict) -> list:
     return [a for a in added if not (_num_value(a["item"])[1] == "" and _num_value(a["item"])[0] in with_unit)]
 
 
-DERIVED_MIN = 100  # a sum or difference below this matches some pair of source figures by chance; bare counts never qualify
-PRODUCT_MIN = 1000  # a product of a priced or measured figure and a count (rate x volume) at or above this
-OPERAND_MIN = 10  # operands under this (1, 2, 5) make chance matches; "x 1" is no calculation at all
+DERIVED_MIN = 100
+PRODUCT_MIN = 1000
+OPERAND_MIN = 10
 
 
 def _as_float(num: str) -> float | None:
@@ -571,7 +557,7 @@ def _split_derived(added: list, before_items: dict) -> tuple[list, list]:
         num, unit = _num_value(a["item"])
         value = _as_float(num)
         hit = None
-        if value is not None and unit not in STRICT_UNITS:  # sums need a unit, so a bare year only matches a product
+        if value is not None and unit not in STRICT_UNITS:
             hit = _derivation(value, unit, pool) or _local(value, unit, a.get("context", ""), pool)
         if hit:
             derived.append({**a, "from": hit})

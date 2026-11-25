@@ -27,7 +27,7 @@ def test_verbatim_share_counts_words_inside_shared_eight_word_runs():
 
 
 def test_seven_shared_words_are_not_verbatim():
-    ours = words("keep every figure the author gave with")        # 7 words from the source, no 8-word run
+    ours = words("keep every figure the author gave with")
     assert ss.verbatim_share([ours], [words("keep every figure the author gave with its unit")]) == 0.0
     assert ss.verbatim_share([words("a b c d e f g h")], [words("a b c d e f g h")]) == 1.0
     assert ss.verbatim_share([], [words(SOURCE)]) == 0.0
@@ -96,17 +96,17 @@ def test_code_lines_are_compared_whitespace_and_comment_blind_and_runs_need_five
                       + shared[4].strip() + "\n", encoding="utf-8")
     od = ss.load_file(ours, "ours.py", "s", False, keep_text=True)
     td = ss.load_file(theirs, "theirs.py", "", False)
-    assert od[0].kind == "py" and "Docstring prose" in " ".join(s.text for s in od[0].sents)   # docstring is prose
-    assert len(od[1].words) == 5                                  # `x = 1` is under 20 characters
-    assert set(od[1].words) == set(td[1].words)                   # whitespace and the comment do not matter
+    assert od[0].kind == "py" and "Docstring prose" in " ".join(s.text for s in od[0].sents)
+    assert len(od[1].words) == 5
+    assert set(od[1].words) == set(td[1].words)
     index = {}
     for p, h in enumerate(ss.gram_hashes(od[1].words, 5)):
         index.setdefault(h, []).append((0, p))
     corpus = ss.Corpus("src", code=[td[1]])
     cov, runs = ss.verbatim_pass(corpus, [od[1]], index, n=5, docs=corpus.code)
-    assert sum(cov[0]) == 5 and runs[0].length == 5               # the stray `y = 2` line is dropped, run stays whole
+    assert sum(cov[0]) == 5 and runs[0].length == 5
     short = ss.gram_hashes(od[1].words[:4], 5)
-    assert short == []                                            # four lines never make a 5-line run
+    assert short == []
 
 
 def test_load_file_splits_markdown_into_prose_and_fenced_code(tmp_path):

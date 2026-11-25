@@ -33,16 +33,13 @@ import stats  # noqa: E402
 grade = stats.grade
 
 SHUFFLE_METRICS = ("adjacent_cohesion", "abrupt_jump_rate", "given_new_carry")
-SHUFFLES = 9  # seeded shuffles per output; the first is the single fixed-seed shuffle
+SHUFFLES = 9
 DUPLICATION_METRICS = ("repeated_sentences", "repeated_trigram_rate", "near_duplicate_pairs_per_1000w",
                        "repeated_caveats", "source_copy_rate")
 NEW_METRICS = ("adjacent_cohesion", "abrupt_jump_rate", "given_new_carry", "stock_transition_rate", "long_sentence_share",
                "interruption_density", "nominalization_per_1000w", "passive_voice_rate", "paragraph_length_cv",
                "one_sentence_paragraph_share", "repeated_trigram_rate", "near_duplicate_pairs_per_1000w",
                "repeated_caveats", "source_copy_rate")
-
-
-# ---------------------------------------------------------------- outputs of a run
 
 
 def read_outputs(run_dir: Path) -> list[dict]:
@@ -63,9 +60,6 @@ def read_outputs(run_dir: Path) -> list[dict]:
     return items
 
 
-# ---------------------------------------------------------------- clustered share with bootstrap CI
-
-
 def cluster_share(rows: list[tuple[str, bool]], label: str) -> dict:
     """rows: (case, success). Pooled share of successes; CI by resampling cases (all rows of a case together)."""
     by_case: dict[str, list[int]] = {}
@@ -82,16 +76,13 @@ def cluster_share(rows: list[tuple[str, bool]], label: str) -> dict:
     return {"n": n, "cases": len(clusters), "share": share, "ci": ci}
 
 
-# ---------------------------------------------------------------- (a) order sensitivity
-
-
 def shuffle_test(items: list[dict], metric: str, shuffles: int = SHUFFLES, value=None, direction: str | None = None) -> dict:
     """Original vs sentence-shuffled copies of each output. Two readings per kind group: 'single' (the first seeded
     shuffle) and 'mean' (mean of all seeded shuffles, which removes the luck of one order). A copy is 'worse' when it
     scores worse than the original in the metric's own direction."""
     direction = direction or stats.METRICS[metric]["direction"]
     value = value or (lambda paragraphs: stats.flow_metrics(paragraphs).get(metric))
-    sign = 1 if direction == "higher" else -1  # sign * (original - shuffled) > 0: the shuffled copy is worse
+    sign = 1 if direction == "higher" else -1
     groups: dict[str, list] = {"reader": [], "draft": [], "all non-analysis": []}
     for it in items:
         if it["kind"] == "analysis":
@@ -117,9 +108,6 @@ def shuffle_test(items: list[dict], metric: str, shuffles: int = SHUFFLES, value
                                       statistics.fmean(r[idx] for r in rows) if rows else None)}
         out[name]["orig_mean"] = statistics.fmean(r[1] for r in rows) if rows else None
     return out
-
-
-# ---------------------------------------------------------------- (b) agreement with the blind judge
 
 
 def judged_pairs(entries: list[dict]) -> list[dict]:
@@ -162,9 +150,6 @@ def agreement(records: list[dict], pairs: list[dict], metric: str, source: str |
     return res
 
 
-# ---------------------------------------------------------------- decisions
-
-
 def decide(metric: str, shuffle: dict | None, agree: dict) -> tuple[str, str]:
     """('gated' | 'info', reason) for a new metric."""
     spec = stats.METRICS[metric]
@@ -203,9 +188,7 @@ def validate(run_dir: Path) -> dict:
             "agreement": table, "decisions": decisions, "composite": composite}
 
 
-# ---------------------------------------------------------------- composite (candidate)
-
-COMPOSITE_COHESION_SCALE = 0.25  # adjacent_cohesion at or above this counts as fully cohesive
+COMPOSITE_COHESION_SCALE = 0.25
 
 
 def composite_value(m: dict) -> float | None:
@@ -230,9 +213,6 @@ def composite_validation(records: list[dict], items: list[dict], pairs: list[dic
     adds = (shuffle["reader"]["mean"]["ci"] is not None and shuffle["reader"]["mean"]["ci"][0] > 0.5 and ci is not None
             and ci[0] > 0.5 and agree["all"]["share"] > best_part)
     return {"shuffle": shuffle, "agreement": agree, "best_part_agreement": best_part, "adds": adds}
-
-
-# ---------------------------------------------------------------- rendering
 
 
 def _fmt(v, d=2):
@@ -322,7 +302,6 @@ def duplication_tables(records: list[dict]) -> list[tuple[str, list[list]]]:
     for host in sorted({r["host"] for r in records}):
         for cond in others:
             for loaded in (False, True):
-                # loaded-only: our run must have loaded its skill; so must a competitor's (the baseline has none)
                 keep = [r for r in records if not loaded or r["condition"] == "baseline" or r.get("skill_loaded") is True]
                 rows = []
                 for m in DUPLICATION_METRICS:

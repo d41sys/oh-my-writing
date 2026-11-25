@@ -52,8 +52,6 @@ def run_check(case, check, output="", workspace=None, reply=""):
     return grade.grade_case({**case, "checks": [check]}, output, reply, workspace)["checks"][1]
 
 
-# ---------------------------------------------------------------- validation of the new fields
-
 def test_valid_extended_case_passes(repo):
     case = make_case(fixtures=FIXTURES, timeout=2400, deliverables=["out/report.md", "out/report.html"],
                      judge={"mode": "visual", "render": "out/report.html"},
@@ -104,8 +102,6 @@ def test_validation_rejects_bad_new_checks(repo, check, expected):
     assert expected in " | ".join(grade.validate_case(case))
 
 
-# ---------------------------------------------------------------- fixtures as sources
-
 def test_fixture_texts_extract_office_and_text_files(repo):
     texts = grade.fixture_texts(make_case(fixtures=FIXTURES))
     assert set(texts) == {"docs/plan-v2.docx", "docs/pilot.csv", "docs/note.md"}
@@ -139,8 +135,6 @@ def test_links_to_inputs_and_outputs_are_not_urls(repo):
     assert not run_check(case, check, "See [site](https://example.org/x).")["passed"]
 
 
-# ---------------------------------------------------------------- facts_recalled
-
 FACTS = {"type": "facts_recalled", "min": 0.6, "facts": [
     {"id": "budget", "any": [r"48,?500"]}, {"id": "launch", "any": [r"29 June", r"June 29"]},
     {"id": "owner", "any": [r"\[ASK AUTHOR"]}]}
@@ -153,8 +147,6 @@ def test_facts_recalled_passes_at_threshold_and_lists_misses():
     bad = run_check(case, FACTS, "Nothing useful here.")
     assert not bad["passed"] and "budget" in bad["detail"] and "0/3" in bad["detail"]
 
-
-# ---------------------------------------------------------------- diagrams
 
 def diagram_case(tmp_path, **check):
     return make_case(files={"docs/a.txt": "Budget 48500 USD. Pilot with 14 users."}), {"type": "diagrams", **check}
@@ -251,8 +243,6 @@ def test_self_check_runs_the_installed_checker_on_diagram_html(tmp_path, monkeyp
     assert skipped["passed"] and "skipped" in skipped["detail"]
 
 
-# ---------------------------------------------------------------- html_deliverable
-
 PAGE = "<!doctype html><html><head><style>body{{color:#111}}</style>{head}</head><body>{body}</body></html>"
 
 
@@ -302,8 +292,6 @@ def test_workspace_checks_run_even_without_the_markdown_output(tmp_path):
     assert result["checks"][0]["passed"] is False and result["checks"][1]["passed"] is True
 
 
-# ---------------------------------------------------------------- scores and repetitions
-
 def row(case, cond, rep, passed, score, host="codex", error=None):
     out = {"case": case, "skill": "project-report", "host": host, "condition": cond, "rep": rep,
            "skill_loaded": cond == "skill", "passed": passed, "score": score, "error": error,
@@ -325,7 +313,7 @@ def test_summary_reports_mean_score_and_range_across_reps():
 def test_pairing_is_per_rep_and_a_broken_rep_excludes_only_itself():
     runs = [row("c", "skill", 1, True, 1.0), row("c", "baseline", 1, False, 0.5),
             row("c", "skill", 2, False, 0.0, error="timeout", ), row("c", "baseline", 2, True, 1.0),
-            row("c", "skill", 3, True, 1.0)]  # rep 3 has no baseline: unpaired
+            row("c", "skill", 3, True, 1.0)]
     total = grade.summarize(runs, [])["by"]["codex/ALL"]
     assert (total["skill_n"], total["baseline_n"], total["excluded"]) == (1, 1, 2)
     assert total["skill_score"] == 1.0 and total["baseline_score"] == 0.5

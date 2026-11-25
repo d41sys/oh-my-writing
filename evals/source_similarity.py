@@ -60,9 +60,8 @@ RESULTS = HERE / "results"
 GRAM = sd.GRAM
 MIN_WORDS = sd.MIN_WORDS
 JACCARD = 0.5
-VERBATIM_SENTENCE = 0.5     # share of a sentence's words inside shared 8-word runs that makes it verbatim
+VERBATIM_SENTENCE = 0.5
 MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-# Cosine cut chosen by reading sample pairs (see CALIBRATION in the report). TF-IDF cosines sit on a different scale.
 THRESHOLD = {"embed": 0.75, "tfidf": 0.60}
 SENSITIVITY = {"embed": (0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85), "tfidf": (0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.70)}
 CALIBRATION = {
@@ -114,16 +113,14 @@ ROOT_SKILL_SUBDIRS = {"references", "reference", "assets", "rules", "modes", "co
 ASSET_ROOT_SUBDIRS = ROOT_SKILL_SUBDIRS | {"scripts", "agents"}
 ASSET_EXCLUDE_DIRS = EXCLUDE_DIRS - {"scripts", "agents"}
 OUR_SUBDIRS = {"references", "assets"}
-CODE_RUN = 5                # consecutive code lines that make a shared code run
+CODE_RUN = 5
 
-
-# ---------------------------------------------------------------- corpus model
 
 @dataclass
 class Sent:
     tokens: tuple
     text: str
-    start: int      # word offset in its doc
+    start: int
     line: int
 
 
@@ -135,8 +132,8 @@ class Doc:
     lines: array
     sents: list
     skill: str = ""
-    kind: str = "md"        # file type: md, py, yaml, ...
-    legacy: bool = True     # a Markdown file of the first report's selection
+    kind: str = "md"
+    legacy: bool = True
 
 
 @dataclass
@@ -148,7 +145,7 @@ class CodeDoc:
     lines: array
     skill: str = ""
     kind: str = "py"
-    norm: list = field(default_factory=list)    # the normalised text of each kept line (our side only)
+    norm: list = field(default_factory=list)
 
 
 @dataclass
@@ -156,7 +153,7 @@ class Corpus:
     name: str
     docs: list = field(default_factory=list)
     code: list = field(default_factory=list)
-    skipped: list = field(default_factory=list)    # (relative path, reason)
+    skipped: list = field(default_factory=list)
     note: str = ""
 
     def legacy_view(self) -> "Corpus":
@@ -211,7 +208,7 @@ def build_doc(path: Path, rel: str, skill: str = "", legacy: bool = True) -> Doc
     """A Markdown, text or reStructuredText file as prose (fenced code blanked); None for non-English text."""
     text = path.read_text(encoding="utf-8", errors="replace")
     if not_english(text):
-        return None   # not English (a translation, or a Chinese-language skill)
+        return None
     if path.suffix == ".rst":
         text = rst_to_text(text)
     text = sd.FENCE.sub(lambda m: "\n" * m.group().count("\n"), text)
@@ -297,9 +294,9 @@ def skill_folder_files(folder: Path, repo: Path) -> list[tuple[Path, bool]]:
 class Source:
     name: str
     repo: str
-    skill_roots: tuple | None = ()          # folders to search for SKILL.md; None = the whole repo; () = none
-    content_dirs: tuple = ()                # folders whose .md files are content (no SKILL.md structure)
-    content_files: tuple = ()               # explicit files (relative to the repo)
+    skill_roots: tuple | None = ()
+    content_dirs: tuple = ()
+    content_files: tuple = ()
     content_globs: tuple = ()
     note: str = ""
 
@@ -443,8 +440,6 @@ def sample_corpus(pool: Corpus, target: int, seed: int, name: str) -> Corpus:
     return out
 
 
-# ---------------------------------------------------------------- level 1: verbatim
-
 def gram_hashes(words: list, n: int = GRAM) -> list[int]:
     return [hash(tuple(words[i:i + n])) for i in range(len(words) - n + 1)]
 
@@ -517,8 +512,6 @@ def verbatim_pass(corpus: Corpus, our_docs: list, our_index: dict, keep_runs: in
     return cov, out
 
 
-# ---------------------------------------------------------------- level 2: close paraphrase
-
 def trigrams(tokens: tuple) -> frozenset:
     return frozenset(hash(tokens[i:i + 3]) for i in range(len(tokens) - 2))
 
@@ -534,7 +527,7 @@ def close_matches(our: list[tuple], source: list[tuple], threshold: float = JACC
     out = []
     for toks in our:
         g = trigrams(toks)
-        need = max(1, math.ceil(threshold * len(g) - 1e-9))   # a pair shares at least threshold * |g| trigrams
+        need = max(1, math.ceil(threshold * len(g) - 1e-9))
         probe = sorted(g, key=lambda x: len(postings.get(x, ())))[:len(g) - need + 1]
         cand = {i for x in probe for i in postings.get(x, ())}
         best, arg = 0.0, -1
@@ -546,8 +539,6 @@ def close_matches(our: list[tuple], source: list[tuple], threshold: float = JACC
         out.append((best, arg) if best >= threshold else (0.0, -1))
     return out
 
-
-# ---------------------------------------------------------------- level 3: semantic backends
 
 class EmbedBackend:
     kind = "embed"
@@ -662,27 +653,25 @@ def make_backend(kind: str, cache_path: Path):
     if kind in ("auto", "embed"):
         try:
             return EmbedBackend(MODEL, cache_path)
-        except Exception as exc:  # noqa: BLE001 - model cannot load or download
+        except Exception as exc:  # noqa: BLE001
             if kind == "embed":
                 raise
             print(f"embedding backend unavailable ({type(exc).__name__}: {exc}); using TF-IDF", file=sys.stderr)
     return TfidfBackend()
 
 
-# ---------------------------------------------------------------- the analysis
-
 @dataclass
 class Result:
     name: str
-    verbatim: dict           # skill -> word share
-    verb_flag: object        # bool array over our sentences: verbatim for this corpus
-    jac: list                # per our sentence (jaccard, source sentence index)
+    verbatim: dict
+    verb_flag: object
+    jac: list
     cos: object
     cos_arg: object
-    sents: list              # the corpus's unique sentences (Sent)
-    sent_doc: list           # doc of each unique sentence
+    sents: list
+    sent_doc: list
     runs: list
-    cov: list = field(default_factory=list)   # per our doc, bytearray: word covered by a shared 8-word run
+    cov: list = field(default_factory=list)
 
 
 def analyse(ours: dict[str, list[Doc]], corpora: list[Corpus], backend, threshold: float) -> tuple[dict, list]:
@@ -737,10 +726,6 @@ def shares(res: Result, our_sents: list, skill: str, threshold: float) -> tuple[
     return res.verbatim[skill], c / n, s / n
 
 
-# ---------------------------------------------------------------- studies over all assets
-
-# Share of our sentences with cosine in [BAND_LO, threshold) that state the same rule, from a uniform random sample read
-# by hand (see the report's calibration section): (same rule, pairs read).
 BAND = {"embed": (0.60, 15, 60), "tfidf": None}
 
 
@@ -845,7 +830,6 @@ class CodeStudy:
                     if h in sets[control.name]:
                         self.boiler[(d.skill, d.kind)] += 1
         self.control = control.name
-        # the matched lines themselves, one example per distinct line, commonest across our files first
         ours_at: dict[int, tuple[int, int]] = {}
         count: Counter = Counter()
         for di, d in enumerate(self.docs):
@@ -876,8 +860,6 @@ class CodeStudy:
     def sum_for(self, counter: Counter, sk: str) -> int:
         return sum(v for (s, _), v in counter.items() if s == sk)
 
-
-# ---------------------------------------------------------------- report sections for the asset study
 
 def _src_line(r: Run) -> str:
     return f"`{r.src_rel}:{r.src_line[0]}-{r.src_line[1]}`"
@@ -1216,8 +1198,6 @@ def render_docs(x) -> str:
     return "\n".join(L)
 
 
-# ---------------------------------------------------------------- report
-
 def pct(x: float) -> str:
     return f"{100 * x:.1f}%"
 
@@ -1418,7 +1398,6 @@ def run_report(args) -> str:
             w(f"| *{cn}* | {pct(v)} | {pct(c_)} | {pct(s_)} |")
         w(f"| *any source (close or same idea)* | | | {pct(any_cover(sk, names))} |")
 
-    # pairs above the threshold
     rng = random.Random(7)
     cand = []
     for k, (s, d) in enumerate(our_sents):
@@ -1474,7 +1453,6 @@ def run_report(args) -> str:
         w(f"| {i} | {r.length} | {r.source} | `{d.rel}:{l0}-{l1}` | `{r.src_rel}:{r.src_line[0]}-{r.src_line[1]}` | {text} |")
     w("")
 
-    # ---- Part 2 and 3
     real_full = [c for c in full if c.docs]
     med_full = int(statistics.median(c.words for c in real_full))
     control_med = sample_corpus(control_full, min(med_full, control_full.words), 1, "control@median")

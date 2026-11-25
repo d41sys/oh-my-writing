@@ -33,7 +33,6 @@ from matplotlib.ticker import FuncFormatter  # noqa: E402
 import numpy as np  # noqa: E402
 
 PRESETS = {
-    # width in inches, then tick, label and title sizes in points
     "paper-single": {"width": 3.5, "tick": 8, "label": 9, "title": 9.5},
     "paper-double": {"width": 7.16, "tick": 9, "label": 10, "title": 11},
     "notebook": {"width": 12.0, "tick": 18, "label": 20, "title": 22},
@@ -41,13 +40,12 @@ PRESETS = {
 }
 MARKERS = ["s", "o", "^", "v", "P", "X", "<", ">"]
 LINESTYLES = ["-", "--", "-.", ":"]
-# The soft "deep" palette (seaborn's default) used by the author's notebook; no seaborn dependency needed.
 DEEP = ["#4c72b0", "#dd8452", "#55a868", "#c44e52", "#8172b3", "#937860", "#da8bc3", "#8c8c8c", "#ccb974", "#64b5cd"]
-HIGHLIGHT_COLOR = "#ffa500"  # plain orange: the proposed method stands out against the soft baselines
-BUBBLE_ALPHA = 0.7  # tab10 at 70% on white, the template's pastel bubbles
+HIGHLIGHT_COLOR = "#ffa500"
+BUBBLE_ALPHA = 0.7
 HIGHLIGHT_MARKER = "D"
 CONFUSION_CMAP = "PuRd"
-ZOOM_SHARE = 0.02  # a y-range narrower than this share of its top value makes small gaps look large
+ZOOM_SHARE = 0.02
 
 _STATE = {"preset": "paper-double", "tex": False}
 
@@ -69,7 +67,6 @@ def apply_style(preset: str = "paper-double", tex: bool | None = None) -> dict:
     matplotlib.use("Agg")
     plt.rcParams.update({
         "text.usetex": use_tex,
-        # Computer Modern Sans for words (LaTeX \sffamily); tick numbers stay in Computer Modern maths digits
         "font.family": "sans-serif",
         "font.sans-serif": ["Computer Modern Sans Serif", "CMU Sans Serif", "DejaVu Sans"],
         "mathtext.fontset": "cm",
@@ -93,7 +90,6 @@ def apply_style(preset: str = "paper-double", tex: bool | None = None) -> dict:
         "savefig.bbox": "tight",
         "savefig.dpi": 300,
     })
-    # Computer Modern has no euro glyph; textcomp's fallback draws a broken one, so use eurosym when installed
     euro = r"\euro{}" if use_tex and _has_tex_package("eurosym") else r"\texteuro{}"
     if use_tex:
         plt.rcParams["text.latex.preamble"] = r"\usepackage{textcomp}" + (
@@ -117,7 +113,7 @@ def _tex_escape(text: str) -> str:
     """Escape LaTeX specials outside $...$ only, so math such as $\\rho_1$ keeps its subscript."""
     parts = text.split("$")
     escapes = dict(TEX_ESCAPES, **{"€": _STATE.get("euro", r"\texteuro{}")})
-    for k in range(0, len(parts), 2):  # even parts are outside math
+    for k in range(0, len(parts), 2):
         parts[k] = "".join(escapes.get(ch, ch) for ch in parts[k])
     return "$".join(parts)
 
@@ -175,7 +171,7 @@ def figsize(panels: int = 1, aspect: float = 0.42) -> tuple[float, float]:
 def series_styles(names: list[str], highlight: str | None = None) -> dict[str, dict]:
     """One fixed look per method, so a method looks the same in every panel and every figure of a paper.
     The highlighted method (usually the proposed one) gets orange diamonds and is drawn on top."""
-    palette = [c for k, c in enumerate(DEEP) if k != 1]  # deep without its orange, which is the highlight's
+    palette = [c for k, c in enumerate(DEEP) if k != 1]
     styles, k = {}, 0
     for name in names:
         if name == highlight:
@@ -235,7 +231,6 @@ def method_lines(panels: list[dict], highlight: str | None = None, legend: str =
         if panel.get("ylim"):
             ax.set_ylim(*panel["ylim"])
         elif values and 0 <= min(values) and max(values) <= 1 < ax.get_ylim()[1]:
-            # a share (accuracy, F1) cannot exceed 1; stop the axis there and let markers at 1.0 draw whole
             ax.set_ylim(top=1.0)
             for line in ax.get_lines():
                 line.set_clip_on(False)
@@ -328,7 +323,6 @@ def grouped_bars(panels: list[dict], highlight: str | None = None, value_labels:
                           edgecolor="black" if hatch else "white", linewidth=0.6,
                           zorder=3)
             if value_labels:
-                # three or more bars per group leave no room for horizontal labels; turn them upright
                 ax.bar_label(bars, labels=["" if np.isnan(v) else f"{v:,.{decimals}f}" for v in vals],
                              padding=2, rotation=90 if len(present) > 2 else 0,
                              fontsize=max(PRESETS[_STATE["preset"]]["tick"] - 1.5, 6))
@@ -348,7 +342,6 @@ def grouped_bars(panels: list[dict], highlight: str | None = None, value_labels:
             warnings.append(f"panel {i + 1}: bars must start at zero")
         if panel.get("title"):
             ax.set_title(bold(_letter(i, panel["title"]) if len(panels) > 1 else panel["title"]), pad=8)
-    # one legend for the figure, from every panel: a method missing from the first panel still gets its entry
     handles = {}
     for ax in axes[0]:
         for handle, label in zip(*ax.get_legend_handles_labels()):
@@ -380,7 +373,6 @@ def confusion_grid(matrices: list[dict], color_by: str = "row-share"):
         im = ax.imshow(shade, cmap=CONFUSION_CMAP, vmin=0, vmax=1 if color_by == "row-share" else None)
         cut = shade.max() * 0.6 if shade.max() else 1
         size = max(PRESETS[_STATE["preset"]]["tick"] - (2 if len(labels) > 5 else 0), 6)
-        # counts get thousands separators; a matrix of shares or rates keeps two decimals instead of becoming 0
         whole = bool(np.allclose(m, np.round(m)))
         for r in range(m.shape[0]):
             for c in range(m.shape[1]):
@@ -415,7 +407,7 @@ def bubble_matrix(rows: list[str], cols: list, counts, xlabel: str, ylabel: str,
         raise ValueError(f"counts shape {counts.shape} does not match {len(rows)} rows x {len(cols)} columns")
     cmap = plt.get_cmap("tab10")
     top = counts.max() or 1
-    scale = scale or 1500.0 / top  # largest bubble about 1500 pt^2
+    scale = scale or 1500.0 / top
     w = PRESETS[_STATE["preset"]]["width"]
     fig, ax = plt.subplots(figsize=(w, max(w * 0.45, 2.0)))
     for j, name in enumerate(rows):
@@ -431,7 +423,6 @@ def bubble_matrix(rows: list[str], cols: list, counts, xlabel: str, ylabel: str,
     keys = _nice_keys(top)
     handles = [ax.scatter([], [], s=v * scale, color="grey", alpha=0.5, edgecolors="black", linewidths=0.5)
                for v in keys]
-    # legend rows are spaced in font-size units; leave room for the largest key bubble's diameter
     diameter_pt = float(np.sqrt(max(keys) * scale))
     legend_pt = FontProperties(size=plt.rcParams["legend.fontsize"]).get_size_in_points()
     spacing = max(1.4, 0.75 * diameter_pt / legend_pt)
@@ -464,9 +455,6 @@ def save(fig, base: str | Path, formats=("pdf", "png")) -> list[Path]:
     return out
 
 
-# ------------------------------------------------------------------ spec rendering
-
-
 MISSING_CELLS = {"", "na", "n/a", "nan", "null", "none"}
 
 
@@ -474,7 +462,7 @@ def _number(cell: str) -> float | int:
     if cell.lower() in MISSING_CELLS:
         return float("nan")
     try:
-        return int(cell)  # whole numbers stay whole, so a category 10 is labelled "10", not "10.0"
+        return int(cell)
     except ValueError:
         return float(cell)
 
@@ -490,7 +478,7 @@ def _csv_columns(path: Path) -> dict[str, list]:
     for k in rows[0]:
         cells = [(r.get(k) or "").strip() for r in rows]
         if all(c.lower() in MISSING_CELLS for c in cells):
-            out[k] = [float("nan")] * len(cells)  # every run missing: a whole gap, warned like any other
+            out[k] = [float("nan")] * len(cells)
             continue
         try:
             out[k] = [_number(c) for c in cells]
@@ -557,10 +545,10 @@ def main(argv=None) -> int:
         spec = json.loads(spec_path.read_text(encoding="utf-8"))
         apply_style(spec.get("preset", args.preset), tex=False if args.no_tex else None)
         paths, warnings = render(spec, args.out, spec_path.parent)
-    except KeyError as exc:  # a required spec field is absent
+    except KeyError as exc:
         print(f"error: the spec has no {exc} field", file=sys.stderr)
         return 2
-    except ValueError as exc:  # also invalid JSON
+    except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     for p in paths:

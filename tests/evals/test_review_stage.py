@@ -26,9 +26,9 @@ def test_parse_found_takes_the_last_answer_and_ignores_unknown_ids():
 
 def test_misquotes_flags_only_quotes_absent_from_the_document():
     doc = "# Trip\n\nThe trip costs **£12 per child**, which covers the coach.\nPlease pay the usual way.\n"
-    review = ("- \u201cThe trip costs £12 per child\u201d is clear.\n"            # exact, markdown and curly quotes
-              "- \"costs £12 per child, \u2026 the coach\" is fine.\n"          # ellipsis: each piece found
-              "- \"Please pay the normal way\" is vague.\n"                    # one word changed
+    review = ("- \u201cThe trip costs £12 per child\u201d is clear.\n"
+              "- \"costs £12 per child, \u2026 the coach\" is fine.\n"
+              "- \"Please pay the normal way\" is vague.\n"
               "- \"usual way\" and \"Trip\" are too short to count.\n")
     assert review_stage.misquotes(review, doc) == ["Please pay the normal way"]
 

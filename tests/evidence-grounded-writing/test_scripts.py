@@ -34,8 +34,6 @@ def by_sentence(data):
     return {c["sentence"]: c for c in data["claims"]}
 
 
-# --- each reason fires ------------------------------------------------------
-
 REASON_CASES = [
     ("number", "The service handled 1,200 requests."),
     ("number", "Throughput rose 3x after the rewrite."),
@@ -92,8 +90,6 @@ def test_several_reasons_on_one_sentence(tmp_path):
         assert expected in reasons
 
 
-# --- documented exceptions and false-positive guards ------------------------
-
 QUIET_SENTENCES = [
     "The team met on Tuesday and walked through the agenda.",
     "The result may differ between runs.",
@@ -123,8 +119,6 @@ def test_clean_text_reports_ok(tmp_path):
     assert proc.stdout.startswith("[OK]")
     assert "|" not in proc.stdout
 
-
-# --- structure of the input is respected ------------------------------------
 
 def test_fenced_code_is_skipped():
     proc = run(str(FIXTURE), "--json")
@@ -197,8 +191,6 @@ def test_list_numbering_is_not_a_number(tmp_path):
     assert data["claims"] == []
 
 
-# --- citation column ---------------------------------------------------------
-
 def test_citation_states():
     claims = by_sentence(json.loads(run(str(FIXTURE), "--json").stdout))
     cited = claims["Latency fell by 40% after the change [3]."]
@@ -250,8 +242,6 @@ def test_marker_text_is_not_read_as_a_figure(tmp_path):
     assert ledger(tmp_path, sentence + "\n")["claims"] == []
 
 
-# --- markdown output ---------------------------------------------------------
-
 def test_markdown_table_shape():
     proc = run(str(FIXTURE))
     assert proc.returncode == 0
@@ -272,8 +262,6 @@ def test_pipe_in_sentence_is_escaped(tmp_path):
     row = next(l for l in run(str(path)).stdout.splitlines() if l.startswith("| C1"))
     assert "a\\|b" in row
 
-
-# --- JSON shape and exit codes ----------------------------------------------
 
 def test_json_shape():
     data = json.loads(run(str(FIXTURE), "--json").stdout)

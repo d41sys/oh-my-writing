@@ -42,18 +42,15 @@ def run_check(check, output, reply=""):
     return grade.grade_case({**CASE, "checks": [check]}, output, reply)["checks"][1]
 
 
-# ---------------------------------------------------------------- slop_density
-
 def test_slop_density_is_findings_per_thousand_words():
     result = run_check({"type": "slop_density", "max": 5}, SLOPPY)
     assert not result["passed"] and "per 1000" in result["detail"]
     assert run_check({"type": "slop_density", "max": 5}, PLAIN)["passed"]
-    # the same text passes once the allowed density is high enough
     assert run_check({"type": "slop_density", "max": 500}, SLOPPY)["passed"]
 
 
 def test_slop_density_scales_with_length_not_count():
-    long_plain = " ".join([PLAIN] * 60)  # 1,000+ words around a single stock phrase: low density
+    long_plain = " ".join([PLAIN] * 60)
     text = "In today's fast-paced world, we moved. " + long_plain
     result = run_check({"type": "slop_density", "max": 2}, text)
     assert result["passed"], result["detail"]
@@ -73,10 +70,8 @@ def test_slop_density_honours_profile():
 def test_slop_scan_is_imported_without_writing_bytecode():
     assert run_check({"type": "slop_density", "max": 500}, SLOPPY)["passed"]
     assert not PYCACHE.exists() or PYCACHE_EXISTED
-    assert sys.dont_write_bytecode is True  # restored to the caller's value
+    assert sys.dont_write_bytecode is True
 
-
-# ---------------------------------------------------------------- rhythm
 
 def test_rhythm_fails_uniform_sentence_lengths_and_passes_varied_ones():
     bad = run_check({"type": "rhythm", "min_cv": 0.35}, UNIFORM)
@@ -118,8 +113,6 @@ def test_judge_block_validation():
     assert errs({"mode": "visual", "render": "out/x.html"}, deliverables=["out/email.md", "out/x.html"]) == []
 
 
-# ---------------------------------------------------------------- marker stripping
-
 def test_strip_markers_removes_inline_tokens_and_keeps_the_sentence():
     text = "The launch is on 3 November [VERIFY: date]. The fee is [ASK AUTHOR: amount] for the year."
     assert grade.strip_markers(text) == "The launch is on 3 November. The fee is for the year."
@@ -147,8 +140,6 @@ def test_strip_markers_keeps_a_heading_that_still_has_content():
     assert grade.strip_markers(text) == "## Notes\n\nReal line.\n"
 
 
-# ---------------------------------------------------------------- style verdict parsing
-
 def test_parse_style_verdicts_reads_the_last_line_per_question():
     reply = ("HUMAN: A is plainer.\nVERDICT HUMAN: B\nFAITHFUL: both ok\n"
              "VERDICT HUMAN: A\nVERDICT FAITHFUL: tie")
@@ -158,7 +149,7 @@ def test_parse_style_verdicts_reads_the_last_line_per_question():
 
 def test_parse_style_verdicts_leaves_out_a_question_without_a_verdict():
     assert run.parse_style_verdicts("VERDICT HUMAN: A\nVERDICT FAITHFUL: maybe") == {"human": "A"}
-    assert run.parse_style_verdicts("VERDICT: A") == {}  # the single-verdict format is not a style answer
+    assert run.parse_style_verdicts("VERDICT: A") == {}
 
 
 def test_combine_picks_over_both_orders():
@@ -167,8 +158,6 @@ def test_combine_picks_over_both_orders():
     assert run.combine_picks(["skill", "tie"]) == "tie"
     assert run.combine_picks(["skill", "error"]) == "error"
 
-
-# ---------------------------------------------------------------- style judging
 
 def args(**kw):
     base = dict(repeat=1, resume=False, timeout=600, seed=7, judge="codex", codex_model=None, codex_effort=None,
@@ -195,7 +184,6 @@ def test_style_judge_strips_markers_from_both_texts_and_stores_two_verdicts(tmp_
     def judge_once(case_, a, b, host, run_dir, tag, a_args, shots=None, shot_note="", figures=None):
         seen.append((a, b))
         a_is_skill = a.startswith("Hi Marta,\n\nLaunch is 10 November.")
-        # the skill text reads more human but is less faithful, whichever side it is on
         return "STYLE", "reasons", {"human": "A" if a_is_skill else "B", "faithful": "B" if a_is_skill else "A"}
 
     monkeypatch.setattr(run, "judge_once", judge_once)
@@ -205,7 +193,7 @@ def test_style_judge_strips_markers_from_both_texts_and_stores_two_verdicts(tmp_
     assert entry["winner"] == "style"
     assert set(entry["picks"]) == {"human", "faithful"} and all(len(v) == 2 for v in entry["picks"].values())
     assert "visual" not in entry and "scores" not in entry
-    assert len(seen) == 2  # both presentation orders
+    assert len(seen) == 2
 
 
 def test_style_judge_reports_inconsistent_and_error_per_question(tmp_path, monkeypatch):
@@ -214,7 +202,6 @@ def test_style_judge_reports_inconsistent_and_error_per_question(tmp_path, monke
     replies = iter([("STYLE", "r", {"human": "A", "faithful": "TIE"}), ("STYLE", "r", {"human": "A", "faithful": "B"})])
     monkeypatch.setattr(run, "judge_once", lambda *a, **k: next(replies))
     entry = run.judge_pair(case, "codex", 1, tmp_path, args())
-    # "A" in both orders means two different conditions won: inconsistent. TIE then a side: tie.
     assert entry["human"] == "inconsistent" and entry["faithful"] == "tie"
     monkeypatch.setattr(run, "judge_once", lambda *a, **k: ("ERROR", "", {"human": "A"}))
     entry = run.judge_pair(case, "codex", 1, tmp_path, args())
@@ -222,7 +209,7 @@ def test_style_judge_reports_inconsistent_and_error_per_question(tmp_path, monke
 
 
 def test_judge_mode_flag_applies_style_to_every_case(tmp_path, monkeypatch):
-    plain = dict(CASE)  # no judge block
+    plain = dict(CASE)
     make_runs(plain, tmp_path, MARKED)
     assert run.judge_mode(plain, args()) == "text"
     assert run.judge_mode(plain, args(judge_mode="style")) == "style"
@@ -261,13 +248,10 @@ def test_judge_once_style_prompt_asks_two_questions_and_parses_both(tmp_path, mo
                      "hedging fog", "symmetric lists", "openers", "more faithful to the input",
                      "VERDICT HUMAN:", "VERDICT FAITHFUL:", "text A", "text B", "Launch moves to 10 November"):
         assert expected in prompt, expected
-    # a reply without both verdicts is an error, not a guess
     monkeypatch.setattr(run, "execute", lambda host, prompt, ws, out_dir, a, **k: (
         (out_dir / "reply.md").write_text("VERDICT HUMAN: A\n"), {"log": "", "exit_code": 0, "error": None, "duration_s": 0})[1])
     assert run.judge_once(case, "a", "b", "codex", tmp_path, "t2", args())[0] == "ERROR"
 
-
-# ---------------------------------------------------------------- reporting
 
 def test_summary_and_report_keep_the_two_style_verdicts_apart(tmp_path, monkeypatch):
     case = {**CASE, "checks": [{"type": "word_count", "min": 1}]}
@@ -288,14 +272,14 @@ def test_summary_and_report_keep_the_two_style_verdicts_apart(tmp_path, monkeypa
     ]
     (tmp_path / "judge.json").write_text(json.dumps(judge))
     summary = grade.grade_run(tmp_path)["summary"]
-    assert summary["judge"]["baseline"] == 1 and summary["judge"]["skill"] == 0  # style entries stay out of the tally
+    assert summary["judge"]["baseline"] == 1 and summary["judge"]["skill"] == 0
     style = summary["judge_style"]
     assert style["human"]["skill"] == 2 and style["human"]["error"] == 1
     assert style["faithful"]["baseline"] == 1 and style["faithful"]["tie"] == 1 and style["faithful"]["error"] == 1
     report = (tmp_path / "report.md").read_text()
     assert "## Blind style judge" in report and "| reads human | faithful |" in report
     assert "| style/sample | codex | 1 | codex | skill | baseline |" in report
-    assert "## Blind pairwise judge" in report  # the plain pair keeps its own section
+    assert "## Blind pairwise judge" in report
 
 
 def test_report_has_no_style_section_without_style_verdicts(tmp_path, monkeypatch):
@@ -306,8 +290,6 @@ def test_report_has_no_style_section_without_style_verdicts(tmp_path, monkeypatc
                                   "summary": summary})
     assert "Blind style judge" not in report
 
-
-# ---------------------------------------------------------------- the case files
 
 STYLE_CASES = grade.load_cases(["style/*"])
 

@@ -1,8 +1,4 @@
 #!/usr/bin/env node
-// Oh My Writing installer. Node stdlib only.
-// Copies skills/* into ~/.oh-my-writing/skills, links them into the host skill folders,
-// and tracks what it created in ~/.oh-my-writing/manifest.json so uninstall removes only its own entries.
-
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -42,8 +38,6 @@ Flags:
   --restore        (uninstall) move the latest backup of each path back
   --help, --version
 `;
-
-// ---------- helpers ----------
 
 class UsageError extends Error {}
 
@@ -159,7 +153,6 @@ async function confirm(question) {
 
 const gitAvailable = () => spawnSync('git', ['--version'], { stdio: 'ignore' }).status === 0;
 
-// Backup: moves things into ~/.oh-my-writing/backup/<timestamp>/<key>/<name>, never deletes.
 function makeBackup(ctx, dry) {
   let dir = null;
   const entries = [];
@@ -187,8 +180,6 @@ function makeBackup(ctx, dry) {
     },
   };
 }
-
-// ---------- args ----------
 
 function parseArgs(argv) {
   const o = {
@@ -242,8 +233,6 @@ function parseArgs(argv) {
 }
 
 const hostDirKeys = (hosts) => [...new Set(hosts.flatMap((h) => HOST_KEYS[h]))];
-
-// ---------- install ----------
 
 function planInstall(ctx, o, names, gitOk) {
   const manifest = loadManifest(ctx);
@@ -427,8 +416,6 @@ function upsert(manifest, entry) {
   manifest.entries.push(entry);
 }
 
-// ---------- uninstall ----------
-
 function listBackups(ctx) {
   if (!fs.existsSync(ctx.backupRoot)) return [];
   return fs
@@ -436,7 +423,7 @@ function listBackups(ctx) {
     .filter((d) => d.isDirectory())
     .map((d) => ({ dir: path.join(ctx.backupRoot, d.name), name: d.name, meta: readJson(path.join(ctx.backupRoot, d.name, 'backup.json'), null) }))
     .filter((b) => b.meta && Array.isArray(b.meta.entries))
-    .sort((a, b) => (a.name < b.name ? 1 : -1)); // newest first
+    .sort((a, b) => (a.name < b.name ? 1 : -1));
 }
 
 function restoreBackups(ctx, dry) {
@@ -517,9 +504,7 @@ async function cmdUninstall(ctx, o) {
     for (const d of [ctx.backupRoot, ctx.root]) {
       try {
         fs.rmdirSync(d);
-      } catch {
-        /* not empty: backups or diagram-design remain */
-      }
+      } catch {}
     }
   }
 
@@ -537,8 +522,6 @@ async function cmdUninstall(ctx, o) {
   if (fs.existsSync(ctx.diagramDir)) console.log(`  ${tilde(ctx, ctx.diagramDir)} was left in place; delete it yourself if you no longer want it.`);
   return 0;
 }
-
-// ---------- list / doctor ----------
 
 function inspect(ctx) {
   const manifest = loadManifest(ctx);
@@ -626,9 +609,7 @@ function cmdList(ctx, o, doctor) {
         let to = '?';
         try {
           to = fs.readlinkSync(p);
-        } catch {
-          /* ignore */
-        }
+        } catch {}
         errors.push(`Broken link ${tilde(ctx, p)} -> ${to}. Re-run install, or remove the link.`);
       }
     }
@@ -657,8 +638,6 @@ function cmdList(ctx, o, doctor) {
 }
 
 const hostBroken = (r, h) => (h === 'claude' ? ['claude'] : h === 'codex' ? ['agents'] : ['agents', 'claude']).some((k) => r.states[k] === 'broken');
-
-// ---------- main ----------
 
 async function main() {
   let o;

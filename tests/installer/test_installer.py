@@ -102,7 +102,7 @@ def test_foreign_folder_blocks_install_without_force(home):
     r = run(home, "install", "--yes")
     assert r.returncode == 1
     assert "author-voice" in r.stderr and "--force" in r.stderr
-    assert tree(home) == before  # nothing changed, not even the store
+    assert tree(home) == before
 
 
 def test_force_backs_up_foreign_folder_and_replaces(home):
@@ -121,7 +121,6 @@ def test_uninstall_removes_only_own_entries(home):
     other.mkdir(parents=True)
     (other / "SKILL.md").write_text("keep\n")
     assert run(home, "install", "--yes").returncode == 0
-    # user swaps one of our links for their own folder: uninstall must leave it
     swapped = home / ".agents" / "skills" / "post-writing"
     swapped.unlink()
     swapped.mkdir()
@@ -162,7 +161,6 @@ def test_dry_run_changes_nothing(home):
     assert "dry run" in r.stdout.lower()
     assert tree(home) == before
     assert not (home / ".oh-my-writing").exists()
-    # uninstall dry run after a real install changes nothing either
     assert run(home, "install", "--yes", "--force").returncode == 0
     before = tree(home)
     r = run(home, "uninstall", "--restore", "--dry-run")
@@ -197,7 +195,7 @@ def test_list_shows_hosts(home):
     assert r.returncode == 0
     row = next(line for line in r.stdout.splitlines() if line.startswith("author-voice"))
     cols = row.split()
-    assert cols[1:] == ["yes", "-", "yes"]  # claude, codex, omp
+    assert cols[1:] == ["yes", "-", "yes"]
 
 
 def test_reinstall_is_idempotent(home):
@@ -255,4 +253,4 @@ def test_with_diagram_design_clones_and_links(home, tmp_path):
     r = subprocess.run(["node", str(CLI), "uninstall", "--yes"], env=env, capture_output=True, text=True, stdin=subprocess.DEVNULL)
     assert r.returncode == 0
     assert not (home / ".agents" / "skills" / "diagram-design").exists()
-    assert clone.exists()  # the clone is left for the user to delete
+    assert clone.exists()

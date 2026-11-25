@@ -21,10 +21,6 @@ def run(script, *args):
     return subprocess.run([sys.executable, str(script), *map(str, args)], capture_output=True, text=True, encoding="utf-8")
 
 
-# --------------------------------------------------------------------------
-# Office fixtures generated in-test
-# --------------------------------------------------------------------------
-
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 
 
@@ -120,10 +116,6 @@ def by_path(inv):
     return {f["path"]: f for f in inv["files"]}
 
 
-# --------------------------------------------------------------------------
-# inventory.py
-# --------------------------------------------------------------------------
-
 def test_every_file_is_listed_with_hash_size_date(docs, tmp_path):
     inv = by_path(inventory(docs, tmp_path / "work"))
     expected = {p.relative_to(docs).as_posix() for p in docs.rglob("*") if p.is_file() and ".git" not in p.parts}
@@ -212,10 +204,6 @@ def test_zip_with_doctype_is_refused(tmp_path):
     assert inv["evil.docx"]["status"] == "error" and "DOCTYPE" in inv["evil.docx"]["notes"]
 
 
-# --------------------------------------------------------------------------
-# build_report.py
-# --------------------------------------------------------------------------
-
 def build(tmp_path, md, *extra, diagrams=FIX, name="report.md"):
     report = tmp_path / name
     report.write_text(md, encoding="utf-8")
@@ -263,7 +251,7 @@ Spend is **$48,200** (*budget.csv*), see `code` and <script>alert(1)</script> an
     assert re.search(r'<h2 id="summary"><span class="secnum">1</span>Summary</h2>', doc)
     assert re.search(r'<h3 id="detail"><span class="secnum">1\.1</span>', doc)
     assert 'id="appendix-a-sources" class="appendix">Appendix A.' in doc and "secnum\">2</span>Appendix" not in doc
-    assert 'class="toc"' not in doc  # two top-level sections: no contents list
+    assert 'class="toc"' not in doc
     assert '<blockquote class="callout">' in doc
     assert '<mark class="marker marker-ask">[ASK AUTHOR: who owns QA?]</mark>' in doc
     assert "<strong>$48,200</strong>" in doc and "<em>budget.csv</em>" in doc
@@ -291,7 +279,7 @@ def test_gantt_embeds_inline_with_prefixed_ids(tmp_path):
     assert '<span class="fig-label">Figure 1.</span>Q2 plan' in doc and "Source: plan.xlsx" in doc
     assert "<script" not in doc
     svg = re.search(r"<svg .*?</svg>", doc, re.S).group(0)
-    ET.fromstring(svg)  # well-formed XML, so it also survives export to a standalone file
+    ET.fromstring(svg)
     assert re.search(r"<svg [^>]*\bwidth=", svg) is None
 
 
@@ -330,7 +318,6 @@ def test_fonts_option(tmp_path):
     assert '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist' in auto
     _, system = build(tmp_path, md, "--fonts", "system")
     assert "fonts.googleapis.com" not in system
-    # the only external reference allowed in default output is that font stylesheet
     externals = set(re.findall(r'(?:href|src)="(https?://[^"]+)"', auto))
     assert all("fonts.googleapis.com" in u for u in externals)
 
@@ -439,7 +426,6 @@ def test_no_forced_page_break_after_title_or_contents(tmp_path):
     assert not re.search(r"\.toc\s*\{[^}]*break-after\s*:\s*page", css)
     assert not re.search(r"\.title-block\s*\{[^}]*break-after\s*:\s*(page|always)", css)
     assert not re.search(r"break-(after|before)\s*:\s*(page|always)", css)
-    # long tables may split across pages with a repeated header; rows and figures stay whole
     assert re.search(r"thead\s*\{[^}]*display\s*:\s*table-header-group", css)
     assert re.search(r"\btr\s*\{[^}]*break-inside\s*:\s*avoid", css)
     assert re.search(r"figure\.figure\s*\{[^}]*break-inside\s*:\s*avoid", css)
@@ -477,10 +463,6 @@ def test_diagram_is_not_enlarged_past_its_drawn_width(tmp_path):
     assert width and int(width.group(1)) > 0
     assert json.loads(proc.stdout)["figures"][0]["print_scale"] <= 1
 
-
-# --------------------------------------------------------------------------
-# --md-out: portable Markdown
-# --------------------------------------------------------------------------
 
 PORTABLE_SRC = """---
 title: Atlas report
@@ -524,7 +506,7 @@ def test_md_out_is_portable_and_standalone(tmp_path):
     assert "[[fig:example-gantt]]" not in md and "keep [[fig:not-a-ref]] verbatim" in md
     assert "![Figure 1. Q2 plan](diagrams/example-gantt.svg)" in md
     caption = next(l for l in md.splitlines() if l.startswith("*Figure 1.*"))
-    assert caption.startswith("*Figure 1.* Q2 plan.") and caption.endswith("Source: plan.xlsx") and len(caption) > 60  # carries the diagram's <desc>
+    assert caption.startswith("*Figure 1.* Q2 plan.") and caption.endswith("Source: plan.xlsx") and len(caption) > 60
     assert "```mermaid\nflowchart LR\n  A --> B\n```\n\n*Figure 2.* Plan flow. Source: plan.md" in md
     svg_file = tmp_path / "diagrams" / "example-gantt.svg"
     assert svg_file.is_file() and json.loads(proc.stdout)["markdown_files"] == [str(svg_file)]

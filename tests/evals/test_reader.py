@@ -42,8 +42,6 @@ def make_runs(case, run_dir, texts):
         (ws / "update.md").write_text(text)
 
 
-# ---------------------------------------------------------------- parsing
-
 def test_parse_reader_verdicts_reads_three_axes_and_the_last_line_of_each():
     reply = "VERDICT FIT: B\nlater thought\nverdict fit: **a**\nVERDICT FLOW : TIE\nVERDICT FAITHFUL: B"
     assert run.parse_style_verdicts(reply, run.JUDGE_AXES["reader"]) == {"fit": "A", "flow": "TIE", "faithful": "B"}
@@ -54,7 +52,6 @@ def test_parse_reader_verdicts_leaves_out_a_missing_or_invalid_axis():
     assert run.parse_style_verdicts("VERDICT FIT: A\nVERDICT FAITHFUL: B", axes) == {"fit": "A", "faithful": "B"}
     assert run.parse_style_verdicts("VERDICT FIT: A\nVERDICT FLOW: maybe\nVERDICT FAITHFUL: B", axes) == {
         "fit": "A", "faithful": "B"}
-    # the style default is unchanged
     assert run.parse_style_verdicts("VERDICT HUMAN: A\nVERDICT FAITHFUL: B") == {"human": "A", "faithful": "B"}
 
 
@@ -86,8 +83,6 @@ def test_reader_prompt_carries_the_style_reference_only_when_the_case_names_one(
     assert "No style reference was given" in prompts[1] and "text A" in prompts[1] and "text B" in prompts[1]
 
 
-# ---------------------------------------------------------------- judge_pair
-
 def test_judge_pair_stores_three_verdicts_combined_over_both_orders(tmp_path, monkeypatch):
     make_runs(CASE, tmp_path, {"skill": "Short story.\n\n[VERIFY: date]\n", "baseline": "Long list."})
     seen = []
@@ -95,7 +90,6 @@ def test_judge_pair_stores_three_verdicts_combined_over_both_orders(tmp_path, mo
     def judge_once(case, a, b, host, run_dir, tag, a_args, shots=None, shot_note="", figures=None):
         seen.append((a, b))
         skill_is_a = a.startswith("Short story.")
-        # skill wins fit and flow in whichever slot it is; faithfulness is split by slot, so the orders disagree
         return "READER", "reasons", {"fit": "A" if skill_is_a else "B", "flow": "A" if skill_is_a else "B",
                                      "faithful": "A"}
 
@@ -125,8 +119,6 @@ def test_judge_pair_marks_an_entry_with_a_missing_axis_as_error(tmp_path, monkey
     assert entry["winner"] == "error" and entry["flow"] == "error" and entry["fit"] != "error"
 
 
-# ---------------------------------------------------------------- validation
-
 def test_reader_mode_and_style_ref_validation():
     def errs(**extra):
         case = {**CASE, "_path": "evals/cases/reader/sample.json", **extra}
@@ -138,15 +130,13 @@ def test_reader_mode_and_style_ref_validation():
     assert errs(judge={"mode": "reader"}, style_ref="notes.md") == []
 
 
-# ---------------------------------------------------------------- judge model
-
 def test_omp_command_uses_the_model_it_is_given_else_the_writer_model():
     a = args()
     cmd = run.host_command("omp", "p", Path("."), Path("r"), a)
     assert cmd[cmd.index("--model") + 1] == "writer-model"
     cmd = run.host_command("omp", "p", Path("."), Path("r"), a, omp_model="judge-model")
     assert cmd[cmd.index("--model") + 1] == "judge-model"
-    assert a.omp_model == "writer-model"  # the shared args are not touched
+    assert a.omp_model == "writer-model"
 
 
 def test_judge_once_passes_the_judge_model_to_omp_calls_and_defaults_to_the_writer_model(tmp_path, monkeypatch):
@@ -174,12 +164,9 @@ def test_fallback_check_compares_with_the_model_the_call_requested(tmp_path, mon
     result = run.execute("omp", "p", tmp_path, out, args(), omp_model="judge-model")
     assert bool(result["error"]) is expect_error
     assert (not expect_error) or result["error"] == "model fallback: x/writer-model:high"
-    # without an override the writer model is what is expected
     result = run.execute("omp", "p", tmp_path, out, args())
     assert bool(result["error"]) is (log_model == "judge-model")
 
-
-# ---------------------------------------------------------------- reporting
 
 def entry(case, fit, flow, faithful, pair=None):
     row = {"case": case, "host": "codex", "rep": 1, "judge": "codex", "mode": "reader", "winner": "reader",
@@ -196,7 +183,7 @@ def test_summary_and_report_tally_reader_verdicts_per_axis(tmp_path):
     assert reader["fit"]["skill"] == 2 and reader["fit"]["error"] == 1
     assert reader["flow"]["baseline"] == 1 and reader["flow"]["inconsistent"] == 1 and reader["flow"]["error"] == 1
     assert reader["faithful"]["tie"] == 1 and reader["faithful"]["skill"] == 1
-    assert summary["judge"]["baseline"] == 1 and summary["judge"]["skill"] == 0  # reader entries stay out of the tally
+    assert summary["judge"]["baseline"] == 1 and summary["judge"]["skill"] == 0
     assert summary["judge_style"] == {}
     report = grade.render_report({"run": {}, "runs": [], "judge": judge, "summary": summary})
     assert "## Blind reader judge" in report and "| fit | flow | faithful |" in report

@@ -65,7 +65,7 @@ LEGACY_EXT = {".doc": "docx", ".xls": "xlsx", ".ppt": "pptx", ".pages": "docx or
               ".numbers": "xlsx", ".key": "pptx or PDF"}
 SKIP_DIRS = {".git", ".hg", ".svn", "node_modules", "__pycache__", ".venv"}
 
-MAX_MEMBER_BYTES = 80 * 1024 * 1024   # per XML member inside an Office zip
+MAX_MEMBER_BYTES = 80 * 1024 * 1024
 MAX_SHEET_ROWS = 5000
 
 INSTRUCTION_PATTERNS = [
@@ -80,10 +80,6 @@ INSTRUCTION_PATTERNS = [
 ]
 INSTRUCTION_RE = re.compile("|".join(INSTRUCTION_PATTERNS), re.I)
 
-
-# --------------------------------------------------------------------------
-# Readers. Each returns (text, status, note).
-# --------------------------------------------------------------------------
 
 def decode(data: bytes) -> tuple[str, str]:
     if data.startswith((b"\xff\xfe", b"\xfe\xff")):
@@ -454,10 +450,6 @@ def extract(path: Path, size: int, max_bytes: int):
     except (zipfile.BadZipFile, ET.ParseError, ValueError, OSError, KeyError) as exc:
         return ext.lstrip(".") or "file", "", "error", f"{type(exc).__name__}: {exc}"[:200]
 
-
-# --------------------------------------------------------------------------
-# Inventory
-# --------------------------------------------------------------------------
 
 def sha256(path: Path) -> str:
     h = hashlib.sha256()

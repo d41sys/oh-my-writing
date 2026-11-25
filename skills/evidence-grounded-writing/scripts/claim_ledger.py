@@ -46,16 +46,11 @@ import re
 import sys
 from pathlib import Path
 
-# --------------------------------------------------------------------------
-# Signal patterns
-# --------------------------------------------------------------------------
-
 _MONTHS = (
     r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|"
     r"Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
 )
 
-# Case-sensitive on purpose: lowercase "may" is a modal verb, not a month.
 DATE_RE = re.compile(
     r"\b\d{4}-\d{2}-\d{2}\b"
     r"|\b" + _MONTHS + r"\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+(?:19|20)\d{2})?\b"
@@ -92,8 +87,6 @@ MULTIPLIER_RE = re.compile(
     _FLAGS,
 )
 
-# Digits that are not glued to letters, dots or slashes (so GPT-4, v3.2, 2nd,
-# 10.1/abc do not count), after more specific signals were removed.
 NUMBER_RE = re.compile(r"(?<![\w./])(?<![A-Za-z]-)\d[\d,]*(?:\.\d+)?(?![\w/]|-[A-Za-z])")
 
 REF_LABEL_RE = re.compile(
@@ -112,7 +105,6 @@ _COMPARATIVES = (
 )
 COMPARATIVE_RE = re.compile(r"\b(?:" + _COMPARATIVES + r")\b", _FLAGS)
 
-# Words that end in "est" but are not superlatives.
 _NOT_SUPERLATIVE = (
     "interest|west|test|request|rest|forest|honest|harvest|suggest|invest|protest|contest|"
     "digest|manifest|east|nest|chest|quest|guest|arrest|attest|detest|conquest|southwest|"
@@ -164,25 +156,20 @@ VAGUE_RE = re.compile(
     _FLAGS,
 )
 
-# --------------------------------------------------------------------------
-# Citation detection
-# --------------------------------------------------------------------------
-
 _NAME = r"[A-Z][A-Za-z'’\-]+"
 CITATION_RE = re.compile(
-    r"\[\d+(?:\s*[-–,]\s*\d+)*\]"                       # [3] [1-4] [1, 2]
-    r"|\[@[^\]\s][^\]]*\]"                              # [@key]
-    r"|\\cite[a-z]*\*?(?:\[[^\]]*\])*\{[^}]*\}"         # \cite{key}
-    r"|\[\^[^\]]+\]"                                    # footnote
+    r"\[\d+(?:\s*[-–,]\s*\d+)*\]"
+    r"|\[@[^\]\s][^\]]*\]"
+    r"|\\cite[a-z]*\*?(?:\[[^\]]*\])*\{[^}]*\}"
+    r"|\[\^[^\]]+\]"
     r"|\(" + _NAME + r"(?:\s+et\s+al\.?|\s+(?:and|&)\s+" + _NAME + r")?,?\s+(?:19|20)\d{2}[a-z]?(?:[,;:][^)]*)?\)"
     r"|\[" + _NAME + r"(?:\s+et\s+al\.?|\s+(?:and|&)\s+" + _NAME + r")?,?\s+(?:19|20)\d{2}[a-z]?\]"
-    r"|\]\((?:https?://|doi:|#|\./|\.\./)[^)\s]*\)"     # markdown link
+    r"|\]\((?:https?://|doi:|#|\./|\.\./)[^)\s]*\)"
     r"|https?://\S+"
     r"|\bdoi:\s?\S+|\b10\.\d{4,9}/\S+"
     r"|\barXiv:\s?\d{4}\.\d{4,5}(?:v\d+)?",
     re.IGNORECASE,
 )
-# Standard markers first; the older placeholder spellings stay accepted as "pending".
 PENDING_RE = re.compile(
     r"\[(?:VERIFY|ASK\s+AUTHOR|UNTESTED|CITATION\s+NEEDED|SOURCE\s+NEEDED|UNVERIFIED)\b[^\]]*\]",
     re.IGNORECASE,
@@ -190,10 +177,6 @@ PENDING_RE = re.compile(
 
 INLINE_CODE_RE = re.compile(r"`[^`]*`")
 URL_RE = re.compile(r"https?://\S+")
-
-# --------------------------------------------------------------------------
-# Text -> sentences
-# --------------------------------------------------------------------------
 
 ABBREVIATIONS = {
     "e.g", "i.e", "al", "fig", "figs", "vs", "cf", "dr", "mr", "mrs", "ms", "prof", "no", "nos",
@@ -215,7 +198,7 @@ def _blocks(text: str) -> list[tuple[str, int]]:
     HTML comments; list items and table rows are separate units.
     """
     lines = text.splitlines()
-    units: list[tuple[list[tuple[str, int]], bool]] = []  # ([(text, line)], is_table_row)
+    units: list[tuple[list[tuple[str, int]], bool]] = []
     current: list[tuple[str, int]] = []
     in_fence: str | None = None
     i = 0
@@ -318,10 +301,6 @@ def split_sentences(text: str) -> list[tuple[str, int]]:
     return _blocks(text)
 
 
-# --------------------------------------------------------------------------
-# Analysis
-# --------------------------------------------------------------------------
-
 def _blank(pattern: re.Pattern[str], text: str) -> str:
     return pattern.sub(" ", text)
 
@@ -382,10 +361,6 @@ def build_ledger(text: str) -> dict:
     return {"sentences_total": len(sentences), "flagged": len(claims), "claims": claims}
 
 
-# --------------------------------------------------------------------------
-# Output
-# --------------------------------------------------------------------------
-
 def _citation_label(claim: dict) -> str:
     if claim["citation_present"]:
         return "yes"
@@ -413,10 +388,6 @@ def render_markdown(ledger: dict) -> str:
         )
     return "\n".join(out) + "\n"
 
-
-# --------------------------------------------------------------------------
-# CLI
-# --------------------------------------------------------------------------
 
 def _read_input(path: str | None) -> tuple[str, str]:
     if path is None or path == "-":

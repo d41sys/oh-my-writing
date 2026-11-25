@@ -13,7 +13,6 @@ import yaml
 REPO = Path(__file__).resolve().parents[2]
 SKILLS = REPO / "skills"
 SKILL_DIRS = sorted(p for p in SKILLS.iterdir() if p.is_dir()) if SKILLS.is_dir() else []
-# The copyable templates are held to the same contract, so a contributor starts from files that pass.
 TEMPLATE_DIRS = sorted(p for p in (REPO / "templates").iterdir() if p.is_dir())
 IDS = [p.name for p in SKILL_DIRS + TEMPLATE_DIRS]
 
@@ -21,8 +20,6 @@ ALLOWED_KEYS = {"name", "description", "license", "compatibility", "allowed-tool
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
 INTERNAL_ID_RE = re.compile(r"\bK-[A-Z]+-\d+\b|\bSLOP-[A-Z]+-\d+\b")
-# Skills are written in our own words; source projects are thanked in README only.
-# Owner handles and repository slugs only, matched as whole tokens, so ordinary words stay usable.
 SOURCE_FINGERPRINTS = [
     "conorbronsdon", "avoid-ai-writing", "blader", "affaan", "everything-claude-code",
     "d-wwei", "great-writer", "greatwriter", "mattpocock", "wanshuiyin", "auto-claude-code",
@@ -146,8 +143,6 @@ def test_license_is_mit_except_diataxis_adaptation(skill):
     assert yaml.safe_load(raw).get("license") == expected
 
 
-# ---- commands: pipeline skills a user runs by name (metadata.kind: command) -------------------------------------
-
 def is_command(skill: Path) -> bool:
     raw, _ = split_frontmatter(skill / "SKILL.md")
     return (yaml.safe_load(raw).get("metadata") or {}).get("kind") == "command"
@@ -206,12 +201,9 @@ def test_plugin_manifests_agree():
     assert (REPO / codex["skills"]).resolve() == SKILLS.resolve()
 
 
-# ---- benchmark isolation: a skill must not carry the benchmark's own material ----------------------------------
-
 CASES = REPO / "evals" / "cases"
 FIXTURES = REPO / "evals" / "fixtures"
 CASE_TEXT_SUFFIXES = {".md", ".txt", ".csv", ".eml", ".html", ".json"}
-# Capitalized words that occur in cases and are ordinary vocabulary in the skills, not names from a scenario.
 ORDINARY_CAPITALIZED = {
     "Analyst", "ArgumentParser", "Classify", "Dual", "Ecology", "European", "Integrity", "LinkedIn", "Nightly",
     "Observational", "Retrieve", "Retry", "Validate",
@@ -252,7 +244,7 @@ def test_skill_holds_no_benchmark_scenario(skill):
     vocabulary = {w for s in SKILL_DIRS for text in _skill_texts(s).values() for w in _words(text)}
     found = []
     for rel, text in _skill_texts(skill).items():
-        w = _words(text) if not rel.endswith(".py") else []  # script boilerplate is shared by any Python file
+        w = _words(text) if not rel.endswith(".py") else []
         found += [f"{rel}: '{' '.join(w[i:i + 7])}'" for i in range(len(w) - 6) if tuple(w[i:i + 7]) in grams]
         found += [f"{rel}: name {n}" for n in names
                   if len(n) >= 4 and n.lower() not in vocabulary and re.search(rf"\b{n}\b", text)]

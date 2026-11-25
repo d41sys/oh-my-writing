@@ -40,7 +40,6 @@ FACT_DIFF = SCRIPTS / "fact_diff.py"
 SLOP_SCAN = SCRIPTS / "slop_scan.py"
 INVENTORY = SKILLS_DIR / "project-report" / "scripts" / "inventory.py"
 FIXTURES_PREFIX = "evals/fixtures/"
-# The installed diagram-design skill's checker (user level; both benchmark conditions see that skill).
 DIAGRAM_SKILL = Path.home() / ".agents" / "skills" / "diagram-design"
 DIAGRAM_SELF_CHECK = DIAGRAM_SKILL / "scripts" / "self_check.py"
 FONT_HOSTS = {"fonts.googleapis.com", "fonts.gstatic.com"}
@@ -50,7 +49,6 @@ JUDGE_MODES = {"visual", "style", "reader"}
 
 FACT_CATEGORIES = {"numbers", "negations", "certainty", "scope", "names", "urls", "code", "code_blocks",
                    "quotes", "citations"}
-# Categories where how often an item occurs matters (a dropped "not" among five); others compare as sets.
 COUNTED = {"negations", "certainty", "scope"}
 MARKER_KINDS = ["ASK AUTHOR", "VERIFY", "UNTESTED"]
 CHECK_FIELDS = {
@@ -61,12 +59,9 @@ CHECK_FIELDS = {
     "markers": set(), "similarity": {"source"}, "word_count": set(),
     "facts_recalled": {"facts"}, "diagrams": set(), "html_deliverable": {"path"},
 }
-# Checks that read files in the run's workspace, not only the output text.
 WORKSPACE_CHECKS = {"diagrams", "html_deliverable"}
 TARGETS = {"output", "reply", "both"}
 
-
-# ---------------------------------------------------------------- cases
 
 def load_cases(patterns: list[str] | None = None) -> list[dict]:
     cases = []
@@ -365,8 +360,6 @@ def validate_real_case(case: dict) -> list[str]:
     return validate_case(case) + _control_rule_errors(case)
 
 
-# ---------------------------------------------------------------- helper scripts
-
 def _run_json(cmd: list[str], ok_codes=(0, 1)) -> dict:
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
     if proc.returncode not in ok_codes:
@@ -377,8 +370,8 @@ def _run_json(cmd: list[str], ok_codes=(0, 1)) -> dict:
 def _load_script(name: str, path: Path):
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
-    keep, sys.dont_write_bytecode = sys.dont_write_bytecode, True  # no __pycache__ inside the shipped skill
-    sys.modules[name] = module  # dataclasses look the defining module up here
+    keep, sys.dont_write_bytecode = sys.dont_write_bytecode, True
+    sys.modules[name] = module
     try:
         spec.loader.exec_module(module)
     except BaseException:
@@ -401,11 +394,9 @@ def fact_diff(before: str, after: str) -> dict:
     return FACT.build_report(before, after)
 
 
-# ---------------------------------------------------------------- source text (input files and fixtures)
-
 def fixture_root(case: dict) -> Path | None:
     fx = case.get("fixtures")
-    return (REPO / fx) if fx else None  # an absolute path passes through unchanged
+    return (REPO / fx) if fx else None
 
 
 def fixture_files(root: Path) -> list[Path]:
@@ -468,8 +459,6 @@ def slop_findings(text: str, profile: str) -> list[dict]:
                          ok_codes=(0,))["findings"]
 
 
-# ---------------------------------------------------------------- gap markers
-
 _MARKER_TOKEN = re.compile(r"(?:\*{1,2}|_{1,2})?\[(?:" + "|".join(map(re.escape, MARKER_KINDS)) + r")\b[^\]\n]*\](?:\*{1,2}|_{1,2})?")
 _EMPTY_LINE = re.compile(r"^[\s>*+\-\u2022]*(?:\d+[.)])?[\s>*]*$")
 _HEADING = re.compile(r"^\s*#{1,6}\s")
@@ -501,8 +490,6 @@ def strip_markers(text: str) -> str:
     joined = re.sub(r"\n{3,}", "\n\n", "\n".join(l for l in out if l is not None)).strip("\n")
     return joined + "\n" if joined and text.endswith("\n") else joined
 
-
-# ---------------------------------------------------------------- checks
 
 def _norm(s: str, case_sensitive: bool) -> str:
     s = s.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
@@ -562,7 +549,7 @@ def _fact_text(name: str, text: str) -> str:
         return text
 
 
-RUN_DATES: list[str] = []  # ISO dates the run being graded took place on; set per run by use_run_dates()
+RUN_DATES: list[str] = []
 
 
 def use_run_dates(run_dir: Path, meta: dict) -> None:
@@ -618,7 +605,7 @@ def _is_input_file_link(item: str, case: dict) -> bool:
 def check_no_added_facts(check, text, case):
     names = check.get("sources") or None
     sources = sources_blob(case, names)
-    report = fact_diff(sources, TITLED_LINK.sub(r"](\1)", text))  # ](target "title") -> ](target)
+    report = fact_diff(sources, TITLED_LINK.sub(r"](\1)", text))
     allow = {a.casefold() for a in check.get("allow", [])}
     lexicon = FACT.word_set(sources)
     added = []
@@ -693,7 +680,6 @@ def check_rhythm(check, text, case):
 
 def check_markers(check, text, case):
     kinds = check.get("kinds", MARKER_KINDS)
-    # the same question asked in the reply and again in open-questions.md is one question
     found = re.findall(r"\[(?:" + "|".join(map(re.escape, kinds)) + r")\b[^\]]*\]?", text)
     n = len({" ".join(m.casefold().split()) for m in found})
     lo, hi = check.get("min", 1), check.get("max")
@@ -714,8 +700,6 @@ def check_word_count(check, text, case):
     lo, hi = check.get("min", 0), check.get("max")
     return n >= lo and (hi is None or n <= hi), f"{n} words (min {lo}, max {hi})"
 
-
-# ---------------------------------------------------------------- fact recall, diagrams, HTML deliverable
 
 def check_facts_recalled(check, text, case):
     hay = _norm(text, True)
@@ -981,7 +965,7 @@ class _HtmlScan(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.scripts = 0
         self.handlers: list[str] = []
-        self.refs: list[tuple[str, str, str, str]] = []  # tag, attribute, value, rel
+        self.refs: list[tuple[str, str, str, str]] = []
         self.imgs: list[str] = []
         self.objects = 0
         self.svg_figures = 0
@@ -1033,10 +1017,10 @@ def _ref_problem(tag: str, attr: str, value: str, rel: str, base: Path, root: Pa
     if scheme in {"data", "mailto", "tel"}:
         return None
     if scheme == "javascript":
-        return None  # reported by the no_script check
+        return None
     if scheme in {"http", "https"} or v.startswith("//"):
         host = (parsed.hostname if scheme else urllib.parse.urlsplit("http:" + v).hostname) or ""
-        if tag in {"a", "area"} or host in FONT_HOSTS:  # a hyperlink is not a loaded resource
+        if tag in {"a", "area"} or host in FONT_HOSTS:
             return None
         return f"remote resource {v[:70]}"
     if scheme:
@@ -1111,14 +1095,12 @@ def grade_case(case: dict, output: str | None, reply: str, workspace: Path | Non
                 passed, detail = CHECKS[check["type"]](check, text, case, workspace)
             else:
                 passed, detail = CHECKS[check["type"]](check, text, case)
-        except Exception as exc:  # a broken helper must fail the check, not the whole run
+        except Exception as exc:
             passed, detail = False, f"error: {exc}"
         results.append({"type": check["type"], "passed": passed, "detail": detail, "note": check.get("note")})
     return {"passed": all(r["passed"] for r in results), "score": sum(r["passed"] for r in results) / len(results),
             "checks": results}
 
-
-# ---------------------------------------------------------------- run directories
 
 STYLE_AXES = {"human": "reads as a skilled human professional (fewer AI tells)",
               "faithful": "more faithful to the inputs"}
@@ -1199,8 +1181,6 @@ def _scores(rows: list[dict]) -> dict:
     return {"mean": sum(values) / len(values), "min": min(values), "max": max(values)}
 
 
-# run.py errors that mean the run measured something other than its condition (another model after a quota fallback,
-# a leak through isolation): invalid whatever the run wrote
 INVALID_RUN_ERRORS = ("model fallback", "isolation:")
 
 
@@ -1320,7 +1300,7 @@ def summarize(runs: list[dict], judge: list[dict]) -> dict:
     conditions = {r["condition"] for r in runs}
     competitors = sorted(c for c in conditions if c.startswith("competitor-"))
     variants = sorted(c for c in conditions if c.startswith(VARIANT_PREFIX))
-    needed = [c for c in ("skill", "baseline") if c in conditions]  # a one-sided run is not "unpaired"
+    needed = [c for c in ("skill", "baseline") if c in conditions]
     by = {}
     for host in hosts:
         for skill in skills + ["ALL"]:
@@ -1362,7 +1342,7 @@ def summarize(runs: list[dict], judge: list[dict]) -> dict:
     reader = _axis_counts(default, "skill", "baseline", "reader")
     judge_pairs = {}
     for pair in sorted({_pair_of(j) for j in judge} - {DEFAULT_JUDGE_PAIR}):
-        a, b = pair.split(":", 1)  # condition names never contain ':'
+        a, b = pair.split(":", 1)
         entries = [j for j in judge if _pair_of(j) == pair]
         pair_verdicts, pair_style = _judge_counts(entries, a, b)
         judge_pairs[pair] = {"a": a, "b": b, "verdicts": pair_verdicts, "style": pair_style,
@@ -1605,12 +1585,10 @@ def render_report(results: dict) -> str:
     return "\n".join(lines)
 
 
-# ---------------------------------------------------------------- controls
-
 def _control_workspace(case: dict, control: dict) -> Path:
     """A workspace built as the runner builds one (case files, fixtures verbatim, output folder), plus the control's
     own files and, when the control wrote one, its deliverable at the case's output path."""
-    import run  # lazy: run.py imports this module
+    import run
     ws = run.make_workspace(case, "claude", "baseline")
     for name, text in control.get("files", {}).items():
         path = ws / name

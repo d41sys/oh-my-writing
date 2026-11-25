@@ -45,21 +45,20 @@ def test_known_counts_on_plain_fixture():
     assert sample["questions_per_100_sentences"] == 25.0
     assert sample["exclamations_per_100_sentences"] == 25.0
     rates = sample["per_1000_words"]
-    assert rates["first_person_singular"] == 35.71  # I
-    assert rates["first_person_plural"] == 35.71  # We
-    assert rates["second_person"] == 71.43  # you, You'd
-    assert rates["contractions"] == 107.14  # can't, You'd, it's
+    assert rates["first_person_singular"] == 35.71
+    assert rates["first_person_plural"] == 35.71
+    assert rates["second_person"] == 71.43
+    assert rates["contractions"] == 107.14
     assert rates["em_dash"] == rates["semicolon"] == rates["colon"] == rates["parenthesis"] == 35.71
     assert sample["bullet_line_ratio"] == 0.0
 
 
 def test_structure_excludes_code_quotes_headings_and_links():
     sample = stats("structure.md")["samples"][0]
-    assert sample["words"] == 26  # code, quote, heading, front matter, link target not counted
+    assert sample["words"] == 26
     assert sample["sentences"] == 5
     assert sample["headings"] == 1
     assert sample["bullet_items"] == 3
-    # lead-in line above the list is not a paragraph; only the closing paragraph is
     assert sample["paragraphs"] == 1
     assert sample["bullet_line_ratio"] == 0.75
     assert sample["sentence_length"]["mean"] == 5.2
@@ -72,7 +71,7 @@ def test_recurring_phrases_need_two_samples_and_drop_subsumed_ones():
     assert list(phrases) == ["the cache", "in practice", "ship it", "the cache fails"]
     assert phrases["the cache"]["samples"] == 3 and phrases["the cache"]["count"] == 3
     assert phrases["in practice"]["in"] == ["phrases-1.md", "phrases-2.md"]
-    assert "cache fails" not in phrases  # contained in the equally frequent "the cache fails"
+    assert "cache fails" not in phrases
     assert "of the" not in phrases
 
 
@@ -101,7 +100,7 @@ def test_json_shape():
                 "warnings"}
     assert expected <= set(report["samples"][0])
     assert report["aggregate"]["sample_count"] == 2
-    assert report["aggregate"]["words"] == 54  # pooled, not averaged
+    assert report["aggregate"]["words"] == 54
     assert report["aggregate"]["sentences"] == 9
 
 
@@ -111,7 +110,7 @@ def test_human_output_uses_ascii_markers_and_is_observational():
     assert "[OK] plain.md: 28 words" in out and "  -> sentence length: mean 7.0" in out
     assert "[FLAG] plain.md: short sample" in out
     assert "not targets" in out
-    out.encode("ascii")  # output is ASCII for these inputs
+    out.encode("ascii")
 
 
 def test_output_is_deterministic():
@@ -139,8 +138,6 @@ def test_script_never_modifies_inputs():
     assert (FIXTURES / "plain.md").read_bytes() == before
 
 
-# --- documented exceptions and false-positive guards -------------------------------------------
-
 def test_abbreviations_decimals_and_initialisms_do_not_split_sentences():
     text = "Dr. Smith met Mr. Jones, e.g. at noon in the U.S. office. They scored 3.5 points. Done."
     sample = stats_text(text)
@@ -155,8 +152,8 @@ def test_lowercase_sentence_starts_still_split():
 def test_question_and_exclamation_endings_including_quotes_and_combined():
     sample = stats_text('She asked "why?" He said stop! Really?! Fine.')
     assert sample["sentences"] == 4
-    assert sample["questions_per_100_sentences"] == 50.0  # "why?" and "Really?!"
-    assert sample["exclamations_per_100_sentences"] == 50.0  # "stop!" and "Really?!"
+    assert sample["questions_per_100_sentences"] == 50.0
+    assert sample["exclamations_per_100_sentences"] == 50.0
 
 
 def test_dash_variants_count_but_ranges_do_not():
@@ -187,7 +184,7 @@ def test_lowercase_i_counts_for_casual_writers():
 def test_fenced_code_inline_code_urls_and_quotes_are_ignored():
     text = "Real words only.\n\n```\ncode here is ignored\n```\n\n> quoted line ignored\n\nSee `code` and https://example.com/a/b now."
     sample = stats_text(text)
-    assert sample["words"] == 3 + 3  # "Real words only" + "See and now"
+    assert sample["words"] == 3 + 3
 
 
 def test_numbered_and_star_bullets_count_as_items():
@@ -203,8 +200,6 @@ def test_hard_wrapped_paragraph_is_one_paragraph_and_wrapped_items_merge():
     assert sample["sentences"] == 2
 
 
-# --- boundaries ---------------------------------------------------------------------------------
-
 def test_empty_input_is_flagged_not_an_error():
     result = run("--json", "-", stdin="")
     assert result.returncode == 0
@@ -215,7 +210,7 @@ def test_empty_input_is_flagged_not_an_error():
 
 
 def test_short_sample_boundary_at_100_words():
-    ninety_nine = ("The cat sat. " * 33).strip()  # 33 sentences x 3 words
+    ninety_nine = ("The cat sat. " * 33).strip()
     hundred = ninety_nine + " Go."
     assert stats_text(ninety_nine)["words"] == 99
     assert any("short sample" in w for w in stats_text(ninety_nine)["warnings"])
@@ -261,5 +256,5 @@ def test_spread_flags_split_between_registers(tmp_path):
 
 
 def test_spread_ignores_short_samples():
-    report = stats("plain.md", "structure.md")  # both under 100 words
+    report = stats("plain.md", "structure.md")
     assert report["spread"] == []
