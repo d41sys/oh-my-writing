@@ -84,16 +84,19 @@ def judge(prompt: str, out_dir: Path, args) -> int | None:
         return None
     out_dir.mkdir(parents=True, exist_ok=True)
     for _ in range(3):
+        if "omp" in run.QUOTA_HIT:
+            return None
         with tempfile.TemporaryDirectory() as ws:
-            run.execute("omp", prompt, Path(ws), out_dir, args, read_only=True)
-        score = parse_score((out_dir / "reply.md").read_text(encoding="utf-8"))
+            result = run.execute("omp", prompt, Path(ws), out_dir, args, read_only=True)
+        score = None if result["error"] else parse_score((out_dir / "reply.md").read_text(encoding="utf-8"))
         if score:
             return score
     return None
 
 
 def score_run(meta_path: Path, cases: dict, official: dict, args) -> dict | None:
-    """Mean of the five criterion scores for one run; None for a host error or a criterion the judge did not score."""
+    """Mean of the five criterion scores for one run (score None when the judge left a criterion unscored); None
+    for a host error."""
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     if meta.get("error") or meta["case"] not in cases:
         return None
@@ -113,9 +116,8 @@ def score_run(meta_path: Path, cases: dict, official: dict, args) -> dict | None
             dest.mkdir(parents=True, exist_ok=True)
             saved.write_text(json.dumps(scores), encoding="utf-8")
     print(f"{src.name} {scores}", flush=True)
-    if None in scores:
-        return None
-    return {**{k: meta[k] for k in ("case", "host", "condition", "rep")}, "score": statistics.fmean(scores),
+    return {**{k: meta[k] for k in ("case", "host", "condition", "rep")},
+            "score": None if None in scores else statistics.fmean(scores),
             "domain": cases[meta["case"]]["writingbench"]["domain1"]}
 
 
@@ -140,10 +142,12 @@ def score(args) -> int:
     args.omp_model, args.omp_thinking, args.timeout = args.judge_model, None, 300
     with ThreadPoolExecutor(args.jobs) as pool:
         results = list(pool.map(lambda m: score_run(m, cases, official, args), metas))
-    records = [r for r in results if r]
+    records = [r for r in results if r and r["score"] is not None]
+    unscored = sorted(r["condition"] for r in results if r and r["score"] is None)
     run_meta = json.loads((args.run_dir / "run.json").read_text(encoding="utf-8"))
     summary = {"benchmark": "WritingBench", "judge_model": args.judge_model, "writer": run_meta.get("models"),
-               "runs": len(metas), "scored": len(records), **summarize(records)}
+               "runs": len(metas), "scored": len(records),
+               "unscored": {c: unscored.count(c) for c in dict.fromkeys(unscored)}, **summarize(records)}
     (args.run_dir / "writingbench.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     for cond, d in summary["conditions"].items():
         print(f"{cond:32} n={d['n_cases']:3} mean={d['mean']:.2f}")
