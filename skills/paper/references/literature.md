@@ -1,4 +1,4 @@
-Load when: running step 2 of `/paper`, or checking citations at step 9.
+Load when: running step 1 of `/paper`, or checking citations at step 7.
 
 # Literature step
 
@@ -56,7 +56,7 @@ Entries are fetched, never written from memory: a remembered entry is often wron
 
 ## Citing
 
-- Each `\cite` sits on a sentence the cited paper supports. Keep the supporting passage or abstract line in the papers table so step 9 can check it.
+- Each `\cite` sits on a sentence the cited paper supports. Keep the supporting passage or abstract line in the papers table so step 7 can check it.
 - Cite for a reason: the source of a method, a number being compared, a claim being built on or disputed. A string of five keys after a general statement tells the reader nothing.
 - Credit earlier work fully and describe it as its authors would.
 

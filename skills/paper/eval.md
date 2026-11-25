@@ -9,17 +9,17 @@ Answer each check pass or fail. Fix every failure before returning.
 3. Was every question either proposed with its source or marked open, and were the questions sent once, in one message?
 4. Does `brief.md` mark each answer confirmed, corrected, assumed or open?
 
-## Storyline and experiments
+## Storyline and gaps
 
-5. Does the storyline open with a verdict (ready, needs experiments, or not yet a paper) and state the contribution in one sentence?
+5. Does the storyline open with a verdict (ready, or not yet a paper) and state the contribution in one sentence?
 6. Do the section page shares sum to the venue limit?
 7. Was the storyline approved before any section was drafted (or, with nobody to ask, are the assumptions listed first in the reply)?
-8. Was any code run only with the author's permission, inside the time budget, with a protocol written first and every run logged?
+8. Was the author's code read and never run, and is each gap a reviewer will raise listed in the storyline with the claim it limits?
 
 ## Claims and evidence
 
 9. Does every claim in the abstract, introduction and contribution list have a row in the evidence map?
-10. Does every number in the draft match a result file, either the author's or a logged run?
+10. Does every number in the draft match one of the author's result files?
 11. Does each `\cite` sit on a sentence the cited paper supports?
 12. Are results that cut against the story reported, not dropped?
 
@@ -35,5 +35,5 @@ Answer each check pass or fail. Fix every failure before returning.
 
 ## Review and reply
 
-20. Did each review round use a fresh reviewer who saw only the paper, and is each score saved with its review?
-21. Does the reply give the scores as received, what blocks submission, which answers were assumed, and which steps were skipped?
+20. Did the review use a fresh reviewer who saw only the paper, and is the score saved with the review?
+21. Does the reply give the score as received, what blocks submission, which answers were assumed, and which steps were skipped?

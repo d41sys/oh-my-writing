@@ -1,4 +1,4 @@
-Load when: building the storyline (step 5) or drafting sections (step 8) of `/paper`.
+Load when: building the storyline (step 4) or drafting sections (step 6) of `/paper`.
 
 # Paper spine (empirical ML and CS)
 

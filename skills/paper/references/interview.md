@@ -1,4 +1,4 @@
-Load when: running step 3 of `/paper`, or filling `brief.md`.
+Load when: running step 2 of `/paper`, or filling `brief.md`.
 
 # /paper interview
 
@@ -20,7 +20,7 @@ Twelve questions. Each row gives the question, where a proposal usually comes fr
 | 5 | Which experiment supports each claim: baselines, datasets, metrics, number of runs? | Configs, experiment scripts, result tables, logs | Evidence map; experiments |
 | 6 | What was not done, did not work, or cuts against the story? | Failed or partial runs, TODO notes, settings absent from the configs | Gaps; limitations |
 | 7 | Which figures and tables must the paper have? What should Figure 1 show? | Saved figures, plotting scripts, the main result table | `results-visualization`; storyline |
-| 8 | May I run the code here to add experiments? For how long, on what hardware, and may a reviewer model outside this session read the draft? | Never proposed. State what one run cost when it was timed | Experiments step; review loop |
+| 8 | May a reviewer model outside this session read the draft? | Never proposed | Review step |
 
 ## The frame
 
@@ -44,6 +44,6 @@ Keep each proposal to three lines. When a proposal rests on a result the files d
 ## Never proposed
 
 - That the idea is new. The search log is evidence; the author decides.
-- Permission to run code, a time budget, or permission to send the draft to another model.
+- Permission to send the draft to another model.
 - Authors, affiliations, funding and acknowledgements.
 - A number, baseline or dataset the material does not contain.

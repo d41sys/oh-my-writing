@@ -117,7 +117,7 @@ A command chains the skills for one whole document. It runs only when you type i
 
 | Command | Builds | Written to |
 |---|---|---|
-| `/paper` | An ML or CS research paper in LaTeX, with a literature search, optional extra experiments and two review rounds | `paper/` |
+| `/paper` | An ML or CS research paper in LaTeX, with a literature search and one scored review | `paper/` |
 | `/report` | A report or decision memo | `report/` |
 | `/post` | A blog post, newsletter issue, social post or announcement | `post/` |
 | `/docs` | Documentation for a code repository | the repository's own doc paths, plan in `docs-plan.md` |
