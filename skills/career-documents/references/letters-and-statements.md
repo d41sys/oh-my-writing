@@ -1,17 +1,16 @@
-Load when: writing or revising a cover letter, letter of interest, statement of purpose, personal statement, motivation letter, or scholarship, fellowship or award essay.
+Load when: writing or revising a cover letter, letter of interest, statement of purpose, personal statement or motivation letter, or checking one for gaps. Scholarship, fellowship, undergraduate-admissions, medical-school and faculty-job statements are in the scholarships reference.
 
 # Letters and statements
 
-Word counts, page counts and structure below are common practice. The program, employer, portal or funder's written instructions always win. Tell the user to re-read the current instructions before submitting, because limits and prompts change from year to year.
+Word counts, page counts and structure below are common practice unless tagged otherwise. The program, employer, portal or funder's written instructions always win. Tell the user to re-read the current instructions before submitting, because limits and prompts change from year to year. Funder-specific limits (NSF, Fulbright, Chevening, UCAS, AMCAS) are in [scholarships and academic statements](scholarships-and-academic-statements.md).
 
 ## Contents
 
 - 1. Choose the document
 - 2. Cover letter
 - 3. Statements of purpose, personal statements, motivation letters
-- 4. Award, scholarship and fellowship essays
-- 5. Checks before returning any letter or statement
-- 6. Gaps in a letter or statement
+- 4. Checks before returning any letter or statement
+- 5. Gaps in a letter or statement
 
 ## 1. Choose the document
 
@@ -22,7 +21,7 @@ Word counts, page counts and structure below are common practice. The program, e
 | A named hiring manager is reached by cold or warm intro | Short email, not a pasted letter |
 | Graduate or professional program, open prompt | Statement of purpose or personal statement (section 3) |
 | European program or scholarship call | Motivation letter (section 3.6) |
-| Award, scholarship, fellowship with published criteria | Criteria-mapped essay (section 4) |
+| Award, scholarship or fellowship with published criteria; undergraduate or medical-school application with a character limit; faculty-job statements | Use the scholarships and academic statements reference |
 | Public-sector post with listed selection criteria | Address each criterion under its own heading (section 2.8) |
 
 Write the cover letter after the tailored résumé so the two agree. If only one upload is allowed, combine them in one file.
@@ -72,7 +71,7 @@ Test: a reader who knows the company can tell which company and which role the o
 ### 2.7 Closing, tone and length
 - Close on a named contribution and an easy next step. "Please find my résumé attached" is not a close. Promise a follow-up call only if the candidate will make it.
 - Tone follows the employer: direct and concrete for startups and product tech; measured for large corporations; formal and criteria-explicit for public sector; some personality allowed in creative fields if still specific; mission linked to evidence in non-profits; formal with credentials and analysis early for finance and consulting.
-- Length: a common range is about 250 to 400 words, under one page. Prefer the short end unless the sector expects fuller narrative. A portal limit or an employer's instruction overrides this.
+- Length: no source sets a universal word count. Career offices describe half to three-quarters of a page in the US; the UK National Careers Service says usually three to five paragraphs; a German letter is typically one paragraph of motivation, two or three on qualifications and a short close. A range of about 250 to 400 words fits all of these. Prefer the short end unless the sector expects fuller narrative. A portal limit or an employer's instruction overrides this.
 - Sentence pass: break very long sentences, replace jargon with plain words, avoid starting consecutive sentences the same way, prefer active voice.
 - Natural first person, confident and approachable, no template phrases ("aligns perfectly", "excited about the opportunity" as filler).
 
@@ -91,7 +90,7 @@ After the letter give: which achievements were chosen and why, any gap handled, 
 ## 3. Statements of purpose, personal statements, motivation letters
 
 ### 3.1 Obey the prompt
-Programs reuse labels loosely. Read the verbs in the prompt (research interests, personal qualities, career goals, contribution) and answer exactly those. Assign every question in the prompt a paragraph; an unanswered question is a defect.
+Programs reuse labels loosely. Read the verbs in the prompt (research interests, personal qualities, career goals, contribution) and answer exactly those. Assign every question in the prompt a paragraph; an unanswered question is a defect. Check whether the call restricts AI-written text: some funders prohibit it and say they check (for example a UK government scholarship). Then draft only from the user's own facts and wording, say so in the reply, and leave the final prose to the applicant if the call forbids generated text.
 
 | Genre | Center of gravity | Reader's question |
 | --- | --- | --- |
@@ -137,7 +136,7 @@ Aids for the reader: strong topic sentences, the main claim at paragraph edges, 
 - Writing what the committee is assumed to want instead of what is true.
 
 ### 3.6 European motivation letters
-These often ask: the professional goal and sector after the degree; the contribution the applicant intends to make once in a position to act (grounded in experience or credible facts, not slogans); why this program, naming courses, modules or methods; why this candidate, with proof of roles and strengths; and, for some country-specific calls, why this country and what its system or sector offers, only with real research. Write continuous prose, not the questionnaire; keep the guiding questions and the outline out of the final letter. Be reflective and factual, not a campaign speech or a résumé. State strengths plainly without false modesty. Length varies: some calls ask for one page, others for two or three. If the call is silent, use the shorter safe default and say so. Check the current call text. Never invent a contact, an NGO role or a technology-transfer plan.
+These often ask: the professional goal and sector after the degree; the contribution the applicant intends to make once in a position to act (grounded in experience or credible facts, not slogans); why this program, naming courses, modules or methods; why this candidate, with proof of roles and strengths; and, for some country-specific calls, why this country and what its system or sector offers, only with real research. Write continuous prose, not the questionnaire; keep the guiding questions and the outline out of the final letter. Be reflective and factual, not a campaign speech or a résumé. State strengths plainly without false modesty. Length varies: one national exchange service's guidance has appeared in versions asking for one page and for two or three pages, so read the current call; if the call is silent, use the shorter safe default and say so. Never invent a contact, an NGO role or a technology-transfer plan.
 
 ### 3.7 Length and revision
 - The stated limit (words, characters, pages, box size) always wins. If none, roughly one to two pages is the common starting point for many graduate statements. Do not squeeze with small type or margins.
@@ -151,21 +150,7 @@ These often ask: the professional goal and sector after the degree; the contribu
 ### 3.8 Several programs
 Each program needs its own version. Swapping a faculty name is not tailoring. Keep a short list of what is shared (story, preparation) and what is per-program (fit, plan emphasis, prompt answers).
 
-## 4. Award, scholarship and fellowship essays
-
-1. **Scorecard:** these are marked against published criteria. A missed criterion is a structural failure.
-2. **Capture first:** award name, organizer, criteria wording, per-section and total limits, any weighting, first-time or resubmission, and the applicant's achievements.
-3. **Map before prose:** criterion, achievement, evidence or figure, short example. Flag empty rows early.
-4. **Write in the form's criterion order** so scorers do not hunt. Each criterion section stands alone: brief situation, concrete action, quantified result.
-5. **Lead with the impact.** First sentence carries the strongest true result. Origins and mission take one line at most.
-6. **Quantify for comparison:** counts, time saved, people served, revenue, retention. Approximations need the applicant's confirmation and qualifiers ("about", "more than").
-7. **Replace adjectives with mechanisms and outcomes.** "Innovative" becomes what was built, how, and what changed.
-8. **Hard limits:** over-length entries may be discarded. Use the space with substance. When cutting: generic set-up first, then merge parts, then hedges; keep one strong example over three weak ones.
-9. **Context:** first-time applicants win on specificity; small organizations may stress growth or per-person impact; resubmissions answer every prior feedback point and add new evidence.
-10. **If evidence is thin:** say what exists and the trajectory. Do not invent. Published judging guides and past winners can show what evaluators value.
-11. **Do not copy the same text** across categories or awards.
-
-## 5. Checks before returning any letter or statement
+## 4. Checks before returning any letter or statement
 
 1. Every named fact traces to the candidate's material or a source the user supplied.
 2. The organization or program name cannot be swapped without breaking a sentence.
@@ -175,8 +160,9 @@ Each program needs its own version. Swapping a faculty name is not tailoring. Ke
 6. Clichés and template phrases replaced by evidence, in the author's voice.
 7. Regional salutation, sign-off and spelling consistent.
 8. The statement or letter itself holds no marker, bracket placeholder or note to the author; open items and `[VERIFY: ...]` lines are in the reply (and in `open-questions.md` when a file is written).
+9. The call's own rules (limits, headings, AI policy) were read in the current version, and any figure not checked today is listed as `[VERIFY: ...]` in the reply.
 
-## 6. Gaps in a letter or statement
+## 5. Gaps in a letter or statement
 
 The reader is a hiring manager or a committee. A gap is stated as a fact about the candidate's record, in one plain sentence, or the sentence is left out; the question goes to the author.
 

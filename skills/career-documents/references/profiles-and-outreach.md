@@ -1,8 +1,8 @@
-Load when: writing a LinkedIn or portfolio profile, a portfolio case study, a story bank, short application-form answers, a cold, networking or academic outreach email, a warm-intro or thank-you note, a reference request, an offer reply, or when the English locale of a message must be chosen.
+Load when: writing a LinkedIn or portfolio profile, a portfolio case study, a story bank, short application-form answers, a cold, networking, warm-intro, thank-you or academic outreach email or platform message, or when a platform's character limit matters.
 
 # Profiles, portfolios, form answers and outreach
 
-Character limits, field sizes and platform features named below change. Treat them as snapshots to verify in the live interface. Facts, titles, dates and numbers must match the résumé; expand wording, never history.
+Platform limits and features change. The figures below carry "as of November 2026" and the source; verify in the live interface before relying on one. Facts, titles, dates and numbers must match the résumé; expand wording, never history. Reference lists, offer replies and locale choice are in [references, offers and regional English](references-offers-and-regional-english.md).
 
 ## Contents
 
@@ -11,9 +11,6 @@ Character limits, field sizes and platform features named below change. Treat th
 - 3. Story bank (reusable evidence)
 - 4. Short application answers
 - 5. Cold and networking outreach
-- 6. Reference lists and reference requests
-- 7. Offer replies and negotiation messages
-- 8. Regional business English
 
 ## 1. Professional network profile
 
@@ -50,7 +47,18 @@ Failure modes: generic passion claims; keyword walls with no projects; invented 
 
 **Delivery shape for a profile review:** current versus proposed headline; full proposed About; per-role changes; skills to add or reorder; terms integrated; a short action list. Do not give a "completeness score" or "search score" unless a real tool produced it.
 
-Snapshot caution: figures such as headline length, About length, number of skills, recommendation counts and "profiles with X get N times the views" circulate as folklore. Use them as motivation at most. Never present them as platform policy.
+**Platform limits (as of November 2026):**
+
+| Item | Figure | Source and confidence |
+| --- | --- | --- |
+| Connection-request note | up to 200 characters; free accounts get 3 personalized requests a month, Premium unlimited (other connection limits may still apply); some mobile suggestions cannot carry a note | LinkedIn Help center, read 25 Nov 2026 |
+| InMail | subject up to 200 characters, body up to 2,000; needs Premium; credits do not carry to other products | LinkedIn Help center, read 25 Nov 2026 |
+| Headline | 220 characters | LinkedIn's talent blog (Feb 2025); no Help page states it, so verify |
+| About section | no number on the Help page, which suggests one or two paragraphs; third-party guides quote about 2,600 characters | unverified; do not present as policy |
+| Headline text visible before cut-off | no figure published; third-party guides give 60 to 80 characters | put the role keyword in the first 60 characters |
+| Profile photo | LinkedIn says a photo can bring up to twice the profile views | company marketing claim, not a measured result for the user |
+
+Other figures (skills counts, recommendation counts, "profiles with X get N times the views", post length) circulate as folklore or from third parties. Use them as motivation at most and never present them as platform policy.
 
 **Consistency audit:** no invented employers or numbers; no keyword stuffing; the profile and résumé do not contradict; confidential figures are redacted.
 
@@ -114,7 +122,7 @@ Rules:
 - Name the specific project, tool and team size instead of habits ("I always approach problems by ...").
 - If a project has real users, say so once.
 - Failure modes: copying the posting back; trait slogans; apologetic set-ups ("while I may not ..."); bare tool lists; padding with weak projects.
-- **Legal, work-authorization, sponsorship, clearance and self-identification questions:** use only the candidate's own true answers. Never guess, never infer protected characteristics, never choose an answer to clear a validation gate. Voluntary self-identification fields default to the form's decline option only if the candidate has said so. Flag any agreement or consent box for the user to read.
+- **Legal, work-authorization, sponsorship, clearance and self-identification questions:** use only the candidate's own true answers. Never guess, never infer protected characteristics, never choose an answer to clear a validation gate. Recruiters set these as knockout filters in some systems, so a wrong answer is both dishonest and costly. Voluntary self-identification fields default to the form's decline option only if the candidate has said so. Flag any agreement or consent box for the user to read.
 - Keep a reusable answer file so wording stays consistent across applications. Review before each submit.
 
 ## 5. Cold and networking outreach
@@ -157,7 +165,7 @@ Pick by recipient and purpose rather than filling a template:
 - Write as a peer. Contractions are fine. Read it aloud and cut anything that sounds like marketing.
 - More "you" than "I". Do not open with who you are.
 - No "I hope this finds you well", no "just a quick question", no "excited to potentially join".
-- Replace contrast reveals ("it's not about X, it's about Y"), triple lists of negations, and stacked em dashes.
+- Replace the "not X but Y" reveal, triple lists of negations, and stacked em dashes.
 - Do not claim familiarity. "Loved your talk" needs the talk's title. Never invent mutual contacts or prior conversations.
 
 ### 5.7 Follow-up
@@ -170,11 +178,11 @@ Pick by recipient and purpose rather than filling a template:
 - Illustrative spacing for job-seeking: one follow-up after about a week, a later one after two or more weeks, then stop. On a platform, stop after three unanswered messages in total. These are courtesy heuristics, not rules; the user's judgment and the recipient's norms decide.
 
 ### 5.8 Platform messages
-A connection note or short-form message is two or three plain sentences: one credible reason to write, then the ask. Platform limits on note length change, so verify them. After acceptance, one short message tied to the reason and a light question. Write it in the user's voice. Never say "loved your talk" or "great post" without naming which one. Stop after a few unanswered messages.
+A connection note or short-form message is two or three plain sentences: one credible reason to write, then the ask. The connection-request note is capped at 200 characters and free accounts have three personalized requests a month (as of November 2026), so spend one only on a real reason. After acceptance, one short message tied to the reason and a light question. Write it in the user's voice. Never say "loved your talk" or "great post" without naming which one. Stop after a few unanswered messages.
 
 ### 5.9 Warm introductions, referrals and thank-you notes
 - **Intro or referral request:** state why the connector is a fair person to ask, what the sender is applying for, and give a way out ("no worries if it is not a fit"). Attach a self-contained blurb of under about 100 words that the connector can forward unedited: who the sender is, the one relevant proof point, what is being asked of the third party. The blurb uses only facts the candidate supplied and carries no praise the connector has not given.
-- **Thank-you or post-conversation note:** name the specific topic discussed, deliver anything promised (a link, the two questions, the résumé), add one new relevant point only if one exists, and state the next step or none. Do not stretch a ten-minute chat into a relationship ("great catching up") or claim advice that was not given.
+- **Thank-you or post-conversation note:** name the specific topic discussed, deliver anything promised (a link, the two questions, the résumé), add one new relevant point only if one exists, and state the next step or none. After an interview, a university careers office advises sending it within 48 hours. Do not stretch a ten-minute chat into a relationship ("great catching up") or claim advice that was not given.
 - Never write "as we discussed" or "following up on our conversation" unless the user confirms a real exchange.
 
 ### 5.10 Academic outreach (prospective supervisor, lab, program contact)
@@ -194,56 +202,3 @@ The file holds the message: subject line and body, ready to send. The reply carr
 - Referral ask: "Hi Sam, I am applying for the Data Analyst role at Brightway Foods. We worked together on the pricing review at Corvane Retail. Would you be comfortable referring me, or is there someone better to ask? I can send the posting and a two-line summary of the work."
 - Academic ask: "Dear Dr. Adeyemi, I am applying to the MSc in Ecology at Westfield University this autumn. I read your 2025 paper on hedgerow connectivity and ran a smaller version of that survey for my undergraduate thesis. Are you taking students for next year? I can send my CV and thesis summary if useful."
 - Thank-you after a short call: "Hi Sam, thank you for the call on Tuesday. As promised, here are the two questions I mentioned, and the link to the pricing review. I will not take more of your time unless you suggest a next step."
-
-## 6. Reference lists and reference requests
-
-A reference list is a contact sheet, offered late in hiring, on its own page. It is different from a letter of recommendation, which is a written evaluation for an academic or fellowship file.
-
-1. Choose people who can speak to the work: a recent direct supervisor, senior people who know the work, clients; for early careers, professors, advisers, internship supervisors, volunteer leads. Peers only when they observed the work directly and the context is industry. Follow a named institution's template where it differs.
-2. Typically three to five names, when requested. Do not send with the first application unless asked. Ask permission each time before sharing.
-3. **Permission request elements:** greeting; the role and organization; one line on what they know about the candidate's work; why their view matters; a clear yes or no ask that lets them decline; an offer to send the posting and résumé; thanks. Check they can give a strong, supportive reference in the relevant period and have current contact details.
-4. **Briefing after yes:** subject with role and company; posting and résumé; two to four points the candidate is stressing; projects the reference may be asked about; expected timing; thanks.
-5. **List format:** name, current title and organization, phone, professional email, relationship and timeframe. Header and font match the résumé.
-6. Special cases: a current employer who does not know (offer prior colleagues or delayed contact); a manager who moved (list the new affiliation and the relationship); a weak relationship (do not list).
-7. Integrity: never list someone who did not agree; never coach a reference to claim things that did not happen. Thank them afterward and share the outcome.
-
-Academic recommenders need earlier notice and a packet (statement draft, résumé, program list, deadlines). Offer a short packet checklist; do not draft the recommendation itself as the candidate.
-
-## 7. Offer replies and negotiation messages
-
-Wording only. Do not generate market salary data; any figure comes from the candidate's own research.
-
-1. First reply to a written offer: thanks, specific enthusiasm, ask when a decision is needed, and time to review if needed. If the offer is verbal, ask for it in writing.
-2. Counter spine: thanks and enthusiasm; relevant true value; one specific ask; brief justification (research the candidate actually did, scope, a competing written offer only if real); openness to other elements (signing bonus, start date, review timing, title, development budget); a soft next step.
-3. If base is fixed, shift the ask to elements the candidate really values.
-4. When asked early for expectations, give a range the candidate owns, or defer to the role's budget.
-5. Never invent competing offers, deadlines, or current pay. Where the law lets a candidate decline pay-history questions, redirect to the role. Legal rules differ by place; the candidate should check local rules.
-6. No ultimatums. Ask that agreed terms appear in the revised written offer. Confirm final terms in writing; stay courteous if declining.
-7. Some public-sector or union scales are fixed; the message then concerns step placement, start date or allowances.
-8. Wait a day or two to prepare; do not accept on the spot.
-
-## 8. Regional business English
-
-Choose one locale per document: the reader's market, not the writer's by default. Keep one spelling system, one date order and one greeting ladder. If the reader mixes locales, use the receiving reader's.
-
-| | US | UK | Australia | New Zealand |
-| --- | --- | --- | --- | --- |
-| Spelling | color, organize, center | colour, organise (or -ize, kept consistent), centre | colour, organise, centre | colour, organise, centre |
-| Date | January 15, 2026 | 15 January 2026 | 15 January 2026 | 15 January 2026 |
-| Neutral greeting | Hi Ruth | Dear Ruth or Hi Ruth | Hi Ruth | Kia ora Ruth or Hi Ruth |
-| Common sign-off | Best, Thanks, Best regards | Kind regards, Many thanks | Kind regards (new or formal), Cheers (once rapport exists) | Kind regards, Cheers, Ngā mihi (only if the organization uses Te Reo) |
-
-Notes:
-- UK formal letters: "Yours sincerely" with a name, "Yours faithfully" with "Dear Sir or Madam".
-- Use Te Reo Māori only as complete phrases you understand and when the organization's own writing uses them. No decorative fragments.
-- No forced local slang in professional writing.
-- State currency and tax treatment in cross-border messages.
-- Plain-word swaps that work in every market: "get in touch" for "reach out", "use" for "leverage", "follow up" for "circle back", "closer look" for "deep dive".
-- Locale polish never licenses invented local presence ("our Auckland team") or pressure.
-- Spelling traps beyond the table: UK, AU and NZ split licence (noun) from license (verb) and practice (noun) from practise (verb); US uses one form for both. "Programme" is the general UK, AU and NZ spelling (program for software); US uses "program". "Judgement" is common outside the US. Do not "correct" a US document into British splits or the reverse. Official names (a university, a product, a legal entity) keep their own spelling.
-- Numeric-only dates (01/02/2026) are ambiguous across these markets; write the month as a word.
-- Sign-off cautions: a bare "Best" can read as American in the UK and NZ; "Cheers" can read as imported in the US and is for established rapport in the UK; avoid "Warm regards" in AU. Match the recipient's own level; with a corporate or senior reader go one notch more formal than the default and keep the greeting plain.
-- Stock phrases to cut in any market: "please find attached" (say what is attached), "at your earliest convenience" (give a date), "I trust this finds you well", "moving forward" as an opener, "reach out", "touch base". Replace vague promises with specific ones ("by Thursday").
-- In NZ, shared framing ("we could look at this together") and a closing "What do you think?" often fit better than one-sided "I will handle this". Treat as a tendency, not a rule.
-- Do not copy a corporate reader's jargon back to them; say the plain thing.
-- For non-English drafts, locale tables here do not apply.

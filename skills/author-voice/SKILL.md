@@ -4,7 +4,7 @@ description: Builds an evidence-based voice profile from an author's real writin
 license: MIT
 compatibility: Optional helper scripts need Python 3.10+; the skill works without them.
 metadata:
-  version: "1.7.2"
+  version: "1.8.0"
   skill-author: d41sys
 ---
 
@@ -131,7 +131,9 @@ Check output (illustrative):
 
 | File | Load when |
 |---|---|
-| [references/sampling.md](references/sampling.md) | Collecting, screening, splitting or refreshing samples |
-| [references/trait-catalog.md](references/trait-catalog.md) | Deciding which traits to record, or how to evidence one; language and regional notes |
+| [references/sampling.md](references/sampling.md) | Collecting, screening, splitting or refreshing samples; what to exclude; genre and date mismatch |
+| [references/trait-catalog.md](references/trait-catalog.md) | Deciding which traits to record, how to evidence one, how much sample it needs, or how to apply it without caricature |
+| [references/trait-reliability.md](references/trait-reliability.md) | Judging whether a figure or trait is stable: words needed, counting rules, length-sensitive measures, machine-edited text, checking a draft |
+| [references/register-and-locale.md](references/register-and-locale.md) | Moving a voice between channels or genres, reading a brand voice guide, applying a register with no samples, regional spelling, languages other than English |
 | [assets/voice-profile-template.md](assets/voice-profile-template.md) | Creating or updating a profile file |
 | scripts/voice_stats.py | Measuring samples or a draft; run with `--help` for options |

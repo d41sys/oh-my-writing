@@ -1,4 +1,4 @@
-Load when: choosing a documentation type, building a tutorial, how-to guide, reference page or explanation, untangling a page that mixes types, or planning how a docs set is organized and linked.
+Load when: choosing a documentation type, building a tutorial, how-to guide, reference page or explanation, untangling a page that mixes types, finding which reference file holds the parts of a given artifact, or planning how pages link.
 
 # Documentation types
 
@@ -12,7 +12,7 @@ Adapted from the Diátaxis framework (Daniele Procida and contributors, CC-BY-SA
 - How-to guide
 - Reference
 - Explanation
-- Docs architecture and navigation
+- Pick a type and parts for any artifact
 - Mixed-page repair, quickly
 - A request that mixes types
 
@@ -131,29 +131,30 @@ Do not scatter explanation in small parcels across other pages. Give it a home (
 
 Architecture docs are explanation plus a map. Skeleton: one-paragraph overview, stack table (layer, technology, version), annotated directory tree two levels deep, key flows traced step by step (request, middleware, handler, store, response), configuration, deployment. Pick the diagram type by what it shows; see [reference and API](reference-and-api.md#diagrams).
 
-Decision records are a short explanation: context, options considered, decision, consequences. Write one only when the choice is hard to reverse, surprising without context, and the result of a real trade-off. Skeleton and rules: [README and PR](readme-and-pr.md#decision-records-adrs).
+Decision records are a short explanation: context, options considered, decision, consequences. Write one only when the choice would be costly to undo, would puzzle a later reader, and came from a real trade-off. Skeleton and rules: [release and decisions](release-and-decisions.md#decision-records-adrs).
 
-## Docs architecture and navigation
+## Pick a type and parts for any artifact
 
-- **Readers jump.** Experienced users enter at reference, drop into a how-to for an edge case, and read explanation when evaluating a trade-off. Every page must stand alone and link to its neighbours.
-- **Every page links outward by type**: a how-to links to the reference for its options and the explanation for its concepts; a tutorial links onward to how-tos; reference links to the how-tos that use it.
-- **Do not plan a four-folder skeleton and fill it later.** Empty category pages and "TODO" stubs are broken promises. Improve what exists, and let structure form when accumulated edits demand a heading.
-- **Complete, not finished.** Whatever is published must be accurate, useful and coherent now, even though the set will keep growing.
-- **Fix docs by small loops.** Pick any one page; ask what need it serves and whether its form matches; choose one change (add, delete, move, rephrase); make and commit it; repeat. Do not throw away a messy docs set to start over.
-- **Inventory before creating.** List the existing surfaces (README, architecture docs, decision records, runbooks, changelog, generated docs), map each to a role, and reuse them. When a role is missing, propose the smallest new section and ask before adding a new top-level file.
-- **One owner per fact.** The fact lives in one place; other pages link to it. Typical project roles: rules and conventions; a map of what exists and who owns it; current status and blockers; durable history and decisions. Do not let the map turn into a status dashboard or the history repeat every commit.
-- **Keep agent and contributor instruction files short**: signposts to the map and status, not copies of them.
-- **Update the role affected by a change**: structure change updates the map; a removed feature gets its page archived and marked, not silently deleted; a hard-to-reverse decision gets a record; routine fixes rely on version control.
-- **Staleness pass.** Periodically list pages untouched for a long time (for example 90 days), compare against recent source changes, and end with Updated / Flagged / Skipped per page.
-- **Completeness is not a page count.** Do not call docs ready because a number of files exist; check that the content matches the implemented behaviour.
-- **Progressive disclosure.** A main page gives the overview; deep detail sits one link away, one level deep, not in chains that cause partial reads.
-- **Sync on behaviour change.** A new, renamed or changed feature updates or creates its page in the same change. Always update docs for new major features, route changes, dependency changes, architecture changes and setup changes; for cosmetic fixes and internal refactors it is optional.
-- **Role names matter less than roles.** A docs set needs a place for rules and conventions, a map (what exists, where, who owns it), current status (blockers, what is being removed), and durable history (decisions, removals, incidents). Keep each role in one file and link between them; do not let rules hold live status, the map become a dashboard, or history repeat every commit.
-- **History is append-only.** Correct a stale claim with an explicit dated correction, not a silent rewrite. For removed paths, keep a short table (path, why removed, replacement) while recreating them is still a risk.
-- **Do not claim docs are read automatically** unless a real mechanism loads them. Otherwise say which page to read first.
-- **FAQ and troubleshooting come from real confusion**, such as issues, support threads and the moments you got stuck while writing, not from hypothetical questions.
-- **Short tool or feature pages** can use four parts: what it does, when to reach for it, common questions, how you know it is working.
-- **Quick-reference sheets and cheat sheets** may drop the surrounding prose entirely; scannability wins. The four-type model does not apply to contract-first or regulatory specifications that must be reviewed and published as one baseline.
+Decide the page type first, then load the file that holds its required parts.
+
+| Artifact | Behaves like | Required parts (short) | Details |
+|---|---|---|---|
+| Tutorial, how-to, reference, explanation | The four modes | See the sections above | This file |
+| Concept page, quickstart, troubleshooting page, FAQ, runbook, glossary, landing page | Mode-specific topic types | Per type: title form, parts, what to keep out | [topic types](topic-types-and-doc-sets.md) |
+| README | A front door into all four modes | What it is, why, quick start, install, links | [README and PR](readme-and-pr.md#readme) |
+| CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, SUPPORT | Policy pages | Owner-supplied facts only | [README and PR](readme-and-pr.md#community-health-files) |
+| Code walkthrough | Explanation anchored to real files | Reader, path, anchored steps, close | [README and PR](readme-and-pr.md#code-walkthroughs-narrated-tours-of-code) |
+| Pull request description | Review aid | Summary, changes, evidence, risk | [README and PR](readme-and-pr.md#pull-request-descriptions) |
+| Commit message | One-change record | Subject, why-body, footers | [README and PR](readme-and-pr.md#commit-messages) |
+| Changelog, release notes | Dated reference | Categories per release, user-visible entries | [release and decisions](release-and-decisions.md#changelog) |
+| Migration or upgrade guide, deprecation notice | How-to with before/after | Scope, breaks, steps, rollback, timeline | [release and decisions](release-and-decisions.md#migration-and-upgrade-guides) |
+| ADR, design doc, RFC | Explanation of a decision or proposal | Context, options, decision, consequences | [release and decisions](release-and-decisions.md#decision-records-adrs) |
+| API, CLI, config, library reference, man page | Reference | One layout per entry, errors, examples | [reference and API](reference-and-api.md) |
+| Docstrings and code comments | Inline reference | Summary, contract, errors | [docstrings](docstrings.md) |
+| Wording of any page | Rules | Voice, procedures, placeholders, accessibility | [style rules](style-rules.md) |
+| Docs-set upkeep, checks, agent-facing files | Process | Freshness, link and example tests | [docs quality](docs-quality.md) |
+
+Navigation and ownership across a whole docs set (links by type, one owner per fact, progressive disclosure, no empty skeletons) are in [topic types](topic-types-and-doc-sets.md#docs-architecture-and-navigation).
 
 ## Mixed-page repair, quickly
 

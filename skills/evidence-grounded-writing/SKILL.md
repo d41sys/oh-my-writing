@@ -4,7 +4,7 @@ description: Use when a text's facts, numbers, comparisons or citations must be 
 license: MIT
 compatibility: Optional helper script needs Python 3.10+ standard library; the skill works without it.
 metadata:
-  version: "1.14.2"
+  version: "1.15.0"
   skill-author: d41sys
 ---
 
@@ -44,9 +44,9 @@ Pick the mode from the request. Modes share steps 1 to 3.
    - Needs-check: record `[VERIFY: what to confirm and against what]` in the ledger and reply, and name the source that would settle it. In the prose the claim is either worded as what the named source says or left out; it is not flagged inline.
 5. **Check the five cross-cutting areas** that single-row review misses:
    - Comparisons: same baseline, metric, conditions and time ([claim strength](references/claim-strength.md)).
-   - Numbers: units, denominators, absolute versus relative change, rounding, agreement across the document; when result files are supplied, trace every figure to its raw value ([numbers and statistics](references/numbers-and-statistics.md)).
-   - Citations and quotes: for each use of a citation, check that the source exists, that its details match, and that the passage supports the exact sentence ([citations and attribution](references/citations-and-attribution.md)).
-   - Uncertainty: real limits stated once, where they affect the reader's decision; null results, conflicts between sources and failure conditions stay in the text.
+   - Numbers: units, denominators, absolute versus relative change, rounding, agreement across the document; when result files are supplied, trace every figure to its raw value ([numbers and statistics](references/numbers-and-statistics.md)). Significance, intervals, many comparisons, and machine-learning results (seeds, baselines, test sets): [statistical inference and ML evals](references/statistical-inference-and-ml-evals.md).
+   - Citations and quotes: for each use of a citation, check that the source exists, that its details match, and that the passage supports the exact sentence ([citations and attribution](references/citations-and-attribution.md)); failure types, fabricated references and retractions: [citation errors and fabrication](references/citation-errors-and-fabrication.md).
+   - Uncertainty: real limits stated once, where they affect the reader's decision; null results, conflicts between sources and failure conditions stay in the text. A title, abstract, conclusion or press release is never stronger than the results it summarises ([spin and overclaiming](references/spin-and-overclaiming.md)).
    - High-stakes statements: see Rules.
 6. **Apply the edits** with the smallest change that makes the sentence true. Keep the author's voice, structure and every qualifier or negation that the evidence supports.
 7. **Report.** Return the revised text (or the ledger only, if the author asked for an audit) and the short change list described in Output. Say what you opened and what you could not check. Run [eval.md](eval.md) on your own result first.
@@ -56,7 +56,7 @@ Pick the mode from the request. Modes share steps 1 to 3.
 - **Audit** (default when text and evidence are given): ledger plus findings; edit only if asked.
 - **Write from sources**: draft from the evidence map, writing each claim at its supported level; state a gap plainly or leave the sentence out instead of filling it; deliver the text, then (outside the text) a short ledger of what each paragraph rests on and the open questions.
 - **Edit guard** (another skill or the user is revising): compare before and after claim by claim and reject any edit that raises strength, drops a qualifier, changes a number, or turns a negation around.
-- **Synthesis**: group sources by theme, state where they agree and conflict, say what is missing ([citations and attribution](references/citations-and-attribution.md)).
+- **Synthesis**: group sources by theme, state where they agree and conflict, say what is missing ([sources and synthesis](references/sources-and-synthesis.md)).
 
 ## Rules
 
@@ -117,9 +117,13 @@ For an edit: the revised text, kept free of markers and notes, plus (in the repl
 | File | Load when |
 | --- | --- |
 | [claims ledger template](assets/claims-ledger-template.md) | building the ledger in step 3 |
-| [claim strength](references/claim-strength.md) | rewriting a partial claim, judging causal wording or a comparison, placing uncertainty |
-| [citations and attribution](references/citations-and-attribution.md) | checking references, quotes, vague attribution, whether each citation supports its sentence, or writing a synthesis; also the marker wording table |
-| [numbers and statistics](references/numbers-and-statistics.md) | any percentage, rate, average, rounding, interval or significance statement, or checking a text against result files |
+| [claim strength](references/claim-strength.md) | rewriting a partial claim, judging causal wording, generalisation, hedge and booster words or a comparison, placing uncertainty |
+| [spin and overclaiming](references/spin-and-overclaiming.md) | a title, abstract, conclusion, summary, headline or press release that reports a result, or a top-of-text that may claim more than the body shows |
+| [citations and attribution](references/citations-and-attribution.md) | checking references, quotes, vague attribution, whether each citation supports its sentence, quoting or paraphrasing, crediting data or AI help; also the marker wording table |
+| [citation errors and fabrication](references/citation-errors-and-fabrication.md) | a citation looks wrong, a reference may be invented or AI-generated, a source may be retracted or only a preprint, or a claim arrives through a chain of citations |
+| [sources and synthesis](references/sources-and-synthesis.md) | ranking sources, checking a claim against more than one source, writing a literature synthesis, or a "first" or "no prior work" claim |
+| [numbers and statistics](references/numbers-and-statistics.md) | any percentage, rate, average, rounding, table or chart of numbers, or checking a text against result files |
+| [statistical inference and ML evals](references/statistical-inference-and-ml-evals.md) | a p-value, interval, significance claim, subgroup, many comparisons, error bars, or a machine-learning or LLM result |
 | [claim_ledger.py](scripts/claim_ledger.py) | a long text needs a screening list of check-worthy sentences |
 
 ## Examples

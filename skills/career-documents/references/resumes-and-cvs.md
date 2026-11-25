@@ -1,8 +1,8 @@
-Load when: building, tailoring, shortening or checking a résumé or academic CV, writing accomplishment bullets, handling numbers, career change, gaps, or parse-safe formatting.
+Load when: building, tailoring, shortening or checking a résumé, writing accomplishment bullets, handling numbers, career change, gaps, short tenures, work-authorization lines, or choosing a variant (technical, executive, creative, student).
 
 # Résumés and CVs
 
-Length figures, section orders and file-type advice below are common practice drawn from career-center style guidance. They differ by region, field and employer. Name the norm you are using and tell the user to check the target's instructions.
+This file holds the content rules that apply in every market: truth, structure, bullets, tailoring, change and gaps. Length, photo, personal data, referee and file-type rules differ by region and field; they are in [conventions by region and field](resume-conventions-by-region-and-field.md). Claims about screening software and parse-safe layout are in [ATS and parsing](ats-and-parsing.md). Name the norm you are using and tell the user to check the target's own instructions.
 
 ## Contents
 
@@ -12,20 +12,17 @@ Length figures, section orders and file-type advice below are common practice dr
 - 4. Accomplishment bullets
 - 5. Tailoring to a posting
 - 6. Level of reader and scenarios
-- 7. Career change, gaps, short tenures
+- 7. Career change, gaps, short tenures, work authorization
 - 8. Variants
-- 9. Academic CV
-- 10. Parse-safe format and file handling
-- 11. Length and regional conventions
-- 12. Final assembly checklist
+- 9. Final assembly checklist
 
 ## 1. Pick the document type
 
 | Question | If yes | If no |
 | --- | --- | --- |
-| Does the posting or program ask for a "CV" and is the role scholarly (faculty, postdoc, research fellowship, many graduate applications)? | Academic CV: complete scholarly record, section 9 | Continue |
+| Does the posting or program ask for a "CV" and is the role scholarly (faculty, postdoc, research fellowship, many graduate applications)? | Academic CV: complete scholarly record; rules in the conventions reference | Continue |
 | Is the role in industry, public service, or non-academic research? | Résumé: selective, tailored, short | Ask what the target wants |
-| Is "CV" used in the user's country as the name for an ordinary job document? | Treat as a résumé; follow local length and content norms | Keep the split above |
+| Is "CV" used in the user's country as the name for an ordinary job document? | Treat as a résumé; take length and content norms from the conventions reference | Keep the split above |
 
 A researcher applying to industry sends a selected, outcome-focused résumé, not the full publication list. Move the full list behind a link only when the reader asks for it.
 
@@ -52,7 +49,7 @@ Reverse-chronological order inside Experience and Education is the default. Put 
 | Senior or executive | Contact, executive profile, career highlights, Experience with company context, board or advisory, Education | Scope claims (budget, headcount, P&L) only if true. Years on degrees may be omitted where age bias is a concern; follow the candidate's wish and local norms. |
 | Career changer | Contact, summary that explains the move, transferable skills, reframed Experience, Bridge experience, Education | See section 7. |
 
-**Contact block:** name, professional email, phone, city and region. Add profile or portfolio links when relevant. Put it in the page body, not only in a header or footer, because some parsers skip those areas. Leave out street address, photo, date of birth, marital status and national ID numbers unless the market expects them (section 11).
+**Contact block:** name, professional email, phone, city and region. Add profile or portfolio links when relevant. Put it in the page body, not only in a header or footer, because some parsers skip those areas. Leave out the street address, a photo, birth date, marital status and national ID numbers unless the market expects them (regional matrix in the conventions reference).
 
 **Summary versus objective:** use one or neither. A summary states identity, years or domain, one signature proof, and optionally the target. An objective names the role sought. Skip it when space is tight and the path is linear. Use it for career changes, returns to work, specialized fits, or long careers. Cut hollow openers such as "seeking a challenging position" or "dynamic team player".
 
@@ -68,16 +65,16 @@ Reverse-chronological order inside Experience and Education is the default. Put 
 
 **Languages:** say how each is used (reading, writing, speaking) with wording matching the posting.
 
-**Leave out by default:** "references available on request", salary expectations, reasons for leaving, hobbies unless relevant, and old jobs superseded by later work (a common window is the last 10 to 15 years of relevant work unless an early role is uniquely probative).
+**Leave out by default:** salary expectations, reasons for leaving, hobbies unless relevant, a "references available on request" line (UK government guidance still shows it, US and Canadian guidance says drop it; follow the market), and old jobs superseded by later work (a common window is the last 10 to 15 years of relevant work, and Canada's job-board guidance says 15, unless an early role is uniquely probative).
 
 ## 4. Accomplishment bullets
 
-A bullet shows what the candidate did and what it led to. Lines such as "Responsible for", "Helped with", "Assisted in", "Participated in" and "Worked on" show proximity, not contribution.
+A bullet shows what the candidate did and what it led to. Openers such as "Assisted in", "Participated in", "Responsible for", "Helped with" and "Worked on" show proximity, not contribution.
 
 **Formulas (pick one and keep it consistent in a pass):**
 
 - Action + object + scope or context + result.
-- "Accomplished X, measured by Y, by doing Z."
+- Result achieved, evidence for it, and the action that produced it, in one sentence.
 - Challenge, action, result, compressed into one line.
 - Technical: action + what was built or changed + scale + stack + effect.
 
@@ -153,7 +150,7 @@ Volume note: a few deeply tailored applications to roles that match well usually
 - Internal posting: use internal knowledge, cross-team relationships and named initiatives.
 - Reposted role: apply if interested, and ask whether the requirements changed.
 
-## 7. Career change, gaps, short tenures
+## 7. Career change, gaps, short tenures, work authorization
 
 **Translation:** keep the real action and result; replace local nouns with target-field terms only when the mapping is honest. Examples of honest mappings: lesson plans to training curriculum; unit to team; guests to customers. A retail schedule is not P&L ownership. Teaching one class is not an enterprise training program.
 
@@ -165,9 +162,11 @@ Volume note: a few deeply tailored applications to roles that match well usually
 
 **Why the switch (for the letter or an interview, not the résumé):** a short, forward-looking reason: interest that grew, a specific experience that sparked it, skills that carry over, what the new path offers. Do not put burnout, dislike of the old job, or pay as the motive on paper.
 
-**Employment gap:** keep dates accurate; never hide or invent. Use years-only dates when month precision exaggerates a gap and nothing is falsified. Mention real activity in the gap (study, freelance, caregiving, volunteering, projects). One sentence in the cover letter is enough.
+**Employment gap:** keep dates accurate; never hide or invent. A large 2021 study of US, UK and German employers found most recruiting systems treat a gap in full-time work as a ground for exclusion, so an unexplained gap costs more than a short, true explanation. The UK National Careers Service and Europass both advise being open and brief. Use years-only dates when month precision exaggerates a gap and nothing is falsified. Mention real activity in the gap (study, freelance, caregiving, volunteering, projects). One sentence in the cover letter is enough. Redundancy: state it as a business decision, factually. A dismissal is better discussed at interview than on the application (UK guidance); the candidate decides what to say and says only true things.
 
 **Skill gap:** close it with real courses or projects and list them under Skills or Coursework. Never claim unearned mastery.
+
+**Work authorization and visa status:** state it on the résumé only where the market or posting expects it (UK, Australia and Germany often do; the US and Canada normally leave it to the portal's yes/no question). Say exactly what is true (citizen, permanent resident, work permit with end date, needs sponsorship) and never guess. Portal questions on authorization and sponsorship take the candidate's own answers; see the form-answers section of the profiles reference.
 
 ## 8. Variants
 
@@ -190,66 +189,13 @@ Volume note: a few deeply tailored applications to roles that match well usually
 
 **Student or recent graduate:** Education, relevant projects, leadership, coursework and part-time work all count as evidence. Show skills in bullets across sections, not only in a list. Include real career-readiness evidence (teamwork, communication, problem solving) as accomplishments.
 
-## 9. Academic CV
-
-**Purpose:** a comprehensive scholarly record for faculty, research and postdoctoral posts, fellowships and many graduate programs. It grows with the career and has no page cap. Tailor the order, not the completeness.
-
-**Typical stack (reorder by target):** contact with profile identifier (such as ORCID) if used; Education with advisor and thesis title; academic and research appointments; publications; presentations; grants and funding; teaching; mentoring; service; memberships; honors; references only if the field expects them.
-
-**Reorder by job family:** research posts lead with publications, funding and research appointments; teaching posts lead with teaching, course design and evaluations; administrative posts lead with leadership and service. Postdoc and research-scientist applications foreground publications, technical skills, collaborations and future research potential.
-
-**Publications:** the candidate's name in bold or otherwise marked; the citation style normal in the field; group by type (journal articles, books and chapters, proceedings, under review, in preparation, if the field accepts these lists); DOIs when available; mark student co-authors if customary. Never invent acceptance, author order or venue. Many sciences number entries and care about author position; humanities weight books and sole-authored work.
-
-**Grants:** agency or mechanism, role (principal, co-principal, co-investigator), title, dates, total and the candidate's share when split. Pending items follow local custom.
-
-**Teaching and mentoring:** course title and number, role, term, enrollment, new preparations; mentees with status and placements when accurate. List guest lectures separately from owned courses.
-
-**Presentations:** split invited talks, conference talks (marked oral or poster), campus talks, and public outreach.
-
-**Service:** group by level: profession (reviewing, editorial roles, organizing), university, department.
-
-**Length by stage** (illustrative; do not pad): graduate student a few pages; postdoc several; early faculty roughly five to ten; senior can be much longer. Check regional norms; follow the department's template over any generic one.
-
-**Final CV check:** consistent formatting, reverse-chronological order (unless the field orders publications otherwise), no unexplained gaps, updated recently, and nothing listed that the candidate cannot document.
-
-## 10. Parse-safe format and file handling
-
-Many employers run applications through parsing software. Behavior varies by vendor, so favor clean structure over chasing quirks, and verify on the target portal when possible.
-
-1. **File:** follow the posting. Otherwise a word-processor file or a text-based PDF exported from a word processor is the common safe choice for portals; a PDF suits direct email to a person. Avoid scanned images and design-tool exports that parsers read badly. Use a clear file name with the candidate's name and role.
-2. **Layout for portal versions:** single column; no text boxes, layout tables, icons, photos, charts, skill bars; essential contact data in the body; standard bullet characters; plain horizontal rules at most.
-3. **Fonts and spacing:** common fonts at body size around 10 to 12 points; name largest; consistent date placement; margins roughly half an inch to an inch; fix a half-empty page with relevant true content, not with wide margins.
-4. **Headings:** standard names (Experience, Education, Skills, Summary, Projects, Certifications). Creative headings may be skipped by parsers.
-5. **Consistency:** one date format; one tense convention (past for ended roles, present for the current one); bold used for names, titles and headings only.
-6. **Plain-text test:** copy the text into a plain editor. Reading order should be coherent and no section should disappear. Report problems as current state and recommended change.
-7. **Dual audience:** a human may glance at the page for seconds. The name, current fit, and strongest recent proof must be visible without decoding graphics. Treat any "seconds" figure as a design target.
-8. **Letter match:** use the same header and font family for the cover letter.
-9. **References:** kept on a separate page, offered when asked, not on the résumé.
-
-## 11. Length and regional conventions
-
-Verify with the employer or a local source. A common pattern, as a starting point only:
-
-| Element | US | UK | Australia and New Zealand |
-| --- | --- | --- | --- |
-| Usual name | résumé | CV for industry; separate academic CV | CV or résumé |
-| Typical length | one page common for students and early career; two for experienced | about two | about two to three |
-| Photo, date of birth | omit | omit | omit |
-| Nationality, visa | usually omit | state if relevant | often state when relevant |
-| Referees | omit; separate list on request | omit | omit or only if asked |
-| Address | city and state | city | city and state |
-
-Other regions follow different customs (a photo, birth date or marital status is normal in some countries). Do not assume. Ask the user for the country and field, or tell them to check a local source or the employer.
-
-Decision rule for length: start from region, seniority and reader (industry or academic); keep one page until relevant, recent evidence needs more; use more than two pages only for the document types that expect it; never pad with duties.
-
-## 12. Final assembly checklist
+## 9. Final assembly checklist
 
 1. Integrity: no invented facts; estimates confirmed; titles and dates match the master.
 2. Type and length: right document; length band named and met.
 3. Structure: order fits stage and variant; contact complete; every section earns its lines.
 4. Bullets: active verbs; each carries scope or result; one to two lines; varied openers.
-5. Parse: single column for portals; standard headings; text-based file; plain-text test passed.
+5. Parse: single column for portals; standard headings; text-based file; plain-text test passed (see ATS and parsing).
 6. Tailoring: requirements mapped; terms true; summary and top bullets show fit; version named and logged.
 7. Special cases: career-change wording; creative pair; academic completeness.
 8. Human pass: spelling, tense, links, phone and email, confidential details removed, and a trusted reader (mentor, counselor, colleague) has seen it before sending.

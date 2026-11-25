@@ -4,7 +4,7 @@ description: Audits and edits prose for AI-writing patterns such as stock vocabu
 license: MIT
 compatibility: Optional helper scripts need Python 3.10+; the skill works without them.
 metadata:
-  version: "1.24.2"
+  version: "1.25.0"
   skill-author: d41sys
 ---
 
@@ -121,7 +121,14 @@ A point edit returns "L12: before -> after (reason)" lines, plus the one-line no
 
 | File | Load when |
 |---|---|
-| [pattern catalog](references/pattern-catalog.md) | confirming a candidate, auditing by reading, or choosing a fix |
+| [pattern catalog](references/pattern-catalog.md) | choosing which pattern file to open, setting check order, or auditing by reading |
+| [residue](references/catalog-residue.md) | chat wrappers, leaked markup, placeholders, tracking parameters, or invented or broken references |
+| [vocabulary](references/catalog-vocabulary.md) | a candidate is a stock word, inflated verb, evaluative adjective or era word list |
+| [framing and contrast](references/catalog-framing-contrast.md) | a candidate is an opener, transition, performed reaction, question, "not X but Y" or reveal |
+| [puffery and attribution](references/catalog-puffery-attribution.md) | a candidate claims importance or consensus, hedges, vague sourcing, or may be an invented specific |
+| [structure and formatting](references/catalog-structure-format.md) | a candidate concerns rhythm, triads, endings, headings, bullets, bold, dashes or symbols |
+| [genre tells](references/catalog-genre-tells.md) | the text is a paper, review, marketing, social, email, reply, fiction, docs or reference article |
+| [evidence and limits](references/evidence-and-limits.md) | weighing how reliable a sign is, answering an authorship or detector question |
 | [genre calibration](references/genre-calibration.md) | picking a profile, handling non-English text, or weighing the author's sample against a rule |
 | [preservation check](references/preservation-check.md) | before returning any edit beyond deleting a wrapper line |
 | [slop_scan.py](scripts/slop_scan.py) | step 3: listing candidates with line numbers; `--help` for options |

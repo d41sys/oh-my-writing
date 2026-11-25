@@ -3,7 +3,7 @@ name: technical-docs
 description: Use when writing technical text from code, a diff, commits, a config or a methods passage, including a plain-language account of a method for lay readers. Read it before drafting even a short changelog entry or pull request description that looks easy, because the usual failures there are invented results and the wrong reader. Covers a README, API or CLI reference, tutorial, how-to, quickstart, design rationale, code walkthrough, ADR, commit message, release notes and migration guide.
 license: CC-BY-SA-4.0
 metadata:
-  version: "1.12.1"
+  version: "1.13.0"
   skill-author: d41sys
 ---
 
@@ -136,9 +136,14 @@ Reply:  [ASK AUTHOR: which license applies?]
 
 | File | Load when |
 |---|---|
-| [doc types](references/doc-types.md) | Choosing or building a tutorial, how-to, reference page or explanation; untangling a mixed page or a request that mixes types; planning docs architecture and navigation |
-| [README and PR](references/readme-and-pr.md) | Writing a README, code walkthrough, PR description, commit message, ADR, changelog, release notes or migration guide |
-| [reference and API](references/reference-and-api.md) | Writing API, CLI, config or script reference; generating docs from source; reviewing code comments; markdown and diagram conventions |
+| [doc types](references/doc-types.md) | Choosing or building a tutorial, how-to, reference page or explanation; untangling a mixed page or a request that mixes types; finding which file holds the parts of any artifact |
+| [topic types and docs sets](references/topic-types-and-doc-sets.md) | Concept page, quickstart, troubleshooting page, FAQ, runbook, glossary, landing page; planning navigation, ownership and onboarding maps for a docs set |
+| [README and PR](references/readme-and-pr.md) | Writing a README, community health file (CONTRIBUTING, SECURITY, CODE_OF_CONDUCT), code walkthrough, PR description or commit message; checking a page for gaps and leaked private data |
+| [release and decisions](references/release-and-decisions.md) | Writing a changelog, release notes, version rationale, deprecation notice, migration guide, ADR, design doc or RFC |
+| [reference and API](references/reference-and-api.md) | Writing API, CLI, man-page, config or library reference; documenting errors; generating docs from source; markdown, callout and diagram conventions |
+| [docstrings](references/docstrings.md) | Writing or reviewing docstrings and doc comments in any language; deprecation markers in code |
+| [style rules](references/style-rules.md) | Wording rules: voice, tense, procedures, code in text, placeholders, UI text, numbers, accessibility, inclusive language, translation |
+| [docs quality](references/docs-quality.md) | Keeping docs current; link, example and prose checks; review of a docs set; llms.txt and AGENTS.md |
 | [README template](assets/readme-template.md) | Starting a README from a skeleton |
 | [PR description template](assets/pr-description-template.md) | Starting a PR body from a skeleton |
 | [eval.md](eval.md) | Final self-check before returning |

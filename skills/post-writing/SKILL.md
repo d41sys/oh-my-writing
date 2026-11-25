@@ -3,7 +3,7 @@ name: post-writing
 description: Drafts, restructures and repurposes public posts such as blog posts, long-form articles, essays, newsletters, short email sequences, LinkedIn and X or Threads posts and threads, launch announcements, and adaptations of one piece across channels. Starts from the reader and one takeaway, opens on a concrete artifact, keeps proof ahead of adjectives, and never invents anecdotes, metrics, clients, links or calls to action. Use when asked to write or improve a blog post, article, essay, newsletter issue, LinkedIn post, X thread, announcement, launch post, welcome or onboarding email series, or to turn one piece into several channel versions.
 license: MIT
 metadata:
-  version: "1.16.1"
+  version: "1.17.0"
   skill-author: d41sys
 ---
 
@@ -153,8 +153,10 @@ The reply-seeking sentence in the first ending is acceptable only if the author 
 
 | File | Load when |
 |---|---|
-| [references/post-types.md](references/post-types.md) | Choosing the spine for a how-to, opinion, story, post-mortem, announcement, list, explainer, comparison or newsletter issue; stress-testing a thesis; framing honestly for the reader. |
-| [references/platforms.md](references/platforms.md) | Fitting a piece to LinkedIn, X, Threads, Bluesky, Instagram, forums, Xiaohongshu, WeChat, email or a blog; checking limits and conventions. |
-| [references/openings-and-endings.md](references/openings-and-endings.md) | Writing or repairing a title, opening, hook, headline or ending; deciding whether context before the artifact is justified. |
-| [references/repurposing.md](references/repurposing.md) | Turning one piece into several channel versions, shortening under a limit, or checking that adapted versions still match the source. |
-| [references/email-sequences.md](references/email-sequences.md) | Writing a welcome, onboarding, nurture, re-engagement or launch email series, an internal team newsletter, or a single SMS or WhatsApp text the author asked for. |
+| [references/post-types.md](references/post-types.md) | Choosing the spine for a how-to, opinion, story, lessons-learned, case study, technical deep-dive, post-mortem, announcement, changelog post, founder update, list, explainer, comparison, thread or newsletter issue; stress-testing a thesis; framing honestly for the reader. |
+| [references/platforms.md](references/platforms.md) | Fitting a post to a named channel (blog, newsletter platforms, LinkedIn, X, Threads, Bluesky, Mastodon, Instagram, Facebook, Reddit, Hacker News, Medium, DEV, YouTube); checking a dated character or media limit or a platform's own rules. |
+| [references/web-and-visual-formats.md](references/web-and-visual-formats.md) | Writing a long web post, planning a carousel or short video, writing for WeChat or Xiaohongshu, or choosing which channels a piece should go to. |
+| [references/headlines-and-subject-lines.md](references/headlines-and-subject-lines.md) | Writing or repairing a title, headline, email subject line, preview text or forum post title; choosing between candidates; reading headline evidence. |
+| [references/openings-and-endings.md](references/openings-and-endings.md) | Writing or repairing the opening paragraph, a hook or an ending; deciding whether context before the artifact is justified; replacing a stock closer. |
+| [references/repurposing.md](references/repurposing.md) | Turning one piece into several channel versions, shortening under a limit, setting canonical links for copies, or checking that adapted versions still match the source. |
+| [references/email-sequences.md](references/email-sequences.md) | Writing a welcome, onboarding, nurture, launch, re-engagement or win-back series, a failed-payment or pricing email, an internal team newsletter, or a single SMS; checking email law and sender requirements. |

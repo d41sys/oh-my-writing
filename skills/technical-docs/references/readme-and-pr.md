@@ -1,15 +1,16 @@
-Load when: writing a README, code walkthrough, pull request description, commit message, decision record (ADR), changelog, release notes or migration guide.
+Load when: writing a README or a community health file (CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, SUPPORT), a code walkthrough, a pull request description or a commit message; or checking a reader-facing page for gaps and leaked private data.
 
-# README, walkthroughs, PRs, commits, ADRs, changelogs, migrations
+# README, community files, walkthroughs, PRs and commits
+
+Changelogs, release notes, migration guides, ADRs and design docs: [release and decisions](release-and-decisions.md).
 
 ## Contents
 
 - README
+- Community health files
 - Code walkthroughs (narrated tours of code)
 - Pull request descriptions
-- Decision records (ADRs)
-- Changelogs and release notes
-- Migration guides
+- Commit messages
 - Gaps in a reader-facing page
 - Safety pass before publishing
 
@@ -19,33 +20,59 @@ A README is the front door. Its reader has one question: "Is this for me, and ca
 
 Order:
 
-1. **What it is**: one sentence naming the thing and its job. No adjectives that cannot be checked.
-2. **Why you would use it**: the problem it solves, in the reader's terms, plus who it is not for if that saves time.
+1. **Name and one-sentence description**: what the thing is and its job, under about 120 characters, no adjective that cannot be checked.
+2. **Why you would use it**: the problem it solves in the reader's terms, plus who it is not for if that saves time.
 3. **Quick start**: the shortest path to a working result, ideally five commands or fewer. Every command has been run; the expected output is shown; the versions it was checked against are stated. If the path is long, the real fix is a simpler path, not a longer section.
 4. **What you can do**: capabilities grouped by scenario ("Convert files", "Run in CI"), not a dump of the API. Link each to a how-to or reference page.
-5. **Install and configure**: prerequisites table (requirement, minimum version, check command), install, configuration keys that matter with a link to full reference.
+5. **Install and configure**: prerequisites table (requirement, minimum version, check command), install, the configuration keys that matter with a link to the full reference.
 6. **Learn more**: links into tutorial, how-tos, reference, explanation, plus changelog and license.
 7. **Contributing and support**: only when the project accepts them. For a private repository, do not invite contributions; say who owns it instead.
+
+The Standard Readme specification (a widely used community convention) orders sections as: title, banner, badges, short description, long description, table of contents, security, background, install, usage, API, maintainers, thanks, contributing, license last. Use it when the repo or ecosystem expects it; the order above is the reader-first default.
 
 Rules that matter:
 
 - Why before how. A reader who does not know why they would use it will not read the install steps.
 - Do not paste reference or architecture into the README; link.
+- A table of contents helps once the README passes about 100 lines. GitHub also builds an outline from headings (as of November 2026).
+- Install and usage each get a fenced block with a language tag; usage shows the smallest real example and its output. Label platform-specific install lines.
+- Badges are optional. Keep a short row of state-bearing ones (build status, latest version, license); drop decorative ones; never a badge for something the repo does not demonstrate.
+- Every link resolves. Use relative links for files in the repo.
 - For a script or command-line tool, read the argument parser and the code paths before writing: document only the options it defines, where output goes (standard output, standard error, files it writes), and the exit codes it returns with what causes each (see [reference and API](reference-and-api.md)), including any way a plain run can destroy data (an output path equal to the input path). Run commands "from the directory containing the script", not from a repository root you assume. Install is what the source shows (copy the file, the interpreter version, standard library only); do not add a package-manager command, a package name or a supported format the source does not show. A version in the README is the one the source states ("Tested with Python 3.11" is written as tested, not as a requirement); the version of your own test run goes in the reply.
-- Badges, logos and tables of contents are optional; keep what helps a reader decide or navigate.
-- Stay free of private paths, credentials, internal hostnames, account names, and private logs. Replace them with repo-relative paths, placeholders or role labels (for example "workspace owner"). Describe credentials by provider name only.
+- Stay free of private paths, credentials, internal hostnames, account names and private logs. Replace them with repo-relative paths, placeholders or role labels (for example "workspace owner"). Describe credentials by provider name only.
 - Include a last-verified version or date only if someone will keep it current.
 - Do not claim certification, readiness or support that the repo does not demonstrate.
 
+Where GitHub looks (as of November 2026): a README in `.github/`, the repository root or `docs/`, in that order of precedence; content past 500 KiB is truncated.
+
 Start from [assets/readme-template.md](../assets/readme-template.md).
+
+## Community health files
+
+These files tell contributors how to take part. Each is short, and each states only facts the owner supplied; a contact address, a supported-versions list or a response time that the repo does not show is a gap, not something to fill in.
+
+| File | Holds | Notes |
+|---|---|---|
+| `CONTRIBUTING.md` | How to set up, run tests and lint; branch, commit and PR conventions; how to report a bug or request a feature; review expectations; where to start | Links to the code of conduct. GitHub shows a link to it on new issues and PRs. |
+| `SECURITY.md` | Supported versions; how to report privately (the host's private advisory form or an address); what to include; what happens next; disclosure policy | No public-issue reporting. Link it from the README too. Promise a response time only if the maintainers stated one. |
+| `CODE_OF_CONDUCT.md` | Standards of behaviour, scope, enforcement contact and process | Adopt an established text (Contributor Covenant; version 3.0 came out in July 2025, 2.1 is still in wide use) and fill in the contact; do not rewrite enforcement terms. |
+| `SUPPORT.md` | Where to ask questions, and which channel is for what | Keeps usage questions out of the issue tracker. |
+| `LICENSE` | The license text; the README names the SPDX identifier | Never guess the license. Per-file SPDX headers or REUSE compliance only if the repo already uses them. |
+| `CITATION.cff` | How to cite the software | For research software; GitHub offers a "Cite this repository" prompt from it. |
+| `FUNDING.yml`, `ACCESSIBILITY.md` | Sponsor links; accessibility commitments and known gaps | Only when real. |
+| Issue forms and `pull_request_template.md` | Templates | PR template: one file in root, `docs/` or `.github/`, or a `PULL_REQUEST_TEMPLATE/` folder for several. |
+
+Placement (as of November 2026): `CONTRIBUTING.md`, `SECURITY.md` and PR templates may live in the root, `docs/` or `.github/`. An organization can supply defaults for all its repos from a `.github` repository.
+
+`security.txt` (RFC 9116): a plain-text file served at `/.well-known/security.txt`. `Contact` (at least one) and `Expires` (exactly one, a date-time, recommended under a year ahead) are required; `Canonical`, `Policy`, `Encryption`, `Acknowledgments`, `Hiring` and `Preferred-Languages` are optional. Stale files mislead, so renew `Expires` on a schedule.
 
 ## Code walkthroughs (narrated tours of code)
 
 Use for onboarding, "how does this feature work", architecture tours, PR tours, failure-path analysis and security-boundary reviews. Skip them when a one-off chat answer is enough or the user wants ordinary prose docs.
 
-1. **Name the reader.** A new joiner, an architect, a reviewer of this PR, an investigator of a failure each need a different path and depth. Write for the actual one.
+1. **Name the reader.** A new joiner, an architect, a reviewer of this PR and an investigator of a failure each need a different path and depth. Write for the actual one.
 2. **Explore first.** Read the README, entry points, folder structure and relevant config; for a PR tour, read the changed files. Do not write steps until the code's shape is clear.
-3. **Follow the execution path.** Order steps by how control or data actually moves: entry point, routing, core logic, side effects, edge case. Each step should depend on the one before. A list of files in alphabetical order is an inventory, not a walkthrough.
+3. **Follow the execution path.** Order steps by how control or data actually moves: entry point, routing, core logic, side effects, edge case. Each step depends on the one before. A list of files in alphabetical order is an inventory, not a walkthrough.
 4. **Anchor every step** to a real file, and a line range or pattern. Verify each path and range exists before writing; never guess a line number. Prefer a pattern or function name where lines move. The first step names a real file or directory. Use a directory step to orient, a file-and-range step for substance, a single selected block when one block matters more than the file, and a text-only step rarely, usually just the close.
 5. **Explain what the code cannot say for itself.** Each substantive step answers four things, briefly:
    - Where we are: the file or screen in front of the reader.
@@ -54,8 +81,8 @@ Use for onboarding, "how does this feature work", architecture tours, PR tours, 
    - Gotcha: what a smart reader would miss.
    Do not restate the code in English ("this loop iterates over items"). Name the file and function, then give the reason, constraint or surprise.
 6. **Size to the reader.** A quick tour is five to eight steps; an onboarding walkthrough nine to thirteen; an architecture tour about fourteen to eighteen; a PR tour seven to eleven and covers changed files first. These are rough bands, not quotas: cut rather than pad.
-7. **Bind to the right revision.** A PR tour shows the PR branch, not the base; new files do not exist on the base.
-8. **Close with what the reader can now do** (trace a request, find where to add a route), not a recap.
+7. **Bind to the right revision.** A PR tour shows the PR branch, not the base; a file added by the PR is absent from the base.
+8. **End on what the reader can do now** (trace a request, find where to add a route), not a recap.
 9. **Validate**: every path exists, every range is valid, the story reads as a path, the revision contains every file shown.
 
 Use a diagram only when the relationships are graph-shaped (calls, dependencies, sequences); see [reference and API](reference-and-api.md#diagrams).
@@ -68,14 +95,14 @@ Gather first: the full branch commit log, the full diff against the base branch,
 
 Default body:
 
-1. **Title**: the first line of the saved file, as a `# ` heading, so the file is paste-ready. Under about 70 characters including the type prefix, describes the change (not the branch name), conventional style such as `fix: ...` or `feat: ...` using the dominant type.
+1. **Title**: the first line of the saved file, as a `# ` heading, so the file is paste-ready. About 70 characters or fewer including the type prefix, describes the change (not the branch name), conventional style such as `fix: ...` or `feat: ...` using the dominant type. With squash-merge the title becomes the commit subject, so it must also satisfy the commit rules below.
 2. **Summary**: two to four sentences at product level: the problem and what the change does about it. Add the smallest visual that makes the shape clear (a file tree, call tree, pseudocode or small diagram) next to the sentence it supports. No preamble before the Summary.
 3. **Changes**: bullets by area. Files grouped as source, tests, docs, config, migrations when many.
 4. **Evidence**: before and after. A screenshot pair, the failing test now passing, or console output that changed. "Tests are green" alone is a claim; show the command and its result, or say "Not run". Give steps a reviewer can rerun, with expected output.
 5. **Risk and rollout**: see below.
 6. **Reviewer focus**: the two or three places where review time pays off, and anything deliberately left out of scope.
-7. **Breaking changes**: say explicitly whether there are any. If none, omit the section. If yes: what breaks, who is affected, the migration path with before/after usage, and the deprecation timeline. Update docs and add a migration guide.
-8. **Related**: `Closes #N` / `Relates to #N`, linked plans or tickets.
+7. **Breaking changes**: say explicitly whether there are any. If none, omit the section. If yes: what breaks, who is affected, the migration path with before/after usage, and the deprecation timeline. Update docs and add a migration guide ([release and decisions](release-and-decisions.md#migration-and-upgrade-guides)).
+8. **Related**: `Closes #N` / `Relates to #N`, linked plans or tickets. GitHub closes the issue when a PR with a closing keyword (close, fix, resolve and their variants) merges into the default branch.
 
 Scale the body to the change. A change of a few files needs the summary (with what changed), what was run, and what could break; leave out Reviewer focus, Related, breaking-changes and details sections when the notes give nothing specific for them, and say each limit or default once instead of in the summary, the bullets and the risk lines.
 
@@ -91,8 +118,8 @@ Notes:
 - If the repo has a PR template, fill it and nest these parts under its headings; do not run two competing structures.
 - Mermaid blocks render on common hosts but show as raw text in terminals; call trees, file trees and diffs read everywhere. Add a diagram only when the PR changes how components interact.
 - Put design alternatives, benchmarks and migration detail in a collapsible `<details>` block with a descriptive summary so the main body stays scannable.
-- Rewrite the body after a force-push or scope change.
-- If the body must be huge because the diff is huge, the problem is PR size. For a diff over about twenty files that separates cleanly, suggest splitting.
+- Rewrite the body after a force-push or scope change; re-read it before merging, since the description becomes history.
+- A body that has to be enormous usually means the PR is too big. A small, self-contained change is easier to review and revert; for a diff over about twenty files that separates cleanly, suggest splitting, and keep refactors apart from behaviour changes.
 - Agent or model output about the change is a hypothesis; every claim in the body needs something a reviewer can check.
 - Keep separate judgements separate (correctness, risk, style); a pass on one axis must not hide a fail on another.
 - Report what was run exactly as the author states it, with its scope. "Ran the parser tests locally, 7 passed" does not become "tests pass"; the untouched suite and CI are "Not run" until someone says otherwise. Never write "CI is green" without a pipeline result in front of you.
@@ -103,75 +130,32 @@ Notes:
 
 Start from [assets/pr-description-template.md](../assets/pr-description-template.md).
 
-### Commit messages
+## Commit messages
 
-Shape: `type(scope): short description`, or `type: description`. Types: feat, fix, refactor, docs, test, chore, perf, ci, revert. Imperative mood ("add", not "added"), lowercase after the prefix, no trailing period. Aim for about 50 characters in the subject; treat 72 as the ceiling. Then a blank line and an optional body.
+Anatomy: a subject line, a blank line, an optional body, then optional footers. The subject is read in logs and tool listings; the body is read when someone asks why.
 
-- The body explains why (the cause or constraint) and what was checked, not a line-by-line list of what the diff already shows.
-- Footer lines carry `Closes #N` and any breaking change, stated as what changed and what callers do.
-- Write from the staged diff, not memory. One logical change per commit; if the subject needs "and", consider two commits.
-- Reject empty subjects such as "fix", "updates", "WIP" or "fixed stuff"; they carry no cause or scope.
-- Do not add test claims the author did not run, or co-author and generated-with trailers unless the repo's convention uses them.
-- Follow the repo's existing convention when it differs (for example, no type prefix, or a ticket key first).
-
-### After a commit or PR
-
-A short receipt: what changed, link or hash, the test command and its result, what is blocked and by whom. Keep it short; no receipts about receipts.
-
-## Decision records (ADRs)
-
-An ADR is a short explanation of one decision: why this was chosen over the alternatives, written for the engineer who asks "why is it like this?" a year later.
-
-Write one only when all three hold: the choice is hard to reverse, a later reader would be surprised without context, and it was a real trade-off among genuine alternatives. Typical cases: a database, message bus, auth or deployment choice with real lock-in (not a library that takes an afternoon to swap); an integration pattern between parts of the system; a boundary or scope decision, including an explicit "no"; a deliberate deviation from the obvious path, with the reason so nobody "fixes" it. Skip easy-to-reverse, unsurprising or no-alternative choices. Create the folder and file when the first record is needed, and follow the repo's numbering and naming.
-
-Skeleton:
-
-1. **Title**: `ADR-NNN: <the decision, stated as a sentence>`.
-2. **Status and date**: Proposed, Accepted, Deprecated, or Superseded by ADR-NNN, with the date. Add deciders only when the author names them.
-3. **Context**: the forces, constraints and the incident, metric or request that triggered the decision. Facts only.
-4. **Options considered**: each real alternative with a one-line trade-off (for example, "managed service: less operating work, higher cost").
-5. **Decision**: what was chosen, in one or two sentences.
-6. **Consequences**: positive and negative, honestly. Quantify only with numbers the source gives. Name what becomes harder.
+| Part | Rule |
+|---|---|
+| Subject | Imperative mood completing "If applied, this commit will ...". About 50 characters is the usual target; treat 72 as the ceiling. No trailing period. Names the change, not the file or the ticket. |
+| Format | `type(scope): description`, or `type: description`. Add `!` before the colon for a breaking change. |
+| Types | `feat` and `fix` carry meaning in Conventional Commits (minor and patch). Other common ones, from the Angular convention: `build`, `ci`, `chore`, `docs`, `perf`, `refactor`, `revert`, `style`, `test`. The spec allows more; use the repo's list. |
+| Scope | A noun for the area in parentheses (`fix(export):`). Omit when there is no useful one. |
+| Body | Wrapped at about 72 columns. Says why: the problem, the user-visible effect, why this approach over the obvious one, and trade-offs, in prose. It does not list what the diff shows. It stands alone: summarize a linked issue instead of relying on the link. |
+| Footers | `Closes #N`, `Fixes: <12-character SHA> ("original subject")` when the repo's convention uses it, and `BREAKING CHANGE: <what changed and what callers do>`. Footer tokens use hyphens for spaces (`Reviewed-by:`), except `BREAKING CHANGE`. |
+| Trailers | `Co-authored-by:` for a real co-author; `Signed-off-by:` only where the project requires it; never an invented reviewer or a generated-with line unless the repo's convention uses it. |
 
 Rules:
 
-- The reasoning is the author's. If the thread, code or notes do not show which alternatives were weighed or why one won, the record says so in plain words ("The notes do not say which alternatives were weighed.") or omits that section, and the reply asks `[ASK AUTHOR: ...]`; do not construct a convincing history.
-- A record is append-only. When the decision changes, write a new ADR and mark the old one Superseded; correct a factual mistake with a dated correction line, not a silent rewrite.
-- Keep it to about one page. Procedures go to a how-to, parameters to reference, and the full multi-option analysis for stakeholders to a decision report.
+- **Follow the repo.** Conventional Commits writes the description in lowercase; other conventions capitalize the first word. Measure the repo's own norm by listing its last thirty non-merge subjects (`git log --no-merges -n 30 --format=%s`) and match type list, case and length before applying any rule here.
+- One logical change per commit; a subject that needs "and" probably names two. Keep refactors apart from behaviour changes, so each is reviewable and revertable.
+- Write from the staged diff, not memory. Do not claim tests the author did not run.
+- Reject empty subjects such as "fix", "updates", "WIP" or "fixed stuff"; they carry no cause or scope.
+- A revert: `revert: <original subject>`, then a body that names the commit and why it is undone.
+- Squash-merge makes the PR title and description the commit; write them to this standard.
+- Closing keywords in a commit or PR body (close, fix, resolve and variants) close the issue on merge into the default branch.
+- A change with user impact gets its note in the changelog too; the commit is not the release note ([release and decisions](release-and-decisions.md)).
 
-## Changelogs and release notes
-
-Reader: someone deciding whether to upgrade and what they must do. Source history is noisy; translate it.
-
-This skill owns release notes and changelogs. A public launch announcement post that tells readers why the release matters is `post-writing`.
-
-1. **Collect** merged PR titles, descriptions and linked issues. They explain why better than commit lines. Read changed files when a title does not reveal the user-facing effect. Include only what is shipped and usable now; anything behind a flag or in internal beta waits.
-2. **Filter noise**: typo fixes, internal refactors with no behaviour change, routine dependency bumps, CI tweaks, merge commits.
-3. **Translate to user impact.** Customer-line test: can you fill "You can now ___" or "___ no longer ___"? If not, the change is invisible and gets no entry. One active-voice sentence per change, naming the symptom and condition for fixes ("Fixed a crash when file paths contain non-ASCII characters").
-4. **Group** under stable headings. Either the four-way New / Improved / Fixed / Breaking, or the widely known Added / Changed / Deprecated / Removed / Fixed / Security. Pick one set for the project and keep it.
-5. **Breaking entries carry two things**: exactly what changed, and the action the user must take ("Header format changes from `Bearer sk-...` to `Bearer gw-...`; regenerate tokens in Developer settings").
-6. **Format**: newest release first, version header with ISO date (`## 2.1.0 - 2026-03-28`), and a link or number per entry (`(#238)`). Follow semantic versioning in what you claim: major for breaking, minor for compatible features, patch for compatible fixes.
-7. **Honest numbers.** Use figures only if the PR or benchmark states them; never invent adoption or customer outcomes. If the PR says "phase 1", the note says so.
-8. **Quiet releases.** A release with only internal changes gets one sentence, not empty headings.
-9. **Tier announcements.** Major changes may merit a changelog entry plus blog and email; medium, a changelog entry and one targeted note; minor, a batched changelog line. Several medium changes sharing a theme can ship as one story. Drafts are staged for a human to review and send.
-10. **Release status is evidence-based.** Say rc, beta or GA as recorded; do not announce URLs, availability or pricing that nobody has recorded.
-
-For recurring status digests: lead with outcomes (what is live), group commits by theme, link PRs, and add Needs attention and Up next only when they exist.
-
-## Migration guides
-
-A migration guide is a how-to for moving between versions, with a precise before/after.
-
-1. State the scope in the first lines: from which version to which, who needs this, and who does not.
-2. List what breaks, ordered by how many users it hits, each with: old behaviour, new behaviour, why (one clause), the action to take.
-3. Show before and after code or config side by side, run against both versions.
-4. Give the order of operations when order matters (back up, upgrade, migrate data, flip flag) and a checkpoint after each risky step: what to run and what you should see.
-5. Provide a rollback path, or say plainly that there is none.
-6. Name the deprecation timeline: when old behaviour warns, when it is removed.
-7. For a wide refactor, describe the expand-then-contract path: add the new form beside the old, migrate callers in batches, remove the old form last.
-8. Link to the changelog entry and the reference for the new interface.
-
-This is one of the documents where narrating change is correct. Elsewhere, describe the current state only.
+After a commit or PR, send a short receipt: what changed, link or hash, the test command and its result, what is blocked and by whom. No receipts about receipts.
 
 ## Gaps in a reader-facing page
 
@@ -187,6 +171,7 @@ A gap is something the source does not say. The page states it as a fact about t
 | no rollout or watch signal | "Watch after merge: nothing specific." | `[ASK AUTHOR: what should be watched after merge?]` |
 | ADR reasons not shown | "The record does not show which alternatives were weighed." Or omit the Options section. | `[ASK AUTHOR: which alternatives were weighed?]` |
 | default or value with no stated reason | give the value; omit the reason | `[ASK AUTHOR: why this default?]` |
+| security contact, supported versions or response time not stated | omit the section or say "No security contact is stated in this repository." | `[ASK AUTHOR: where should vulnerabilities be reported?]` |
 
 Also keep process narration out of the page: no "as requested", "I checked the diff", "based on your notes", per-section source notes or `[source: ...]` tags. Those belong in the reply.
 

@@ -3,7 +3,7 @@ name: independent-review
 description: Reviews a finished or near-finished draft through a reader or reviewer who does not share the writer's context, so the verdict is not contaminated by what the writer meant. Covers fresh-reader tests, independent reviewer prompts, rubric calibration against human-chosen examples, blind pairwise comparison of two versions, finding triage by reader impact, point-by-point responses to reviewer comments, and stop rules. Use when the user asks to review, critique, test or sanity-check a draft, wants a fresh pair of eyes or a second opinion, asks whether a reader will understand it, wants to choose between two versions, has reviewer or editor comments to sort or answer, or asks you to grade your own writing.
 license: MIT
 metadata:
-  version: "1.25.1"
+  version: "1.26.0"
   skill-author: d41sys
 ---
 
@@ -109,9 +109,10 @@ If nothing is wrong, the report is two lines: the run line and "no accepted find
 | [assets/reviewer-prompt.md](assets/reviewer-prompt.md) | Sending a draft to an independent reviewer |
 | [assets/fresh-reader-prompt.md](assets/fresh-reader-prompt.md) | Testing whether a cold reader gets the main point |
 | [assets/rubric-template.md](assets/rubric-template.md) | Writing or filling a rubric for subjective criteria |
-| [references/calibration.md](references/calibration.md) | Anchoring a rubric with examples, scoring, comparing two versions, explaining reviewer gaps |
-| [references/triage.md](references/triage.md) | Sorting findings, defining severity, choosing fixes, deciding when to stop |
+| [references/calibration.md](references/calibration.md) | Choosing criteria and a scale for a document type, anchoring a rubric with examples, scoring, comparing two versions, trusting or validating a model reviewer, explaining reviewer gaps |
+| [references/triage.md](references/triage.md) | Sorting findings, defining severity, mapping other label systems, spotting non-defects, verifying a finding, choosing fixes, deciding when to stop |
 | [references/responding-to-reviews.md](references/responding-to-reviews.md) | Answering reviewer, editor or client comments with a point-by-point reply or rebuttal |
+| [references/venue-rules.md](references/venue-rules.md) | A named venue, journal or platform: its review form, scales, response limits and model-use rules, dated |
 
 ## Examples
 

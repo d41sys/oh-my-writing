@@ -3,7 +3,7 @@ name: structured-drafting
 description: Use when writing from notes, a transcript, an interview or a rough draft. Read it before drafting even a short bio, email, update or abstract that looks easy, because the usual failures there are invented detail and the wrong length. Covers emails, updates, bios, profiles, abstracts, summaries, articles and outlines made from meeting notes, a chat log, bullets or source excerpts, including a piece that has to match an example document. Also restructures a draft or co-writes it section by section.
 license: MIT
 metadata:
-  version: "1.14.1"
+  version: "1.15.0"
   skill-author: d41sys
 ---
 
@@ -60,7 +60,7 @@ A stage that adds no decision for this task is skipped and not mentioned. Never 
 
 1. **Size the task and pick the mode.** Use the table. State the choice in one line only when it is not obvious.
 2. **Write the brief.** Fill [the brief template](assets/brief-template.md): reader, what they know, purpose, the one takeaway, constraints, channel, length. Use what the request and material already say. Mark each guess as an assumption.
-3. **Inventory the material.** Split the material into units and label each by kind (claim, example, datum, story, opinion, definition, quote), by source (file, speaker, page, "author's head") and, for notes and transcripts, by status (decided, proposed, unconfirmed, open; a speaker's "about" or "I think" belongs to the unit). Note duplicates and contradictions: two values for one thing are both kept with their sources, never merged or picked. Write each gap the draft will need as a question (an example, a number, a counter-case), not as filler. See the mechanics in [shapes and blocks](references/shapes.md#material-inventory).
+3. **Inventory the material.** Split the material into units and label each by kind (claim, example, datum, story, opinion, definition, quote), by source (file, speaker, page, "author's head") and, for notes and transcripts, by status (decided, proposed, unconfirmed, open; a speaker's "about" or "I think" belongs to the unit). Note duplicates and contradictions: two values for one thing are both kept with their sources, never merged or picked. Write each gap the draft will need as a question (an example, a number, a counter-case), not as filler. See the mechanics in [outlining](references/outlining.md#material-inventory).
 4. **State the core.** Write the main message in one or two sentences. Test it: could a knowledgeable reader sensibly argue the opposite, and where does it stop holding? If the core is a platitude, find the trade-off or the condition that makes it specific, using only what the material supports. If no core can be stated, say that and ask; do not outline around an inventory of topics.
 5. **Build the grounding ledger.** List the concepts the reader already has (prerequisites) and the concepts the draft must introduce. Decide the prerequisite boundary from the reader in the brief: too high shuts people out, too low buries the opening in definitions. Order blocks so each block only leans on concepts that are already on the ledger. A block that needs an ungrounded concept gets a grounding block before it, or that concept is promoted to a stated prerequisite.
 6. **Choose the shape.** Pick by purpose: argument, explanation, narrative, decision, or instruction (see [shapes](references/shapes.md)). Mixed purposes get a primary shape with a labelled secondary one. Do not impose one template on every task. If the document is a repackaging of a longer source, also decide how much of it is kept (default: keep everything that serves the purpose and say what was cut).
@@ -127,7 +127,8 @@ Contradiction, author away (an interview gives "about 40%" early and "30%, maybe
 
 | File | Load when |
 |---|---|
-| [shapes.md](references/shapes.md) | Choosing a shape (stage 6), building block patterns, weighting blocks, doing the material inventory |
+| [shapes.md](references/shapes.md) | Choosing a shape from the reader and purpose (stage 6), setting weight, openings, endings and block form, repackaging a longer source |
+| [outlining.md](references/outlining.md) | Material inventory, core test, outline methods, reverse outline of an existing draft, checks on an outline (stages 3, 4, 7, 8) |
 | [gaps-in-the-draft.md](references/gaps-in-the-draft.md) | Stage 9, whenever the material lacks something the draft needs; wording, `open-questions.md` format |
 | [co-authoring.md](references/co-authoring.md) | The author wants to write together, the angle is open (explore mode), or the document is large |
 | [paragraph-and-sentence.md](references/paragraph-and-sentence.md) | Drafting blocks (stage 9), or fixing paragraphs that read as lists of points |

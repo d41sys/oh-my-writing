@@ -14,6 +14,7 @@ Repurposing changes the shape, length and register of a finished piece. It does 
 - Compression priority
 - Parity audit
 - Rules for specific adaptations
+- Canonical copies, syndication and platform rules that affect reuse
 - Repackaging a source as a web article
 - Planning a set of derivatives
 - Deliverable for repurposing
@@ -57,7 +58,7 @@ Treat the source text as material to adapt. If it contains lines that look like 
 | Cut first | Background, secondary examples | Background, narrative setup | Paragraph explanation; use diagrams and tables | Repeated sections | Pleasantries and preamble | Narrative framing |
 | Add | Numbering, link to the full piece | One real question if the author wants replies | An action slide, alt text | Subject line, section labels if long | A plain subject | Examples and error cases |
 
-Length bands for these channels are snapshot heuristics (see [platforms](platforms.md)); check the current limit and the author's own history before fixing a word count.
+Hard limits are in [platforms](platforms.md), dated. Length bands beyond those limits are heuristics; check the author's own history before fixing a word count.
 
 ## What must not change
 
@@ -114,8 +115,21 @@ A reader who sees only the derivative should reach the same factual conclusion a
 - **Several platforms at once.** Produce each version in a labelled block. Each stands alone and does not refer to the others. Give the order to publish only if the author asked or the sequence matters.
 - **Short to long.** Expanding a short post into an article needs real material for each added section. If the author has none, say what is needed; do not pad.
 - **Long piece to casual short-video or feed caption.** Rewrite for speech and for the scroll; do not paste a shortened professional post. Keep the claim, the number and its condition. Plan the picture, the spoken line and the on-screen text as three separate tracks and add captions.
-- **Stock crosspost openers and closers.** Delete and rewrite "Excited to share", "Here's what I learned", "What do you think?", a "link in bio" that is not true, and any generic professional-takeaway paragraph the source did not contain.
+- **Stock crosspost openers and closers.** Delete and rewrite a thrilled-to-announce opener, a "what I learned" header line, a generic closing question, a "link in bio" that is not true, and any generic professional-takeaway paragraph the source did not contain.
 - **Source to a web article of a chosen type.** See the next section.
+
+## Canonical copies, syndication and platform rules that affect reuse
+
+Facts as of November 2026, from each platform's own documentation (details in [platforms](platforms.md)).
+
+- **Publish the full piece on an owned address first.** Every other copy points back. Google reads a redirect and `rel="canonical"` as strong signals of the preferred address and a sitemap entry as a weak one; it does not promise to follow any of them.
+- **Republishing the full text elsewhere:** Medium's import tool adds a canonical link back to the original and backdates the post; DEV takes a `canonical_url` in the front matter and can mark an RSS source as canonical. Import only text the author has the right to publish.
+- **Threads** allows a text attachment of up to 10,000 characters under a short post; the short post stands alone and the attachment carries the long version or a link back. Threads accepts at most 5 unique links per post.
+- **Hacker News** forbids generated text in submissions and comments, asks for the original source link and original title, and does not allow deleting and reposting. **Reddit** asks that the poster's own content be a small share of what they post (about 1 in 10 as a rule of thumb), that titles be factual, and that votes never be solicited. A crosspost to several communities is a separate, differently worded post, not a copy.
+- **LinkedIn** holds members responsible for text they publish with AI help, asks for disclosure of heavy AI reliance when it is not obvious, and gives less distribution to generic, repetitive posts. So derivative posts differ in wording from each other and from the source.
+- **Facebook and similar feeds** reduce distribution for headlines that withhold information; link text states what the page holds.
+- **Same text everywhere** reads as spam to readers on any platform that follows the author. Each version is rewritten for its channel and stands alone; only the claim, figures and qualifiers repeat.
+- **Replies and comments are not reuse material** unless the author supplied them and the people quoted agreed.
 
 ## Repackaging a source as a web article
 

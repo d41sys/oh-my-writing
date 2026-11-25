@@ -1,137 +1,114 @@
-Load when: fitting a post to a specific channel, checking display limits and conventions, or planning a thread, carousel, newsletter or long-form web post.
+Load when: fitting a post to a named channel, checking a character or media limit, or checking what a platform's own rules allow before drafting.
 
-# Platform formats
+# Platform limits and rules
 
-**Verify current limits.** Everything in this file is a snapshot of common practice from 2026-10. Character limits, truncation points, image sizes and feature availability change without notice and differ by account type and region. Before depending on a number, check the platform's own help page or the editor itself, or list it in the reply as `[VERIFY: limit]`; never leave that marker in the post.
+Every figure below was read on the platform's own help, documentation or policy page on 25 November 2026, unless its status column says otherwise. Limits change without notice and differ by account tier, app version and region, so a number is a planning value: put a margin under it, and when a draft sits within about 10% of a limit, list `[VERIFY: limit in the current editor]` in the reply. Never put that marker in the post.
 
-**No distribution claims.** Third-party claims about what a platform's ranking favours (link placement, hashtag counts, posting intervals, reply timing, format weight) are unverified and change often. This file does not use them. Write for a human reader, fit the display limit, and follow the platform's stated rules. If the author asks "what does the algorithm reward", say the guidance is not verifiable and answer with reader-facing craft.
+Status marks: **Official** = read on the platform's page today. **Press** = reported by a news outlet quoting the platform. **Unconfirmed** = only third-party pages state it; do not rely on it. **Vendor data** = the vendor's own analysis, not independent.
+
+Ranking claims (best posting hour, link penalty, ideal hashtag count, reply timing) are not in this file. The platforms do not publish weights, and third-party claims contradict each other and expire. One exception is recorded below: X has published ranking code without its weights. Write for the reader and fit the display limit.
 
 ## Contents
 
-- Universal facts across short-form feeds
-- LinkedIn
-- X (long and short posts, threads)
-- Threads, Bluesky, Mastodon and other short-text networks
-- Instagram
-- Carousel and slide frameworks (any platform)
-- Forums and communities (Reddit, Hacker News, Stack-style communities, Discord)
-- Newsletter and email
-- Blog and long-form article
-- WeChat official account (公众号)
-- Xiaohongshu (RED)
-- Choosing channels (planning note)
+- Limits: short-text feeds and image feeds
+- Limits: LinkedIn formats
+- Limits: blogging, newsletter and publishing platforms
+- Limits: video platforms and forums
+- Limits: transport (email clients and SMS)
+- Documented rules and norms by platform
+- Feed craft shared by every platform
+- Not confirmed today
 
-## Universal facts across short-form feeds
+## Limits: short-text feeds and image feeds
 
-- Feeds truncate. The first line or two must stand alone and carry the point or the artifact.
-- Many readers are on a phone: short paragraphs (1 to 3 sentences) and visible white space help. Do not turn every sentence into its own line.
-- Outside the niche, spell out acronyms once and give the minimum context needed to follow.
-- An engagement prompt is fine when the author wants replies and can ask a specific question. Stock prompts ("Thoughts?", "Agree?") add nothing and read as filler.
-- Hashtags and mentions: use few, only where the community uses them and where they are genuine. Tagging a person is appropriate only when they are relevant.
-- Images, screenshots and charts need alt text where the platform supports it. Recorded video and audio need accurate captions or a transcript; this is an accessibility need, not decoration.
-- A post that quotes numbers keeps the conditions with them, even on a short channel (see [repurposing](repurposing.md)).
+| Surface | Text limit | Links and media | Tags and formatting | Status |
+|---|---|---|---|---|
+| X, standard post | 280 characters; a link always counts 23; emoji and CJK count 2 each; attached media counts 0 | Up to 4 media items (photos, GIF or video) | Hashtags count as text; no cap documented | Official |
+| X, longer post | 25,000 (desktop, per the Premium page) or 4,000 (iOS and Android, per the how-to page); the two pages disagree, so write for 4,000 if mobile readers matter | As standard | Subscriber feature to write; everyone can read. Edit window 1 hour, subscribers only. Articles are also a subscriber feature | Official |
+| Threads | 500 characters; in the API, emoji count by UTF-8 bytes, so emoji-heavy text fits fewer | At most 5 unique links per post (API rejects more since 22 Dec 2025); first URL becomes the link preview; carousel of 2 to 20 images or videos | Topic tag 1 to 50 characters, no periods or ampersands | Official |
+| Threads, text attachment | Up to 10,000 characters attached to a post, plus a link; announced 4 Sep 2025 | The main post can link to the full piece | Attached text can carry style formatting and emoji | Official |
+| Bluesky | 300 graphemes (and 3,000 bytes) | Links need rich-text facets (clients usually add them); link card built from the page's og:title, og:description and og:image; embeds are images, video, gallery or link card; alt text is a field per image | Up to 8 extra tags (64 graphemes each) besides tags in the text; no markup | Official (schema) |
+| Mastodon | 500 characters by default; each server sets its own, so check the instance | Link counts 23; shorteners discouraged; 4 images (16 MB each) or 1 video (99 MB); poll of up to 4 options of 25 characters | Hashtags: letters, digits, underscore, not digits only; content warning collapses the body behind a summary line; alt text field per media | Official |
+| Instagram caption | Feed shows only the first 3 lines before "More"; the 2,200-character cap is Unconfirmed | Link behaviour in captions Unconfirmed | 5 hashtags per post or Reel, announced 18 Dec 2025 | Press for the cap, Official for the 3 lines |
+| Facebook post | No official ceiling found; the often-quoted 63,206 is Unconfirmed | Link preview taken from the page | Hashtags carry no documented role | Unconfirmed |
 
-## LinkedIn
+## Limits: LinkedIn formats
 
-- **Format facts (verify):** feed posts have a character ceiling in the low thousands; the feed shows only the first few lines before a "see more" control; document (PDF) posts display as swipeable pages; polls and images are available.
-- **Craft:** the first two lines decide whether the reader expands. Lead with the outcome, the number or the counter-intuitive finding from the author's real work. Then a short body, one takeaway, one clear next step or question if the author wants replies.
-- **Typical lengths (heuristic):** practitioner insight posts are often a few hundred words at most; longer pieces fit better as an article or a linked post.
-- **Shapes that work when filled with true specifics:**
-  - Story: the outcome, the scene, the problem, what was tried, the turn, the result, the lesson, one real question.
-  - Contrarian: the claim, the observation or number that changed the view, two or three reasons, the alternative, an invitation to disagree.
-  - List: a count and a credibility anchor in the first line, numbered points with one line each, a closing insight.
-  - How-to: the outcome, numbered steps with concrete actions, the common failure, one next move.
-- **Document or carousel post:** one idea per slide; slide 1 must work alone as the thumbnail; keep a single visual template; end on one action. The caption above the document is a second hook, so it has to read as a complete post on its own; a bare "see attached" wastes it. Judge a carousel by whether readers reach the end, and fix slide 1 or the framework before the middle.
-- **Avoid:** performative vulnerability, fake founder reflection, praise-stacking, corporate speak with no person behind it, a single-sentence-per-line "poem" format used for drama rather than readability, and stock openers ("Excited to share", "Here's what I learned") that postpone the point.
-- **Links:** put the link where the reader would naturally want it. Some authors place it in a comment instead; treat that as a style choice to verify, not a reach tactic.
+| Surface | Limit | Notes | Status |
+|---|---|---|---|
+| Post | 3,000 characters; past that, LinkedIn points to an article | A post carries one link or one image, not both; drafts and scheduling exist; the "see more" cut-off is not published | Official |
+| Document post | 100 MB and 300 pages; PPT, PPTX, DOC, DOCX or PDF | Videos and animation in a document turn into still images; viewers can download it as a PDF; the file cannot be changed after upload, only its description; give it a title; keep hyperlinks secure; one page size throughout | Official |
+| Poll | Question 140 characters; option 30 characters; 4 options on desktop and Android, 5 on iOS | Cannot be edited or reopened; may not ask for sensitive personal data | Official |
+| Video | 15 minutes, 5 GB, 2 to 3 seconds minimum, aspect ratio between 1:2.4 and 2.4:1 | Keep key text away from the edges (safe zones) | Official |
+| Article | No authoring on the mobile app; cover image or video, inline media, links, code blocks, embeds, quotes, lists | SEO title is cut after 60 characters; SEO description of 140 to 160 characters suggested | Official |
+| Newsletter edition | Subscribers get push, in-app and email notice on publish | Suggested logo 300 x 300, cover 1920 x 1080; keep the chosen cadence | Official |
 
-## X (long and short posts, threads)
+## Limits: blogging, newsletter and publishing platforms
 
-- **Format facts (verify):** the standard limit is 280 characters; some account types can write longer posts; threads chain posts; images, video and polls are supported.
-- **Craft:** lead with a specific claim or artifact in the first words; name the topic early with concrete nouns (tools, companies, numbers) rather than vague ones. A standalone lead post should deliver value even if nobody opens the thread.
-- **Thread rules:** one claim per post; each post makes sense when read alone; number the posts if the thread is long; put the strongest evidence in the middle, not only in the first post; end with the link or the next action.
-- **Thread shapes:**
-  - Tutorial: promise, steps, the gotcha, the result.
-  - Story: stakes, sequence, turn, lesson (often 8 to 12 posts).
-  - Breakdown: claim, mechanism pieces, implication.
-- **Use a thread only when one post would collapse the argument.** Otherwise write one tight post.
-- **Quote-posting:** add a specific point the original did not make; a bare restatement adds nothing.
-- **Avoid:** "like and retweet if...", chains of "No X, no Y, no Z", self-answered questions ("The result? 3x faster."), padding to reach a post count.
-
-## Threads, Bluesky, Mastodon and other short-text networks
-
-- **Format facts (verify):** per-post limits differ: Threads is in the 500-character range, Bluesky is around 300 characters, Mastodon defaults to about 500 and varies by server. Check the current value for the instance.
-- **Craft:** compress to the sharpest claim or artifact; keep the author's cadence; avoid generic filler; do not paste a shortened LinkedIn post. Hashtags are optional and community-dependent; on some servers they matter for discovery, on others they read as noise.
-- **Threads:** the same discipline as X threads: each post must stand alone.
-
-## Instagram
-
-- **Format facts (verify):** captions have a character ceiling in the low thousands; only the first line or two shows before "more"; links in captions may not be clickable; carousels allow many slides; recommended image ratios and sizes change.
-- **Craft:** the image or first slide must work without the caption; the caption's first line stands alone; carousel slides carry one idea each; a closing slide carries one action.
-- **Photo carousel skeleton:** slide 1 a bold statement or question; slides 2 to 9 one point each; slide 10 a summary and one action; the caption expands and adds context.
-- **Short video:** the first second or two decide whether the viewer stays. Plan three tracks (what is seen, what is said, on-screen text) so they complement each other instead of repeating, and add captions.
-
-## Carousel and slide frameworks (any platform)
-
-Pick by the job of the content. Counts are typical, not rules; a good piece uses as many slides as it has distinct points.
-
-| Content job | Framework | Typical slides |
+| Platform | Documented facts | Status |
 |---|---|---|
-| A list of resources, tools or tips | Value stack: cover states count and subject; one item per slide | 4 to 14 |
-| A real result with a system behind it | Problem and proof: number first, reframe the problem, steps and tools, receipt | 6 to 10 |
-| Several named techniques on one theme | Hack list: common approach fails, then one named technique per slide with before and after | 6 to 10 |
-| A firm opinion on a common practice | Callout: claim, specific detail that shows the issue, fairness pivot, signed close | 4 to 8 |
-| A product or workflow you can show | Demo walkthrough: finished result, the problem, numbered steps, result | 5 to 11 |
-| An engineering explainer | Topic and outcome, problem context, labelled diagram or table, implementation takeaways, reference slide | 5 to 10 |
+| Own blog or site | A page title has no length limit, but Google truncates the title link to the device width; the snippet comes from the page or the meta description, whichever fits the query better. A canonical link tells search engines which copy to rank: a redirect and `rel="canonical"` are strong signals, a sitemap entry is weak | Official |
+| Medium | A post of 150 words or less is classed as shortform, shown only on profile and publication feeds and not in curated or digest distribution. Title and subtitle can be set separately for the preview card and the page. The import tool backdates the post and adds a canonical link; import only what you have the right to publish | Official |
+| DEV | At most 4 tags; front matter keys `title`, `tags`, `canonical_url`, `cover_image` (1000 x 420 works best); the title already acts as the H1, so start body headings at H2; alt text goes in the image brackets; embeds use `{% embed URL %}`; RSS import can mark the source as canonical | Official |
+| Hashnode | Official docs did not load today; check the editor | Unconfirmed |
+| Substack | Gmail clips an email over about 102 KB, and links, images and the publication's header and footer text count toward that size; the editor warns. No word limit, but a post over 1,000,000 characters cannot be saved. Title test: needs 200 or more subscribers; suggested split 50% for 1 hour, then the winner goes to the rest | Official |
+| beehiiv | Email subject defaults to the post title and preview text to the subtitle; both editable; A/B subject tests on paid plans | Official |
+| Ghost | Email subject defaults to the post title; editable in the preview step; send a test to yourself first | Official |
+| Kit | Up to 5 subject lines per A/B test | Official |
+| Mailchimp | Its own analysis of customer sends recommends at most 9 words and 60 characters, at most 3 punctuation marks and at most 1 emoji in a subject line | Vendor data |
 
-- The count on the cover must match the slides. Do not pad.
-- Numbers, screenshots and results must be the author's own and real.
-- Keep text legible at thumbnail size and limit text per slide to what one idea needs.
-- Where the author must supply an image, do not invent screenshots or data. Write the post so it works without the image, or refer to it only if the author said it exists, and ask in the reply: `[ASK AUTHOR: image: what it shows]`.
+## Limits: video platforms and forums
 
-## Forums and communities (Reddit, Hacker News, Stack-style communities, Discord)
+| Surface | Documented facts | Status |
+|---|---|---|
+| YouTube title | 100 characters; some characters are not allowed | Official |
+| YouTube description | 5,000 characters; the first lines show before "Show more"; each video should have its own description; 1 to 2 main phrases in title and description | Official |
+| YouTube hashtags | The 3 judged most engaging appear above the title; more than 60 hashtags makes YouTube ignore all of them, and unrelated hashtags can lead to removal. (Older notes saying 15 are wrong.) Tags in the metadata play a minimal role | Official |
+| YouTube chapters | Timestamps in the description: first at 00:00, at least 3, each section at least 10 seconds | Official |
+| YouTube Shorts | Up to 3 minutes; title up to 100 characters | Official |
+| Reddit | No title length is confirmed on a help page today (300 is widely quoted: Unconfirmed). Titles cannot be edited after posting | Official (edit rule) |
+| Hacker News | No title limit stated on the guidelines page; rules for titles are in the next section | Official |
 
-- **Format facts (verify):** title limits and rules differ: Reddit titles allow a few hundred characters; Hacker News titles are short (around 80 characters). Each community has its own self-promotion rules; read them first.
-- **Craft:** a descriptive, value-first title with no clickbait; share the insight, not just the product. Body: context for why it matters here, what was tried or learned, what happened, what the author would do differently, an optional link, a genuine question. Show real numbers and conditions.
-- **Avoid:** upvote requests, "check out my tool", hype, emoji or hashtags in titles where the community dislikes them. Disclose the author's relationship to the thing being posted.
-- **Launch posts:** state what it is and what is different; say what feedback is wanted; answer comments promptly and honestly.
+## Limits: transport (email clients and SMS)
 
-## Newsletter and email
+| Item | Fact | Status |
+|---|---|---|
+| Gmail clipping | Gmail cuts messages over about 102 KB behind "View entire message" | Official (via Substack) |
+| SMS segment | 160 characters in GSM-7, 70 if any character forces UCS-2 (emoji, curly quotes, many accents); when split, 153 and 67 per segment; limits 1,600 and 700 total | Official (Twilio, page modified 16 Sep 2026) |
+| RCS | 160 per segment, up to 1,600 | Official (Twilio) |
+| Subject and preview truncation | Email apps differ and change; the usability finding is to put the meaning in the first 40 characters (see [headlines and subject lines](headlines-and-subject-lines.md)) | Research |
 
-- **Scope:** newsletters and email sequences are written here. Personal outreach emails for jobs or academia (cold, networking, referral, prospective supervisor) are `career-documents`; investor, customer or sales outreach is not covered by these skills.
-- **Format facts (verify):** subject lines are cut off on phones after a few dozen characters (a heuristic of roughly 40 to 60); preview text follows the subject; images may be blocked by default.
-- **Craft:** see the newsletter section in [post types](post-types.md) and, for series and team newsletters, [email sequences](email-sequences.md). The subject line must work if it is the only thing the reader sees and must be true. The first screen carries substance. Single column, short paragraphs, descriptive anchor text, one primary action, a human sign-off.
-- **Product update email:** what is new in plain words, why it matters as an outcome, how to use it with a direct link.
-- **Roundup:** curated links with the author's commentary on why each matters; a list of headlines alone adds nothing.
-- **Legal and deliverability:** unsubscribe route, sender identity and consent rules vary by region. Leave specifics to the sending platform and list `[VERIFY: applicable email rules]` in the reply.
+## Documented rules and norms by platform
 
-## Blog and long-form article
+Rules are what the platform wrote down. Craft lines are practice, marked as such.
 
-- **Format facts (verify):** most platforms use Markdown or a rich editor; code blocks with language tags; image alt text; many support a separate meta description (a common range is around 150 to 160 characters) and a canonical link.
-- **Length:** match the job. A focused technical post often runs one to three thousand words; shorter is fine when the takeaway is small. Do not pad to a target.
-- **Structure:** a title that says what the piece is about with the terms a reader would search; an opening that gives the answer or the artifact; descriptive headings that state the point of each section rather than a generic label ("Handling lock contention under load" instead of "Background"); a table for repeated fields; code blocks that run as written.
-- **Search and answer engines:** the durable practice is clarity. State the answer to the likely question in plain words early; define a term at first use; under a question-shaped heading, begin with the direct answer, then the nuance; use tables with labelled units; state versions, dates and environments; keep dated facts current. Write one version for people and machines. Do not repeat a keyword for its own sake, do not split a coherent piece into fragments for machines, and do not publish near-identical pages. Reported citation-uplift numbers for particular tactics are unverified; do not promise them.
-- **Match the page to the query's intent.** A reader asking "how does X work" wants an explanation; "X vs Y" wants a comparison with stated criteria; "where is X" wants the link or location; "get X" wants the steps or the download. Give each page one primary subject, and do not publish several near-identical pages for the same query. Put the subject terms in the title, the first heading and the opening, in the words the reader uses; read the sentence aloud and rewrite any that sounds forced. Cover the follow-up questions a reader would ask next in the same piece, as real sections. Use an FAQ block only for questions readers actually ask.
-- **Video and audio.** Search and answer systems read the text around a recording: the transcript, captions, title, chapters and description. Say names and key answers aloud, not only on a slide; correct the captions; title each chapter by the question it answers; put a short written answer in the description. This is accessibility and clarity work, not a ranking trick.
-- **Authorship:** a visible author and date, first-hand experience stated where true, and sources for claims make a piece more credible to readers and are what a careful search system also looks for. Do not invent credentials.
-- **Canonical copy:** publish the full version on a place the author controls, then point from shorter posts back to it (see [repurposing](repurposing.md)).
+- **LinkedIn.**
+  - Rules: automation, or excess posting that looks inauthentic, can reduce visibility, and posting limits vary by account standing. Members stay responsible for text they publish with AI help. LinkedIn asks authors to disclose heavy AI reliance when it is not obvious, says generic, low-substance, repetitive posts get less distribution, and lets readers flag a post as "Seems like AI slop".
+  - Newsletter guidance: a name that states a clear theme, one clear headline per edition, SEO title and description set by hand, a few lines of real commentary when sharing an edition, a steady cadence, a cover image that is not generic stock.
+  - Craft: the first two lines carry the point or the artifact; a document post's caption is a second hook; one idea per slide; slide 1 must work as the thumbnail.
+- **X.** Rules: counting and subscriber limits above. X released the ranking code for its For You feed in May 2026: it names the behaviours scored (replies, reposts, quotes, clicks, profile clicks, shares, dwell time, follows) and the negative ones (not interested, mute, block, report), and keeps the weights private. So the safe reading is "do not write bait readers mute or report", and nothing about optimal spacing or timing. Craft: lead with a specific claim in the first words; name the topic in concrete nouns; a quote post adds a point the original lacks.
+- **Threads.** Rules: link limit and attachment above. Craft: a long argument can sit in an attachment with a short post that stands alone; do not paste a shortened LinkedIn text.
+- **Bluesky and Mastodon.** Rules: add alt text; Mastodon uses content warnings to collapse long or sensitive posts, and hashtags are the main discovery route there; use no link shorteners on Mastodon. Craft: compress to the sharpest claim; keep hashtags few and real.
+- **Instagram.** Rules: 3-line caption fold and 5-hashtag cap above. Craft: the image or first slide works without the caption; one idea per slide; a caption's first line stands alone.
+- **Facebook.** Rule: Facebook defines clickbait as a headline that withholds key information or exaggerates, and has reduced distribution for sources that do it repeatedly (announced 2016 and widened 2017). Write link text that states what the page contains.
+- **YouTube.** Rules: metadata must describe the video; misleading titles, descriptions, tags or hashtags are against policy. Craft: put the answer in the first lines of the description; title each chapter by the question it answers.
+- **Reddit.** Rules (Reddiquette, updated 5 Oct 2026): read the community's own rules before posting; keep titles factual and free of opinion; no ALL CAPS, no "BREAKING" or other time-sensitive words, no editorializing; never ask for votes, directly or by hint, and never organise vote campaigns; search for duplicates first; submit the original source; own-content links are fine within reason, with about 1 in 10 of a person's submissions as the rule of thumb; do not flood the queue; titles cannot be edited, so proof-read. Craft: share the insight and the numbers, not only the product; disclose the relationship to what you post.
+- **Hacker News.** Rules (guidelines page today): do not use caps or exclamation marks to stand out, nor say how great the piece is; remove the site name from the title; drop a gratuitous number ("10 Ways to X" becomes "Ways to X") unless the number is meaningful; use the original title unless it misleads; link the original source; mark `[video]` or `[pdf]`; do not solicit votes or comments; do not delete and repost; use HN mainly for curiosity, not promotion; do not post generated text or automate posting, in submissions or comments. Show HN is for something people can run or hold now, made by the poster, who stays to discuss it: not blog posts, sign-up pages, newsletters or lists, and not a minor version bump; try-it-now without a sign-up is preferred; friends must not be asked to upvote.
+- **Medium.** Rules: shortform (150 words or less) stays out of followers' daily digests and curated distribution; imports need rights and get a canonical link. Craft: set a distinct preview title only when it improves the card, not to bait.
+- **DEV.** Rules: 4 tags; cross-posts are welcome with a canonical URL; follow the accessibility notes (alt text, no H1 in the body). Craft: a clear descriptive title with the terms a developer would search.
+- **Newsletter platforms.** Rules: Gmail clipping and subject defaults above; commercial email also falls under the law in [email sequences](email-sequences.md). Craft: test subject lines only on lists large enough for a result to mean something; the platforms' own thresholds (200 subscribers on Substack) are floors, not guarantees.
+- **Your own blog.** Rules (Google's documentation): a descriptive, concise `<title>` per page, no keyword stuffing, no boilerplate titles repeated across pages, one clearly main heading; Google's self-check for helpful content asks whether the title avoids exaggerating or shocking, whether the page offers original information beyond what it summarises, and whether first-hand experience, sourcing and author background are visible. Details on writing for the web are in [web and visual formats](web-and-visual-formats.md).
 
-## WeChat official account (公众号)
+## Feed craft shared by every platform
 
-- **Format facts (verify):** long-form articles read on mobile; a title, a cover image and a summary field; tables render poorly, so keep them simple or use images.
-- **Craft:** a short opening summary, short paragraphs, headings the reader can skim, comparative tables only where simple, a professional but conversational tone. Typical heuristic: roughly 1,200 to 1,800 Chinese characters.
-- **Language:** keep technical terms as the community writes them (often in English). Rewrite rather than translate an English source; check for formulaic openers in the target language.
+- Feeds fold: the first line or two must carry the point alone. Most readers are on a phone; paragraphs of 1 to 3 sentences; no one-sentence-per-line run for a whole post.
+- Spell out an acronym once for readers outside the niche.
+- An engagement question helps only when the author wants replies and the question is specific.
+- Tags and mentions: few, genuine, in the way the community uses them. Tag a person only when they are relevant.
+- Add alt text to every image where the field exists; caption recorded video.
+- A post that quotes a number keeps the number's conditions, even in 280 characters (see [repurposing](repurposing.md)).
+- Do not say a post "performs" or "ranks" in the reply: the agent has no data.
 
-## Xiaohongshu (RED)
+## Not confirmed today
 
-- **Format facts (verify):** visual-first notes; a short title (commonly under about 20 characters shows well), images with text, tags.
-- **Craft:** practical value, authentic experience and strong images. Three common types: a recommendation with a real result, a how-to, and an experience reflection. A first-person opening with a specific detail; short paragraphs; emoji as occasional visual anchors, not decoration on every line; bold labels for scannable points; a genuine limitation named; an actionable takeaway; tags.
-- **Image guidance:** where the author must supply the cover or content images (a labelled result screenshot, a before and after), the post text works without them and the reply asks: `[ASK AUTHOR: 配图: what it shows]`.
-- **Avoid:** academic openers, ad-copy tone, praise with no reason, titles the note does not deliver, forced slang, invented usage durations. Commands and settings must stay exact.
-
-## Choosing channels (planning note)
-
-- Pick one or two channels where the audience already reads. Using many with no central piece spreads effort without building on itself.
-- A channel the author owns (a blog, a newsletter, a repository) lasts; rented feeds are fast but their rules and reach change. Use feeds to point at the owned piece.
-- Posts decay at different speeds by channel (minutes to hours on fast feeds, about a day on most social feeds, much longer for blog and search). Do not repost a fast-feed item as if it were evergreen, and do not expect an evergreen post to behave like a feed post.
-- These timings are snapshot heuristics; check the author's own analytics rather than assuming.
+The official page could not be read for these; treat them as open and name them in `[VERIFY: ...]` in the reply when the draft depends on them: Instagram caption ceiling (2,200 is quoted), Instagram link behaviour in captions, Facebook post ceiling, Reddit title ceiling, Hashnode field limits, LinkedIn "see more" cut-off, limits for X Articles, Yahoo's current sender rules (see [email sequences](email-sequences.md)).
