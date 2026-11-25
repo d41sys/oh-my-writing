@@ -160,6 +160,6 @@ When the source is a long post, transcript, report or talk and the output is a r
 
 1. The invariant card (thesis, key numbers with conditions, qualifiers, action): author-facing, in the reply.
 2. One labelled block per requested channel. The label is the author's guide; the text under it is the published version, free of markers and notes.
-3. A short note on what changed and why (cuts, reordering, what was left behind), in the reply.
+3. A brief account of the changes and the reason for each (cuts, reordering, what was left behind), in the reply.
 4. Open questions, in the reply (and `open-questions.md` when versions are saved to files): missing context, missing images, limits that must be verified, the canonical link if not supplied.
 5. What was left out of each version and why, when the source had material that did not fit, also in the reply.

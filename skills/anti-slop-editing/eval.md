@@ -52,7 +52,7 @@ Answer each check pass or fail. Fix every failure before returning.
 31. Does the edited text open with what changed or what the reader must do, with no sentence kept that only states the conclusion of the next one or describes the thing without saying anything about it, and with every scope fact the source states (who, for what, limits) still present as a plain statement? Did you add no greeting or sign-off the source lacked?
 32. When a stock lead-in ("Studies show that") stood beside a citation, did you drop the lead-in and leave the citation byte-identical?
 33. In `detect`, when the user asked only what sounds off, does every finding name the problem and its cost without rewrite instructions, and are plain slips (a comma splice, a doubled word, two figures that measure different things set side by side) reported as ordinary findings?
-34. For a small or local request, does the answer list just the edited lines, each with a short reason, and leave out the full audit and the full text, naming any serious problem elsewhere in one line without fixing it?
+34. For a small or local request, does the answer list just the edited lines, each with a short reason, and leave out the full audit and the full text, with one line naming any serious problem found elsewhere and left unfixed?
 
 ## Final read
 

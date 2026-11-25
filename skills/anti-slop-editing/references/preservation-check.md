@@ -36,7 +36,7 @@ The edited text must keep, exactly or with the same meaning:
 | Voice-carrying detail: unusual specifics, mixed feelings, asides, dated references, first-person choices | Sanded off as "noise" |
 | The author's stance: a reaction, preference or ranking ("my favorite part"), with or without a stated reason | Removed as empty framing along with its frame |
 
-The user may authorize a change to any of these (a correction, a new figure, an updated name). Treat an explicit user correction as the intended change, not as an invention. A general request about style or voice never authorizes changing facts or protected regions. When a writing skill revises a document for its reader, moving a table to an appendix or replacing an internal code with what it means is a listed layout change, not a loss, as long as every fact in it survives somewhere in the document.
+The user may authorize a change to any of these (a correction, a new figure, an updated name). A correction the user states outright is the change they want, not an invention. A general request about style or voice never authorizes changing facts or protected regions. When a writing skill revises a document for its reader, moving a table to an appendix or replacing an internal code with what it means is a listed layout change, not a loss, as long as every fact in it survives somewhere in the document.
 
 ## Two-way check (added and lost)
 

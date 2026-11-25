@@ -109,7 +109,7 @@ Questions for the author: one `[ASK AUTHOR: ...]` or `[VERIFY: ...]` line per ga
 Checks: passes used of the ceiling; scanner and preservation script ran or did not run; residuals and why; stop reason.
 ```
 
-For a named file edited in place, return the report only, not the file. Read the current file from disk before editing, even one you wrote earlier in the session, and read a long file in parts until every section is covered; Checks says how many sections were reviewed and names any that were not, and a pass that skipped sections is reported as partial. For a clean text, say "No justified edit found", add the one-line reason, and return the text unchanged (or say it is unchanged for long files). `detect` never writes to the source: if the user wants the report saved, write only the report to the path they gave and leave the source byte-identical.
+For a named file edited in place, return the report only, not the file. Read the current file from disk before editing, even one you wrote earlier in the session, and read a long file in parts until every section is covered; Checks says how many sections were reviewed and names any that were not, and a pass that skipped sections is reported as partial. For a clean text, say "No justified edit found", add the one-line reason, and give the text back as it was (for a long file, state that nothing changed). `detect` never writes to the source: if the user wants the report saved, write only the report to the path they gave and leave the source byte-identical.
 
 A point edit returns "L12: before -> after (reason)" lines, plus the one-line note on a serious problem elsewhere; it leaves out the full text, Left alone and the pass count, but still runs the preservation check on the changed lines.
 

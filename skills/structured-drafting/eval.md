@@ -5,7 +5,7 @@ Answer each check pass or fail. Fix every failure before returning.
 ## Fit and scale
 
 1. Was the process sized to the task (a short message got a brief and a draft, not every stage), and were skipped stages left unmentioned rather than padded?
-2. If the author said "just write it" or the piece is short, did you write instead of running a question round, and list assumptions in the reply (not in the deliverable)?
+2. If the piece is short or the author asked you to "just write it", did you write instead of running a question round, and list assumptions in the reply (not in the deliverable)?
 3. Did you ask at most three questions, and does each answer change the structure?
 
 ## Brief

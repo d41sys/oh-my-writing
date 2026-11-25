@@ -56,7 +56,7 @@ The default look for result figures. `scripts/plotstyle.py` applies it with `app
 
 | Set | Colours | Notes |
 |---|---|---|
-| Okabe-Ito (8) | `#E69F00` `#56B4E9` `#009E73` `#F0E442`, then `#0072B2` `#D55E00` `#CC79A7` and black `#000000` | the most used published set; the fourth (yellow) and second (sky blue) are faint on white, use them for filled areas or with dark outlines |
+| Okabe-Ito (8) | `#E69F00` orange, `#56B4E9` sky blue, `#009E73` bluish green, `#F0E442` yellow, `#0072B2` blue, `#D55E00` vermillion, `#CC79A7` reddish purple, `#000000` black | the most used published set; yellow and sky blue are faint on white, use them for filled areas or with dark outlines |
 | Tol bright (7) | `#4477AA` `#EE6677` `#228833` `#CCBB44` `#66CCEE` `#AA3377` `#BBBBBB` | colour-blind safe and print-friendly, but its colours do not separate in greyscale |
 | Tol high-contrast (3) | `#004488` `#DDAA33` `#BB5566` | the one set designed to survive greyscale printing |
 | Tol medium-contrast (6) | `#6699CC` `#004488` `#EECC66` `#994455` `#997700` `#EE99AA` | meant for colour pairs; separates in a monochrome print, with smaller differences than high-contrast |
