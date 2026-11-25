@@ -29,7 +29,7 @@ Use for anything that can be verified. Do not score these.
 
 ## Part B: Criteria (subjective, scored with a reason)
 
-Use 2 to 7 criteria. Describe what a reader notices at each level; avoid empty adjectives like "good" or "engaging". Weights are optional; if used, they sum to 1.0 and are written down before scoring.
+Use 2 to 7 criteria. Describe what a reader notices at each level; avoid empty adjectives like "good" or "engaging". Weights are optional and rarely worth it; if used, write them down before scoring. A weighted total never decides the verdict.
 
 | Criterion | Weight | Level 1 (reader fails) | Level 3 (reader copes) | Level 5 (reader is served) |
 |---|---|---|---|---|

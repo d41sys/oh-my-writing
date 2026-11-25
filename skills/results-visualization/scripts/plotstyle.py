@@ -89,6 +89,8 @@ def apply_style(preset: str = "paper-double", tex: bool | None = None) -> dict:
         "legend.framealpha": 0.9,
         "savefig.bbox": "tight",
         "savefig.dpi": 300,
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
     })
     euro = r"\euro{}" if use_tex and _has_tex_package("eurosym") else r"\texteuro{}"
     if use_tex:
