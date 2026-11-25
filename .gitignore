@@ -3,6 +3,7 @@
 __pycache__/
 .pytest_cache/
 evals/results/
+evals/cases/writingbench/
 review/
 site/node_modules/
 site/dist/

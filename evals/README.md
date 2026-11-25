@@ -74,6 +74,19 @@ python3 evals/run.py --host omp --repeat 3 --competitors --jobs 4 --judge omp --
   --resume --out evals/results/v-voice-omp
 ```
 
+## Outside benchmark: WritingBench
+
+`evals/writingbench.py` runs [WritingBench](https://github.com/X-PLUG/WritingBench) (Apache-2.0; 1,000 queries in six domains, each with five scoring criteria) through the same runner. No query or prompt text from it is stored here: both are read from a local clone.
+
+```bash
+git clone https://github.com/X-PLUG/WritingBench.git ~/WritingBench
+python3 evals/writingbench.py prepare ~/WritingBench --per-domain 10          # cases in evals/cases/writingbench/ (git-ignored)
+python3 evals/run.py --host omp --omp-model gpt-6-luna --cases 'writingbench/*' --competitors --out RUN_DIR --resume
+python3 evals/writingbench.py score ~/WritingBench RUN_DIR --judge-model claude-haiku-5-5
+```
+
+`prepare` takes the first N English queries of each domain in a seeded order, so a larger N extends a smaller sample. A generated case lists its competitors in a `competitors` field (humanizer, avoid-ai-writing, great-writer and doc-coauthoring on every query, marketing-copywriting on Advertising & Marketing), which the runner honours next to `competes_on`. `score` sends each saved response to the judge model once per criterion with the benchmark's own prompt (1 to 10; the system line is prepended to the user prompt), keeps the five scores in `RUN_DIR/writingbench/<run>/scores.json` and writes `RUN_DIR/writingbench.json`: mean per condition, ours minus every other condition on the same queries with a bootstrap interval and sign test, and means per domain. The judge sees the query, the criterion and the response, never the condition. Runs with a host error and judge prompts above 120,000 bytes are left unscored and show as the gap between `runs` and `scored`.
+
 ## A/B testing skill revisions
 
 `--variant NAME=GITREF` (repeatable) adds the condition `variant-NAME`: the same agent, prompt and cases, with our skills exactly as committed at `GITREF` instead of the working tree. The runner resolves the ref to its full sha, exports `skills/` with `git archive` into `.cache/variants/<full-sha>/skills` (git-ignored, reused by every later run of that commit) and copies those folders into the run's workspace like the `skill` condition does. A variant runs on every case, loads and is isolation-checked like `skill` (any of our skill names may be opened, nothing else), and its runs are `<case>__<host>__variant-<name>[__r<k>]` with `variant` and `variant_sha` in `meta.json`. `run.json` records per variant the ref as given, the full sha and every skill's `metadata.version` at that commit. A warning is printed when the ref has no skill for some selected case, because those runs then measure the bare model.

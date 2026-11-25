@@ -152,8 +152,10 @@ def competitor_skill_names(spec: dict) -> list[str]:
 
 
 def competitor_applies(spec: dict, case: dict) -> bool:
-    """A competitor runs only on the cases of the skills it competes with, and on style/* if it asks for them."""
-    return case["skill"] in spec["competes_on"] or bool(spec.get("style") and case["id"].startswith("style/"))
+    """A competitor runs on the cases of the skills it competes with, on style/* if it asks for them, and on any
+    case that lists it under `competitors`."""
+    return (case["skill"] in spec["competes_on"] or spec["name"] in case.get("competitors", ())
+            or bool(spec.get("style") and case["id"].startswith("style/")))
 
 
 def condition_applies(condition: str, case: dict, specs: dict[str, dict]) -> bool:
