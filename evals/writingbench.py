@@ -116,8 +116,11 @@ def score_run(meta_path: Path, cases: dict, official: dict, args) -> dict | None
             dest.mkdir(parents=True, exist_ok=True)
             saved.write_text(json.dumps(scores), encoding="utf-8")
     print(f"{src.name} {scores}", flush=True)
+    log = (src / "log.txt").read_text(encoding="utf-8", errors="replace")
+    opened = set(re.findall(r"skill://([A-Za-z0-9_.-]+)", log))
     return {**{k: meta[k] for k in ("case", "host", "condition", "rep")},
             "score": None if None in scores else statistics.fmean(scores),
+            "opened": bool(opened - {grade.DIAGRAM_SKILL.name}),
             "domain": cases[meta["case"]]["writingbench"]["domain1"]}
 
 
@@ -128,9 +131,17 @@ def summarize(records: list[dict]) -> dict:
     domains = {}
     for r in records:
         domains.setdefault(r["domain"], {}).setdefault(r["condition"], []).append(r["score"])
+    split = {}
+    for opened in (True, False):
+        keys = {(r["host"], r["case"], r["rep"]) for r in records if r["condition"] == "skill" and r["opened"] is opened}
+        pair = stats.paired(by.get("baseline", {}), {k: v for k, v in by.get("skill", {}).items() if k in keys},
+                            f"wb:opened-{opened}")
+        split["opened" if opened else "not_opened"] = {k: pair[k] for k in ("n_cases", "diff", "ci")}
     return {"conditions": {c: stats.describe(v, f"wb:{c}") for c, v in sorted(by.items())},
+            "opened": {c: sum(r["opened"] for r in records if r["condition"] == c) for c in sorted(by)},
             "skill_minus": {c: stats.paired(v, by["skill"], f"wb:skill-{c}")
                             for c, v in sorted(by.items()) if c != "skill" and "skill" in by},
+            "skill_minus_baseline_when_skill": split,
             "domains": {d: {c: {"n": len(v), "mean": statistics.fmean(v)} for c, v in sorted(conds.items())}
                         for d, conds in sorted(domains.items())}}
 
@@ -144,8 +155,7 @@ def score(args) -> int:
         results = list(pool.map(lambda m: score_run(m, cases, official, args), metas))
     records = [r for r in results if r and r["score"] is not None]
     unscored = sorted(r["condition"] for r in results if r and r["score"] is None)
-    run_meta = json.loads((args.run_dir / "run.json").read_text(encoding="utf-8"))
-    summary = {"benchmark": "WritingBench", "judge_model": args.judge_model, "writer": run_meta.get("models"),
+    summary = {"benchmark": "WritingBench", "judge_model": args.judge_model,
                "runs": len(metas), "scored": len(records),
                "unscored": {c: unscored.count(c) for c in dict.fromkeys(unscored)}, **summarize(records)}
     (args.run_dir / "writingbench.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

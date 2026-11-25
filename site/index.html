@@ -19,6 +19,7 @@
     <a class="brand" href="#main">Oh My Writing</a>
     <a href="#cases">Cases</a>
     <a href="#compare">Compare</a>
+    <a href="#benchmark">Benchmark</a>
     <a href="#install">Install</a>
   </nav>
 </header>
@@ -526,6 +527,43 @@
         <tr><th scope="row"><a href="#results-visualization">results-visualization</a></th><td data-label="You ask for">Charts for a paper, multi-panel figures, confusion matrices, a restyle</td><td data-label="You give">Result files (CSV, JSON, logs) or the results table</td><td data-label="You get">PDF and PNG figures, the script that rebuilds them, a caption and the finding</td></tr>
       </tbody>
     </table>
+  </div>
+</section>
+
+<!--
+  WritingBench results.
+  source: evals/results/wb-luna/writingbench.json (git-ignored), written by evals/writingbench.py score
+  run: Korea workstation, 25 November 2026, omp 19.0.1, writer gpt-6-luna, judge claude-haiku-5-5
+  skills: this repository at commit 0fa3cff; other packs at the commits in the run's run.json
+  sample: evals/writingbench.py prepare, 10 English queries per domain, seed 7; 36 of 60 finished before the writer's usage limit
+-->
+<section class="section" id="benchmark" aria-labelledby="benchmark-title">
+  <div class="wrap">
+    <h2 id="benchmark-title">On an outside benchmark, no gain</h2>
+    <p class="lead"><a href="https://github.com/X-PLUG/WritingBench">WritingBench</a> is a public set of general writing requests, each scored from 1 to 10 on five criteria. With our skills installed the agent scored about the same as with nothing installed, and about the same as with four other skill packs. On the requests where it opened one of our skills, it scored lower.</p>
+    <table class="compare">
+      <caption>Mean score per request. Writer gpt-6-luna, judge claude-haiku-5-5, 25 November 2026. The interval is a 95% bootstrap interval on the requests both sides finished.</caption>
+      <thead>
+        <tr><th scope="col">Installed</th><th scope="col">Requests scored</th><th scope="col">Mean score</th><th scope="col">Ours minus it</th><th scope="col">A skill was opened</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Nothing</th><td class="num" data-label="Requests scored">36</td><td class="num" data-label="Mean score">6.48</td><td class="num" data-label="Ours minus it">−0.12 (−0.31 to +0.06)</td><td class="num" data-label="A skill was opened">0 of 36</td></tr>
+        <tr><th scope="row"><a href="https://github.com/blader/humanizer">humanizer</a></th><td class="num" data-label="Requests scored">36</td><td class="num" data-label="Mean score">6.46</td><td class="num" data-label="Ours minus it">−0.08 (−0.22 to +0.05)</td><td class="num" data-label="A skill was opened">1 of 36</td></tr>
+        <tr><th scope="row"><a href="https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring">doc-coauthoring</a></th><td class="num" data-label="Requests scored">34</td><td class="num" data-label="Mean score">6.42</td><td class="num" data-label="Ours minus it">−0.01 (−0.18 to +0.16)</td><td class="num" data-label="A skill was opened">20 of 34</td></tr>
+        <tr><th scope="row"><a href="https://github.com/d-wwei/great-writer">great-writer</a></th><td class="num" data-label="Requests scored">35</td><td class="num" data-label="Mean score">6.41</td><td class="num" data-label="Ours minus it">−0.05 (−0.19 to +0.10)</td><td class="num" data-label="A skill was opened">21 of 35</td></tr>
+        <tr class="ours"><th scope="row">Oh My Writing</th><td class="num" data-label="Requests scored">34</td><td class="num" data-label="Mean score">6.38</td><td class="num" data-label="Ours minus it">not applicable</td><td class="num" data-label="A skill was opened">20 of 34</td></tr>
+        <tr><th scope="row"><a href="https://github.com/conorbronsdon/avoid-ai-writing">avoid-ai-writing</a></th><td class="num" data-label="Requests scored">34</td><td class="num" data-label="Mean score">6.28</td><td class="num" data-label="Ours minus it">+0.08 (−0.07 to +0.22)</td><td class="num" data-label="A skill was opened">13 of 34</td></tr>
+        <tr><th scope="row"><a href="https://github.com/coreyhaines31/marketingskills">marketing copywriting</a></th><td class="num" data-label="Requests scored">6, marketing only</td><td class="num" data-label="Mean score">4.93</td><td class="num" data-label="Ours minus it">+0.23 (−0.40 to +0.83)</td><td class="num" data-label="A skill was opened">6 of 6</td></tr>
+      </tbody>
+    </table>
+    <ul class="checks">
+      <li>Every interval in the table includes zero. No pack scored measurably above or below another, or above the agent with nothing installed.</li>
+      <li>The agent opened one of our skills on 20 requests. On those, ours scored 0.26 below nothing installed (−0.52 to −0.01). On the other 14 the difference was +0.09 (−0.11 to +0.30). This split was made after the run, not planned before it.</li>
+      <li>The plan was 60 English requests, ten from each of the six domains. The writer model reached its usage limit after 36.</li>
+      <li>One writer model, one judge model, one run per request. The judge is not the benchmark's own critic model. It saw the request, the criterion and the response, never what was installed.</li>
+      <li>humanizer and avoid-ai-writing edit existing text, and these requests ask for new text. The agent opened humanizer once and avoid-ai-writing on 13 requests.</li>
+    </ul>
+    <p class="note"><a href="https://github.com/d41sys/oh-my-writing/blob/main/evals/README.md#outside-benchmark-writingbench">How the run works</a></p>
   </div>
 </section>
 
