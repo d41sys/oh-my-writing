@@ -26,6 +26,13 @@ def test_sample_is_english_even_per_domain_and_grows_without_changing():
     assert small == wb.sample(rows(), 2, 7)
 
 
+def test_sample_with_exclude_shares_no_query_and_stays_full():
+    old = wb.sample(rows(), 2, 7)
+    fresh = wb.sample(rows(), 2, 11, frozenset(r["index"] for r in old))
+    assert not {r["index"] for r in old} & {r["index"] for r in fresh}
+    assert set(Counter(r["domain1"] for r in fresh).values()) == {2}
+
+
 def test_generated_case_passes_the_runner_rules_and_names_its_competitors():
     row = next(r for r in rows() if r["domain1"] == "Advertising & Marketing")
     case = wb.to_case(row)

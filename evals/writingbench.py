@@ -37,13 +37,14 @@ MARKETING = {"Advertising & Marketing": ["marketing-copywriting"]}
 MAX_PROMPT_BYTES = 120_000
 
 
-def sample(rows: list[dict], per_domain: int, seed: int) -> list[dict]:
-    """The first per_domain English queries of each domain in a seeded order, so a larger sample contains a smaller."""
+def sample(rows: list[dict], per_domain: int, seed: int, exclude: frozenset = frozenset()) -> list[dict]:
+    """The first per_domain English queries of each domain in a seeded order, so a larger sample contains a smaller.
+    Queries whose index is in exclude are never picked."""
     picked = []
     for domain in sorted(DOMAIN_SKILL):
         pool = sorted((r for r in rows if r["domain1"] == domain and r["lang"] == "en"), key=lambda r: r["index"])
         random.Random(f"{seed}:{domain}").shuffle(pool)
-        picked += pool[:per_domain]
+        picked += [r for r in pool if r["index"] not in exclude][:per_domain]
     return picked
 
 
@@ -64,7 +65,8 @@ def prepare(args) -> int:
     rows = [json.loads(line) for line in (args.bench / "benchmark_query" / "benchmark_all.jsonl").open(encoding="utf-8")]
     shutil.rmtree(CASES, ignore_errors=True)
     CASES.mkdir(parents=True)
-    picked = sample(rows, args.per_domain, args.seed)
+    exclude = frozenset(r["index"] for r in sample(rows, args.per_domain, args.exclude_seed)) if args.exclude_seed else frozenset()
+    picked = sample(rows, args.per_domain, args.seed, exclude)
     for row in picked:
         case = to_case(row)
         (CASES / f"{row['index']:04d}.json").write_text(json.dumps(case, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -174,6 +176,7 @@ def main(argv=None) -> int:
     a.add_argument("bench", type=Path, help="a clone of X-PLUG/WritingBench")
     a.add_argument("--per-domain", type=int, default=10)
     a.add_argument("--seed", type=int, default=7)
+    a.add_argument("--exclude-seed", type=int, help="leave out the queries this seed picks at the same --per-domain")
     b = sub.add_parser("score")
     b.add_argument("bench", type=Path)
     b.add_argument("run_dir", type=Path)
