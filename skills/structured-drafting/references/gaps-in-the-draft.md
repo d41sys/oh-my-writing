@@ -71,7 +71,7 @@ Pick the wording that fits the genre. State only what the material supports; the
 
 | Gap | In the draft (reader language) | In the reply and `open-questions.md` |
 |---|---|---|
-| missing number, example or quote | omit the sentence, or "The notes do not give the number of failed uploads." | `[ASK AUTHOR: how many uploads failed in March?]` |
+| missing number, example or quote | omit the sentence, or "The notes do not give the number of failed uploads." An example the request itself asks for is written as a plain, typical one instead (see the rule in SKILL.md) | `[ASK AUTHOR: how many uploads failed in March?]` |
 | missing recommendation or decision | "No option has been chosen yet; the team needs to pick one by the date in the notes." | `[ASK AUTHOR: which option do you recommend?]` |
 | unconfirmed item | keep the status: "The vendor may help; it has not replied." | `[ASK AUTHOR: has the vendor replied?]` |
 | two values for one thing | both values with who gave each, "the interview does not settle which is right"; nothing computed from either | `[ASK AUTHOR: which baseline is right, 30% or 25%?]` |
