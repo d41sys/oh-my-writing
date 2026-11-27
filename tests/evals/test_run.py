@@ -271,6 +271,14 @@ def test_omp_command_carries_the_isolation_overlay():
     assert overlay["skills"]["enableAgentsUser"] is False
 
 
+def test_omp_prompt_too_long_for_one_argument_goes_on_stdin():
+    args = argparse.Namespace(omp_model="m", omp_thinking=None)
+    long = "字" * 50_000
+    assert "p" == run.host_command("omp", "p", Path("."), Path("r"), args)[-1]
+    assert long not in run.host_command("omp", long, Path("."), Path("r"), args)
+    assert run.prompt_on_stdin("omp", long, None) and not run.prompt_on_stdin("omp", "p", None)
+
+
 def test_judge_reads_a_split_deliverable_whole_but_not_author_questions(tmp_path):
     out = tmp_path / "out"
     out.mkdir()

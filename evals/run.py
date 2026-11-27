@@ -585,6 +585,15 @@ def make_workspace(case: dict, host: str, condition: str) -> Path:
     return ws
 
 
+ARG_LIMIT = 120_000
+
+
+def prompt_on_stdin(host: str, prompt: str, images) -> bool:
+    """True when the prompt cannot ride on the command line: Codex with images (see host_command), or an omp prompt
+    over the size Linux allows for one argument (128 KiB), which a judge prompt holding two long drafts reaches."""
+    return (host == "codex" and bool(images)) or (host == "omp" and len(prompt.encode()) > ARG_LIMIT)
+
+
 def host_command(host: str, prompt: str, ws: Path, reply_file: Path, args, read_only=False,
                  images: list[Path] | None = None, omp_model: str | None = None) -> list[str]:
     """Command line for one host. With images on Codex the prompt is not on the command line: execute() sends it
@@ -606,7 +615,7 @@ def host_command(host: str, prompt: str, ws: Path, reply_file: Path, args, read_
             cmd += ["--thinking", args.omp_thinking]
         if read_only:
             cmd += ["--tools", "read"]
-        return cmd + [prompt]
+        return cmd if prompt_on_stdin(host, prompt, images) else cmd + [prompt]
     cmd = ["claude", "-p", prompt, "--output-format", "stream-json", "--verbose", "--no-session-persistence",
            "--strict-mcp-config"]
     cmd += ["--allowedTools", "Read"] if read_only else ["--permission-mode", "acceptEdits", "--allowedTools", CLAUDE_TOOLS]
@@ -761,7 +770,7 @@ def execute(host: str, prompt: str, ws: Path, out_dir: Path, args, read_only=Fal
     timeout = timeout or args.timeout
     reply_file = (out_dir / "reply.md").resolve()
     cmd = host_command(host, prompt, ws, reply_file, args, read_only, images, omp_model)
-    stdin_text = prompt if host == "codex" and images else None
+    stdin_text = prompt if prompt_on_stdin(host, prompt, images) else None
     start = time.monotonic()
     error = None
     try:
