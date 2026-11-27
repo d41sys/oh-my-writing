@@ -535,6 +535,7 @@
   pre-registered run: evals/prereg/v-writingbench-fresh.md, 27 November 2026, omp 19.0.1; 60 fresh requests (prepare --seed 11 --exclude-seed 7);
     writer gpt-6-luna with judge claude-haiku-5-5 (180 of 180 runs scored); writer claude-haiku-5-5 with judge claude-haiku-4-5 (170 of 180 scored)
     revised skills at 7d35065, earlier skills at ca5388e
+    regression check: evals/results/wb-old-haiku (Korea only), seed-7 requests, writer claude-haiku-5-5, judge claude-haiku-4-5, skill and variant-pre and baseline scored (179 of 180)
   run 1: Korea workstation, 25 November 2026, omp 19.0.1, writer gpt-6-luna, judge claude-haiku-5-5; 36 of 60 finished before the writer's usage limit
   run 2: Korea workstation, 27 November 2026, omp 19.0.1, writer claude-haiku-5-5, judge claude-haiku-4-5; 363 of 370 runs scored, 7 dropped after a model fallback twice
   runs 1 and 2: skills at commit 0fa3cff; other packs at the commits in each run's run.json; sample prepare --seed 7, 10 queries tagged English per domain
@@ -562,6 +563,7 @@
       <li>On the 43 requests where it opened one of our skills, it scored 0.31 below nothing installed (−0.46 to −0.17). The agent chose which requests those were, so this describes those requests, not the effect of opening a skill.</li>
       <li>The judge's reasons on the largest losses name what the skills are built to do: a proposal that gives no cost or return figures because the request supplied none, and a sales report that leads with a mismatch in the supplied totals instead of the report asked for. On the requests where a skill was opened, the drafts were also shorter: median 84% of the length written with nothing installed.</li>
       <li>Broader skill descriptions did not make claude-haiku-5-5 open the skills: 0 of 57, against 1 of 56 before.</li>
+      <li>On the 60 requests of runs 1 and 2, rerun with claude-haiku-5-5, the revised skills scored the same as before the revision: +0.06 (−0.09 to +0.19). The skills were opened on 2 of 60 requests, so this shows no regression in the skills installed but unused.</li>
     </ul>
     <table class="compare">
       <caption>Run 1. Writer gpt-6-luna, judge claude-haiku-5-5, 25 November 2026. Mean score per request; the interval is a 95% bootstrap interval on the requests both sides finished.</caption>
