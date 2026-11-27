@@ -101,6 +101,7 @@ pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; 
 .compare .num { font-variant-numeric: tabular-nums; }
 .compare .ours th { color: var(--color-accent); }
 #benchmark .checks { margin-block: var(--space-xl) var(--space-md); }
+#benchmark .compare + .compare { margin-top: var(--space-2xl); }
 .band { background: var(--color-ink); color: var(--color-paper); }
 .band .install { margin-block: var(--space-lg); }
 .band .install button { background: var(--color-paper); color: var(--color-ink); }
