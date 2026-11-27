@@ -66,7 +66,7 @@
 <section class="section" id="cases" aria-labelledby="cases-title">
   <div class="wrap">
     <h2 id="cases-title">Eleven skills, every use case</h2>
-    <p class="lead">Fictional briefs. Each saved run shows the full text the same model wrote without the skill and with it. These are the jobs the skills are built for; on general writing requests they showed no gain (see <a href="#benchmark">Benchmark</a>).</p>
+    <p class="lead">Fictional briefs. Each saved run shows the full text the same model wrote without the skill and with it. These are the jobs the skills are built for; on general writing requests they scored lower (see <a href="#benchmark">Benchmark</a>).</p>
     <nav class="jump" aria-label="Skills">
       <a href="#anti-slop-editing">anti-slop-editing</a>
       <a href="#author-voice">author-voice</a>
@@ -531,16 +531,38 @@
 
 <!--
   WritingBench results.
-  source: evals/results/wb-luna/writingbench.json and evals/results/wb-haiku/writingbench.json (git-ignored), written by evals/writingbench.py score
+  source: evals/results/{wb-fresh-luna,wb-fresh-haiku,wb-luna,wb-haiku}/writingbench.json (git-ignored), written by evals/writingbench.py score
+  pre-registered run: evals/prereg/v-writingbench-fresh.md, 27 November 2026, omp 19.0.1; 60 fresh requests (prepare --seed 11 --exclude-seed 7);
+    writer gpt-6-luna with judge claude-haiku-5-5 (180 of 180 runs scored); writer claude-haiku-5-5 with judge claude-haiku-4-5 (170 of 180 scored)
+    revised skills at 7d35065, earlier skills at ca5388e
   run 1: Korea workstation, 25 November 2026, omp 19.0.1, writer gpt-6-luna, judge claude-haiku-5-5; 36 of 60 finished before the writer's usage limit
   run 2: Korea workstation, 27 November 2026, omp 19.0.1, writer claude-haiku-5-5, judge claude-haiku-4-5; 363 of 370 runs scored, 7 dropped after a model fallback twice
-  skills: this repository at commit 0fa3cff; other packs at the commits in each run's run.json
-  sample: evals/writingbench.py prepare, 10 queries tagged English per domain, seed 7
+  runs 1 and 2: skills at commit 0fa3cff; other packs at the commits in each run's run.json; sample prepare --seed 7, 10 queries tagged English per domain
 -->
 <section class="section" id="benchmark" aria-labelledby="benchmark-title">
   <div class="wrap">
-    <h2 id="benchmark-title">On an outside benchmark, no gain</h2>
-    <p class="lead"><a href="https://github.com/X-PLUG/WritingBench">WritingBench</a> is a public set of general writing requests, each scored from 1 to 10 on five criteria. In two runs with different writer models, the agent with our skills scored about the same as with nothing installed and about the same as with four other skill packs. With gpt-6-luna, the requests where it opened one of our skills scored lower. claude-haiku-5-5 almost never opened any skill.</p>
+    <h2 id="benchmark-title">On an outside benchmark, lower scores</h2>
+    <p class="lead"><a href="https://github.com/X-PLUG/WritingBench">WritingBench</a> is a public set of general writing requests, each scored from 1 to 10 on five criteria. In a run planned in advance on 60 new requests, the agent on gpt-6-luna scored lower with our skills than with nothing installed. claude-haiku-5-5 did not open our skills, and scored the same either way.</p>
+    <table class="compare">
+      <caption>Pre-registered run, 27 November 2026, 60 requests not used before. Decision rules were written before the run (<a href="https://github.com/d41sys/oh-my-writing/blob/main/evals/prereg/v-writingbench-fresh.md">pre-registration</a>). "Before revision" is the skills as in runs 1 and 2 below; the revision writes requested examples as plainly framed cases and treats a stated length as a target.</caption>
+      <thead>
+        <tr><th scope="col">Writer, installed</th><th scope="col">Requests scored</th><th scope="col">Mean score</th><th scope="col">Revised skills minus it</th><th scope="col">A skill was opened</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">gpt-6-luna, nothing</th><td class="num" data-label="Requests scored">60</td><td class="num" data-label="Mean score">6.36</td><td class="num" data-label="Revised skills minus it">−0.24 (−0.36 to −0.11)</td><td class="num" data-label="A skill was opened">0 of 60</td></tr>
+        <tr class="ours"><th scope="row">gpt-6-luna, Oh My Writing</th><td class="num" data-label="Requests scored">60</td><td class="num" data-label="Mean score">6.12</td><td class="num" data-label="Revised skills minus it">not applicable</td><td class="num" data-label="A skill was opened">43 of 60</td></tr>
+        <tr><th scope="row">gpt-6-luna, before revision</th><td class="num" data-label="Requests scored">60</td><td class="num" data-label="Mean score">5.99</td><td class="num" data-label="Revised skills minus it">+0.13 (−0.05 to +0.30)</td><td class="num" data-label="A skill was opened">38 of 60</td></tr>
+        <tr><th scope="row">claude-haiku-5-5, nothing</th><td class="num" data-label="Requests scored">57</td><td class="num" data-label="Mean score">7.12</td><td class="num" data-label="Revised skills minus it">+0.01 (−0.14 to +0.18)</td><td class="num" data-label="A skill was opened">0 of 57</td></tr>
+        <tr class="ours"><th scope="row">claude-haiku-5-5, Oh My Writing</th><td class="num" data-label="Requests scored">57</td><td class="num" data-label="Mean score">7.13</td><td class="num" data-label="Revised skills minus it">not applicable</td><td class="num" data-label="A skill was opened">0 of 57</td></tr>
+        <tr><th scope="row">claude-haiku-5-5, before revision</th><td class="num" data-label="Requests scored">56</td><td class="num" data-label="Mean score">7.11</td><td class="num" data-label="Revised skills minus it">+0.01 (−0.15 to +0.17)</td><td class="num" data-label="A skill was opened">1 of 56</td></tr>
+      </tbody>
+    </table>
+    <ul class="checks">
+      <li>gpt-6-luna with our skills scored 0.24 below nothing installed, and the interval excludes zero. The revision did not change that measurably (+0.13, interval includes zero).</li>
+      <li>On the 43 requests where it opened one of our skills, it scored 0.31 below nothing installed (−0.46 to −0.17). The agent chose which requests those were, so this describes those requests, not the effect of opening a skill.</li>
+      <li>The judge's reasons on the largest losses name what the skills are built to do: a proposal that gives no cost or return figures because the request supplied none, and a sales report that leads with a mismatch in the supplied totals instead of the report asked for. On the requests where a skill was opened, the drafts were also shorter: median 84% of the length written with nothing installed.</li>
+      <li>Broader skill descriptions did not make claude-haiku-5-5 open the skills: 0 of 57, against 1 of 56 before.</li>
+    </ul>
     <table class="compare">
       <caption>Run 1. Writer gpt-6-luna, judge claude-haiku-5-5, 25 November 2026. Mean score per request; the interval is a 95% bootstrap interval on the requests both sides finished.</caption>
       <thead>
@@ -572,7 +594,7 @@
       </tbody>
     </table>
     <ul class="checks">
-      <li>Every interval in both tables includes zero. No pack scored measurably above or below another, or above the agent with nothing installed.</li>
+      <li>Runs 1 and 2, against four other skill packs: every interval includes zero. No pack scored measurably above or below another, or above the agent with nothing installed.</li>
       <li>Run 1: the agent opened one of our skills on 20 requests. On those, ours scored 0.26 below nothing installed (−0.52 to −0.01). On the other 14 the difference was +0.09 (−0.11 to +0.30). This split was made after the run, not planned before it.</li>
       <li>Run 2: claude-haiku-5-5 wrote the answer straight away on almost every request and opened our skills on 3 of 59. Run 2 therefore measures the skills installed but unused, not what they do when used.</li>
       <li>The plan was 60 requests that the benchmark tags as English, ten from each of the six domains. In run 1 the writer model reached its usage limit after 36. In run 2, 7 of 370 runs were dropped because the writer fell back to another model twice.</li>
