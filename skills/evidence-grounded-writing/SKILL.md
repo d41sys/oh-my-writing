@@ -4,7 +4,7 @@ description: Use when a text's facts, numbers, comparisons or citations must be 
 license: MIT
 compatibility: Optional helper script needs Python 3.10+ standard library; the skill works without it.
 metadata:
-  version: "1.15.0"
+  version: "1.16.0"
   skill-author: d41sys
 ---
 
@@ -61,7 +61,7 @@ Pick the mode from the request. Modes share steps 1 to 3.
 ## Rules
 
 - **Claim strength follows evidence, not the other way round.** Pick the strongest of the four levels (existence, narrow scope, systematic, guarantee) the evidence supports and write it plainly. Reason: hedge words ("may", "could", "might suggest") blur what is known; a clear weaker claim is more useful than a vague strong one. Exception: genuine uncertainty about the effect itself (a preclinical result, an interval that spans zero) is stated as such, once, and that single hedge survives any edit for length.
-- **Never invent anything.** No facts, numbers, quotes, sources, credentials, dates or experiences. Missing material becomes a marker or one question. Reason: a fluent invented detail is indistinguishable from a real one to the next reader.
+- **Never invent anything.** No facts, numbers, quotes, sources, credentials, dates or experiences. Missing material becomes a marker or one question. Reason: a fluent invented detail is indistinguishable from a real one to the next reader. Exception: when the request itself asks for example cases, stories or scenarios and none were supplied, write typical ones that say they are examples in their first words ("Take a parent who…"), with no real names, quotes, dates or measured figures, and say in the reply which passages are composed. They are never cited as evidence for a claim.
 - **Correlation stays correlation.** Use "associated with", "observed alongside", "after" unless the design isolates the cause. Exception: a controlled experiment or a well-argued identification strategy supports causal verbs; the sentence should say which.
 - **A comparison needs a shared frame.** Same baseline, metric, conditions and period, or the differences are stated. Reason: otherwise the gap may come from the setup, not the thing compared. Exception: informal comparisons are fine if marked as rough.
 - **Numbers carry their context.** Unit, denominator, period, and the comparison base for any percentage change; round without changing the meaning; keep a number identical everywhere it appears unless the difference is named. When editing or shortening an existing text, a figure the material states stays, even if it can be derived from others in the text (a stated duration beside its start and end times, a position such as "sprint 3 of 8"): the reader looks for the stated span, and a cut figure is a change the author did not ask for. When writing a new document from material, choose the figures the point needs; leaving a figure in the source is not changing it. Exception: counts, dates and version labels need no denominators or intervals.
