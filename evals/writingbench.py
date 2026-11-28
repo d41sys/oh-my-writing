@@ -67,7 +67,9 @@ def prepare(args) -> int:
     rows = [json.loads(line) for line in (args.bench / "benchmark_query" / "benchmark_all.jsonl").open(encoding="utf-8")]
     shutil.rmtree(CASES, ignore_errors=True)
     CASES.mkdir(parents=True)
-    exclude = frozenset(r["index"] for r in sample(rows, args.per_domain, args.exclude_seed)) if args.exclude_seed else frozenset()
+    exclude = frozenset()
+    for seed in args.exclude_seed:
+        exclude |= {r["index"] for r in sample(rows, args.per_domain, seed, exclude)}
     picked = sample(rows, args.per_domain, args.seed, exclude)
     for row in picked:
         case = to_case(row)
@@ -193,7 +195,9 @@ def main(argv=None) -> int:
     a.add_argument("bench", type=Path, help="a clone of X-PLUG/WritingBench")
     a.add_argument("--per-domain", type=int, default=10)
     a.add_argument("--seed", type=int, default=7)
-    a.add_argument("--exclude-seed", type=int, help="leave out the queries this seed picks at the same --per-domain")
+    a.add_argument("--exclude-seed", type=int, action="append", default=[],
+                   help="leave out the queries this seed picked at the same --per-domain; repeat in the order the "
+                        "earlier samples were drawn, each one excluding those before it")
     b = sub.add_parser("score")
     b.add_argument("bench", type=Path)
     b.add_argument("run_dir", type=Path)
