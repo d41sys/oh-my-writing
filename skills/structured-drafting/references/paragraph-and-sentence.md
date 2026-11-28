@@ -17,7 +17,7 @@ These are defaults for English prose, set out so that each rule appears once. Ta
 - Transitions that carry logic
 - Emphasis
 - Headings
-- Other languages
+- Vietnamese
 
 ## Paragraph
 
@@ -130,6 +130,6 @@ A connective shows a relation; it never creates one. If the relation is not in t
 - **Headings name what the section says or answers.** Questions, statements and topics are all used; questions help a reader who arrives with one, statements come next, bare topics are the weakest unless a house format requires them [M: federal guidance]. Decorative headings, emoji prefixes and catchy labels give a skimmer nothing.
 - **Short sections and short blocks earn headings;** a long section cannot be summarised by one heading [M].
 
-## Other languages
+## Vietnamese
 
-Structure, grounding, one term per concept, and the paragraph job transfer to any language. The English-specific advice about sentence start and end positions, hidden verbs and connective choice does not transfer automatically: word order, topic marking and connective habits differ by language. When drafting in Vietnamese or another language, apply the structural rules from SKILL.md and let the author's own samples, or the language's own norms, decide sentence-level choices. Say in the note when lexical or positional checks were skipped.
+Structure, grounding, one term per concept, and the paragraph job transfer to Vietnamese. The English-specific advice about sentence start and end positions, hidden verbs and connective choice does not transfer automatically: word order, topic marking and connective habits differ. When drafting in Vietnamese, apply the structural rules from SKILL.md and let the author's own samples, or Vietnamese norms, decide sentence-level choices. Say in the note when lexical or positional checks were skipped. Any other language is outside what this skill covers: say so in the reply.

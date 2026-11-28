@@ -25,7 +25,7 @@ Ten questions. Each row gives the question, where a proposal usually comes from,
 
 | # | Question | Propose from | Used by |
 |---|---|---|---|
-| 8 | Where do the docs live and in what format (Markdown in the repository, a docs site, generated reference)? | An existing `docs/` folder or site configuration | File paths; markup |
+| 8 | Where do the docs live, in what format (Markdown in the repository, a docs site, generated reference), and in which language (English or Vietnamese)? | An existing `docs/` folder or site configuration; the language of the existing pages | File paths; markup; language |
 | 9 | Is there a style guide, or existing pages whose terms and tone the new ones should match? | Existing docs, a contributing guide | Wording step |
 | 10 | Is this for a release? Which version, and what changed since the last one? | Changelog, tags, recent commits | Changelog; migration guide |
 

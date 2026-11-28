@@ -67,6 +67,7 @@ The questions are in [the interview](references/interview.md). Run them this way
 - **The set agrees with itself.** Titles, dates and numbers match across every document and the public profile.
 - **The documents read as finished.** No markers and no notes to the author in them; questions go to the reply and `open-questions.md`.
 - **The target's instructions win.** Length, format, file type and required sections come from the posting or portal, then from regional convention.
+- **Language is fixed at the interview.** English or Vietnamese: what the posting requires, otherwise the one the author names, otherwise the language of the request. Material in another language is quoted or translated; it never switches the documents.
 - **One pass, then report.** Steps 5 to 7 each run once. What remains is listed for the author, not looped on.
 - **The repository stays as the author left it.** Files are written only where `Output` says. No commit, push, branch or package install unless the author asks.
 

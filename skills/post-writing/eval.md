@@ -51,7 +51,7 @@ Answer each check pass or fail. Fix every failure before returning.
 30. For repurposed versions, does each keep the core claim, numbers, qualifiers and the author's voice, restructured and not merely truncated, with each hedge still in the same sentence as the claim it hedges and the untested case named as the source names it (not recast as "this was not X" plus a narrower hedge), and does each stand alone with the canonical link included only if the author supplied one?
 31. For a repackaged source, is the share kept and what was dropped stated, and does the result read as an edited article rather than a shrunken summary?
 32. For an email series or newsletter, does each email have one job, one action, a true subject line, no invented proof or urgency, and is `[VERIFY: applicable email rules]` in the reply where relevant, not in the email text?
-33. For a non-English post, is it written in the target language's own rhythm rather than translated sentence by sentence, with numbers, units, terms and code unchanged?
+33. Is the post in the language the author named, else that of the draft, else that of the request (English or Vietnamese)? For a Vietnamese post, is it written in Vietnamese rhythm rather than translated sentence by sentence, with numbers, units, terms and code unchanged?
 
 ## Final read
 

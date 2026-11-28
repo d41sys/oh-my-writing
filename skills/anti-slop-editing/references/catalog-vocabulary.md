@@ -2,7 +2,7 @@ Load when: the candidate is a word or short stock phrase (showy vocabulary, infl
 
 # Vocabulary patterns
 
-Entries follow the layout in the [pattern catalog](pattern-catalog.md): Looks like, Cost, Fine when, Fix. English only; other languages get the structural checks, not these lists. Evidence tags: measured, documented, opinion (legend in the index).
+Entries follow the layout in the [pattern catalog](pattern-catalog.md): Looks like, Cost, Fine when, Fix. English only; Vietnamese gets the structural checks, not these lists. Evidence tags: measured, documented, opinion (legend in the index).
 
 ## Contents
 

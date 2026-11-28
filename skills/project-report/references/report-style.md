@@ -11,7 +11,7 @@ Load when: drafting the report text: stating gaps, computed numbers, statuses, r
 - Citations
 - Professional register
 - Tables
-- Language other than English
+- Vietnamese reports
 
 Section choice and order are in [report structure](report-structure.md).
 
@@ -150,6 +150,6 @@ What changed: the claim carries a figure, a date and a source; the cause is stat
 
 Use a table for any set of items with the same fields (milestones, risks, budget lines, actions). A table serves lookup of precise values and comparison across a set of fields; use prose for a single message. Header row, one fact per cell, units in the header, numbers right-aligned (the build script aligns numeric columns), no empty decorative columns. At least four rows of repeated fields, else sentences. Put the source in a `Source:` line below the table. Tables are not numbered or captioned by the build: introduce each in the sentence before it and refer to it by its section name ("the milestone table under Progress and schedule"), not by "Table 2", which would go stale. Long tables break across pages with the header repeated; keep a table to what the reader needs and move the rest to an appendix.
 
-## Language other than English
+## Vietnamese reports
 
-Structure, ledger and checks carry over. Write the register by the target language's own norms of formal business writing; do not translate English idiom. Keep names, dates and figures exactly as in the documents; write dates in the target language's order and month names, and set `lang` in the front matter.
+Structure, ledger and checks carry over. Write the register by the norms of formal Vietnamese business writing; do not translate English idiom. Keep names, dates and figures exactly as in the documents; write dates in Vietnamese order and month names, and set `lang` in the front matter.

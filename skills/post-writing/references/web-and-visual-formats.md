@@ -1,8 +1,8 @@
-Load when: writing a long web post or article, planning a carousel or short video, writing for WeChat or Xiaohongshu, or choosing which channels a piece should go to.
+Load when: writing a long web post or article, planning a carousel or short video, or choosing which channels a piece should go to.
 
 # Web posts, visual formats and channel choice
 
-Limits and platform rules are in [platforms](platforms.md). This file covers the shape of long web pages, slide and video formats, two China-based platforms, and where to publish.
+Limits and platform rules are in [platforms](platforms.md). This file covers the shape of long web pages, slide and video formats, and where to publish.
 
 ## Contents
 
@@ -11,8 +11,6 @@ Limits and platform rules are in [platforms](platforms.md). This file covers the
 - Text around video and audio
 - Carousels and slide decks
 - Short video
-- WeChat official account
-- Xiaohongshu (RED)
 - Choosing channels
 
 ## Long web posts and articles
@@ -66,24 +64,6 @@ Choose by the content's job. Slide counts are typical, not rules; use as many as
 - Add captions: most viewing is muted, and captions are an accessibility need. Claims that captions raise watch time by a given percentage have no source; do not quote them.
 - Spoken script: write for the ear, one idea per line; state the number and its condition aloud.
 - Length is set by the content; platform maximums are in [platforms](platforms.md) (YouTube Shorts up to 3 minutes, LinkedIn video up to 15).
-
-## WeChat official account
-
-Heuristics from practitioner practice; no official page was read today.
-
-- Long-form reading on a phone: title, cover image and summary field; a short opening summary; skimmable headings; short paragraphs.
-- Tables render poorly on small screens; keep them simple or use an image.
-- A typical length is about 1,200 to 1,800 Chinese characters.
-- Keep technical terms as the community writes them, often in English. Rewrite rather than translate an English source, and check for formulaic openers in Chinese.
-
-## Xiaohongshu (RED)
-
-Heuristics from practitioner practice; no official page was read today.
-
-- Visual-first notes: a short title (about 20 characters or fewer shows well), images that carry text, tags.
-- Three common types: a recommendation backed by a real result, a how-to, and an experience reflection. Open in the first person with a specific detail; short paragraphs; emoji as occasional anchors; bold labels for scannable points; one genuine limitation named; an actionable takeaway.
-- Where the author must supply cover or content images, the text works without them; ask in the reply: `[ASK AUTHOR: image: what it shows]`.
-- Avoid an academic opener, ad-copy tone, praise with no reason, a title the note does not deliver, forced slang and invented usage durations. Commands and settings stay exact.
 
 ## Choosing channels
 

@@ -1,8 +1,8 @@
-Load when: moving a voice between channels or genres, reading a brand or house voice guide, applying a register with no samples, or handling regional spelling or a language other than English.
+Load when: moving a voice between channels or genres, reading a brand or house voice guide, applying a register with no samples, or handling regional spelling or Vietnamese.
 
 # Register and locale
 
-Voice is what stays when the setting changes; register is what moves. This file covers the settings: channel and genre norms that are conventions rather than voice, the tone frameworks large style guides use, regional English and other languages. Statements about named style guides are as of November 2026 and were checked against the published pages that month.
+Voice is what stays when the setting changes; register is what moves. This file covers the settings: channel and genre norms that are conventions rather than voice, the tone frameworks large style guides use, regional English and Vietnamese. Statements about named style guides are as of November 2026 and were checked against the published pages that month.
 
 ## Contents
 
@@ -11,7 +11,7 @@ Voice is what stays when the setting changes; register is what moves. This file 
 - Genre-bound traits
 - Stated register with no samples
 - Regional English
-- Other languages
+- Vietnamese
 
 ## Voice and tone: what stays and what moves
 
@@ -96,13 +96,12 @@ Reference points (from a public spelling comparison chart): in the UK, Ireland, 
 
 Within one document keep one family. When the reader's market differs from the author's, ask which to follow; do not decide silently. A venue guide that names a family overrides the samples.
 
-## Other languages
+## Vietnamese
 
-English word lists (pronouns, contractions, hedge words, phrase filters) are English only. For other languages the structural, evidence and preservation checks still apply.
+English word lists (pronouns, contractions, hedge words, phrase filters) are English only. For Vietnamese the structural, evidence and preservation checks still apply.
 
 - Vietnamese: whitespace words are syllables, so sentence length in "words" runs higher than in English; compare only against other Vietnamese samples. Research on Vietnamese authorship needed word segmentation first and then relied on word length and frequent-word counts; with about 58,000 known words per writer, a chi-squared comparison of the 500 most frequent words separated all ten writers. That shows the signal exists, at a sample size far above a profile's.
 - Vietnamese by hand: address and self-reference forms (tôi, mình, em, anh, chị, bạn) and how they shift with the reader; register particles (nhé, nha, ạ, thôi); Sino-Vietnamese formal words versus plain ones; connector use (nhưng, nên, vì vậy). Record each audience's forms separately and ask before using a form the samples do not show.
-- Chinese: record written versus colloquial register, use of four-character set phrases (frequent, occasional, never), internet slang and emoji by hand. The script does not segment CJK.
-- Other languages: record sentence and paragraph shape, punctuation, formatting, openings and closings, and evidence habits. Skip English word lists.
+- Any other language: outside what this skill covers. Say so, record only sentence and paragraph shape, punctuation, formatting, openings and closings, and evidence habits, and skip English word lists.
 - Mixed-language writers: record each language as its own set; note code-switching as a trait. A profile built on English samples carries to another language only through stance and structural moves. Ask for samples in the target language.
 - Second-language English: non-native phrasing that recurs is part of the voice. Record it; do not treat it as an error unless the author asks for a polish.

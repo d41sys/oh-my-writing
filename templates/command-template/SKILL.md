@@ -70,6 +70,7 @@ The questions are in [the interview](references/interview.md). Run them this way
 ## Rules
 
 - **Nothing invented.** What the material and the author did not give is asked for, not written.
+- **Language is fixed at the interview.** English or Vietnamese: the one the author names, otherwise the language of the request. Material in another language is quoted or translated; it never switches the document.
 - **One pass, then report.** The check and review steps each run once. What remains is listed for the author, not looped on.
 - **The repository stays as the author left it.** Files are written only where `Output` says. No commit, push, branch or package install unless the author asks.
 

@@ -68,6 +68,7 @@ The questions are in [the interview](references/interview.md). Run them this way
 - **Nothing added at the edges.** No call to action, link, hashtag, discount or deadline the author did not give.
 - **Status is stated as given.** A beta is not called a release; a plan is not called a result.
 - **The post reads as finished.** Reader-facing text holds no markers and no notes to the author; questions go to the reply and `open-questions.md`.
+- **Language is fixed at the interview.** English or Vietnamese: the one the author names, otherwise the language of the request. A channel, audience or source from another country does not switch it.
 - **One pass, then report.** Steps 5 to 7 each run once. What remains is listed for the author, not looped on.
 - **The repository stays as the author left it.** Files are written only where `Output` says. No commit, push, branch or package install unless the author asks.
 

@@ -32,6 +32,7 @@ A new skill or command needs three things. Put them in the pull request descript
    - Write the `description`: start with "Use when", name task classes and the words a user would say, and end with what it is not for. At most 1024 characters.
    - Fill the sections the template gives: `When to use`, `Inputs`, `Workflow`, `Rules`, `Output`, `Reference files`.
    - Write only what a capable model gets wrong without being told. Give the reason for each rule.
+   - Keep the language rule from the template: the pack writes English and Vietnamese only, and the output follows the language the author names, then the draft, then the request, never the language of the topic. Say which of the skill's checks are English-only. Do not add guidance for other languages or for platforms that publish in them.
    - Keep it under 500 lines and about 5,000 tokens. Between 1,500 and 3,500 tokens is typical.
 3. Move detail into `references/`. Each file opens with a "Load when:" line and is linked from the workflow step that needs it. Past 100 lines it needs a `## Contents` list that matches its `##` headings.
 4. Add `scripts/` only for mechanical work (counting, diffing, extracting). Python standard library only, with tests in `tests/<skill-name>/`.
@@ -61,7 +62,7 @@ A new skill or command needs three things. Put them in the pull request descript
    - Write one `Workflow` item per row: what to hand the skill and what to take back.
    - Keep the paragraph under the table that tells the agent to write one line per step to `steps.md`. A test requires it, because without the log a skipped check or review leaves no trace.
    - Leave the `Interview` section exactly as it is. Every command shares it, and a test compares it with the template.
-3. Write `references/interview.md`: eight to twelve questions. For each one give where a proposal comes from and which step uses the answer. List what is never proposed because only the author can know it.
+3. Write `references/interview.md`: eight to twelve questions. For each one give where a proposal comes from and which step uses the answer. One question fixes the language (English or Vietnamese). List what is never proposed because only the author can know it.
 4. Write `eval.md` and fill `agents/openai.yaml`, keeping `allow_implicit_invocation: false`.
 5. Run the command once on real material and attach the transcript to the pull request: the questions it asked, the storyline, and the draft.
 6. Add the command to the tables in `README.md` and `docs/USAGE.md`.

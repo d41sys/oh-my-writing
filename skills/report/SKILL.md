@@ -68,6 +68,7 @@ The questions are in [the interview](references/interview.md). Run them this way
 - **One list of numbers.** Figures repeated in the summary, body and tables come from one list in the storyline and agree exactly.
 - **The report reads as finished.** Reader-facing text holds no markers and no notes to the author. Gaps are stated as facts about the material; the questions go to the reply and `open-questions.md`.
 - **Length and template come from the interview.** An example or template the author supplies sets the section order and the size.
+- **Language is fixed at the interview.** English or Vietnamese: the one the author names, otherwise the language of the request. Material in another language is quoted or translated; it never switches the report.
 - **One pass, then report.** Steps 6 to 8 each run once. What remains is listed for the author, not looped on.
 - **The repository stays as the author left it.** Files are written only where `Output` says. No commit, push, branch or package install unless the author asks.
 

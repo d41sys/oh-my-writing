@@ -24,7 +24,7 @@ Ten questions. Each row gives the question, where a proposal usually comes from,
 
 | # | Question | Propose from | Used by |
 |---|---|---|---|
-| 7 | Which channel or channels, and what length? | The request | Shape and size; versions step |
+| 7 | Which channel or channels, what length, and which language (English or Vietnamese)? | The request | Shape and size; language; versions step |
 | 8 | Which two or three pieces you wrote should this sound like? Is there a post by someone else whose form you like? | Writing by the author in the material | `author-voice` |
 | 9 | Any fixed title, terms, product names or phrases to use or avoid? | README, earlier posts | Title; wording pass |
 | 10 | What kind of piece is it: how-to, argument, story, announcement, explainer, comparison? | The takeaway and the material | Section order |

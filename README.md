@@ -26,6 +26,8 @@ The installer links the skills for every host. Manual install, plugin install an
 
 Ask in plain words, for example "edit this so it doesn't read like AI, keep every fact" or "make a project report from these documents". The matching skill loads on its own. Anything missing from your material comes back as `[ASK AUTHOR: …]` or `[VERIFY: …]`, never as a guess.
 
+The skills write and edit in English and Vietnamese, in the language you name or, failing that, the language of your draft or request. The word-level pattern lists are English only; Vietnamese text gets the structural, evidence and preservation checks.
+
 ## Commands
 
 A command is for a whole document. Type it with your request, for example `/paper write the paper for this repository` (Claude Code, omp) or `$paper …` (Codex).

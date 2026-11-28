@@ -67,6 +67,7 @@ The questions are in [the interview](references/interview.md). Run them this way
 - **One page, one type.** A tutorial does not turn into reference; a reference page does not teach.
 - **Existing docs are edited, not replaced.** Pages the author did not name stay as they are, and a page that is rewritten keeps its path unless the plan says otherwise.
 - **No secrets or private paths.** Tokens, internal hosts and home-directory paths seen in the repository do not appear in the docs.
+- **Language is fixed at the interview.** English or Vietnamese: the one the existing docs use, unless the author names the other. Code, commands and identifiers stay as the repository writes them.
 - **One pass, then report.** Steps 5 to 7 each run once. What remains is listed for the author, not looped on.
 - **The repository stays as the author left it.** Files are written only where `Output` says. No commit, push, branch or package install unless the author asks.
 

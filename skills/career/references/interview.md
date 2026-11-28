@@ -10,7 +10,7 @@ Ten questions. Each row gives the question, where a proposal usually comes from,
 |---|---|---|---|
 | 1 | What is the target: the exact posting, programme or person? Paste it or give the link. | The posting in the material. Otherwise open | Positioning; review step |
 | 2 | Which documents do you need: résumé or CV, cover letter, statement, short answers, profile summary, outreach message? | What the posting or portal asks for | Draft step scope |
-| 3 | What limits apply: length, file type, required sections, word counts, country conventions, deadline? | The posting and portal text | Format of each document |
+| 3 | What limits apply: length, file type, required sections, word counts, language (English or Vietnamese), country conventions, deadline? | The posting and portal text; for the language, otherwise your request | Format and language of each document |
 
 ## The evidence
 

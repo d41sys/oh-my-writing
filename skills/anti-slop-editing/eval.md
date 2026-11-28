@@ -43,7 +43,7 @@ Answer each check pass or fail. Fix every failure before returning.
 25. Does the report say which checks did not run, labelling reading-only checks as model-only, and call a clean script run "no mechanical errors" rather than "meaning verified", without padding the report with process claims the reader cannot use?
 26. Are residuals (kept, protected, source-blocked, pass limit, still vague after the edit) listed with a one-line reason each?
 27. Did you stay within two editing passes, and state how many were used and why you stopped?
-28. For non-English text, did you skip the English word lists and say that lexical lists do not transfer?
+28. Is the edit in the language of the draft? For Vietnamese text, did you skip the English word lists and say that lexical lists do not transfer?
 29. Did the output avoid any claim or hint about who wrote the text?
 
 ## Reads like a person

@@ -26,7 +26,7 @@ Twelve questions. Each row gives the question, where a proposal usually comes fr
 
 | # | Question | Propose from | Used by |
 |---|---|---|---|
-| 9 | Venue, page limit, deadline. Is review double-blind? Is a checklist required? | A template or style file in the repository; otherwise name two venues that publish the closest papers | Template; page budget; anonymity rule |
+| 9 | Venue, page limit, deadline, language (English or Vietnamese). Is review double-blind? Is a checklist required? | A template or style file in the repository; otherwise name two venues that publish the closest papers. The language the venue requires, otherwise that of your request | Template; page budget; anonymity rule; language |
 | 10 | Who is the reader: a specialist in the subfield or a general ML audience? | The venue | Background depth; terms defined |
 | 11 | Which of your earlier papers should this sound like? Is notation or terminology already fixed? | Earlier drafts or papers in the material | `author-voice`; notation |
 | 12 | Authors, acknowledgements, funding, code and data release, any required statement on AI assistance? Which existing text must stay as it is? | Never proposed. Skipped for an anonymous submission apart from release | Front matter; checklist; draft scope |

@@ -15,7 +15,7 @@ A rule lower on the list never overrides one higher up. A habit the author shows
 
 - Choosing a profile
 - What each calibration changes
-- Non-English and translated text
+- Vietnamese and translated text
 - Reading the evidence honestly
 
 ## Choosing a profile
@@ -89,12 +89,12 @@ Profiles change how strictly a pattern applies. A family a profile does not repo
 - Line breaks: keep the source layout unless the destination clearly renders single newlines visibly and the user wants unwrapping.
 - Markdown symbols sitting in a destination that does not render Markdown are residue; fix them for the destination, not for style.
 
-## Non-English and translated text
+## Vietnamese and translated text
 
-- The lexical lists are English only. For Vietnamese, Chinese and other languages, do not apply word lists; apply the structural, evidence and preservation checks, and say that lexical lists do not transfer.
+- The lexical lists are English only. For Vietnamese, do not apply word lists; apply the structural, evidence and preservation checks, and say that lexical lists do not transfer.
 - Structural patterns do carry over in spirit: stock openers that announce rather than state, denied-then-asserted contrasts, empty closers, vague attribution, fake vulnerability, claims without evidence, and the "with the development of X" scene-setter. Judge them by reading, using the structure and not a translated phrase list.
 - Translated or second-language drafts often show stacked passives, long nominalized phrases, and mechanical connectors copied from the source language. Treat these as clarity edits, not as signs of machine writing. In technical and academic text, necessary passives and formal connectors stay.
-- If you cannot read the language well enough to judge, say so and limit the output to what you can verify (residue, placeholders, preservation).
+- Any other language is outside what this skill covers: say so and limit the output to what you can verify (residue, placeholders, preservation).
 
 ## Reading the evidence honestly
 

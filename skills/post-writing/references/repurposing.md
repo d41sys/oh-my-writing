@@ -70,7 +70,7 @@ Hard limits are in [platforms](platforms.md), dated. Length bands beyond those l
 - **Measured versus projected.** Keep observations separate from model projections or the author's expectations.
 - **The author's disclosed limits.** If the source lists a limitation that affects the decision, a derivative that omits it must at least point to where it is stated.
 - **Nothing added.** Do not add a moral, a call to action, a closing question, a founder story or a "lesson" the source did not contain.
-- **Language.** When writing in another language, rewrite for that language rather than translate word for word. Keep technical terms, commands, flags and code identical to the source. Lexical pattern lists in the editing skills are English-only; use structural and preservation checks for other languages.
+- **Language.** When the version is in the other language (English to Vietnamese or back), rewrite for that language rather than translate word for word. Keep technical terms, commands, flags and code identical to the source. Lexical pattern lists in the editing skills are English-only; use structural and preservation checks for Vietnamese.
 
 ## Compression priority
 

@@ -35,7 +35,7 @@ Wording only. Do not generate market salary data; any figure comes from the cand
 
 ## 3. Regional business English
 
-Choose one locale per document: the reader's market, not the writer's by default. Keep one spelling system, one date order and one greeting ladder. If the reader mixes locales, use the receiving reader's. For non-English drafts, the tables here do not apply.
+Choose one locale per document: the reader's market, not the writer's by default. Keep one spelling system, one date order and one greeting ladder. If the reader mixes locales, use the receiving reader's. For Vietnamese drafts, the tables here do not apply.
 
 | | US | UK | Australia | New Zealand |
 | --- | --- | --- | --- | --- |

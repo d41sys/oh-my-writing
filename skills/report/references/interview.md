@@ -28,7 +28,7 @@ Eleven questions. Each row gives the question, where a proposal usually comes fr
 |---|---|---|---|
 | 9 | Is there a template, an earlier report to match, a length limit or required sections? | A template or earlier report in the material | Section order and size |
 | 10 | Which of your earlier reports or messages should this sound like? | Writing by the author in the material | `author-voice` |
-| 11 | Format and language (Markdown, HTML, document), who else will see it, and what must stay out? | The request | Output; what is omitted |
+| 11 | Format (Markdown, HTML, document) and language (English or Vietnamese), who else will see it, and what must stay out? | The request | Output; language; what is omitted |
 
 ## Asking
 

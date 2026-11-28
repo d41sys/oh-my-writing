@@ -24,7 +24,7 @@ Answer each check pass or fail. Fix every failure before returning.
 ## Language and locale
 
 14. Are English-only measures (pronouns, contractions, hedge words, phrase filters) used only for English samples?
-15. For Vietnamese or other languages, did the profile rely on structural traits and hand-read address forms or particles, and avoid comparing whitespace word counts across languages?
+15. For Vietnamese, did the profile rely on structural traits and hand-read address forms or particles, and avoid comparing whitespace word counts across languages?
 16. Is the spelling, date and sign-off family recorded from the samples, and kept to one family within the piece? Are consistent regional or non-native habits left alone?
 
 ## Apply

@@ -24,7 +24,7 @@ Load when: running step 2 of the command, or filling `brief.md`.
 
 | # | Question | Propose from | Used by |
 |---|---|---|---|
-| 5 | Is there a template, a length limit or a format to follow? | A template in the material | Draft |
+| 5 | Is there a template, a length limit or a format to follow, and which language (English or Vietnamese)? | A template in the material; for the language, the request | Draft |
 | 6 | Which of your earlier pieces should this sound like? | Writing by the author in the material | `author-voice` |
 
 ## Asking
