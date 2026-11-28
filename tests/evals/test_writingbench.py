@@ -48,3 +48,17 @@ def test_parse_score_reads_the_judge_json_and_rejects_out_of_range():
     assert wb.parse_score('{"score": "10", "reason": "x"}') == 10
     assert wb.parse_score('{"score": 11}') is None
     assert wb.parse_score("no json here") is None
+
+
+def test_off_language_pairs_leave_the_same_language_comparison_only():
+    assert wb.mostly_han("关于非法集资案件的通告" * 5 + " (WeChat)") and not wb.mostly_han("A notice that quotes 通告 once.")
+    records = [{"case": f"writingbench/{i}", "host": "omp", "rep": 1, "condition": cond, "score": score,
+                "opened": False, "off_language": off, "domain": "Education"}
+               for i, (base, skill, base_off, skill_off) in enumerate(
+                   [(5.0, 6.0, False, False), (5.0, 7.0, False, False), (9.0, 2.0, True, False), (4.0, 8.0, False, True)])
+               for cond, score, off in (("baseline", base, base_off), ("skill", skill, skill_off))]
+    summary = wb.summarize(records)
+    assert summary["off_language"] == {"baseline": 1, "skill": 1}
+    assert summary["skill_minus"]["baseline"]["n_cases"] == 4
+    same = summary["skill_minus_same_language"]["baseline"]
+    assert same["n_cases"] == 2 and same["diff"] == 1.5

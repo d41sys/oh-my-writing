@@ -3,7 +3,8 @@
 
 prepare: sample English queries per domain into evals/cases/writingbench/ (git-ignored), then run them with run.py.
 score: grade every finished run with the benchmark's own per-criterion prompt (1-10, five criteria per query) on an
-omp judge model, and compare the conditions on the same queries.
+omp judge model, and compare the conditions on the same queries. A response in another script than its query (a
+Chinese answer to an English query) is counted as off-language, and the comparison is repeated without those pairs.
 
   python3 evals/writingbench.py prepare BENCH_DIR --per-domain 10
   python3 evals/run.py --host omp --omp-model gpt-6-luna --cases 'writingbench/*' --competitors --out RUN_DIR
@@ -35,6 +36,7 @@ DOMAIN_SKILL = {"Academic & Engineering": "structured-drafting", "Finance & Busi
 COMPETITORS = ["humanizer", "avoid-ai-writing", "great-writer", "doc-coauthoring"]
 MARKETING = {"Advertising & Marketing": ["marketing-copywriting"]}
 MAX_PROMPT_BYTES = 120_000
+HAN_SHARE = 0.2
 
 
 def sample(rows: list[dict], per_domain: int, seed: int, exclude: frozenset = frozenset()) -> list[dict]:
@@ -96,6 +98,10 @@ def judge(prompt: str, out_dir: Path, args) -> int | None:
     return None
 
 
+def mostly_han(text: str) -> bool:
+    return len(re.findall(r"[\u4e00-\u9fff]", text)) > HAN_SHARE * max(1, len(text))
+
+
 def score_run(meta_path: Path, cases: dict, official: dict, args) -> dict | None:
     """Mean of the five criterion scores for one run (score None when the judge left a criterion unscored); None
     for a host error."""
@@ -105,12 +111,12 @@ def score_run(meta_path: Path, cases: dict, official: dict, args) -> dict | None
     src = meta_path.parent
     dest = args.run_dir / "writingbench" / src.name
     saved = dest / "scores.json"
+    bench = cases[meta["case"]]["writingbench"]
+    out = src / "workspace" / OUTPUT
+    text = (out if out.is_file() else src / "reply.md").read_text(encoding="utf-8", errors="replace").strip()
     if saved.is_file():
         scores = json.loads(saved.read_text(encoding="utf-8"))
     else:
-        bench = cases[meta["case"]]["writingbench"]
-        out = src / "workspace" / OUTPUT
-        text = (out if out.is_file() else src / "reply.md").read_text(encoding="utf-8", errors="replace").strip()
         scores = [judge(official["evaluate_system"] + "\n\n" + official["evaluate_prompt"].format(
                       query=bench["query"], response=text, criteria=criteria), dest / f"c{i}", args) if text else 1
                   for i, criteria in enumerate(bench["checklist"])]
@@ -123,7 +129,8 @@ def score_run(meta_path: Path, cases: dict, official: dict, args) -> dict | None
     return {**{k: meta[k] for k in ("case", "host", "condition", "rep")},
             "score": None if None in scores else statistics.fmean(scores),
             "opened": bool(opened - {grade.DIAGRAM_SKILL.name}),
-            "domain": cases[meta["case"]]["writingbench"]["domain1"]}
+            "off_language": mostly_han(text) != mostly_han(bench["query"]),
+            "domain": bench["domain1"]}
 
 
 def summarize(records: list[dict]) -> dict:
@@ -139,10 +146,17 @@ def summarize(records: list[dict]) -> dict:
         pair = stats.paired(by.get("baseline", {}), {k: v for k, v in by.get("skill", {}).items() if k in keys},
                             f"wb:opened-{opened}")
         split["opened" if opened else "not_opened"] = {k: pair[k] for k in ("n_cases", "diff", "ci")}
+    same = {c: {k: s for k, s in v.items()
+                if not any(r["off_language"] for r in records
+                           if r["condition"] == c and (r["host"], r["case"], r["rep"]) == k)}
+            for c, v in by.items()}
     return {"conditions": {c: stats.describe(v, f"wb:{c}") for c, v in sorted(by.items())},
             "opened": {c: sum(r["opened"] for r in records if r["condition"] == c) for c in sorted(by)},
+            "off_language": {c: len(by[c]) - len(same[c]) for c in sorted(by)},
             "skill_minus": {c: stats.paired(v, by["skill"], f"wb:skill-{c}")
                             for c, v in sorted(by.items()) if c != "skill" and "skill" in by},
+            "skill_minus_same_language": {c: stats.paired(v, same["skill"], f"wb:same-language-{c}")
+                                          for c, v in sorted(same.items()) if c != "skill" and "skill" in by},
             "skill_minus_baseline_when_skill": split,
             "domains": {d: {c: {"n": len(v), "mean": statistics.fmean(v)} for c, v in sorted(conds.items())}
                         for d, conds in sorted(domains.items())}}
@@ -163,9 +177,12 @@ def score(args) -> int:
     (args.run_dir / "writingbench.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     for cond, d in summary["conditions"].items():
         print(f"{cond:32} n={d['n_cases']:3} mean={d['mean']:.2f}")
-    for cond, d in summary["skill_minus"].items():
-        ci = d["ci"] or (float("nan"), float("nan"))
-        print(f"skill - {cond:24} n={d['n_cases']:3} diff={d['diff']:+.2f} CI [{ci[0]:+.2f}, {ci[1]:+.2f}] p={d['p']}")
+    for name in ("skill_minus", "skill_minus_same_language"):
+        for cond, d in summary[name].items():
+            ci = d["ci"] or (float("nan"), float("nan"))
+            print(f"{name:25} {cond:24} n={d['n_cases']:3} diff={d['diff']:+.2f} "
+                  f"CI [{ci[0]:+.2f}, {ci[1]:+.2f}] p={d['p']}")
+    print("off-language answers:", summary["off_language"])
     return 0
 
 
