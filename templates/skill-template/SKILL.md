@@ -43,7 +43,7 @@ Read what the author supplied before asking anything. Ask at most three question
      rigidly in the wrong cases. Domain skills (law, medicine, finance) state the limit here. -->
 
 - **Never invent.** A missing fact is asked for or marked `[ASK AUTHOR: ...]` or `[VERIFY: ...]` outside the reader-facing text. Reason: a fluent guess is the failure readers cannot detect.
-- **Language: English or Vietnamese, as asked.** Write in the language the author names; failing that, the language of the draft being reworked; failing that, the language of the request. Say which checks in this skill are English-only. Asked for any other language, say in the reply that the skill covers English and Vietnamese only.
+- **Language: the request's, English or Vietnamese.** Write in the language of the request unless the author says otherwise in so many words or the task is to rework a draft, which keeps its own language. An audience, platform, country or source in another language is not an instruction. Say which checks in this skill are English-only. Told in so many words to write in any other language, say in the reply that the skill covers English and Vietnamese only.
 - **Not professional advice.** For a regulated domain, say what the skill does (drafting support) and what it does not (a legal, medical or financial conclusion).
 
 ## Output
