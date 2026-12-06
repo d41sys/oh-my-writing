@@ -45,7 +45,7 @@ LINESTYLES = ["-", "--", "-.", ":"]
 OKABE_ITO = ["#0072b2", "#d55e00", "#009e73", "#cc79a7", "#56b4e9", "#e69f00", "#000000", "#7f7f7f"]
 DEEP = ["#4c72b0", "#dd8452", "#55a868", "#c44e52", "#8172b3", "#937860", "#da8bc3", "#8c8c8c", "#ccb974", "#64b5cd"]
 PALETTES = {"okabe-ito": OKABE_ITO, "deep": DEEP}
-HIGHLIGHT_COLOR = "#d55e00"  # Okabe-Ito vermillion (3.57:1 contrast on white)
+HIGHLIGHT_COLOR = "#d55e00"  # Okabe-Ito vermillion (3.87:1 contrast on white)
 BUBBLE_ALPHA = 0.7
 HIGHLIGHT_MARKER = "D"
 CONFUSION_CMAP = "PuRd"
@@ -64,7 +64,7 @@ def tex_available() -> bool:
 
 def apply_style(preset: str = "paper-double", tex: bool | None = None) -> dict:
     """Computer Modern Sans words, bold labels and titles, light grid, black frame. LaTeX text when usable (or forced)."""
-    if preset not in PRESETS:
+    if not isinstance(preset, str) or preset not in PRESETS:
         raise ValueError(f"unknown preset {preset!r}; choose from {', '.join(PRESETS)}")
     p = PRESETS[preset]
     use_tex = tex_available() if tex is None else tex
@@ -127,32 +127,47 @@ TEX_ESCAPES = {
 }
 
 
-def _escape_plain(chunk: str, escapes: dict[str, str]) -> str:
-    return "".join(escapes.get(ch, ch) for ch in chunk)
+def _find_math_end(text: str, start: int) -> int | None:
+    nxt = start + 1
+    if nxt >= len(text) or text[nxt].isspace() or text[nxt] in ")]}.;:,/":
+        return None
+    j = nxt
+    while j < len(text):
+        if text[j] == "\\" and j + 1 < len(text) and text[j + 1] == "$":
+            j += 2
+            continue
+        if text[j] == "$":
+            body = text[nxt:j]
+            if body and not body[-1].isspace() and body[-1] not in "([{/":
+                if not (j + 1 < len(text) and text[j + 1].isdigit()):
+                    return j
+            return None
+        j += 1
+    return None
 
 
 def _tex_escape(text: str) -> str:
-    """Escape LaTeX specials outside matched $...$ math spans, including unmatched literal $."""
+    """Escape LaTeX specials outside matched $...$ math spans, preserving \\$ and escaping literal $."""
     escapes = dict(TEX_ESCAPES, **{"€": _STATE.get("euro", r"\texteuro{}")})
-    parts = text.split("$")
-    if len(parts) == 1:
-        return _escape_plain(text, escapes)
-    if len(parts) % 2 == 1:
-        for k in range(0, len(parts), 2):
-            parts[k] = _escape_plain(parts[k], escapes)
-        return "$".join(parts)
-    if len(parts) == 2:
-        return _escape_plain(parts[0], escapes) + r"\$" + _escape_plain(parts[1], escapes)
-    # Odd number of $ (>= 3): escape the lone literal $ (leading "$)" / "$ " if present, else trailing).
-    if not parts[1] or parts[1][0] in " )]}.,;:" or parts[1][0].isspace():
-        rest = parts[1:]
-        for k in range(0, len(rest), 2):
-            rest[k] = _escape_plain(rest[k], escapes)
-        return _escape_plain(parts[0], escapes) + r"\$" + "$".join(rest)
-    head = parts[:-1]
-    for k in range(0, len(head), 2):
-        head[k] = _escape_plain(head[k], escapes)
-    return "$".join(head) + r"\$" + _escape_plain(parts[-1], escapes)
+    out: list[str] = []
+    i, n = 0, len(text)
+    while i < n:
+        if text[i:i + 2] == r"\$":
+            out.append(r"\$")
+            i += 2
+            continue
+        if text[i] == "$":
+            end = _find_math_end(text, i)
+            if end is not None:
+                out.append(text[i:end + 1])
+                i = end + 1
+            else:
+                out.append(r"\$")
+                i += 1
+            continue
+        out.append(escapes.get(text[i], text[i]))
+        i += 1
+    return "".join(out)
 
 
 def bold(text: str) -> str:
@@ -210,9 +225,11 @@ def _resolve_palette(palette: str | Sequence[str] = "okabe-ito") -> list[str]:
         if palette not in PALETTES:
             raise ValueError(f"unknown palette {palette!r}; choose from {', '.join(PALETTES)}")
         return list(PALETTES[palette])
+    if not isinstance(palette, (Sequence, np.ndarray)) or isinstance(palette, (bytes, bytearray)):
+        raise ValueError(f"palette must be a palette name or sequence of color strings, got {type(palette).__name__}")
     colors = list(palette)
-    if not colors:
-        raise ValueError("palette must contain at least one color")
+    if not colors or not all(isinstance(c, str) and c for c in colors):
+        raise ValueError("palette must contain at least one color string")
     return colors
 
 
@@ -241,7 +258,7 @@ def zoom_warning(values, ylim, where: str) -> str | None:
     """A y-axis cut to a sliver of its scale makes a small gap look large; the caption must say so."""
     lo, hi = ylim
     top = max(abs(hi), abs(lo), 1e-12)
-    if lo > 0 and (hi - lo) / top < ZOOM_SHARE:
+    if lo > 0 and (hi - lo) / top < ZOOM_SHARE - 1e-12:
         spread = max(values) - min(values)
         return (f"{where}: y-axis spans {lo:g} to {hi:g} ({(hi - lo) / top:.1%} of its top value); the largest gap "
                 f"shown is {spread:.4g}. State the range in the caption or add a full-scale inset.")
@@ -266,12 +283,13 @@ def _panel_yerr(panel: dict, where: str) -> dict:
 
 
 def _parse_yerr(raw, n: int, where: str) -> np.ndarray:
-    if isinstance(raw, (list, tuple, np.ndarray)) and len(raw) == 2 and all(
-        isinstance(row, (list, tuple, np.ndarray)) for row in raw
-    ):
-        err = np.vstack([_values(raw[0]), _values(raw[1])])
-        if err.shape != (2, n):
-            raise ValueError(f"{where}: {err.shape[1]} yerr values for {n} points")
+    if not isinstance(raw, (list, tuple, np.ndarray)) or (isinstance(raw, np.ndarray) and raw.ndim == 0):
+        raise ValueError(f"{where}: yerr must be a sequence of numbers, got {type(raw).__name__}")
+    if len(raw) == 2 and all(isinstance(row, (list, tuple, np.ndarray)) for row in raw):
+        lo, hi = _values(raw[0]), _values(raw[1])
+        if lo.ndim != 1 or hi.ndim != 1 or len(lo) != n or len(hi) != n:
+            raise ValueError(f"{where}: asymmetric yerr rows ({len(lo)}, {len(hi)}) do not match {n} points")
+        err = np.vstack([lo, hi])
     else:
         err = _values(raw)
         if err.ndim != 1 or len(err) != n:
@@ -283,7 +301,7 @@ def _parse_yerr(raw, n: int, where: str) -> np.ndarray:
 
 
 def _is_numeric_sequence(seq) -> bool:
-    return bool(seq) and all(isinstance(v, (int, float, np.number)) and not isinstance(v, bool) for v in seq)
+    return len(seq) > 0 and all(isinstance(v, (int, float, np.number)) and not isinstance(v, bool) for v in seq)
 
 
 def method_lines(panels: list[dict], highlight: str | None = None, legend: str = "best",
@@ -455,9 +473,9 @@ def grouped_bars(panels: list[dict], highlight: str | None = None, value_labels:
         ax.grid(True, axis="y", linestyle="--", linewidth=0.5)
         ax.grid(False, axis="x")
         ax.set_axisbelow(True)
-        if any(v < 0 for v in finite):
+        if any(v < 0 for v in finite) or ax.get_ylim()[0] < 0:
             ax.axhline(0, color="black", linewidth=0.8, zorder=4)
-        elif ax.get_ylim()[0] != 0:
+        elif ax.get_ylim()[0] > 0:
             warnings.append(f"panel {i + 1}: bars must start at zero")
         if panel.get("title"):
             ax.set_title(bold(_letter(i, panel["title"]) if len(panels) > 1 else panel["title"]), pad=8)
@@ -469,10 +487,23 @@ def grouped_bars(panels: list[dict], highlight: str | None = None, value_labels:
     if handles:
         max_cols = max(1, int(fig.get_figwidth() // 1.4))
         ncol = min(len(handles), max_cols)
-        n_rows = int(np.ceil(len(handles) / ncol))
-        fig.legend(list(handles.values()), list(handles), loc="upper center", ncol=ncol, frameon=False,
-                   bbox_to_anchor=(0.5, 1.0))
-        top_rect = max(0.7, 1.0 - 0.08 * n_rows - 0.02)
+        leg = fig.legend(list(handles.values()), list(handles), loc="upper center", ncol=ncol, frameon=False,
+                         bbox_to_anchor=(0.5, 1.0))
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+        while ncol > 1 and leg.get_window_extent(renderer).width > fig.bbox.width:
+            leg.remove()
+            ncol -= 1
+            leg = fig.legend(list(handles.values()), list(handles), loc="upper center", ncol=ncol, frameon=False,
+                             bbox_to_anchor=(0.5, 1.0))
+            fig.canvas.draw()
+            renderer = fig.canvas.get_renderer()
+        leg_h_in = leg.get_window_extent(renderer).height / fig.dpi
+        gap_in = 0.06
+        extra_h = max(0.0, leg_h_in + gap_in - 0.10 * fig.get_figheight())
+        if extra_h > 0:
+            fig.set_size_inches(fig.get_figwidth(), fig.get_figheight() + extra_h)
+        top_rect = max(0.35, 1.0 - (leg_h_in + gap_in) / fig.get_figheight())
         fig.tight_layout(rect=(0, 0, 1, top_rect))
     else:
         fig.tight_layout()
@@ -486,7 +517,7 @@ def confusion_grid(matrices: list[dict], color_by: str = "row-share"):
     Each item: {"title", "labels", "matrix"}."""
     if not matrices:
         raise ValueError("matrices must not be empty")
-    if color_by not in {"row-share", "count"}:
+    if not isinstance(color_by, str) or color_by not in {"row-share", "count"}:
         raise ValueError("color_by is 'row-share' or 'count'")
     n = len(matrices)
     w = PRESETS[_STATE["preset"]]["width"]
@@ -540,7 +571,7 @@ def bubble_matrix(rows: list[str], cols: list, counts, xlabel: str, ylabel: str,
                   palette: str | Sequence[str] = "okabe-ito"):
     """Count per (row, column) as bubble area, e.g. samples per class on each client. A size key is always drawn,
     because area alone cannot be read as a number."""
-    if not rows or not cols:
+    if len(rows) == 0 or len(cols) == 0:
         raise ValueError("rows and cols must not be empty")
     counts = np.asarray(counts, dtype=float)
     if counts.shape != (len(rows), len(cols)):
@@ -554,7 +585,7 @@ def bubble_matrix(rows: list[str], cols: list, counts, xlabel: str, ylabel: str,
         ax.scatter(range(len(cols)), [j] * len(cols), s=counts[j] * scale, color=colors[j % len(colors)],
                    alpha=BUBBLE_ALPHA, edgecolors="black", linewidths=0.5)
     ax.set_xticks(range(len(cols)), [plain(str(c)) for c in cols])
-    ax.set_yticks(range(len(rows)), [plain(r) for r in rows])
+    ax.set_yticks(range(len(rows)), [plain(str(r)) for r in rows])
     ax.set_xlim(-0.6, len(cols) - 0.4)
     ax.set_ylim(-0.6, len(rows) - 0.4)
     ax.grid(True, linestyle="-.", alpha=0.5, linewidth=0.7)
@@ -583,18 +614,27 @@ def _nice_keys(top: float) -> list[float]:
     return [k for k in (first / 10, first / 2, first) if k > 0]
 
 
+def _validate_dpi(dpi) -> int | float:
+    if isinstance(dpi, bool) or not isinstance(dpi, (int, float, np.number)) or not np.isfinite(dpi) or dpi <= 0:
+        raise ValueError(f"dpi must be a positive number, got {dpi!r}")
+    return dpi
+
+
 def save(fig, base: str | Path, formats=("pdf", "png"), dpi: int = 300) -> list[Path]:
     """Vector PDF for the paper, 300-dpi PNG for review and slides."""
-    base = Path(base)
-    stem = base.with_suffix("") if base.suffix.lower() in KNOWN_SUFFIXES else base
-    stem.parent.mkdir(parents=True, exist_ok=True)
-    out = []
-    for fmt in formats:
-        path = Path(f"{stem}.{fmt}")
-        fig.savefig(path, dpi=dpi)
-        out.append(path)
-    plt.close(fig)
-    return out
+    try:
+        dpi = _validate_dpi(dpi)
+        base = Path(base)
+        stem = base.with_suffix("") if base.suffix.lower() in KNOWN_SUFFIXES else base
+        stem.parent.mkdir(parents=True, exist_ok=True)
+        out = []
+        for fmt in formats:
+            path = Path(f"{stem}.{fmt}")
+            fig.savefig(path, dpi=dpi)
+            out.append(path)
+        return out
+    finally:
+        plt.close(fig)
 
 
 # ------------------------------------------------------------------ spec rendering
@@ -682,6 +722,9 @@ def render(spec: dict, out: str | Path, root: Path | None = None) -> tuple[list[
     root = root or Path(".")
     kind = spec["type"]
     palette = spec.get("palette", "okabe-ito")
+    if "palette" in spec:
+        _resolve_palette(palette)
+    dpi = _validate_dpi(spec.get("dpi", 300))
     if kind == "lines":
         fig, warnings = method_lines([_resolve_panel(p, root) for p in spec["panels"]], spec.get("highlight"),
                                      palette=palette)
@@ -698,7 +741,7 @@ def render(spec: dict, out: str | Path, root: Path | None = None) -> tuple[list[
                                       palette=palette)
     else:
         raise ValueError(f"unknown type {kind!r}: lines, grouped_bars, stacked_bars, confusion or bubbles")
-    return save(fig, out, dpi=spec.get("dpi", 300)), warnings
+    return save(fig, out, dpi=dpi), warnings
 
 
 def main(argv=None) -> int:

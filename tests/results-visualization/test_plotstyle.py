@@ -323,8 +323,11 @@ def test_grouped_bars_draws_capped_error_bars_and_wraps_legend():
     err_containers = [c for c in fig.axes[0].containers if isinstance(c, ErrorbarContainer)]
     assert len(err_containers) == 2
     assert all(c.has_yerr and len(c.lines[1]) == 2 for c in err_containers)
-    # on a 3.5-inch paper-single figure, 6 methods must wrap instead of fitting on one overflowing row
-    assert fig.legends[0]._ncols < 6
+    # on a 3.5-inch paper-single figure, 6 methods must stay inside the figure bounds instead of overflowing
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    leg_bb = fig.legends[0].get_window_extent(renderer)
+    assert leg_bb.x0 >= 0 and leg_bb.x1 <= fig.bbox.x1
     with pytest.raises(ValueError, match="1 yerr values for 2 points"):
         ps.grouped_bars([{"categories": ["a", "b"], "series": {"M": [1, 2]}, "yerr": {"M": [0.1]}}])
     # empty series panel does not crash on fig.legend
@@ -367,6 +370,8 @@ def test_zoom_warning_catches_truncated_axes_and_allows_wide_axes():
     assert len(w_95) == 1
     _, w_wide = ps.method_lines([{"x": [1, 2], "series": {"A": [0.6, 0.9]}, "ylim": [0.5, 1.0]}])
     assert w_wide == []
+    _, w_exact_20 = ps.method_lines([{"x": [1, 2], "series": {"A": [0.85, 0.95]}, "ylim": [0.8, 1.0]}])
+    assert w_exact_20 == []
 
 
 def test_confusion_grid_horizontal_yticks_and_all_zero_count_matrix():
@@ -393,16 +398,34 @@ def test_bubble_matrix_cycles_colors_past_ten_rows_and_formats_sub_one_keys():
     assert any("." in label for label in legend_labels)
 
 
-def test_tex_escape_handles_unmatched_dollar_caret_tilde_and_backslash():
+def test_tex_escape_handles_unmatched_dollar_caret_tilde_and_backslash(tmp_path):
     ps.apply_style("paper-double", tex=True)
     try:
+        assert ps.plain(r"\$5 to \$10") == r"\$5 to \$10"
+        assert ps.plain(r"Cost (\$5)") == r"Cost (\$5)"
+        assert ps.plain(r"Cost ($5) at $\rho_1$") == r"Cost (\$5) at $\rho_1$"
+        assert ps.plain(r"At $\rho_1$ ($5) and $\alpha$") == r"At $\rho_1$ (\$5) and $\alpha$"
+        assert ps.plain(r"Cost ($/h) at $\rho_1$") == r"Cost (\$/h) at $\rho_1$"
         assert ps.plain("Cost ($)") == r"Cost (\$)"
         assert ps.plain(r"Cost ($) at $\rho_1$") == r"Cost (\$) at $\rho_1$"
+        euro_out = ps.plain(r"cost_total (50% of k€) at $\rho_1$")
+        assert r"cost\_total" in euro_out and r"50\%" in euro_out and r"$\rho_1$" in euro_out and "€" not in euro_out
+        assert ps.plain(r"a^b ~ c\d") == r"a\textasciicircum{}b \textasciitilde{} c\textbackslash{}d"
         out = ps.plain(r"A^2 ~ B\C and $x^2$")
         assert r"\textasciicircum{}" in out
         assert r"\textasciitilde{}" in out
         assert r"\textbackslash{}" in out
         assert "$x^2$" in out
+        if ps.tex_available():
+            fig, _ = ps.method_lines([{
+                "title": r"\$5 to \$10",
+                "xlabel": r"Cost ($/h) at $\rho_1$",
+                "x": [1, 2],
+                "series": {"A": [0.2, 0.8]},
+                "ylim": [0, 1],
+            }])
+            paths = ps.save(fig, tmp_path / "tex_escaped")
+            assert all(p.is_file() and p.stat().st_size > 0 for p in paths)
     finally:
         ps.apply_style("paper-double", tex=False)
 
@@ -445,3 +468,68 @@ def test_cli_handles_oserror_empty_panels_and_preset_override(tmp_path, capsys):
     assert ps.main(["render", str(tmp_path / "preset.json"), "--out", str(tmp_path / "p"),
                     "--preset", "paper-single", "--no-tex"]) == 0
     assert ps._STATE["preset"] == "paper-single"
+
+
+def test_numpy_array_inputs_work_for_method_lines_and_bubble_matrix():
+    fig, warnings = ps.method_lines([{"x": np.arange(5), "series": {"A": np.linspace(0.2, 0.8, 5)}, "ylim": [0, 1]}])
+    assert warnings == []
+    assert fig.axes[0].get_xlim() == (0.0, 4.0)
+
+    fig_b, warnings_b = ps.bubble_matrix(
+        np.array(["a", "b"]), np.arange(3), np.ones((2, 3)), "col", "row"
+    )
+    assert warnings_b == []
+    assert [t.get_text() for t in fig_b.axes[0].get_yticklabels()] == ["a", "b"]
+    assert [t.get_text() for t in fig_b.axes[0].get_xticklabels()] == ["0", "1", "2"]
+
+
+def test_grouped_bars_yerr_dipping_below_zero_draws_zero_line_without_warning():
+    fig, warnings = ps.grouped_bars([
+        {"categories": ["a", "b"], "series": {"A": [0.1, 0.5]}, "yerr": {"A": [0.2, 0.1]}}
+    ])
+    assert warnings == []
+    assert any(l.get_ydata()[0] == 0 for l in fig.axes[0].get_lines())
+
+
+@pytest.mark.parametrize("n_panels", [1, 2])
+@pytest.mark.parametrize("n_methods", [5, 6, 8])
+def test_grouped_bars_wrapped_legend_clears_panel_titles_on_paper_single(n_panels, n_methods):
+    ps.apply_style("paper-single", tex=False)
+    panels = [
+        {
+            "title": f"Metric {p + 1}",
+            "categories": ["D1", "D2"],
+            "xlabel": "Dataset",
+            "ylabel": "Score",
+            "series": {f"M{i}": [i + 1, i + 2] for i in range(n_methods)},
+        }
+        for p in range(n_panels)
+    ]
+    fig, warnings = ps.grouped_bars(panels, highlight="M0")
+    assert warnings == []
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    leg_bb = fig.legends[0].get_window_extent(renderer)
+    fig_bb = fig.bbox
+    assert leg_bb.x0 >= 0 and leg_bb.x1 <= fig_bb.x1
+    for ax in fig.axes:
+        title_bb = ax.title.get_window_extent(renderer)
+        assert leg_bb.y0 > title_bb.y1
+
+
+@pytest.mark.parametrize(
+    "spec",
+    [
+        {"type": "lines", "palette": None, "panels": [{"x": [1, 2], "series": {"A": [0.2, 0.8]}}]},
+        {"type": "lines", "palette": 123, "panels": [{"x": [1, 2], "series": {"A": [0.2, 0.8]}}]},
+        {"type": "lines", "dpi": "300", "panels": [{"x": [1, 2], "series": {"A": [0.2, 0.8]}}]},
+        {"type": "lines", "dpi": 0, "panels": [{"x": [1, 2], "series": {"A": [0.2, 0.8]}}]},
+        {"type": "lines", "panels": [{"x": [1, 2], "series": {"A": [0.2, 0.8]}, "yerr": {"A": 0.1}}]},
+        {"type": "lines", "panels": [{"x": [1, 2], "series": {"A": [0.2, 0.8]}, "yerr": {"A": "0.1"}}]},
+    ],
+)
+def test_cli_exits_2_on_invalid_palette_dpi_and_yerr_types(tmp_path, capsys, spec):
+    spec_path = tmp_path / "bad.json"
+    spec_path.write_text(json.dumps(spec), encoding="utf-8")
+    assert ps.main(["render", str(spec_path), "--out", str(tmp_path / "out"), "--no-tex"]) == 2
+    assert "error:" in capsys.readouterr().err

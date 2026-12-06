@@ -35,7 +35,7 @@ Pick the preset for where the figure is printed. A 12-inch figure shrunk to one 
 
 - Default palette is the colourblind-safe Okabe-Ito set (`plotstyle.OKABE_ITO`): blue `#0072b2`, vermillion `#d55e00`, bluish green `#009e73`, reddish purple `#cc79a7`, sky blue `#56b4e9`, orange `#e69f00`, black `#000000`, grey `#7f7f7f`. Pass `palette="deep"` (spec `"palette": "deep"`) for the legacy soft palette in `plotstyle.DEEP`, or pass a custom list of hex colours.
 - Baselines take the palette in order, skipping index 1 (reserved for the highlight): blue, bluish green, reddish purple, sky blue…
-- The highlighted method, usually the proposed one, uses vermillion `#d55e00` (3.57:1 contrast on white), with diamond markers and a dashed line on line charts, drawn on top.
+- The highlighted method, usually the proposed one, uses vermillion `#d55e00` (3.87:1 contrast on white), with diamond markers and a dashed line on line charts, drawn on top.
 - Stacked parts take the palette in order, vermillion included.
 - Bubbles cycle the active palette per row at 70% opacity on white, wrapping cleanly for any row count.
 - On line charts each baseline also gets its own marker (square, circle, triangle…) and cycles all four line styles (`-`, `-.`, `:`, `--`), so the first three baselines stay distinct from the dashed highlight and a greyscale print or colour-blind reader can tell every method apart. Bars are plain fills with white edges; pass `hatch=True` (spec `"hatch": true`) on grouped or stacked bars when the figure may be printed in greyscale.

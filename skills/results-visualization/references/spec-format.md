@@ -9,6 +9,8 @@
 - Confusion matrices
 - Bubble matrix
 
+## CLI options and common fields
+
 Render a figure without writing Python:
 
 ```bash
@@ -40,7 +42,7 @@ A missing value is `null` inline, or an empty or `NA` cell in a CSV. Lines and g
 }
 ```
 
-A panel takes inline `x` and `series`, or a `csv` file with `x` naming a column and `series` listing columns. Optional `yerr` (or `band`) draws a shaded uncertainty band per series: pass a dict of half-widths inline (or `[lower, upper]` pairs), a dict mapping series names to CSV column names, or omit `yerr` and include `<series>_err` columns in the CSV to pick them up automatically. With more than one panel, the letters (a), (b) are added to the titles.
+A panel takes inline `x` and `series`, or a `csv` file with `x` naming a column and `series` listing columns. Optional `yerr` (or `band`) draws a shaded uncertainty band per series: pass a dict of half-widths inline (or a `(2, N)` array `[[lowers...], [uppers...]]` for asymmetric bounds), a dict mapping series names to CSV column names, or omit `yerr` and include `<series>_err` columns in the CSV to pick them up automatically. With more than one panel, the letters (a), (b) are added to the titles.
 
 ## Grouped bars
 
