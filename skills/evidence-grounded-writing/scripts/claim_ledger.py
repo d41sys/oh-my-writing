@@ -76,12 +76,13 @@ PERCENT_RE = re.compile(
     _FLAGS,
 )
 
-_SCALE = r"(?:\s?(?:thousand|million|billion|trillion|k|m|bn)\b)?"
+_PREFIX_SCALE = r"(?:\s?(?:thousand|million|billion|trillion|k|m|bn)\b)?"
+_SUFFIX_SCALE = r"(?:\s?(?:thousand|million|billion|trillion|k|m|bn))?"
 _AMOUNT = r"\d(?:[\d,]*\d)?(?:\.\d+)?"
 CURRENCY_RE = re.compile(
-    r"[$€£¥₹]\s?" + _AMOUNT + _SCALE
-    + r"|\b(?:USD|EUR|GBP|JPY|CAD|AUD|CHF)\s?" + _AMOUNT + _SCALE
-    + r"|\b\d[\d,.]*" + _SCALE + r"\s?(?:USD|EUR|GBP|JPY|CAD|AUD|CHF|dollars?|euros?|pounds?|yen|bucks)\b",
+    r"[$€£¥₹]\s?" + _AMOUNT + _PREFIX_SCALE
+    + r"|\b(?:USD|EUR|GBP|JPY|CAD|AUD|CHF)\s?" + _AMOUNT + _PREFIX_SCALE
+    + r"|\b\d[\d,.]*" + _SUFFIX_SCALE + r"\s?(?:USD|EUR|GBP|JPY|CAD|AUD|CHF|dollars?|euros?|pounds?|yen|bucks)\b",
     _FLAGS,
 )
 
@@ -178,7 +179,7 @@ _NON_AUTHOR_TOKENS = (
     r"Through|Over|Early|Late|Mid|Updated|Revised|Effective|Projected|Estimated"
 )
 _PARTICLE = r"(?:(?:van|von|de|del|della|der|den|di|da|du|la|le|dos|das|ten|ter|te)\s+){0,2}"
-_SURNAME = r"(?!(?:" + _NON_AUTHOR_TOKENS + r")\b)[A-Z][A-Za-z'’\-]+"
+_SURNAME = r"(?!(?i:" + _NON_AUTHOR_TOKENS + r")\b)[A-Z][A-Za-z'’\-]+"
 _AUTHOR = _PARTICLE + _SURNAME
 # Case-sensitive on purpose so lowercase phrases like "(since 2020)" do not read as citations.
 AUTHOR_YEAR_CITATION_RE = re.compile(
@@ -284,6 +285,14 @@ def _is_yaml_frontmatter(body_lines: list[str]) -> bool:
     return saw_key
 
 
+def _find_closing_backticks(text: str, start: int, width: int) -> int | None:
+    """Return end index of the first backtick run of exact length `width` at or after `start`."""
+    for m in _BACKTICK_RUN_RE.finditer(text, start):
+        if m.end() - m.start() == width:
+            return m.end()
+    return None
+
+
 def _strip_html_comments(line: str, in_comment: bool) -> tuple[str, bool]:
     """Remove HTML comments from `line`, carrying multi-line `<!-- ... -->` state."""
     out: list[str] = []
@@ -300,6 +309,16 @@ def _strip_html_comments(line: str, in_comment: bool) -> tuple[str, bool]:
             if start == -1:
                 out.append(line[pos:])
                 break
+            tick = line.find("`", pos, start)
+            if tick != -1:
+                run_end = tick + 1
+                while run_end < len(line) and line[run_end] == "`":
+                    run_end += 1
+                close_end = _find_closing_backticks(line, run_end, run_end - tick)
+                end = close_end if close_end is not None else run_end
+                out.append(line[pos:end])
+                pos = end
+                continue
             out.append(line[pos:start])
             pos = start + 4
             in_comment = True

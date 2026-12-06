@@ -339,8 +339,10 @@ def test_output_is_deterministic():
         "(since 2020)",
         "(in 2024)",
         "(March 2024)",
+        "(MARCH 2024)",
         "(Since 2020)",
         "(Spring 2024)",
+        "(SPRING 2024)",
         "(FY 2024)",
         "(Q3 2024)",
         "(H1 2025)",
@@ -406,12 +408,20 @@ def test_real_citations_still_pass_strict(tmp_path, marker):
         ("The license costs USD 12024.", ["currency"]),
         ("Funding reached €1,250,000.50.", ["currency"]),
         ("The budget hit £2.5 billion.", ["currency"]),
+        ("The grant reached $10m.", ["currency"]),
+        ("The package costs 10kUSD.", ["currency"]),
+        ("Budget was 5mUSD.", ["currency"]),
+        ("It costs $10 more.", ["currency", "comparative"]),
         ("It costs $10 more than before.", ["currency", "comparative"]),
     ],
 )
 def test_multi_digit_prefix_currency_not_split(tmp_path, sentence, expected_reasons):
-    claims = by_sentence(ledger(tmp_path, sentence + "\n"))
+    path = tmp_path / "doc.md"
+    path.write_text(sentence + "\n", encoding="utf-8")
+    data = json.loads(run(str(path), "--json").stdout)
+    claims = by_sentence(data)
     assert claims[sentence]["reasons"] == expected_reasons
+    assert run(str(path), "--strict").returncode == 1
 
 
 def test_single_line_triple_backtick_span_is_not_a_fence(tmp_path):
@@ -482,6 +492,39 @@ def test_html_comment_and_fence_interactions(tmp_path):
     data = ledger(tmp_path, text)
     assert [c["sentence"] for c in data["claims"]] == ["Revenue grew 50%."]
     assert data["claims"][0]["line"] == 7
+
+
+@pytest.mark.parametrize(
+    "text,expected_line,expected_reason",
+    [
+        ("HTML comments start with `<!--` in Markdown.\n\nRevenue grew 50% in 2024.\n", 3, "percent"),
+        ("## Ignoring `<!--` comments\n\nRevenue grew 50% in 2024.\n", 3, "percent"),
+        ("Comments open with `<!--`.\n\nRevenue grew 50% in 2024.\n\nThey close with `-->`.\n", 3, "percent"),
+        ("Use `<!--` to comment out 50% of `-->` tags.\n", 1, "percent"),
+        ("Use ``<!--`` in Markdown.\n\nRevenue grew 50% in 2024.\n", 3, "percent"),
+        ("| `<!--` | opens |\n\nRevenue grew 50% in 2024.\n", 3, "percent"),
+    ],
+)
+def test_inline_code_comment_delimiters_do_not_hide_claims(tmp_path, text, expected_line, expected_reason):
+    path = tmp_path / "doc.md"
+    path.write_text(text, encoding="utf-8")
+    proc = run(str(path), "--json")
+    assert proc.returncode == 0, proc.stderr
+    data = json.loads(proc.stdout)
+    assert len(data["claims"]) == 1, data
+    assert data["claims"][0]["line"] == expected_line
+    assert expected_reason in data["claims"][0]["reasons"]
+    assert run(str(path), "--strict").returncode == 1
+
+
+def test_unmatched_backtick_before_real_html_comment_still_strips_comment(tmp_path):
+    path = tmp_path / "doc.md"
+    path.write_text("Unmatched ` before <!-- hidden 90% --> visible 50%.\n", encoding="utf-8")
+    data = json.loads(run(str(path), "--json").stdout)
+    assert len(data["claims"]) == 1, data
+    assert "90%" not in data["claims"][0]["sentence"]
+    assert data["claims"][0]["reasons"] == ["percent"]
+    assert run(str(path), "--strict").returncode == 1
 
 
 def test_utf8_bom_frontmatter_file_and_stdin(tmp_path):
