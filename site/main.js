@@ -61,6 +61,7 @@ for (const list of document.querySelectorAll('[role="tablist"]')) {
   list.addEventListener('keydown', (event) => {
     const current = tabFromEvent(event);
     if (!current) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const index = tabs.indexOf(current);
     let next;
     if (event.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];

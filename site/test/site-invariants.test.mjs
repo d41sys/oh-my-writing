@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -44,6 +44,28 @@ test('collectCaseFiles supports text extensions, binary summaries, inline files,
   }
 });
 
+test('readFixtureFiles rejects path traversal and skips symlinks', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'omw-fixtures-sec-'));
+  try {
+    const root = join(tmp, 'repo');
+    const outside = join(tmp, 'outside');
+    mkdirSync(join(root, 'fx', 'sub'), { recursive: true });
+    mkdirSync(outside, { recursive: true });
+    writeFileSync(join(outside, 'secret.md'), 'TOP SECRET\n');
+    writeFileSync(join(root, 'fx', 'ok.md'), 'safe content\n');
+    symlinkSync(join(outside, 'secret.md'), join(root, 'fx', 'escape.md'));
+    symlinkSync(join(root, 'fx', 'sub'), join(root, 'fx', 'dir.md'));
+    symlinkSync(outside, join(root, 'fx-outside-link'));
+
+    assert.throws(() => readFixtureFiles('../outside', root), /escapes repo root/);
+    assert.throws(() => readFixtureFiles(outside, root), /escapes repo root/);
+    assert.throws(() => readFixtureFiles('fx-outside-link', root), /escapes repo root/);
+    assert.deepEqual(readFixtureFiles('fx', root), { 'ok.md': 'safe content' });
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
 test('transformed index.html satisfies ARIA table, region, disclosure, skip-link, and XSS invariants', () => {
   const indexHtml = readFileSync(new URL('index.html', SITE_DIR), 'utf8');
   const cases = JSON.parse(readFileSync(new URL('cases.json', SITE_DIR), 'utf8'));
@@ -51,6 +73,7 @@ test('transformed index.html satisfies ARIA table, region, disclosure, skip-link
 
   assert.match(built, /<main id="main" tabindex="-1">/);
   assert.doesNotMatch(built, /href="(?:javascript|data|vbscript):/i);
+  assert.doesNotMatch(built, /<input\b/i);
 
   const mdTags = [...built.matchAll(/<(?:div|pre)\b[^>]*class="md"[^>]*>/g)].map((m) => m[0]);
   assert.ok(mdTags.length > 0, 'expected rendered .md boxes');
@@ -239,10 +262,10 @@ test('main.js handles tabs without target.role (Firefox), supports Home/End/Arro
   assert.equal(panels.p2.hidden, false);
   assert.equal(panels.p1.hidden, true);
 
-  // Keyboard navigation: End, Home, ArrowLeft (wrap), ArrowRight (wrap), unhandled Tab
-  const press = (target, key) => {
+  // Keyboard navigation: End, Home, ArrowLeft (wrap), ArrowRight (wrap), unhandled Tab, modified shortcuts
+  const press = (target, key, mods = {}) => {
     let prevented = false;
-    tablist.dispatch('keydown', { target, key, preventDefault() { prevented = true; } });
+    tablist.dispatch('keydown', { target, key, ...mods, preventDefault() { prevented = true; } });
     return prevented;
   };
 
@@ -261,6 +284,27 @@ test('main.js handles tabs without target.role (Firefox), supports Home/End/Arro
   assert.equal(tab1.getAttribute('aria-selected'), 'true');
 
   assert.equal(press(tab1, 'Tab'), false);
+
+  tab1.focused = false;
+  tab2.focused = false;
+  tab3.focused = false;
+  assert.equal(press(tab1, 'ArrowLeft', { altKey: true }), false);
+  assert.equal(press(tab1, 'ArrowLeft', { metaKey: true }), false);
+  assert.equal(press(tab1, 'End', { ctrlKey: true }), false);
+  assert.equal(press(tab1, 'ArrowRight', { shiftKey: true }), false);
+  assert.equal(tab1.getAttribute('aria-selected'), 'true');
+  assert.equal(tab2.getAttribute('aria-selected'), 'false');
+  assert.equal(tab3.getAttribute('aria-selected'), 'false');
+  assert.equal(tab2.focused, false);
+  assert.equal(tab3.focused, false);
+
+  assert.equal(press(tab1, 'ArrowRight'), true);
+  assert.equal(tab2.getAttribute('aria-selected'), 'true');
+  tab1.focused = false;
+  assert.equal(press(tab2, 'Home', { ctrlKey: true }), false);
+  assert.equal(tab2.getAttribute('aria-selected'), 'true');
+  assert.equal(tab1.getAttribute('aria-selected'), 'false');
+  assert.equal(tab1.focused, false);
 
   const flush = () => new Promise((r) => setImmediate(r));
 

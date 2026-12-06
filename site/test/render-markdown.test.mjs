@@ -22,6 +22,11 @@ test('sanitizeHref blocks disallowed and obfuscated schemes', () => {
     'vbscript:msgbox(1)',
     'javascript://%0aalert(1)',
     '//evil.example/payload',
+    '\\\\evil.example\\payload',
+    '/\\evil.com/p',
+    '\\/evil.com/p',
+    '&#47;\\evil.com/p',
+    '&#92;/evil.com/p',
     'file:///etc/passwd',
     'https&#58;//example.com',
   ];
@@ -59,6 +64,8 @@ test('renderMarkdown renders disallowed links as escaped plain text and allows s
     '[click](&#106;avascript&#58;alert(1))',
     '[click](data:text/html,<script>alert(1)</script>)',
     '[click](vbscript:msgbox(1))',
+    '[click](/\\evil.com/p)',
+    '[click](\\\\/evil.com/p)',
     '<javascript:alert(1)>',
     '[<script>x</script>](javascript:alert(1))',
   ];
@@ -71,6 +78,9 @@ test('renderMarkdown renders disallowed links as escaped plain text and allows s
 
   const labelEscaped = renderMarkdown('[<b>bad</b>](javascript:alert(1))');
   assert.match(labelEscaped, /&lt;b&gt;bad&lt;\/b&gt;/);
+  const mixedSlashEscaped = renderMarkdown('[<b>a</b>](/\\evil.com/p) [<b>b</b>](\\\\/evil.com/p)');
+  assert.doesNotMatch(mixedSlashEscaped, /<a\b/i);
+  assert.match(mixedSlashEscaped, /&lt;b&gt;a&lt;\/b&gt; &lt;b&gt;b&lt;\/b&gt;/);
 
   const safeHtml = renderMarkdown(
     '[Site](https://example.com/?a=1&b=2 "Quote \\"here\\"") [Mail](mailto:a@b.com) [Top](#top) [Doc](docs/a.md)'
@@ -88,6 +98,13 @@ test('renderMarkdown escapes raw HTML and images and shifts heading depth by +3'
   assert.match(out, /&lt;div&gt;raw&lt;\/div&gt;/);
   assert.doesNotMatch(out, /<img\b/i);
   assert.match(out, /alt text/);
+});
+
+test('renderMarkdown renders GFM task list checkboxes as plain text without input elements', () => {
+  const out = renderMarkdown('- [x] done\n- [ ] todo');
+  assert.doesNotMatch(out, /<input\b/i);
+  assert.match(out, /<li>\[x\] done<\/li>/);
+  assert.match(out, /<li>\[ \] todo<\/li>/);
 });
 
 test('renderBody and transformCasesHtml assign role="region" and aria-label to every .md[tabindex="0"]', () => {

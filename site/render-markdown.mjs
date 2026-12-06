@@ -23,7 +23,7 @@ export function sanitizeHref(href) {
   const inspected = decodeForSchemeCheck(trimmed).trim();
   if (/[\u0000-\u001f\u007f]/.test(trimmed) || /[\u0000-\u001f\u007f]/.test(inspected)) return null;
   if (inspected.startsWith('#')) return trimmed;
-  if (inspected.startsWith('//') || inspected.startsWith('\\\\')) return null;
+  if (/^[/\\]{2}/.test(inspected) || /^[/\\]{2}/.test(trimmed)) return null;
   if (/^[^/?#]*:/.test(inspected) || /^[^/?#]*:/.test(trimmed)) {
     return /^(https?|mailto):/i.test(trimmed) && /^(https?|mailto):/i.test(inspected) ? trimmed : null;
   }
@@ -40,6 +40,7 @@ const md = new Marked({
     // Saved text is shown, never run: raw HTML prints as text and an image prints as its alt text.
     html: ({ text }) => esc(text),
     image: ({ text }) => esc(text),
+    checkbox: ({ checked }) => (checked ? '[x] ' : '[ ] '),
     link({ href, title, tokens, text }) {
       const safeHref = sanitizeHref(href);
       if (!safeHref) return esc(text ?? '');

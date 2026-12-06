@@ -1,20 +1,25 @@
 // Copies the texts the page shows out of the benchmark (evals/results is not in git) into cases.json.
 // Run from site/ after changing a data-case or data-run in index.html: node collect-cases.mjs
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { extname, join, relative, resolve, sep } from 'node:path';
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
+import { extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const REPO_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const TEXT_FIXTURE_EXTS = new Set(['.md', '.txt', '.csv', '.eml', '.json']);
 const SKIP_DIRS = new Set(['.git', '__pycache__', 'node_modules']);
 
+function isContained(rootDir, targetPath) {
+  const rel = relative(rootDir, targetPath);
+  return rel === '' || (rel !== '..' && !rel.startsWith(`..${sep}`) && !isAbsolute(rel));
+}
+
 function walkFiles(baseDir, dir, out) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === '.DS_Store') continue;
+    if (entry.name === '.DS_Store' || entry.isSymbolicLink()) continue;
     const fullPath = join(dir, entry.name);
     if (entry.isDirectory()) {
       if (!SKIP_DIRS.has(entry.name)) walkFiles(baseDir, fullPath, out);
-    } else if (entry.isFile() || entry.isSymbolicLink()) {
+    } else if (entry.isFile()) {
       const rel = relative(baseDir, fullPath).split(sep).join('/');
       out.push([rel, fullPath]);
     }
@@ -24,12 +29,20 @@ function walkFiles(baseDir, dir, out) {
 export function readFixtureFiles(fixturesPath, repoRoot = REPO_ROOT) {
   if (!fixturesPath) return {};
   const rootDir = repoRoot instanceof URL ? fileURLToPath(repoRoot) : repoRoot;
-  const fixtureDir = resolve(rootDir, fixturesPath);
+  const realRoot = realpathSync(rootDir);
+  const fixtureDir = resolve(realRoot, fixturesPath);
+  if (!isContained(realRoot, fixtureDir)) {
+    throw new Error(`fixtures path escapes repo root: ${fixturesPath}`);
+  }
   if (!existsSync(fixtureDir)) {
     throw new Error(`fixtures directory not found: ${fixturesPath}`);
   }
+  const realFixtureDir = realpathSync(fixtureDir);
+  if (!isContained(realRoot, realFixtureDir)) {
+    throw new Error(`fixtures path escapes repo root: ${fixturesPath}`);
+  }
   const entries = [];
-  walkFiles(fixtureDir, fixtureDir, entries);
+  walkFiles(realFixtureDir, realFixtureDir, entries);
   entries.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
   const files = {};
   for (const [rel, fullPath] of entries) {
