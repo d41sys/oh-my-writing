@@ -147,3 +147,18 @@ def test_command_writes_both_reports(tmp_path, capsys):
     assert "source_copy_rate" in out and "omp / baseline" in out
     first = (run / "flow-validation.md").read_text()
     assert fv.main([str(run)]) == 0 and (run / "flow-validation.md").read_text() == first  # deterministic
+
+
+def test_validate_and_main_handle_missing_judge_json_and_nested_out_dir(tmp_path, capsys):
+    run = tmp_path / "no-judge"
+    make_run(run)
+    (run / "judge.json").unlink()
+    result = fv.validate(run)
+    assert result["pairs"] == [] and result["composite"]["adds"] is False
+    assert all(result["agreement"][m]["all"]["share"] is None for m in stats.METRICS)
+    out_dir = tmp_path / "nested" / "reports"
+    assert fv.main([str(run), "--out-dir", str(out_dir)]) == 0
+    validation = (out_dir / "flow-validation.md").read_text(encoding="utf-8")
+    duplication = (out_dir / "duplication.md").read_text(encoding="utf-8")
+    assert "0 judged pairs" in validation and "Composite candidate flow_score" in validation
+    assert "skill vs baseline" in duplication

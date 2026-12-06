@@ -55,7 +55,8 @@ def inline_local(markup: str, base: Path, root: Path) -> str:
         href = re.search(r"""\bhref=["']([^"']+)["']""", tag, re.I)
         target = _local_file(href.group(1), base, root) if href else None
         if target and rel and rel.group(1).lower() == "stylesheet":
-            return "<style>" + target.read_text(encoding="utf-8", errors="replace") + "</style>"
+            css = re.sub(r"</(?=style)", r"<\\/", target.read_text(encoding="utf-8", errors="replace"), flags=re.I)
+            return "<style>" + css + "</style>"
         return tag
 
     markup = re.sub(r"""(<img\b[^>]*?\bsrc=)(["'])(.*?)\2""", image, markup, flags=re.I | re.S)
@@ -80,17 +81,29 @@ def side_document(case: dict, ws: Path) -> tuple[str, str] | None:
 
 def collect_pairs(run_dir: Path, seed: int) -> tuple[list[dict], list[str]]:
     cases = {c["id"]: c for c in grade.load_cases()}
-    sides: dict[tuple, dict] = {}
+    sides: dict[tuple, dict[str, Path]] = {}
+    errors: dict[tuple, dict[str, str]] = {}
     for meta_path in sorted((run_dir / "runs").glob("*/meta.json")):
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        if meta["condition"] in ("skill", "baseline"):  # competitor and variant runs are not part of this page
-            sides.setdefault((meta["case"], meta["host"], meta.get("rep") or 1), {})[meta["condition"]] = meta_path.parent
+        if meta["condition"] not in ("skill", "baseline"):  # competitor and variant runs are not part of this page
+            continue
+        key = (meta["case"], meta["host"], meta.get("rep") or 1)
+        if meta.get("error"):
+            errors.setdefault(key, {})[meta["condition"]] = str(meta["error"])
+            sides.setdefault(key, {})
+        else:
+            sides.setdefault(key, {})[meta["condition"]] = meta_path.parent
     pairs, skipped = [], []
     for (case_id, host, rep), conds in sorted(sides.items()):
         case = cases.get(case_id)
         label = f"{case_id} {host} r{rep}"
         if case is None:
             skipped.append(f"{label}: case file not found")
+            continue
+        pair_errors = errors.get((case_id, host, rep))
+        if pair_errors:
+            detail = "; ".join(f"{c}: {msg}" for c, msg in sorted(pair_errors.items()))
+            skipped.append(f"{label}: errored run ({detail})")
             continue
         docs = {c: side_document(case, d / "workspace") for c, d in conds.items()}
         if set(conds) != {"skill", "baseline"} or any(v is None for v in docs.values()):
