@@ -22,13 +22,13 @@ Use the sections the documents support; cut the rest and say so in the reply. Th
 |---|---|---|---|
 | - | Title block | title, reader, period, report date, evidence cut-off | brief |
 | 1 | Summary | status line, headline totals and variance (or paired conflict balances), required action, then three to five key points ([first screen](#first-screen)) | everything, written last |
-| 2 | Next steps | decisions and actions needed: priority, action (distinguishing recommendations from recorded decisions), owner (or unassigned), timing (or unset), basis; a table for several items, concise bullets or sentences for one or two | notes, emails, plan, ledger gaps |
+| 2 | Next steps | decisions and actions needed: priority, action (distinguishing recommendations from recorded decisions), owner (or unassigned), timing (or not set), basis; a table for several items, concise bullets or sentences for one or two | notes, emails, plan, ledger gaps |
 | 3 | Progress and schedule | planned vs actual: milestones, deliverables, percent complete and how it is measured; the timeline figure | plan, status emails, notes |
 | 4 | Budget and results | spend and effort vs plan, measured outcomes; each figure with unit, date and source; limits and sign-off steps | spreadsheets, reports, minutes |
 | 5 | Risks and issues | every open risk and issue the documents record: description, impact, status; open risks first. The actions hold only the response and the Summary only the one that changes a decision, so each fact sits under its own heading once | risk log, notes, emails, plan notes |
 | A | Appendix: sources | [compact table](#citations): file, as-of date, used for; not read; unresolved conflicts | inventory, ledger |
 
-Headings carry the names above, in the words a reader scans for, so the Summary, the schedule, the risks and the next steps can be found at a glance; never a private label ("Delivery position", "Assessment and decisions"). In a compact small-folder report (4 to 5 files), open with a lead paragraph instead of a separate `Summary` heading and use three or four plain headings covering the folder's material (joining sections where thin, such as "Progress, schedule and risks"), keeping a section for risks whenever a document records a risk, an at-risk item or an open issue. The old separate "Decisions needed" and "Next steps" sections are one `Next steps` section near the top; do not repeat them later. A tiny report (2 to 3 short files) has no headings.
+Headings carry the names above, in the words a reader scans for, so the Summary, the schedule, the risks and the next steps can be found at a glance; never a private label ("Delivery position", "Assessment and decisions"). In a compact small-folder report (4 to 5 files), open under a concise `Summary` heading (do not add a second narrative summary section that repeats the opening facts) and keep plain scannable headings for the material present (combining thin detail sections where appropriate, while keeping clear headings for schedule, risks and next steps whenever the folder covers them). The old separate "Decisions needed" and "Next steps" sections are one `Next steps` section near the top; do not repeat them later. A tiny report (2 to 3 short files) has no headings.
 
 ### Final or closing report (looks back)
 
@@ -38,7 +38,7 @@ First screen, under a `Summary` heading: headline outcome, budget total and vari
 |---|---|---|
 | 1 | Summary | opening lead with headline outcome, budget total and variance, key KPIs, and required handover or sign-off action; optional three to five key points |
 | 2 | Outcome against objectives | table: objective, result with figure and date, status (met, partly met, not met, not measured) |
-| 3 | Outstanding items and handover | table or bullets: item, owner (or unassigned), timing (or unset) |
+| 3 | Outstanding items and handover | table or bullets: item, owner (or unassigned), timing (or not set) |
 | 4 | Results and metrics | detailed measured outcomes, budget and effort against plan |
 | 5 | Timeline | dates achieved, dates that moved and why (only if a document says why) |
 | 6 | Lessons | only those the documents record |
@@ -53,17 +53,17 @@ First screen, under a `Summary` heading: what changed (before and after, in a sh
 | Tier | Folder | Report |
 |---|---|---|
 | Tiny | 2 to 3 short files (about a page of facts) | 120 to 250 words: a plain opening sentence with the state, headline numbers and date, three or four bullets, one `Next` line, and a one-line `Sources:` list. No headings, no rating label, no appendix, no table, no diagram |
-| Small (compact) | 4 to 5 files | about one page (300 to 550 words): opening paragraph acts as the summary (state, headline totals and variance or paired balances, required action) with no duplicate `Summary` section; three or four plain headings covering the folder's topics; a short `Sources:` list; zero or one diagram only if it clarifies a timeline or conflict |
+| Small (compact) | 4 to 5 files | about one page (300 to 550 words): concise `Summary` heading with one tight lead paragraph (state, headline totals and amount under or over budget or paired balances, required action) and no duplicate narrative summary; plain scannable headings for the folder's topics; a short `Sources:` list; one compact diagram when the request asks for diagrams or when a visual clarifies a multi-item schedule, budget breakdown or conflict (omit diagrams otherwise) |
 | Full | 6 or more files (status, migration or final folder) | multi-section report with a `Summary` section, detail sections, compact sources appendix, and two to five designed diagrams (about two to four printed pages for a status report; three to six pages for a large or final report) |
 
 For decision memos, post-mortems and research reports use `report-writing`.
 
 ## First screen
 
-Everything under the `Summary` heading (a tiny or compact small-folder report skips the separate `Summary` heading and opens with its lead paragraph), about the top third of page one. The reader should be able to stop here.
+Everything under the `Summary` heading (only a tiny 2 to 3 file report omits headings altogether; a compact 4 to 5 file report keeps a brief `Summary` heading without repeating a second narrative summary), about the top third of page one. The reader should be able to stop here.
 
 1. **Status and headline lead**, opening with the decision or status, headline totals and budget variance (or paired conflict balances), and the main action required. In a full status report, back any colour word or rating with recorded facts in the same line and mark it briefly as an assessment: "Status: Amber (overall assessment). Integration testing starts 13 July and the test environment was still unbooked on 1 July." When the records do not support a rating: "Status: not rated (latest status is dated 1 July and the pilot outcome is not recorded)." Tiny and compact small-folder reports skip the colour rating and open directly with the state, headline numbers and date ("As of 12 September, 8 of 12 pages are done; the rest wait on legal review, with no date back"), because the plain sentence already is the assessment.
-2. **Three to five key points**, each carrying its number, date and, where it matters, source. Include reconciled budget totals and variance ("$48,200 spent against $60,000, leaving $11,800 or 20% under budget as of 30 June"), any material constraint (funds released below the approved budget, a sign-off step) and any unreconciled conflict (with paired remaining balances where relevant), because the reader can act on them.
+2. **Three to five key points**, each carrying its number, date and, where it matters, source. Include reconciled budget totals and variance ("$48,000 spent against $60,000 ($12,000 under budget; 80% spent) as of 30 June"), any material constraint (funds released below the approved budget, a sign-off step) and any unreconciled conflict (with paired remaining balances where relevant), because the reader can act on them.
 3. **Next steps** (status reports; a table when there are several actions, concise bullets or sentences when there are one or two). One item per decision or action, highest priority first.
 
 Recommended actions (owners unassigned):
@@ -71,9 +71,9 @@ Recommended actions (owners unassigned):
 | Priority | Action | Timing | Basis |
 |---|---|---|---|
 | 1 | Book the integration test environment | before 13 July (plan.md) | no booking owner recorded |
-| 2 | Reconcile spend ($48,200 vs $50,000) | unset | two unreconciled figures |
+| 2 | Reconcile spend ($48,200 vs $50,000) | not set | two unreconciled figures |
 
-Rules for the list or table: distinguish recommended actions from actions a document records as agreed (name the source when agreed); name an owner only when a document gives one; give a timing only from a document, otherwise write "unset"; state the basis briefly. When recommendations, unassigned owners or unset dates apply to every row, say so once in a plain lead-in above the list ("Recommended actions (owners and dates unassigned):") and drop the redundant cells or columns instead of repeating boilerplate on every line.
+Rules for the list or table: distinguish recommended actions from actions a document records as agreed (name the source when agreed); name an owner only when a document gives one; give a timing only from a document, otherwise write "not set"; state the basis briefly. When recommendations, unassigned owners or missing dates apply to every row, say so once in a plain lead-in above the list ("Recommended actions (owners unassigned; dates not set):") and drop the redundant cells or columns instead of repeating boilerplate on every line.
 
 Also first screen: no scene-setting, no restated title, no "this report provides an overview", no inventory of sources, no note about how the report was produced. Draft it last; every number in it appears in a later section.
 
@@ -115,7 +115,7 @@ Exception: the author asked for a draft to edit themselves. Then the markers sta
 
 Every derived number is a place where the report says something no document said, so each one earns its place and carries its inputs.
 
-- Compute simple totals, budget variances (amount and percent under or over budget), differences and day counts where they help the reader act, including in the opening lead, when all inputs come from the folder and agree. Place each computed number beside its inputs so the arithmetic is clear: "$48,200 spent against $60,000 ($11,800, or 20%, under budget)", "$275 a month in total ($240 hosting plus $35 analytics)", "the plan moved 21 days later (1 June to 22 June)". Keep the ledger's `derived` row with the formula.
+- Compute single-step totals, budget variances as the amount under or over budget plus percent of budget spent when useful, differences and day counts where they help the reader act, including in the opening lead, when all inputs come from the folder and agree. Place each computed number beside its inputs so the arithmetic is clear: "$48,000 spent against $60,000 ($12,000 under budget; 80% spent)", "$275 a month in total ($240 hosting plus $35 analytics)", "the plan moved 21 days later (1 June to 22 June)". Keep the ledger's `derived` row with the formula. Avoid introducing unstated two-step derived percentages such as "percent under budget" or "percent remaining" unless a source already states them or the author confirms them.
 - Never average two conflicting values, pick one silently, or feed either into downstream totals, percentages or trend lines. From two conflicting values you may state the size of the gap beside both ("$40,200 and $42,500; $2,300 apart") and, when two spend figures conflict against an agreed budget, show both paired remaining balances side by side with each source named ("$11,800 remaining per budget.csv, or $10,000 remaining per the 1 July status email") so the reader sees the budget headroom range immediately.
 - Use the documents' own notation for metrics and counts. Do not rewrite a table as a synthetic fraction ("299/299", "0/3") or invent a multiplier ("3.8x") the documents do not give; quote the two source numbers ("55 to 210 scans per second"). Round no finer than the inputs.
 - Do not count your own work in the reader's report ("all five files were read", "no conflicts found"): reading is the author's expectation, and a reported count of files or a clean bill reads as process. Unread files are the exception and go in the sources appendix.

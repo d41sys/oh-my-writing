@@ -19,7 +19,7 @@ One line per section, each line a full message that the ledger supports. Reading
 | # | Section | Message (a complete sentence) | Ledger IDs | Table or figure |
 |---|---------|-------------------------------|------------|-----------------|
 | 1 | Summary (heading `Summary`): status, totals and key points | [status line (briefly marked as an assessment, or "not rated" if unsupported), headline totals and variance or paired conflict balances, required action; three to five key points including any material constraint] | [IDs] | none |
-| 2 | Next steps (decisions and actions) | [priority, action (distinguishing recommendations from recorded decisions), owner from a document or unassigned, timing from a document or unset] | [IDs] | [Table 1] |
+| 2 | Next steps (decisions and actions) | [priority, action (distinguishing recommendations from recorded decisions), owner from a document or unassigned, timing from a document or not set] | [IDs] | [Table 1] |
 | 3 | Progress and schedule | [planned vs actual, and what moved] | [IDs] | [Figure 1] |
 | 4 | Budget and results | [measured outcomes and spend with units and dates; limits and sign-off steps] | [IDs] | [Table 2] |
 | 5 | Risks and issues | [every open risk or issue a document records, with impact and status; the actions hold only the response] | [IDs] | |

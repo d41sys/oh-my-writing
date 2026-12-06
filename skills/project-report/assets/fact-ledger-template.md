@@ -35,7 +35,7 @@ Computed from ledger rows; each is reproducible and marked derived wherever it a
 |----|-------|---------|--------|
 | D01 | [result with unit] | [for example F03 - F04] | [F03, F04] |
 
-Do not feed a single conflicted row into downstream totals, percentages or trend lines until the author picks a value. From two conflicting rows you may derive the size of the gap between them and, for conflicting spend against an agreed budget, both paired remaining balances side by side (one per source). In the report a derived value stands beside its inputs; simple budget variance in amount and percent is allowed when inputs agree, while synthetic fractions and multipliers the documents do not support are not.
+Do not feed a single conflicted row into downstream totals, percentages or trend lines until the author picks a value. From two conflicting rows you may derive the size of the gap between them and, for conflicting spend against an agreed budget, both paired remaining balances side by side (one per source). In the report a derived value stands beside its inputs; single-step budget variance (amount under or over budget, and percent of budget spent) is allowed when inputs agree, while unstated two-step derived percentages (such as percent remaining or percent under budget), synthetic fractions and multipliers the documents do not support are not.
 
 ## Not read or out of scope
 
