@@ -212,9 +212,10 @@ def build_doc(path: Path, rel: str, skill: str = "", legacy: bool = True) -> Doc
     text = path.read_text(encoding="utf-8", errors="replace")
     if not_english(text):
         return None   # not English (a translation, or a Chinese-language skill)
-    if path.suffix == ".rst":
+    if path.suffix.lower() == ".rst":
         text = rst_to_text(text)
-    text = sd.strip_fences(text)
+    else:
+        text = sd.strip_fences(text)
     return doc_from_text(text, path, rel, skill, sa.kind_of(path), legacy)
 
 
@@ -629,7 +630,7 @@ class TfidfBackend:
         for t in everything:
             df.update(set(self._terms(t)))
         n_docs = len(everything)
-        max_df = 0.03 * n_docs if n_docs >= 100 else n_docs
+        max_df = max(3, 0.03 * n_docs)
         idf = {w: math.log((1 + n_docs) / (1 + c)) + 1 for w, c in df.items() if c <= max_df}
 
         def vec(t: str) -> dict[str, float]:
@@ -1267,6 +1268,8 @@ def run_report(args) -> str:
 
     def any_cover(sk, source_names):
         idx = [k for k, (_, d) in enumerate(our_sents) if d.skill == sk]
+        if not idx:
+            return 0.0
         hit = 0
         for k in idx:
             if any((not results[n].verb_flag[k] and results[n].jac[k][0] >= JACCARD) or results[n].cos[k] >= threshold
@@ -1286,6 +1289,8 @@ def run_report(args) -> str:
             for j in range(len(d.words)):
                 if any(results[n].cov[i][j] for n in names):
                     covered += 1
+        if not total:
+            return 0.0
         return covered / total
 
     L = []

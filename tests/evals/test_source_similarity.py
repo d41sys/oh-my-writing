@@ -208,9 +208,62 @@ def test_tfidf_backend_scores_small_corpora_and_keeps_large_corpus_df_cap():
     assert float(best[1]) > 0.7 and int(arg[1]) == 0
     assert float(best[2]) < 0.2
 
+    # Across the n_docs=99->100 boundary, max_df = max(3, 0.03 * n_docs) has no cliff: a term in >3 docs is dropped.
+    near_100_src = [f"commonword alpha{i} beta{i} gamma{i} delta{i} epsilon{i}" for i in range(10)] + [
+        f"unique{i} filler{i} token{i} sample{i} phrase{i} entry{i}" for i in range(88)
+    ]
+    near_100_best, _ = backend.match(["commonword zed1 zed2 zed3 zed4 zed5"], {"near": near_100_src})["near"]
+    assert float(near_100_best[0]) == 0.0
+
     # On a large corpus (n_docs >= 100), terms appearing in >3% of docs are still dropped as stop terms.
     large_src = [f"commonword alpha{i} beta{i} gamma{i} delta{i} epsilon{i}" for i in range(10)] + [
         f"unique{i} filler{i} token{i} sample{i} phrase{i} entry{i}" for i in range(90)
     ]
     large_best, _ = backend.match(["commonword zed1 zed2 zed3 zed4 zed5"], {"big": large_src})["big"]
     assert float(large_best[0]) == 0.0
+
+
+def test_build_doc_preserves_rst_text_after_three_tilde_heading_underline(tmp_path):
+    f = tmp_path / "guide.rst"
+    f.write_text("FAQ\n~~~\nBody sentence here.\n", encoding="utf-8")
+    d = ss.build_doc(f, "guide.rst")
+    assert d is not None
+    assert d.words == ["faq", "body", "sentence", "here"]
+
+
+def test_run_report_guards_zero_sentence_and_zero_word_skills(tmp_path, monkeypatch):
+    import types
+
+    normal = tmp_path / "normal.md"
+    normal.write_text("Keep every figure the author gave, with its unit and its period.\n"
+                      "```python\nresult_value = compute_total(items, tax_rate)\n```\n", encoding="utf-8")
+    short_only = tmp_path / "short.md"
+    short_only.write_text("One two.\nThree four.\n", encoding="utf-8")
+    empty_doc = tmp_path / "empty.md"
+    empty_doc.write_text("```\ncode only here\n```\n", encoding="utf-8")
+    src_file = tmp_path / "src.md"
+    src_file.write_text("Keep every figure the author gave, with its unit and its period.\n"
+                        "```python\nother_value = compute_other(items, tax_rate)\n```\n", encoding="utf-8")
+    ctrl_file = tmp_path / "ctrl.md"
+    ctrl_file.write_text("Configure database pooling timeouts before launching worker threads.\n", encoding="utf-8")
+
+    n_doc, n_code, _ = ss.load_file(normal, "normal.md", "normal-skill", True, keep_text=True)
+    src_doc, src_code, _ = ss.load_file(src_file, "src.md", "", True)
+    s_doc = ss.build_doc(short_only, "short.md", "short-skill")
+    e_doc = ss.build_doc(empty_doc, "empty.md", "empty-skill")
+    ours = {"normal-skill": [n_doc], "short-skill": [s_doc], "empty-skill": [e_doc]}
+    ours_code = {"normal-skill": [n_code], "short-skill": [], "empty-skill": []}
+    src_corpus = ss.Corpus("src", docs=[src_doc], code=[src_code])
+    ctrl_corpus = ss.Corpus("control", docs=[ss.build_doc(ctrl_file, "ctrl.md")])
+
+    monkeypatch.setattr(ss, "SOURCES", [ss.Source("src", tmp_path)])
+    monkeypatch.setattr(ss, "load_ours", lambda: ours)
+    monkeypatch.setattr(ss, "load_ours_all", lambda: (ours, ours_code))
+    monkeypatch.setattr(ss, "load_corpus", lambda s: ctrl_corpus if s.name == "control" else src_corpus)
+    monkeypatch.setattr(ss.sr, "inventory", lambda *a, **kw: [])
+
+    args = types.SimpleNamespace(cache=str(tmp_path / "cache.npz"), semantic="tfidf", threshold=None)
+    report, docs = ss.run_report(args)
+    assert "| short-skill | 4 | 0.0% (src) | 0.0% | 0.0% (src) | 0.0% (src) | 0.0% |" in report
+    assert "| empty-skill | 0 | 0.0% (src) | 0.0% | 0.0% (src) | 0.0% (src) | 0.0% |" in report
+    assert "| empty-skill |" in docs

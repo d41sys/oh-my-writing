@@ -606,3 +606,9 @@ def test_unknown_detail_scope_exits_cleanly_instead_of_keyerror(tmp_path, capsys
     assert code == 2
     assert "unknown --detail scope 'no-such-skill'" in captured.err
     assert "structured-drafting" in captured.err and "ALL" in captured.err
+
+    empty_code = stats.main([str(run_dir), "--detail", ""])
+    empty_captured = capsys.readouterr()
+    assert empty_code == 2
+    assert "unknown --detail scope ''" in empty_captured.err
+    assert "structured-drafting" in empty_captured.err and "ALL" in empty_captured.err

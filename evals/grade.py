@@ -496,6 +496,8 @@ def strip_markers(text: str) -> str:
         level = len(m.group(1))
         j, saw_removed = i + 1, False
         while j < len(lines) and (out[j] is None or not out[j].strip()):
+            if (hm := _HEADING.match(lines[j])) and len(hm.group(1)) <= level:
+                break
             saw_removed |= out[j] is None
             j += 1
         if saw_removed and (j == len(lines) or ((nm := _HEADING.match(lines[j])) is not None and len(nm.group(1)) <= level)):

@@ -163,6 +163,15 @@ def test_strip_markers_respects_heading_levels_for_nested_and_emptied_sections()
     assert grade.strip_markers(dropped_before_higher) == "# Appendix\nKept.\n"
 
 
+def test_strip_markers_preserves_untouched_empty_headings_before_dropped_sections():
+    sibling = "## Untouched Empty\n## Open Questions\n[ASK AUTHOR: x]\n"
+    assert grade.strip_markers(sibling) == "## Untouched Empty\n"
+    sub_before_higher = "## Section A\nReal prose.\n### Empty Sub\n## Open Questions\n[ASK AUTHOR: x]\n"
+    assert grade.strip_markers(sub_before_higher) == "## Section A\nReal prose.\n### Empty Sub\n"
+    empty_sibling_child = "## Parent\n### Empty Child\n### Marker Child\n[ASK AUTHOR: x]\n"
+    assert grade.strip_markers(empty_sibling_child) == "## Parent\n### Empty Child\n"
+
+
 # ---------------------------------------------------------------- style verdict parsing
 
 def test_parse_style_verdicts_reads_the_last_line_per_question():

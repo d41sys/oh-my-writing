@@ -1396,7 +1396,7 @@ def main(argv=None) -> int:
     if not records:
         print("no runs found", file=sys.stderr)
         return 1
-    if args.detail and args.detail not in (scopes := _scopes(records)):
+    if args.detail is not None and args.detail not in (scopes := _scopes(records)):
         print(f"unknown --detail scope {args.detail!r}; available: {', '.join(scopes)}", file=sys.stderr)
         return 2
     agg = aggregate(records)
