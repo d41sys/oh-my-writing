@@ -86,16 +86,19 @@ ENGLISH_FUNCTION_WORDS = frozenset(
 )
 
 _WORD = re.compile(r"[^\W_]+(?:['\-][^\W_]+)*")
-_FENCE_OPEN = re.compile(r"^\s{0,3}(`{3,}|~{3,})(.*)$")
+_FENCE_OPEN = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 _HEADING = re.compile(r"^\s{0,3}#{1,6}(?:\s|$)")
 _RULE = re.compile(r"^\s*([-*_=])(?:\s*\1){2,}\s*$")
 _BULLET = re.compile(r"^\s*(?:[-*+\u2022]|\d{1,3}[.)])\s+(\S.*)$")
 _BACKTICK_RUN = re.compile(r"`+")
-_YAML_KEY = re.compile(r"^[\w-]+\s*:")
+_YAML_KEY = re.compile(r"^[\w-]+\s*:(?:\s|$)")
+_YAML_CONT = re.compile(r"^[ \t]+\S")
+_YAML_LIST = re.compile(r"^\s*-\s")
 _LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
 _URL = re.compile(r"(?:https?://|www\.)\S+")
 _TAG = re.compile(r"<[^>\n]+>")
-_ABBREV = re.compile(r"\b(?:mr|mrs|ms|dr|prof|vs|fig|eq|cf|et\s+al|inc|ltd|approx|st|no)\.", re.IGNORECASE)
+_ABBREV = re.compile(r"\b(?:mr|mrs|ms|dr|prof|vs|fig|eq|cf|et\s+al|inc|ltd|approx|st)\.", re.IGNORECASE)
+_NO_ABBREV = re.compile(r"\bno\.(?=\s+\d)", re.IGNORECASE)
 _INITIALISM = re.compile(r"(?<![A-Za-z])(?:[A-Za-z]\.){2,}")
 _SENT_SPLIT = re.compile(r"(?<=[.!?\u2026])[\"')\]\u201d\u2019\u00bb]*\s+(?=[\"'(\[\u201c\u2018\u00ab]*[^\W_])")
 _TERMINAL = re.compile(r"[.!?\u2026]+$")
@@ -140,20 +143,28 @@ class Raw:
 
 
 def _strip_front_matter(lines: list[str]) -> list[str]:
-    if not lines or lines[0].strip() != "---":
+    if not lines or lines[0].rstrip() != "---":
         return lines
-    idx = 1
-    while idx < len(lines):
-        stripped = lines[idx].strip()
-        if not stripped or stripped.startswith("#"):
-            idx += 1
+    has_key = False
+    saw_blank = False
+    for i in range(1, len(lines)):
+        line = lines[i]
+        stripped = line.strip()
+        if line.rstrip() in ("---", "..."):
+            return lines[i + 1:] if has_key else lines
+        if not stripped:
+            saw_blank = True
             continue
-        break
-    if idx >= len(lines) or not _YAML_KEY.match(lines[idx]):
+        if stripped.startswith("#"):
+            if not has_key and saw_blank:
+                return lines
+            continue
+        if _YAML_KEY.match(line):
+            has_key = True
+            continue
+        if has_key and (_YAML_CONT.match(line) or _YAML_LIST.match(line)):
+            continue
         return lines
-    for i in range(idx + 1, len(lines)):
-        if lines[i].strip() in ("---", "..."):
-            return lines[i + 1:]
     return lines
 
 
@@ -273,6 +284,7 @@ def parse_blocks(text: str) -> tuple[list[str], list[str], list[str], int]:
 
 def split_sentences(text: str) -> list[str]:
     protected = _ABBREV.sub(lambda m: m.group(0)[:-1] + "\x00", text)
+    protected = _NO_ABBREV.sub(lambda m: m.group(0)[:-1] + "\x00", protected)
     protected = _INITIALISM.sub(lambda m: m.group(0).replace(".", "\x00"), protected)
     parts = _SENT_SPLIT.split(protected.strip())
     return [p.replace("\x00", ".").strip() for p in parts if p.strip()]

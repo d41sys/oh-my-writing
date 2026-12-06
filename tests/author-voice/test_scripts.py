@@ -217,6 +217,28 @@ def test_commonmark_fenced_code_tracks_char_length_and_info_string():
     assert sample["sentences"] == 3
 
 
+def test_commonmark_fenced_code_allows_up_to_three_spaces_never_tabs():
+    text = "\n".join([
+        "Opening prose.",
+        "",
+        "\t```",
+        "Tab fence does not open.",
+        "",
+        "   ```python",
+        "ignored inside three space fence",
+        "\t```",
+        "still ignored after tabbed fence",
+        "    ```",
+        "still ignored after four space fence",
+        "   ```",
+        "",
+        "Closing prose.",
+    ])
+    sample = stats_text(text)
+    assert sample["words"] == 9  # Opening prose + Tab fence does not open + Closing prose
+    assert sample["sentences"] == 3
+
+
 def test_multi_backtick_inline_code_spans_do_not_leak_tokens():
     text = (
         "Keep ``a `b` c`` and ``x ```y``` z`` and ```m ``n`` o``` out. "
@@ -229,9 +251,27 @@ def test_multi_backtick_inline_code_spans_do_not_leak_tokens():
 
 def test_yaml_front_matter_supports_long_and_comment_led_blocks_without_eating_rules():
     long_fm = ["---", "# leading comment", "", "title: Long metadata"]
-    long_fm += [f"field_{i}: value_{i}" for i in range(70)]
+    long_fm += [f"field_{i}: value_{i}" for i in range(80)]
     long_fm += ["---", "", "Only three words."]
     assert stats_text("\n".join(long_fm))["words"] == 3
+
+    comment_fm = "---\n# frontmatter\ntitle: X\n---\n\nBody prose here."
+    assert stats_text(comment_fm)["words"] == 3
+
+    multiline_fm = "\n".join([
+        "---",
+        "title: X",
+        "description: |",
+        "  Indented description line.",
+        "  ---",
+        "tags:",
+        "  - alpha",
+        "- beta",
+        "---",
+        "",
+        "Body prose here.",
+    ])
+    assert stats_text(multiline_fm)["words"] == 3
 
     dots_fm = "---\n# header\nauthor: Ada\n...\n\nFour words after dots."
     assert stats_text(dots_fm)["words"] == 4
@@ -247,6 +287,40 @@ def test_yaml_front_matter_supports_long_and_comment_led_blocks_without_eating_r
     assert sample["headings"] == 1
 
 
+def test_horizontal_rules_with_labeled_prose_or_urls_are_not_stripped_as_front_matter():
+    note_between_rules = "---\n\nNote: something important.\nWe shipped on Tuesday.\n\n---\n\nSecond section."
+    sample = stats_text(note_between_rules)
+    assert sample["words"] == 9
+    assert sample["sentences"] == 3
+
+    heading_and_note = "---\n# Section one\n\nNote: read this first.\nReal prose paragraph here.\n\n---\n\nSecond section."
+    sample = stats_text(heading_and_note)
+    assert sample["words"] == 10
+    assert sample["sentences"] == 3
+    assert sample["headings"] == 1
+
+    heading_after_blank_rule = "---\n\n# Section one\n\nNote: read this first.\n---\n\nSecond section."
+    sample = stats_text(heading_after_blank_rule)
+    assert sample["words"] == 6
+    assert sample["sentences"] == 2
+    assert sample["headings"] == 1
+
+    url_between_rules = "---\n\nhttps://example.com\nReal prose paragraph here.\n\n---\n\nSecond section."
+    sample = stats_text(url_between_rules)
+    assert sample["words"] == 6
+    assert sample["sentences"] == 2
+
+    long_prose_between_rules = "\n".join(
+        ["---", "# Intro", "Update: we changed plans."]
+        + ["Another prose sentence here."] * 80
+        + ["---", "Closing sentence."]
+    )
+    sample = stats_text(long_prose_between_rules)
+    assert sample["words"] == 4 + 80 * 4 + 2
+    assert sample["sentences"] == 1 + 80 + 1
+    assert sample["headings"] == 1
+
+
 def test_academic_and_business_abbreviations_do_not_split_sentences():
     text = (
         "Smith et al. compared Acme Inc. and Beta Ltd. on approx. 40 runs, "
@@ -255,6 +329,13 @@ def test_academic_and_business_abbreviations_do_not_split_sentences():
     )
     sample = stats_text(text)
     assert sample["sentences"] == 2
+
+
+def test_no_abbreviation_only_protected_before_digits():
+    assert stats_text("Item No. 12 arrived.")["sentences"] == 1
+    assert stats_text("She said no. He left.")["sentences"] == 2
+    assert stats_text("The answer is no. Why would we?")["sentences"] == 2
+    assert stats_text("Did it work? No. We had to rewrite it.")["sentences"] == 3
 
 
 def test_numbered_and_star_bullets_count_as_items():
