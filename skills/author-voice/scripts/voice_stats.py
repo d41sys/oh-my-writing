@@ -86,15 +86,16 @@ ENGLISH_FUNCTION_WORDS = frozenset(
 )
 
 _WORD = re.compile(r"[^\W_]+(?:['\-][^\W_]+)*")
-_FENCE = re.compile(r"^\s{0,3}(```|~~~)")
+_FENCE_OPEN = re.compile(r"^\s{0,3}(`{3,}|~{3,})(.*)$")
 _HEADING = re.compile(r"^\s{0,3}#{1,6}(?:\s|$)")
 _RULE = re.compile(r"^\s*([-*_=])(?:\s*\1){2,}\s*$")
 _BULLET = re.compile(r"^\s*(?:[-*+\u2022]|\d{1,3}[.)])\s+(\S.*)$")
-_INLINE_CODE = re.compile(r"`[^`\n]*`")
+_BACKTICK_RUN = re.compile(r"`+")
+_YAML_KEY = re.compile(r"^[\w-]+\s*:")
 _LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
 _URL = re.compile(r"(?:https?://|www\.)\S+")
 _TAG = re.compile(r"<[^>\n]+>")
-_ABBREV = re.compile(r"\b(?:mr|mrs|ms|dr|prof|vs|fig|eq|cf)\.", re.IGNORECASE)
+_ABBREV = re.compile(r"\b(?:mr|mrs|ms|dr|prof|vs|fig|eq|cf|et\s+al|inc|ltd|approx|st|no)\.", re.IGNORECASE)
 _INITIALISM = re.compile(r"(?<![A-Za-z])(?:[A-Za-z]\.){2,}")
 _SENT_SPLIT = re.compile(r"(?<=[.!?\u2026])[\"')\]\u201d\u2019\u00bb]*\s+(?=[\"'(\[\u201c\u2018\u00ab]*[^\W_])")
 _TERMINAL = re.compile(r"[.!?\u2026]+$")
@@ -139,19 +140,67 @@ class Raw:
 
 
 def _strip_front_matter(lines: list[str]) -> list[str]:
-    if lines and lines[0].strip() == "---" and len(lines) > 1 and re.match(r"^[\w-]+\s*:", lines[1]):
-        for i in range(1, min(len(lines), 60)):
-            if lines[i].strip() in ("---", "..."):
-                return lines[i + 1:]
+    if not lines or lines[0].strip() != "---":
+        return lines
+    idx = 1
+    while idx < len(lines):
+        stripped = lines[idx].strip()
+        if not stripped or stripped.startswith("#"):
+            idx += 1
+            continue
+        break
+    if idx >= len(lines) or not _YAML_KEY.match(lines[idx]):
+        return lines
+    for i in range(idx + 1, len(lines)):
+        if lines[i].strip() in ("---", "..."):
+            return lines[i + 1:]
     return lines
 
 
+def _strip_inline_code(text: str) -> str:
+    if "`" not in text:
+        return text
+    runs = [(m.start(), m.end()) for m in _BACKTICK_RUN.finditer(text)]
+    out: list[str] = []
+    pos = 0
+    i = 0
+    while i < len(runs):
+        start, end = runs[i]
+        width = end - start
+        close = next((j for j in range(i + 1, len(runs)) if runs[j][1] - runs[j][0] == width), None)
+        if close is None:
+            i += 1
+            continue
+        out.append(text[pos:start])
+        out.append(" ")
+        pos = runs[close][1]
+        i = close + 1
+    out.append(text[pos:])
+    return "".join(out)
+
+
 def _clean_inline(text: str) -> str:
-    text = _INLINE_CODE.sub(" ", text)
+    text = _strip_inline_code(text)
     text = _LINK.sub(r"\1", text)
     text = _URL.sub(" ", text)
     text = _TAG.sub(" ", text)
     return text.replace("\u2019", "'").replace("\u2018", "'")
+
+
+def _match_fence_open(line: str) -> tuple[str, int] | None:
+    match = _FENCE_OPEN.match(line)
+    if not match:
+        return None
+    marker, info = match.group(1), match.group(2)
+    if marker[0] == "`" and "`" in info:
+        return None
+    return marker[0], len(marker)
+
+
+def _is_fence_close(line: str, fence: tuple[str, int]) -> bool:
+    char, min_len = fence
+    match = _FENCE_OPEN.match(line)
+    return bool(match and match.group(1)[0] == char and len(match.group(1)) >= min_len and not match.group(2).strip())
 
 
 def parse_blocks(text: str) -> tuple[list[str], list[str], list[str], int]:
@@ -163,7 +212,7 @@ def parse_blocks(text: str) -> tuple[list[str], list[str], list[str], int]:
     headings = 0
     para: list[str] = []
     item: list[str] | None = None
-    in_fence = False
+    fence: tuple[str, int] | None = None
 
     def flush_para(next_is_bullet: bool = False) -> None:
         if not para:
@@ -182,12 +231,15 @@ def parse_blocks(text: str) -> tuple[list[str], list[str], list[str], int]:
             item = None
 
     for line in lines:
-        if _FENCE.match(line):
+        if fence is not None:
+            if _is_fence_close(line, fence):
+                fence = None
+            continue
+        opened = _match_fence_open(line)
+        if opened is not None:
             flush_para()
             flush_item()
-            in_fence = not in_fence
-            continue
-        if in_fence:
+            fence = opened
             continue
         if not line.strip():
             flush_para()

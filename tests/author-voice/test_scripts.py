@@ -190,6 +190,73 @@ def test_fenced_code_inline_code_urls_and_quotes_are_ignored():
     assert sample["words"] == 3 + 3  # "Real words only" + "See and now"
 
 
+def test_commonmark_fenced_code_tracks_char_length_and_info_string():
+    text = "\n".join([
+        "Opening prose.",
+        "",
+        "````markdown",
+        "```python",
+        "ignored inner python code",
+        "```",
+        "~~~~",
+        "````python",
+        "still inside outer four backtick fence",
+        "````   ",
+        "",
+        "~~~",
+        "```",
+        "ignored inside tilde fence",
+        "~~~~",
+        "",
+        "```inline code``` stays prose.",
+        "",
+        "Closing prose.",
+    ])
+    sample = stats_text(text)
+    assert sample["words"] == 6  # Opening prose + stays prose + Closing prose
+    assert sample["sentences"] == 3
+
+
+def test_multi_backtick_inline_code_spans_do_not_leak_tokens():
+    text = (
+        "Keep ``a `b` c`` and ``x ```y``` z`` and ```m ``n`` o``` out. "
+        "Unmatched ` tick before ``secret token`` stays fine."
+    )
+    sample = stats_text(text)
+    assert sample["words"] == 9  # Keep and and out + Unmatched tick before stays fine
+    assert sample["sentences"] == 2
+
+
+def test_yaml_front_matter_supports_long_and_comment_led_blocks_without_eating_rules():
+    long_fm = ["---", "# leading comment", "", "title: Long metadata"]
+    long_fm += [f"field_{i}: value_{i}" for i in range(70)]
+    long_fm += ["---", "", "Only three words."]
+    assert stats_text("\n".join(long_fm))["words"] == 3
+
+    dots_fm = "---\n# header\nauthor: Ada\n...\n\nFour words after dots."
+    assert stats_text(dots_fm)["words"] == 4
+
+    plain_rules = "---\n\nFirst prose sentence.\n\n---\n\nSecond prose sentence."
+    sample = stats_text(plain_rules)
+    assert sample["words"] == 6
+    assert sample["sentences"] == 2
+
+    heading_after_rule = "---\n# Section title\nReal body words.\n---\nMore body words."
+    sample = stats_text(heading_after_rule)
+    assert sample["words"] == 6
+    assert sample["headings"] == 1
+
+
+def test_academic_and_business_abbreviations_do_not_split_sentences():
+    text = (
+        "Smith et al. compared Acme Inc. and Beta Ltd. on approx. 40 runs, "
+        "e.g. along St. Clair Street at No. 12, i.e. the main site. "
+        "Next step follows."
+    )
+    sample = stats_text(text)
+    assert sample["sentences"] == 2
+
+
 def test_numbered_and_star_bullets_count_as_items():
     sample = stats_text("Intro paragraph here.\n\n1. first\n2. second\n3) third\n* fourth\n")
     assert sample["bullet_items"] == 4
