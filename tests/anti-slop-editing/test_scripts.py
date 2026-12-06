@@ -833,12 +833,26 @@ def test_invalid_calendar_days_are_not_dates_and_zero_stays_a_plain_number(tmp_p
     assert not any(it.startswith("date:") for it in added), added
     assert {"30", "31"} <= added
 
-    # Real leap day is still accepted as a date
-    leap_before = write(tmp_path, "lb.md", "Audit due 2024-02-29.\n")
-    leap_after = write(tmp_path, "la.md", "Audit due 29 February 2024.\n")
+    # Real leap day is still accepted as a date (and yearless 29 February too)
+    leap_before = write(tmp_path, "lb.md", "Audit due 2024-02-29; review on 2000-02-29.\n")
+    leap_after = write(tmp_path, "la.md", "Audit due 29 February 2024; review on 29 February 2000.\n")
     _, leap_report = diff_json(leap_before, leap_after)
     assert leap_report["categories"]["numbers"]["added"] == []
     assert leap_report["categories"]["numbers"]["lost"] == []
+
+    yearless_before = write(tmp_path, "yb.md", "Bonus runs on 29 February.\n")
+    yearless_after = write(tmp_path, "ya.md", "Bonus runs on February 29.\n")
+    _, yearless_report = diff_json(yearless_before, yearless_after)
+    assert yearless_report["categories"]["numbers"]["added"] == []
+    assert yearless_report["categories"]["numbers"]["lost"] == []
+
+    # Non-leap 29 February dates (2023, 1900) are rejected as dates and stay plain numbers
+    nonleap_before = write(tmp_path, "nlb.md", "Audit due 2024-02-28.\n")
+    nonleap_after = write(tmp_path, "nla.md", "Audit due 2024-02-28; not 29 February 2023, 2023-02-29, or 1900-02-29.\n")
+    _, nonleap_report = diff_json(nonleap_before, nonleap_after)
+    nonleap_added = added_items(nonleap_report, "numbers")
+    assert not any(it.startswith("date:") for it in nonleap_added), nonleap_added
+    assert {"29", "2023", "1900"} <= nonleap_added
 
 
 def test_local_multiplication_division_and_bare_unit_arithmetic_in_wider_window(tmp_path):
@@ -897,3 +911,85 @@ def test_unit_echo_of_bare_csv_number_requires_unit_in_source(tmp_path):
                 "Gateway licence is 14,000: 14,000 USD, 14,000%, 14,000 us, and 14,000 ms. 60% complete.\n")
     _, report_bad = diff_json(before, bad)
     assert {"14000 usd", "14000%", "14000 us", "14000 ms"} <= added_items(report_bad, "numbers")
+
+
+def test_scale_multipliers_are_never_dropped_as_unit_echoes(tmp_path):
+    before = write(tmp_path, "b.md", "Our goal is to serve a million readers. We had 5 incidents and 12 tickets.\n")
+    # Keeping bare figures while adding scale-multiplied figures stays flagged
+    after_keep = write(tmp_path, "ak.md",
+                       "Our goal is to serve a million readers. We had 5 incidents affecting 5 million accounts, "
+                       "5k alerts, and 12 tickets worth 12 billion.\n")
+    _, report_keep = diff_json(before, after_keep)
+    assert {"5 million", "5 k", "12 billion"} <= added_items(report_keep, "numbers")
+
+    # Replacing bare figures with scale-multiplied figures also stays flagged (not paired away)
+    after_swap = write(tmp_path, "as.md",
+                       "Our goal is to serve a million readers. We had incidents affecting 5 million accounts "
+                       "and 12 billion tickets.\n")
+    _, report_swap = diff_json(before, after_swap)
+    assert {"5 million", "12 billion"} <= added_items(report_swap, "numbers")
+    assert {"5", "12"} <= lost_items(report_swap, "numbers")
+
+
+def test_source_units_ignore_code_urls_shell_vars_prose_words_and_acronyms(tmp_path):
+    cases = [
+        ("Set $HOME before running 100 jobs.\n",
+         "Set $HOME before running 100 jobs costing $100.\n",
+         {"100 usd"}),
+        ("Run:\n```sh\necho $1\n```\nWe ran 100 jobs.\n",
+         "Run:\n```sh\necho $1\n```\nWe ran 100 jobs costing $100.\n",
+         {"100 usd"}),
+        ("See https://example.com/usd/rates for 50 items.\n",
+         "See https://example.com/usd/rates for 50 items at $50.\n",
+         {"50 usd"}),
+        ("In the second quarter we closed 30 deals.\n",
+         "In the second quarter we closed 30 deals in 30 seconds.\n",
+         {"30 s"}),
+        ("HR approved 12 hires.\n",
+         "HR approved 12 hires in 12 hours.\n",
+         {"12 h"}),
+        ("Lab method LC-MS ran 12 samples.\n",
+         "Lab method LC-MS ran 12 samples in 12 ms.\n",
+         {"12 ms"}),
+        ("HR, MS, SEC, and GB reviewed 50 filings.\n",
+         "HR, MS, SEC, and GB reviewed 50 filings: 50 hours, 50 ms, 50 s, and 50 GB.\n",
+         {"50 h", "50 ms", "50 s", "50 gb"}),
+    ]
+    for i, (before_txt, after_txt, expected) in enumerate(cases):
+        _, report = diff_json(write(tmp_path, f"b{i}.md", before_txt), write(tmp_path, f"a{i}.md", after_txt))
+        assert expected <= added_items(report, "numbers"), (i, report["categories"]["numbers"])
+
+    # Genuine parenthesized and CSV/table header unit echoes still pass
+    header_cases = [
+        ("Approved GBP\n14000\n", "Approved: 14,000 (14,000 GBP).\n"),
+        ("budget_usd\n6400\n", "Budget: 6,400 ($6,400).\n"),
+        ("Latency (ms)\n300\n", "Latency: 300 (300 ms).\n"),
+        ("endpoint ; latency_ms ; duration_hours\napi ; 300 ; 12\n",
+         "Endpoint api: 300 (300 ms) and 12 (12 hours).\n"),
+        ("endpoint, latency_ms, duration_hours\napi, 300, 12\n",
+         "Endpoint api: 300 (300 ms) and 12 (12 hours).\n"),
+        ("| Service | Memory (GB) |\n|---|---|\n| API | 16 |\n",
+         "API uses 16 (16 GB).\n"),
+    ]
+    for i, (before_txt, after_txt) in enumerate(header_cases):
+        _, report = diff_json(write(tmp_path, f"hb{i}.md", before_txt), write(tmp_path, f"ha{i}.md", after_txt))
+        assert added_items(report, "numbers") == set(), (i, report["categories"]["numbers"])
+
+
+def test_local_addition_and_subtraction_never_use_a_year_as_an_operand(tmp_path):
+    before = write(tmp_path, "b.md", "In 2024, the budget was 2,000 GBP. In 2026 the grant is 100 GBP.\n")
+    after = write(tmp_path, "a.md",
+                  "In 2024, the budget was 2,000 GBP with a 24 GBP surcharge and total 4,024 GBP. "
+                  "In 2026 the grant is 100 GBP, totalling 2,126 GBP.\n")
+    _, report = diff_json(before, after)
+    assert {"24 gbp", "4024 gbp", "2126 gbp"} <= added_items(report, "numbers")
+    assert report["categories"]["numbers"].get("derived", []) == []
+
+
+def test_currency_prefixed_multiplication_with_x_derives_product(tmp_path):
+    before = write(tmp_path, "b.md", "640 items at £1.50 each.\n")
+    after = write(tmp_path, "a.md", "640 x £1.50 = £960.\n")
+    _, report = diff_json(before, after)
+    numbers = report["categories"]["numbers"]
+    assert added_items(report, "numbers") == set(), numbers
+    assert {d["item"] for d in numbers.get("derived", [])} == {"960 gbp"}
