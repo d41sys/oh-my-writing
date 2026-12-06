@@ -66,10 +66,11 @@ import mimetypes
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ASSET_CSS = Path(__file__).resolve().parent.parent / "assets" / "report.css"
 
-MARKER_RE = re.compile(r"\[(?:ASK AUTHOR|VERIFY)(?::[^\]]*)?\]|\[UNTESTED\]")
+MARKER_RE = re.compile(r"\[(?:ASK AUTHOR|VERIFY|UNTESTED)(?::[^\]]*)?\]")
 NUM_RE = re.compile(r"(?<![\w.])[$€£]?\d[\d,]*(?:\.\d+)?%?")
 LI_RE = re.compile(r"^(\s*)([-*+]|\d+[.)])\s+(.*)$")
 TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$")
@@ -330,11 +331,28 @@ def find_svg(page: str) -> tuple[int, int] | None:
     return None
 
 
+DANGEROUS_SVG_TAGS = r"(?:script|foreignObject|iframe|object|embed)"
+
+
 def sanitize_svg(svg: str) -> str:
-    svg = re.sub(r"<script\b.*?</script\s*>", "", svg, flags=re.S | re.I)
-    svg = re.sub(r"<(foreignObject|iframe|object|embed)\b.*?</\1\s*>", "", svg, flags=re.S | re.I)
+    svg = re.sub(rf"<{DANGEROUS_SVG_TAGS}\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*/>", "", svg, flags=re.S | re.I)
+    svg = re.sub(rf"<({DANGEROUS_SVG_TAGS})\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*>.*?</\1\s*>", "", svg, flags=re.S | re.I)
+    svg = re.sub(rf"<{DANGEROUS_SVG_TAGS}\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*/?>", "", svg, flags=re.S | re.I)
     svg = re.sub(r"\son[a-z]+\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s>]+)", "", svg, flags=re.I)
     return re.sub(r"((?:xlink:)?href\s*=\s*[\"'])\s*javascript:[^\"']*", r"\1#", svg, flags=re.I)
+
+
+def _is_allowed_font_url(url: str) -> bool:
+    parsed = urlsplit(url)
+    return parsed.scheme.lower() == "https" and parsed.netloc.lower() == "fonts.googleapis.com" and parsed.path.startswith("/")
+
+
+def _record_font_import(url: str, ctx: Context, name: str) -> None:
+    clean = html.unescape(url).strip()
+    if _is_allowed_font_url(clean):
+        ctx.font_links.append(clean)
+    else:
+        ctx.warnings.append(f"{name}: disallowed @import stylesheet URL dropped: {clean}")
 
 
 def rename_ids(svg: str, css: str, prefix: str) -> tuple[str, str, dict[str, str]]:
@@ -366,40 +384,44 @@ def prepare_diagram(page: str, index: int, caption: str, ctx: Context, name: str
         raise BuildError(f"{name}: no <svg> element found")
     svg = sanitize_svg(page[span[0]:span[1]])
     outside = page[:span[0]] + page[span[1]:]
-    for href in re.findall(r"<link\b[^>]*href=[\"']([^\"']*fonts\.googleapis\.com[^\"']*)[\"']", outside, re.I):
-        ctx.font_links.append(html.unescape(href))
+    for href in re.findall(r"<link\b[^>]*href=[\"']([^\"']+)[\"']", outside, re.I):
+        clean = html.unescape(href).strip()
+        if _is_allowed_font_url(clean):
+            ctx.font_links.append(clean)
     page_css = "\n".join(re.findall(r"<style\b[^>]*>(.*?)</style>", re.sub(r"<!--.*?-->", "", outside, flags=re.S), re.S | re.I))
     page_css = re.sub(r"/\*.*?\*/", "", page_css, flags=re.S)
 
     prefix = f"f{index}-"
-    # root tag bookkeeping before renaming
     root_tag = re.match(r"<svg\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*>", svg, re.I).group(0)
-    new_root = root_tag
+    self_closing = root_tag.endswith("/>")
+    open_head = root_tag[:-2].rstrip() if self_closing else root_tag[:-1].rstrip()
     for attr in ("width", "height"):
-        new_root = re.sub(rf"\s{attr}\s*=\s*(\"[^\"]*\"|'[^']*')", "", new_root)
-    if not re.search(r"\sid\s*=", new_root):
-        new_root = new_root[:-1].rstrip("/").rstrip() + f' id="root"' + ("/>" if root_tag.endswith("/>") else ">")
-    if not re.search(r"\srole\s*=", new_root):
-        new_root = new_root[:-1] + ' role="img">'
-    if "<title" not in svg[:600].lower() and "aria-label" not in new_root:
-        new_root = new_root[:-1] + f' aria-label="{esc(caption or name)}">'
+        open_head = re.sub(rf"\s{attr}\s*=\s*(\"[^\"]*\"|'[^']*')", "", open_head)
+    if not re.search(r"\sxmlns\s*=", open_head, re.I):
+        open_head += ' xmlns="http://www.w3.org/2000/svg"'
+    if not re.search(r"\sid\s*=", open_head, re.I):
+        open_head += ' id="root"'
+    if not re.search(r"\srole\s*=", open_head, re.I):
+        open_head += ' role="img"'
+    if "<title" not in svg[:600].lower() and not re.search(r"\saria-label\s*=", open_head, re.I):
+        open_head += f' aria-label="{esc(caption or name)}"'
+    new_root = open_head + ("/>" if self_closing else ">")
     svg = new_root + svg[len(root_tag):]
-    if not re.search(r"\sxmlns\s*=", new_root):
-        svg = svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
 
-    # move @import fonts out of inner style blocks
     def strip_import(m):
         body = m.group(2)
-        for url in re.findall(r"@import\s+url\(\s*['\"]?([^'\")\s]+)", body):
-            ctx.font_links.append(html.unescape(url))
-        body = re.sub(r"@import\s+url\([^)]*\)\s*;?", "", body)
+        pattern = r"@import\s+(?:url\(\s*['\"]?([^'\")\s]+)['\"]?\s*\)|['\"]([^'\"]+)['\"])[^;{}\n]*;?"
+        for im in re.finditer(pattern, body, re.I):
+            _record_font_import(im.group(1) or im.group(2), ctx, name)
+        body = re.sub(pattern, "", body, flags=re.I)
         return m.group(1) + body + m.group(3)
     svg = re.sub(r"(<style\b[^>]*>)(.*?)(</style>)", strip_import, svg, flags=re.S | re.I)
 
-    root_id = re.search(r"\sid\s*=\s*[\"']([^\"']+)[\"']", svg[:len(new_root) + 20]).group(1)
+    root_id = re.search(r"\sid\s*=\s*[\"']([^\"']+)[\"']", new_root, re.I).group(1)
     imports: list[str] = []
     scoped = scope_rules(page_css, root_id, imports)
-    ctx.font_links.extend(imports)
+    for url in imports:
+        _record_font_import(url, ctx, name)
     svg, scoped, _ = rename_ids(svg, scoped, prefix)
     # scope selectors were written with the un-prefixed root id and renamed by rename_ids
     if re.search(r"https?://(?!www\.w3\.org/)", re.sub(r"<style\b.*?</style>", "", svg, flags=re.S)):
@@ -658,6 +680,11 @@ def starts_block(lines: list[str], i: int) -> bool:
                 or LI_RE.match(line) or FIG_RE.match(line.strip()) or line.lstrip().startswith("<!--") or is_table_start(lines, i))
 
 
+def _is_closing_fence(line: str, marker: str) -> bool:
+    stripped = line.strip()
+    return len(stripped) >= len(marker) and set(stripped) == {marker[0]}
+
+
 def convert_blocks(lines: list[str], ctx: Context) -> str:
     out: list[str] = []
     i = 0
@@ -671,7 +698,7 @@ def convert_blocks(lines: list[str], ctx: Context) -> str:
             marker, info = fence.group(1), fence.group(2).strip()
             body = []
             i += 1
-            while i < len(lines) and not lines[i].strip().startswith(marker[:3]):
+            while i < len(lines) and not _is_closing_fence(lines[i], marker):
                 body.append(lines[i])
                 i += 1
             i += 1
@@ -826,7 +853,7 @@ def portable_markdown(meta: dict[str, str], body: str, title: str, ctx: Context,
             if entry["origin"].suffix.lower() != ".svg" or entry["origin"].resolve() != (folder / name).resolve():
                 files[folder / name] = entry["svg"]
         else:
-            name, desc = entry["origin"].name, ""
+            name, desc = entry["slug"] + entry["origin"].suffix.lower(), ""
             if entry["origin"].resolve() != (folder / name).resolve():
                 files[folder / name] = entry["origin"].read_bytes()
         alt = f"Figure {fig['n']}. {fig['caption']}".strip()
@@ -850,7 +877,7 @@ def portable_markdown(meta: dict[str, str], body: str, title: str, ctx: Context,
             marker, info = fence.group(1), fence.group(2).strip()
             block: list[str] = []
             i += 1
-            while i < len(lines) and not lines[i].strip().startswith(marker[:3]):
+            while i < len(lines) and not _is_closing_fence(lines[i], marker):
                 block.append(lines[i])
                 i += 1
             i += 1

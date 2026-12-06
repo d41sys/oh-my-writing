@@ -47,6 +47,7 @@ import email
 import email.policy
 import hashlib
 import json
+import posixpath
 import re
 import shutil
 import subprocess
@@ -67,6 +68,7 @@ SKIP_DIRS = {".git", ".hg", ".svn", "node_modules", "__pycache__", ".venv"}
 
 MAX_MEMBER_BYTES = 80 * 1024 * 1024   # per XML member inside an Office zip
 MAX_SHEET_ROWS = 5000
+XML_DTD_RE = re.compile(rb"<!\s*(?:doctype|entity)\b", re.IGNORECASE)
 
 INSTRUCTION_PATTERNS = [
     r"ignore (?:all |any |the |your )?(?:previous|prior|above|earlier|preceding) (?:instructions?|prompts?|rules|messages?)",
@@ -158,7 +160,8 @@ def read_html(path: Path):
 
 
 def read_eml(path: Path):
-    msg = email.message_from_binary_file(path.open("rb"), policy=email.policy.default)
+    with path.open("rb") as fh:
+        msg = email.message_from_binary_file(fh, policy=email.policy.default)
     head = [f"{h}: {msg[h]}" for h in ("From", "To", "Cc", "Date", "Subject") if msg[h]]
     body_part = msg.get_body(preferencelist=("plain", "html"))
     body = ""
@@ -176,7 +179,7 @@ def _xml(zf: zipfile.ZipFile, name: str):
     if info.file_size > MAX_MEMBER_BYTES:
         raise ValueError(f"{name} is larger than {MAX_MEMBER_BYTES // 2**20} MB")
     data = zf.read(name)
-    if b"<!DOCTYPE" in data[:2048] or b"<!ENTITY" in data[:4096]:
+    if XML_DTD_RE.search(data):
         raise ValueError(f"{name} declares a DOCTYPE or entity; refused")
     return ET.fromstring(data)
 
@@ -298,12 +301,22 @@ def _excel_date(serial: float) -> str:
     return value.strftime("%Y-%m-%d") if value.time() == dt.time(0) else value.strftime("%Y-%m-%d %H:%M")
 
 
-def _col_index(ref: str) -> int:
-    letters = re.match(r"[A-Z]+", ref).group(0)
+def _col_index(ref: str, fallback: int = 0) -> int:
+    m = re.match(r"[A-Za-z]+", ref.strip())
+    if not m:
+        return fallback
     n = 0
-    for ch in letters:
+    for ch in m.group(0).upper():
         n = n * 26 + ord(ch) - 64
     return n - 1
+
+
+def _resolve_zip_target(base_dir: str, target: str) -> str:
+    if not target:
+        return ""
+    clean = target.replace("\\", "/")
+    joined = clean if clean.startswith("/") else posixpath.join(base_dir, clean)
+    return posixpath.normpath(joined).lstrip("/")
 
 
 def read_xlsx(path: Path):
@@ -336,7 +349,7 @@ def read_xlsx(path: Path):
         out, notes, truncated = [], [], False
         for sheet in (s for s in wb.iter() if _local(s.tag) == "sheet"):
             target = rels.get(sheet.attrib.get(rid, ""), "")
-            part = target.lstrip("/") if target.startswith("/") else "xl/" + target
+            part = _resolve_zip_target("xl", target)
             hidden = sheet.attrib.get("state") in {"hidden", "veryHidden"}
             out.append(f"## Sheet: {sheet.attrib.get('name', '?')}" + (" (hidden)" if hidden else ""))
             if hidden:
@@ -373,7 +386,8 @@ def read_xlsx(path: Path):
                                 val = _excel_date(float(val))
                             except ValueError:
                                 pass
-                    cells[_col_index(c.attrib.get("r", "A1"))] = val.replace("\t", " ").replace("\n", " ")
+                    fallback = (max(cells) + 1) if cells else 0
+                    cells[_col_index(c.attrib.get("r", ""), fallback)] = val.replace("\t", " ").replace("\n", " ")
                 if cells:
                     out.append("\t".join(cells.get(i, "") for i in range(max(cells) + 1)).rstrip())
             out.append("")
@@ -506,7 +520,7 @@ def build_inventory(docs: Path, out_dir: Path, max_bytes: int) -> dict:
             "path": rel,
             "size": stat.st_size,
             "modified": dt.datetime.fromtimestamp(stat.st_mtime, dt.timezone.utc).strftime("%Y-%m-%d"),
-            "sha256": sha256(path) if path.is_file() else "",
+            "sha256": sha256(path) if (not path.is_symlink() and path.is_file()) else "",
         }
         kind, text, status, note = extract(path, stat.st_size, max_bytes)
         entry.update(type=kind, status=status, notes=note, text_file="", words=0, suspect_instructions=[])
