@@ -17,7 +17,8 @@ The default look for result figures. `scripts/plotstyle.py` applies it with `app
 - Axis titles and panel titles bold; tick labels and legend entries regular.
 - Under LaTeX, bold needs `\textbf{…}` because the font-weight setting is ignored. `bold()` in the script handles both modes.
 - Math in labels uses `$…$`, for example `Encryption ratio ($\rho$)`.
-- Under LaTeX, `%`, `&`, `#`, `_` and `€` are escaped outside `$…$` only, so math keeps its subscripts. `€` uses the eurosym package when installed, because Computer Modern has no euro glyph.
+- Under LaTeX, `%`, `&`, `#`, `_`, `^`, `~`, `\`, unmatched `$` and `€` are escaped outside matched `$…$` spans, so inline math keeps its commands and subscripts. `€` uses the eurosym package when installed, because Computer Modern has no euro glyph.
+- Vector PDF and PS outputs embed TrueType fonts as Type 42 (`pdf.fonttype = 42`, `ps.fonttype = 42`) rather than bitmap Type 3 fonts, matching publisher submission checks.
 
 ## 2. Presets
 
@@ -32,13 +33,13 @@ Pick the preset for where the figure is printed. A 12-inch figure shrunk to one 
 
 ## 3. Colour and method encodings
 
-- Soft "deep" palette: blue `#4c72b0`, orange `#dd8452`, green `#55a868`, red `#c44e52`, purple `#8172b3`, then brown, pink, grey, olive, cyan. No seaborn needed; the hex values are in `plotstyle.DEEP`.
-- Baselines take the palette in order, skipping its orange: blue, green, red, purple…
-- The highlighted method, usually the proposed one, is plain orange `#ffa500`, with diamond markers and a dashed line on line charts, drawn on top.
-- Stacked parts take the palette in order, orange included (blue, orange, green).
-- Bubbles use tab10 at 70% opacity on white, which gives the light pastel look.
-- On line charts each baseline also gets its own marker (square, circle, triangle…) and alternates solid and dashed lines, so a greyscale print or a colour-blind reader can still tell the methods apart. Bars are plain fills with white edges; pass `hatch=True` (spec `"hatch": true`) when the figure may be printed in greyscale.
-- `series_styles(names, highlight)` returns the mapping. Build it once per document from the full method list and pass the same list to every figure.
+- Default palette is the colourblind-safe Okabe-Ito set (`plotstyle.OKABE_ITO`): blue `#0072b2`, vermillion `#d55e00`, bluish green `#009e73`, reddish purple `#cc79a7`, sky blue `#56b4e9`, orange `#e69f00`, black `#000000`, grey `#7f7f7f`. Pass `palette="deep"` (spec `"palette": "deep"`) for the legacy soft palette in `plotstyle.DEEP`, or pass a custom list of hex colours.
+- Baselines take the palette in order, skipping index 1 (reserved for the highlight): blue, bluish green, reddish purple, sky blue…
+- The highlighted method, usually the proposed one, uses vermillion `#d55e00` (3.57:1 contrast on white), with diamond markers and a dashed line on line charts, drawn on top.
+- Stacked parts take the palette in order, vermillion included.
+- Bubbles cycle the active palette per row at 70% opacity on white, wrapping cleanly for any row count.
+- On line charts each baseline also gets its own marker (square, circle, triangle…) and cycles all four line styles (`-`, `-.`, `:`, `--`), so the first three baselines stay distinct from the dashed highlight and a greyscale print or colour-blind reader can tell every method apart. Bars are plain fills with white edges; pass `hatch=True` (spec `"hatch": true`) on grouped or stacked bars when the figure may be printed in greyscale.
+- `series_styles(names, highlight, palette="okabe-ito")` returns the mapping. Build it once per document from the full method list and pass the same list to every figure.
 
 ## 4. Panels
 
@@ -48,13 +49,13 @@ Pick the preset for where the figure is printed. A 12-inch figure shrunk to one 
 
 ## 5. Chart details
 
-- **Lines:** light grid (alpha 0.3), x-limits set to the data, legend inside the plot where it covers no data. A share such as accuracy stops at 1.0 instead of padding past it.
-- **Bars:** zero baseline, white edges, dashed horizontal grid only. Stacked bars keep the legend in stack order. Grouped bars share one legend across panels, listing every method of every panel, and draw a zero line when values go negative. Value labels in one panel share one number of decimals (none for whole numbers or values from 100 up). Value axes from 1,000 up use thousands separators, matching the value labels.
-- **Confusion matrices:** purple-red sequential map (`PuRd`), the value in every cell (counts with thousands separators, shares or rates with two decimals), predicted on x and true on y. Shading is by share of the true class, so a small class with errors is visible next to a large one. Use count shading only when classes are of similar size.
-- **Bubble matrices:** one colour per row, area proportional to count, dash-dot grid, and a size key that shows what a bubble of each size means.
+- **Lines:** light grid (alpha 0.3), numeric x-limits set to the data (categorical x stays in input order), legend inside the plot where it covers no data. A share such as accuracy stops at 1.0 instead of padding past it. Pass per-series `yerr` (or `band`) to shade uncertainty intervals around each mean line. Axes cut to less than 20% of their upper bound while starting above zero trigger a zoom check.
+- **Bars:** zero baseline, white edges (or black edges when hatched), dashed horizontal grid only. Stacked bars keep the legend in stack order, support `hatch=True`, and reject negative parts because stacks cannot represent signed values. Grouped bars share one legend across panels, wrap legend columns to fit the preset width, draw capped error bars when `yerr` is provided, and draw a zero line when values go negative. Value labels in one panel share one number of decimals (none for whole numbers or values from 100 up). Value axes from 1,000 up use thousands separators, matching the value labels.
+- **Confusion matrices:** purple-red sequential map (`PuRd`), the value in every cell (counts with thousands separators, shares or rates with two decimals), predicted on x and true on y with horizontal y-tick labels. Shading is by share of the true class, so a small class with errors is visible next to a large one. Use count shading only when classes are of similar size.
+- **Bubble matrices:** one colour per row, area proportional to count, dash-dot grid, and a size key that shows what a bubble of each size means (keeping decimals when values are below 1).
 - **Frame:** black axes, no top-right removal tricks unless the template does it.
 
 ## 6. Export
 
-- `save(fig, "figures/name")` writes `name.pdf` (vector, for LaTeX `\includegraphics`) and `name.png` (300 dpi, for review and slides). The bounding box is tight.
+- `save(fig, "figures/name", dpi=300)` writes `name.pdf` (vector, for LaTeX `\includegraphics`) and `name.png` (300 dpi by default, for review and slides). Dotted stems such as `figures/fig1.2` keep their dots (`fig1.2.pdf`, `fig1.2.png`). The bounding box is tight.
 - Keep the script or spec next to the figure so the figure can be rebuilt when results change.

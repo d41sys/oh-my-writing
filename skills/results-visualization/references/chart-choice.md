@@ -10,7 +10,7 @@ Start from the sentence the figure supports, then pick the chart. If no chart ma
 | Which single number is bigger, across a few settings? | Bars, or a table | `grouped_bars` with one series | A bar chart of three numbers adds little; a table may be clearer. |
 | Which classes does the classifier confuse? | Confusion matrix per dataset | `confusion_grid` | Raw-count shading hides errors in small classes; shade by share of the true class and write counts in cells. Label order must match on both axes. |
 | How is the data spread across clients, sites or groups? | Bubble matrix, or stacked bars per group | `bubble_matrix` | Area cannot be read as a number without a size key. Zero cells draw nothing; say so. |
-| How do values vary across runs? | Mean line with a band, or box plots | `method_lines` plus `ax.fill_between` | Say what the band is (standard deviation, 95% interval, min–max) and how many runs. |
+| How do values vary across runs? | Mean line with a band, or box plots | `method_lines` / `grouped_bars` with `yerr` | Say what the band is (standard deviation, 95% interval, min–max) and how many runs. |
 | How do two continuous measures relate? | Scatter | matplotlib `scatter` | Overplotting hides density; use transparency or a hexbin. |
 
 ## Before drawing

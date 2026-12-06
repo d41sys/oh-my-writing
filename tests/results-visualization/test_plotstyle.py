@@ -175,13 +175,17 @@ def test_grouped_bars_keep_each_method_look_across_panels_and_start_at_zero():
     assert warnings == []
 
 
-def test_grouped_bars_default_to_the_plain_soft_look():
+def test_grouped_bars_default_to_okabe_ito_and_support_legacy_deep_palette():
     import matplotlib.colors as mc
     fig, _ = ps.grouped_bars([{"categories": ["w"], "series": {"Base": [1], "Ours": [2]}}], highlight="Ours")
     bars = {c.get_label(): c.patches[0] for c in fig.axes[0].containers}
     assert all(b.get_hatch() is None for b in bars.values())
-    assert mc.to_hex(bars["Ours"].get_facecolor()) == ps.HIGHLIGHT_COLOR
-    assert mc.to_hex(bars["Base"].get_facecolor()) == ps.DEEP[0]
+    assert mc.to_hex(bars["Ours"].get_facecolor()) == ps.HIGHLIGHT_COLOR == "#d55e00"
+    assert mc.to_hex(bars["Base"].get_facecolor()) == ps.OKABE_ITO[0]
+    fig_deep, _ = ps.grouped_bars([{"categories": ["w"], "series": {"Base": [1], "Ours": [2]}}],
+                                  highlight="Ours", palette="deep")
+    bars_deep = {c.get_label(): c.patches[0] for c in fig_deep.axes[0].containers}
+    assert mc.to_hex(bars_deep["Base"].get_facecolor()) == ps.DEEP[0]
 
 
 def test_grouped_bars_with_negative_values_draw_a_zero_line_instead_of_warning():
@@ -263,3 +267,181 @@ def test_a_broken_spec_exits_2_with_a_message(tmp_path, capsys, text, message):
     (tmp_path / "spec.json").write_text(text, encoding="utf-8")
     assert ps.main(["render", str(tmp_path / "spec.json"), "--out", str(tmp_path / "fig"), "--no-tex"]) == 2
     assert message in capsys.readouterr().err
+
+
+def test_series_styles_use_okabe_ito_and_cycle_all_four_linestyles():
+    styles = ps.series_styles(["B1", "B2", "B3", "B4", "Ours"], highlight="Ours")
+    assert styles["Ours"]["color"] == "#d55e00"
+    assert styles["B1"]["color"] == ps.OKABE_ITO[0]
+    assert styles["B2"]["color"] == ps.OKABE_ITO[2]  # index 1 (vermillion) skipped
+    baseline_ls = [styles[k]["linestyle"] for k in ("B1", "B2", "B3", "B4")]
+    assert set(baseline_ls) == set(ps.LINESTYLES)
+    assert styles["B2"]["linestyle"] != styles["Ours"]["linestyle"]  # second baseline does not collide with highlight
+    custom = ps.series_styles(["A", "B"], palette=["#111111", "#222222"])
+    assert custom["A"]["color"] == "#111111" and custom["B"]["color"] == "#222222"
+    with pytest.raises(ValueError, match="unknown palette"):
+        ps.series_styles(["A"], palette="nope")
+
+
+def test_apply_style_embeds_type_42_fonts():
+    ps.apply_style("paper-single", tex=False)
+    assert ps.plt.rcParams["pdf.fonttype"] == 42
+    assert ps.plt.rcParams["ps.fonttype"] == 42
+
+
+def test_method_lines_draws_uncertainty_bands_and_validates_lengths():
+    panel = {
+        "x": [1, 2, 3],
+        "series": {"Base": [0.7, 0.75, 0.8], "Ours": [0.85, 0.88, 0.9]},
+        "yerr": {"Base": [0.02, 0.03, 0.02], "Ours": [[0.01, 0.02, 0.01], [0.02, 0.01, 0.02]]},
+        "ylim": [0, 1],
+    }
+    fig, warnings = ps.method_lines([panel], highlight="Ours")
+    assert len(fig.axes[0].collections) == 2
+    assert warnings == []
+    # band alias also works
+    fig_band, _ = ps.method_lines([{"x": [1, 2], "series": {"A": [1.0, 2.0]}, "band": {"A": [0.1, 0.2]}}])
+    assert len(fig_band.axes[0].collections) == 1
+    with pytest.raises(ValueError, match="2 yerr values for 3 points"):
+        ps.method_lines([{"x": [1, 2, 3], "series": {"A": [1, 2, 3]}, "yerr": {"A": [0.1, 0.2]}}])
+    with pytest.raises(ValueError, match="non-negative"):
+        ps.method_lines([{"x": [1, 2], "series": {"A": [1, 2]}, "yerr": {"A": [-0.1, 0.2]}}])
+    with pytest.raises(ValueError, match="unknown series"):
+        ps.method_lines([{"x": [1, 2], "series": {"A": [1, 2]}, "yerr": {"B": [0.1, 0.2]}}])
+
+
+def test_grouped_bars_draws_capped_error_bars_and_wraps_legend():
+    from matplotlib.container import ErrorbarContainer
+    ps.apply_style("paper-single", tex=False)
+    panel = {
+        "categories": ["D1", "D2"],
+        "series": {f"M{i}": [i + 1, i + 2] for i in range(6)},
+        "yerr": {"M0": [0.2, 0.3], "M5": [0.4, 0.5]},
+    }
+    fig, warnings = ps.grouped_bars([panel], highlight="M5")
+    assert warnings == []
+    err_containers = [c for c in fig.axes[0].containers if isinstance(c, ErrorbarContainer)]
+    assert len(err_containers) == 2
+    assert all(c.has_yerr and len(c.lines[1]) == 2 for c in err_containers)
+    # on a 3.5-inch paper-single figure, 6 methods must wrap instead of fitting on one overflowing row
+    assert fig.legends[0]._ncols < 6
+    with pytest.raises(ValueError, match="1 yerr values for 2 points"):
+        ps.grouped_bars([{"categories": ["a", "b"], "series": {"M": [1, 2]}, "yerr": {"M": [0.1]}}])
+    # empty series panel does not crash on fig.legend
+    fig_empty, _ = ps.grouped_bars([{"categories": ["a"], "series": {}}])
+    assert fig_empty.legends == []
+
+
+def test_csv_yerr_auto_and_explicit_mapping(tmp_path):
+    (tmp_path / "m.csv").write_text(
+        "n,A,A_err,Ours,Ours_std\n10,0.5,0.02,0.7,0.01\n20,0.6,0.03,0.8,0.02\n", encoding="utf-8"
+    )
+    auto_panel = ps._resolve_panel({"csv": "m.csv", "x": "n", "series": ["A", "Ours"]}, tmp_path)
+    assert auto_panel["yerr"] == {"A": [0.02, 0.03]}
+    explicit_panel = ps._resolve_panel(
+        {"csv": "m.csv", "x": "n", "series": ["A", "Ours"], "yerr": {"A": "A_err", "Ours": "Ours_std"}}, tmp_path
+    )
+    assert explicit_panel["yerr"] == {"A": [0.02, 0.03], "Ours": [0.01, 0.02]}
+    spec = {
+        "type": "grouped_bars",
+        "highlight": "Ours",
+        "panels": [{"csv": "m.csv", "x": "n", "series": ["A", "Ours"], "yerr": {"Ours": "Ours_std"}}],
+    }
+    (tmp_path / "spec.json").write_text(json.dumps(spec), encoding="utf-8")
+    assert ps.main(["render", str(tmp_path / "spec.json"), "--out", str(tmp_path / "bars"), "--no-tex"]) == 0
+
+
+def test_stacked_bars_support_hatch_and_reject_negative_values():
+    fig, warnings = ps.stacked_bars([{"categories": ["a", "b"], "parts": {"p1": [2, 3], "p2": [4, 1]}}], hatch=True)
+    assert warnings == []
+    hatches = {c.patches[0].get_hatch() for c in fig.axes[0].containers}
+    assert len(hatches) == 2 and None not in hatches
+    with pytest.raises(ValueError, match="negative values cannot stack"):
+        ps.stacked_bars([{"categories": ["a", "b"], "parts": {"p1": [2, -1], "p2": [4, 1]}}])
+
+
+def test_zoom_warning_catches_truncated_axes_and_allows_wide_axes():
+    _, w_85 = ps.method_lines([{"x": [1, 2], "series": {"A": [0.87, 0.93]}, "ylim": [0.85, 0.95]}])
+    assert len(w_85) == 1 and "caption" in w_85[0]
+    _, w_95 = ps.method_lines([{"x": [1, 2], "series": {"A": [0.96, 0.99]}, "ylim": [0.95, 1.00]}])
+    assert len(w_95) == 1
+    _, w_wide = ps.method_lines([{"x": [1, 2], "series": {"A": [0.6, 0.9]}, "ylim": [0.5, 1.0]}])
+    assert w_wide == []
+
+
+def test_confusion_grid_horizontal_yticks_and_all_zero_count_matrix():
+    fig, warnings = ps.confusion_grid([{"labels": ["A", "B"], "matrix": [[0, 0], [0, 0]]}], color_by="count")
+    ax = fig.axes[0]
+    assert all(t.get_rotation() == 0 for t in ax.get_yticklabels())
+    assert any("no true samples" in w for w in warnings)
+
+
+def test_bubble_matrix_cycles_colors_past_ten_rows_and_formats_sub_one_keys():
+    import matplotlib.colors as mc
+    rows = [f"R{i}" for i in range(12)]
+    counts = np.full((12, 2), 0.4)
+    counts[0, 1] = 0.8
+    fig, warnings = ps.bubble_matrix(rows, [0, 1], counts, "col", "row")
+    assert warnings == []
+    ax = fig.axes[0]
+    row_colors = [mc.to_hex(ax.collections[i].get_facecolor()[0]) for i in range(12)]
+    assert row_colors[0] == ps.OKABE_ITO[0]
+    assert row_colors[10] != row_colors[9]  # cycles instead of clamping at index 9
+    assert row_colors[10] == ps.OKABE_ITO[10 % len(ps.OKABE_ITO)]
+    legend_labels = [t.get_text() for t in ax.get_legend().get_texts()]
+    assert all(label != "0" for label in legend_labels)
+    assert any("." in label for label in legend_labels)
+
+
+def test_tex_escape_handles_unmatched_dollar_caret_tilde_and_backslash():
+    ps.apply_style("paper-double", tex=True)
+    try:
+        assert ps.plain("Cost ($)") == r"Cost (\$)"
+        assert ps.plain(r"Cost ($) at $\rho_1$") == r"Cost (\$) at $\rho_1$"
+        out = ps.plain(r"A^2 ~ B\C and $x^2$")
+        assert r"\textasciicircum{}" in out
+        assert r"\textasciitilde{}" in out
+        assert r"\textbackslash{}" in out
+        assert "$x^2$" in out
+    finally:
+        ps.apply_style("paper-double", tex=False)
+
+
+def test_method_lines_preserves_categorical_x_order():
+    cats = ["Small", "Medium", "Large"]
+    fig, _ = ps.method_lines([{"x": cats, "series": {"A": [0.5, 0.7, 0.9]}, "ylim": [0, 1]}])
+    ax = fig.axes[0]
+    assert [t.get_text() for t in ax.get_xticklabels()] == cats
+
+
+def test_save_preserves_dotted_stems_and_accepts_dpi(tmp_path):
+    fig, _ = ps.method_lines([{"x": [1, 2], "series": {"A": [0.2, 0.8]}, "ylim": [0, 1]}])
+    paths = ps.save(fig, tmp_path / "fig1.2", dpi=150)
+    assert paths == [tmp_path / "fig1.2.pdf", tmp_path / "fig1.2.png"]
+    assert all(p.is_file() and p.stat().st_size > 0 for p in paths)
+    # passing an explicit image suffix replaces only that suffix
+    fig2, _ = ps.method_lines([{"x": [1, 2], "series": {"A": [0.2, 0.8]}, "ylim": [0, 1]}])
+    paths2 = ps.save(fig2, tmp_path / "fig1.2.pdf")
+    assert paths2 == [tmp_path / "fig1.2.pdf", tmp_path / "fig1.2.png"]
+
+
+def test_cli_handles_oserror_empty_panels_and_preset_override(tmp_path, capsys):
+    assert ps.main(["render", str(tmp_path / "missing.json"), "--out", str(tmp_path / "f"), "--no-tex"]) == 2
+    assert "error:" in capsys.readouterr().err
+
+    empty_spec = {"type": "lines", "panels": []}
+    (tmp_path / "empty.json").write_text(json.dumps(empty_spec), encoding="utf-8")
+    assert ps.main(["render", str(tmp_path / "empty.json"), "--out", str(tmp_path / "f"), "--no-tex"]) == 2
+    assert "panels must not be empty" in capsys.readouterr().err
+
+    preset_spec = {
+        "type": "lines",
+        "preset": "slide",
+        "panels": [{"x": [1, 2], "series": {"A": [0.2, 0.8]}, "ylim": [0, 1]}],
+    }
+    (tmp_path / "preset.json").write_text(json.dumps(preset_spec), encoding="utf-8")
+    assert ps.main(["render", str(tmp_path / "preset.json"), "--out", str(tmp_path / "s"), "--no-tex"]) == 0
+    assert ps._STATE["preset"] == "slide"
+    assert ps.main(["render", str(tmp_path / "preset.json"), "--out", str(tmp_path / "p"),
+                    "--preset", "paper-single", "--no-tex"]) == 0
+    assert ps._STATE["preset"] == "paper-single"

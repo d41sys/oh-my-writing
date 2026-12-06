@@ -2,8 +2,9 @@
 name: results-visualization
 description: "Turns experiment and measurement results into publication-ready charts in one consistent paper style: method comparisons over rounds, clients or a parameter, cost or time breakdowns, confusion matrices, and per-group distributions such as samples per class on each client. Reads the numbers from result files, keeps each method's colour and marker the same across panels and figures, flags axes that exaggerate small gaps, and writes a caption that states the finding. Matches the author's own plotting template when one is given. Use when asked to plot, chart or visualise results, make figures for a paper, thesis, report or slides, redo figures in a house style, compare methods in a figure, or draw confusion matrices or data-distribution plots. Not for architecture or flow diagrams, dashboards, or decorative graphics."
 license: MIT
+compatibility: "Requires Python 3.10+, matplotlib, and numpy to run scripts/plotstyle.py; optional LaTeX (latex, dvipng, cm-super) for TeX typography."
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
   skill-author: d41sys
 ---
 
@@ -53,7 +54,7 @@ For boxes-and-arrows diagrams use a diagram skill. For the table-or-figure decis
 ## Rules
 
 - **The data source wins.** If a number in the figure and the source disagree, the source is right and the figure is rebuilt. Note any value that was retyped instead of read.
-- **One look per document.** Fonts, sizes, colours and the method-to-marker mapping stay fixed across figures. A reader who has learned "orange diamonds are ours" in Figure 3 should not relearn it in Figure 5.
+- **One look per document.** Fonts, sizes, colours and the method-to-marker mapping stay fixed across figures. A reader who has learned "vermillion diamonds are ours" in Figure 3 should not relearn it in Figure 5.
 - **Match the author's template before improving it.** Keep their look. Change it only where it misleads (wrong unit, unlabeled bubble sizes, colour hiding a small class), and say what you changed.
 - **Axes are honest, and each panel still shows its point.** Bars and areas start at zero. Choose each panel's range from the comparison it carries. If the reader compares values across panels (method A in setting 1 against method A in setting 2), share the scale. If each panel's point is the order of methods within it, and one setting's gaps are a hundred times smaller than the other's, give that panel its own range: a shared scale would flatten it to one line. Name the ranges in the caption once ("note the different y-scales"); do not add sentences explaining what cannot be seen.
 - **Show variation when it exists.** If several seeds or runs were made, plot mean with a band or error bars and say what the band is. Do not hide a run that went the other way.
