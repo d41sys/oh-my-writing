@@ -455,3 +455,159 @@ def test_installed_technical_docs_retains_cc_by_sa_license(home):
     text = lic.read_text()
     assert "https://creativecommons.org/licenses/by-sa/4.0/legalcode" in text
     assert "https://diataxis.fr/" in text
+
+
+def test_crafted_manifest_traversal_cannot_delete_outside_managed_dirs(home):
+    assert run(home, "install", "--yes").returncode == 0
+    store = home / ".oh-my-writing" / "skills"
+    manifest_path = home / ".oh-my-writing" / "manifest.json"
+
+    victim = home / "victim"
+    victim.mkdir()
+    (victim / "keep.txt").write_text("do not delete victim\n")
+
+    victim_via_path = home / "victim-via-path"
+    victim_via_path.mkdir()
+    (victim_via_path / "keep.txt").write_text("do not delete via path\n")
+
+    victim_no_host = home / "victim-no-host"
+    victim_no_host.mkdir()
+    (victim_no_host / "keep.txt").write_text("do not delete no host\n")
+
+    diagram = home / ".oh-my-writing" / "diagram-design"
+    (diagram / "skills" / "diagram-design").mkdir(parents=True)
+    (diagram / "skills" / "diagram-design" / "SKILL.md").write_text("# diagram\n")
+
+    crafted_entries = [
+        {
+            "path": str(home / ".claude" / "skills" / "stale-parent"),
+            "kind": "link",
+            "skill": "../../victim",
+            "host": "claude",
+            "target": str(store / "../../victim"),
+        },
+        {
+            "path": str(home / ".claude" / "skills" / "stale-dot"),
+            "kind": "link",
+            "skill": ".",
+            "host": "claude",
+            "target": str(store),
+        },
+        {
+            "path": str(home / ".claude" / "skills" / "stale-diagram"),
+            "kind": "link",
+            "skill": "../diagram-design",
+            "host": "claude",
+            "target": str(diagram),
+        },
+        {
+            "path": str(home / ".claude" / "skills" / "stale-undefined"),
+            "kind": "link",
+            "host": "claude",
+            "target": str(store / "stale-undefined"),
+        },
+        {
+            "path": str(home / ".claude" / "skills" / ".." / ".." / "victim-via-path"),
+            "kind": "copy",
+            "skill": "victim-via-path",
+            "host": "claude",
+            "target": str(store / "victim-via-path"),
+        },
+        {
+            "path": str(home / ".claude" / "skills" / ".." / ".." / "victim-no-host"),
+            "kind": "copy",
+            "skill": "victim-no-host",
+            "target": str(store / "victim-no-host"),
+        },
+    ]
+
+    def inject_crafted():
+        m = json.loads(manifest_path.read_text())
+        m["entries"].extend(crafted_entries)
+        manifest_path.write_text(json.dumps(m, indent=2) + "\n")
+
+    def assert_victims_intact():
+        assert (victim / "keep.txt").read_text() == "do not delete victim\n"
+        assert (victim_via_path / "keep.txt").read_text() == "do not delete via path\n"
+        assert (victim_no_host / "keep.txt").read_text() == "do not delete no host\n"
+        assert (diagram / "skills" / "diagram-design" / "SKILL.md").read_text() == "# diagram\n"
+
+    # Install (pruning path) must not crash or delete anything outside managed dirs
+    inject_crafted()
+    r_install = run(home, "install", "--yes")
+    assert r_install.returncode == 0, r_install.stderr
+    assert "warning:" in r_install.stdout
+    assert_victims_intact()
+    assert sorted(p.name for p in store.iterdir()) == SKILLS
+    assert run(home, "list").returncode == 0
+    assert run(home, "doctor").returncode == 0
+
+    # Host-scoped uninstall must not touch victims
+    inject_crafted()
+    r_scoped = run(home, "uninstall", "--yes", "--hosts", "claude")
+    assert r_scoped.returncode == 0, r_scoped.stderr
+    assert "warning:" in r_scoped.stdout
+    assert_victims_intact()
+    assert sorted(p.name for p in store.iterdir()) == SKILLS
+
+    # Full uninstall (no --hosts) must not touch victims either
+    inject_crafted()
+    r_full = run(home, "uninstall", "--yes")
+    assert r_full.returncode == 0, r_full.stderr
+    assert "warning:" in r_full.stdout
+    assert_victims_intact()
+
+
+def test_restore_backups_ignores_paths_outside_managed_host_dirs(home):
+    assert run(home, "install", "--yes").returncode == 0
+    bdir = home / ".oh-my-writing" / "backup" / "2026-01-01T00-00-00-000Z"
+    payload = bdir / "claude-skills" / "escaped"
+    payload.mkdir(parents=True)
+    (payload / "SKILL.md").write_text("crafted\n")
+    (bdir / "backup.json").write_text(
+        json.dumps(
+            {
+                "created": "2026-01-01T00:00:00.000Z",
+                "entries": [
+                    {
+                        "original": str(home / ".claude" / "skills" / ".." / ".." / "escaped-restore"),
+                        "backup": "claude-skills/escaped",
+                    }
+                ],
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+
+    r_scoped = run(home, "uninstall", "--yes", "--hosts", "claude", "--restore")
+    assert r_scoped.returncode == 0, r_scoped.stderr
+    assert not (home / "escaped-restore").exists()
+
+    r_full = run(home, "uninstall", "--yes", "--restore")
+    assert r_full.returncode == 0, r_full.stderr
+    assert not (home / "escaped-restore").exists()
+    assert (payload / "SKILL.md").read_text() == "crafted\n"
+
+
+def test_partial_install_failure_writes_backup_metadata_for_restore(home):
+    foreign = make_foreign(home)
+    (home / ".agents").mkdir(parents=True)
+    (home / ".agents" / "skills").write_text("blocker\n")
+    # Make manifest.json unwritable (a directory) to prove backup.finish() runs first and
+    # a saveManifest failure never masks the original install error.
+    (home / ".oh-my-writing" / "manifest.json").mkdir(parents=True)
+
+    r = run(home, "install", "--yes", "--force")
+    assert r.returncode == 1
+    assert "oh-my-writing:" in r.stderr and "EISDIR" not in r.stderr.splitlines()[-1]
+    assert "failed to save manifest" in r.stderr
+    (backup_dir,) = list((home / ".oh-my-writing" / "backup").iterdir())
+    assert (backup_dir / "backup.json").exists()
+
+    (home / ".oh-my-writing" / "manifest.json").rmdir()
+    (home / ".agents" / "skills").unlink()
+    foreign.unlink()
+    r_restore = run(home, "uninstall", "--yes", "--restore")
+    assert r_restore.returncode == 0, r_restore.stderr
+    assert not foreign.is_symlink() and (foreign / "SKILL.md").read_text() == "mine\n"

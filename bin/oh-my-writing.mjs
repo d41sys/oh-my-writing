@@ -72,7 +72,10 @@ function makeCtx() {
 const HOST_KEYS = { claude: ['claude'], codex: ['agents'], omp: ['agents'] };
 const SEEN_BY = { agents: ['codex', 'omp'], claude: ['claude', 'omp'] };
 
-const tilde = (ctx, p) => (p === ctx.home || p.startsWith(ctx.home + path.sep) ? '~' + p.slice(ctx.home.length) : p);
+const tilde = (ctx, p) => {
+  if (typeof p !== 'string') return String(p);
+  return p === ctx.home || p.startsWith(ctx.home + path.sep) ? '~' + p.slice(ctx.home.length) : p;
+};
 
 const lstat = (p) => {
   try {
@@ -140,10 +143,25 @@ function readJson(file, fallback) {
   }
 }
 
-const entryHost = (ctx, e) =>
-  e.host || Object.keys(ctx.hostDir).find((k) => e.path.startsWith(ctx.hostDir[k] + path.sep)) || null;
+function isSafeSkillName(name, storeDir) {
+  if (typeof name !== 'string' || !name.length || name === '.' || name === '..') return false;
+  if (name.includes('/') || name.includes('\\')) return false;
+  return path.dirname(path.resolve(storeDir, name)) === path.resolve(storeDir);
+}
+
+function directChildHost(ctx, p) {
+  if (typeof p !== 'string' || !p.length || p.split(/[/\\]/).includes('..')) return null;
+  const resolved = path.resolve(p);
+  const base = path.basename(resolved);
+  if (!base || base === '.' || base === '..') return null;
+  const parent = path.dirname(resolved);
+  return Object.keys(ctx.hostDir).find((k) => parent === path.resolve(ctx.hostDir[k])) || null;
+}
+
+const entryHost = (ctx, e) => directChildHost(ctx, e?.path);
 
 function entryState(e) {
+  if (typeof e?.path !== 'string') return 'missing';
   const st = lstat(e.path);
   if (!st) return 'missing';
   if (e.kind === 'link') return st.isSymbolicLink() && linkPointsTo(e.path, e.target) ? 'owned' : 'changed';
@@ -152,7 +170,9 @@ function entryState(e) {
 
 function loadManifest(ctx) {
   const m = readJson(ctx.manifestFile, null);
-  return m && Array.isArray(m.entries) ? m : { version: null, entries: [] };
+  return m && Array.isArray(m.entries)
+    ? { ...m, entries: m.entries.filter((e) => e && typeof e === 'object') }
+    : { version: null, entries: [] };
 }
 
 function saveManifest(ctx, m) {
@@ -300,12 +320,28 @@ function planInstall(ctx, o, names, gitOk) {
   }
 
   const srcSet = new Set(names.filter((n) => n !== DIAGRAM));
+  for (const e of manifest.entries) {
+    if (!directChildHost(ctx, e.path)) {
+      warnings.push(`ignored unsafe manifest entry: ${tilde(ctx, e.path)}`);
+    } else if (e.skill !== DIAGRAM && !isSafeSkillName(e.skill, ctx.store)) {
+      warnings.push(`ignored unsafe skill name in manifest: ${String(e.skill)}`);
+    }
+  }
   const pruneEntries = manifest.entries.filter((e) => e.skill !== DIAGRAM && !srcSet.has(e.skill) && keySet.has(entryHost(ctx, e)));
   const prunedPaths = new Set(pruneEntries.map((e) => e.path));
-  const stillReferenced = new Set(manifest.entries.filter((e) => !prunedPaths.has(e.path)).map((e) => e.skill));
+  const stillReferenced = new Set(
+    manifest.entries.filter((e) => directChildHost(ctx, e.path) && !prunedPaths.has(e.path)).map((e) => e.skill),
+  );
   const storeCandidates = new Set([...discoverSkills(ctx.store), ...pruneEntries.map((e) => e.skill)]);
   const pruneStore = [...storeCandidates]
-    .filter((name) => name !== DIAGRAM && !srcSet.has(name) && !stillReferenced.has(name) && lstat(path.join(ctx.store, name)))
+    .filter(
+      (name) =>
+        isSafeSkillName(name, ctx.store) &&
+        name !== DIAGRAM &&
+        !srcSet.has(name) &&
+        !stillReferenced.has(name) &&
+        lstat(path.join(ctx.store, name)),
+    )
     .sort();
 
   return { items, conflicts, warnings, names, targetOf, pruneEntries, pruneStore };
@@ -348,7 +384,12 @@ async function cmdInstall(ctx, o) {
   for (const i of plan.items.filter((x) => x.op === 'replace-foreign-link' || x.op === 'replace-foreign-dir')) {
     console.log(`  back up ${tilde(ctx, i.dest)} (not created by this tool)`);
   }
-  const prunedSkillNames = [...new Set([...plan.pruneEntries.map((e) => e.skill), ...plan.pruneStore])].sort();
+  const prunedSkillNames = [
+    ...new Set([
+      ...plan.pruneEntries.map((e) => e.skill).filter((n) => isSafeSkillName(n, ctx.store)),
+      ...plan.pruneStore,
+    ]),
+  ].sort();
   if (prunedSkillNames.length) {
     console.log(`  prune removed skill(s): ${prunedSkillNames.join(', ')}`);
   }
@@ -426,6 +467,10 @@ async function cmdInstall(ctx, o) {
     }
 
     for (const e of plan.pruneEntries) {
+      if (!directChildHost(ctx, e.path)) {
+        report.warnings.push(`ignored unsafe manifest entry: ${tilde(ctx, e.path)}`);
+        continue;
+      }
       const state = entryState(e);
       if (state === 'owned') {
         if (!dry) removePath(e.path);
@@ -441,6 +486,7 @@ async function cmdInstall(ctx, o) {
 
     if (!dry) {
       for (const name of plan.pruneStore) {
+        if (!isSafeSkillName(name, ctx.store) || name === DIAGRAM) continue;
         removePath(path.join(ctx.store, name));
         dirty = true;
       }
@@ -448,6 +494,13 @@ async function cmdInstall(ctx, o) {
     }
     completed = true;
   } finally {
+    let cleanupErr = null;
+    try {
+      backup.finish();
+    } catch (e) {
+      if (completed) cleanupErr ||= e;
+      else console.error(`warning: failed to write backup metadata: ${e.message}`);
+    }
     if (!dry && (completed || dirty)) {
       if (completed) {
         manifest.version = PKG.version;
@@ -456,9 +509,14 @@ async function cmdInstall(ctx, o) {
       if (backup.dir) {
         manifest.backups = [...(manifest.backups || []), { dir: backup.dir, entries: backup.entries }];
       }
-      saveManifest(ctx, manifest);
+      try {
+        saveManifest(ctx, manifest);
+      } catch (e) {
+        if (completed) cleanupErr ||= e;
+        else console.error(`warning: failed to save manifest: ${e.message}`);
+      }
     }
-    backup.finish();
+    if (cleanupErr) throw cleanupErr;
   }
 
   console.log('');
@@ -514,12 +572,26 @@ function restoreBackups(ctx, dry, keys = null) {
   const seen = new Set();
   const restored = [];
   const skipped = [];
-  const inScope = (p) => !keys || [...keys].some((k) => p.startsWith(ctx.hostDir[k] + path.sep));
+  const inScope = (p) => {
+    const host = directChildHost(ctx, p);
+    return host !== null && (!keys || keys.has(host));
+  };
   for (const b of listBackups(ctx)) {
     let remaining = 0;
     const left = [];
+    const backupRoot = path.resolve(b.dir);
     for (const e of b.meta.entries) {
-      const src = path.join(b.dir, e.backup);
+      if (!e || typeof e.backup !== 'string' || e.backup.split(/[/\\]/).includes('..')) {
+        remaining++;
+        left.push(e);
+        continue;
+      }
+      const src = path.resolve(b.dir, e.backup);
+      if (!src.startsWith(backupRoot + path.sep)) {
+        remaining++;
+        left.push(e);
+        continue;
+      }
       if (!lstat(src)) continue;
       if (!inScope(e.original)) {
         remaining++;
@@ -553,13 +625,20 @@ async function cmdUninstall(ctx, o) {
   const dry = o.dryRun;
   const manifest = loadManifest(ctx);
   const keys = o.hostsExplicit ? new Set(hostDirKeys(o.hosts)) : null;
-  const targets = keys ? manifest.entries.filter((e) => keys.has(entryHost(ctx, e))) : manifest.entries;
-  const remaining = keys ? manifest.entries.filter((e) => !keys.has(entryHost(ctx, e))) : [];
+  const valid = [];
+  const unsafe = [];
+  for (const e of manifest.entries) {
+    if (directChildHost(ctx, e.path)) valid.push(e);
+    else unsafe.push(e);
+  }
+  const targets = keys ? valid.filter((e) => keys.has(entryHost(ctx, e))) : valid;
+  const remaining = keys ? valid.filter((e) => !keys.has(entryHost(ctx, e))) : [];
   const removed = [];
   const left = [];
 
   console.log(`Oh My Writing uninstall${dry ? ' (dry run, nothing will change)' : ''}`);
   if (!targets.length && !o.restore) {
+    for (const e of unsafe) console.log(`  warning: ignored unsafe manifest entry: ${tilde(ctx, e.path)}`);
     const scope = o.hostsExplicit ? ` for ${o.hosts.join(', ')}` : '';
     console.log(`Nothing to remove${scope}: no matching manifest entries in ${tilde(ctx, ctx.manifestFile)}`);
     return 0;
@@ -572,6 +651,10 @@ async function cmdUninstall(ctx, o) {
   }
 
   for (const e of targets) {
+    if (!directChildHost(ctx, e.path)) {
+      unsafe.push(e);
+      continue;
+    }
     const state = entryState(e);
     if (state === 'missing') continue;
     if (state === 'owned') {
@@ -609,6 +692,7 @@ async function cmdUninstall(ctx, o) {
   console.log(`  ${dry ? 'Would remove' : 'Removed'} ${removed.length} link/copy entries:`);
   for (const p of removed) console.log(`    ${tilde(ctx, p)}`);
   for (const p of left) console.log(`  left in place: ${tilde(ctx, p)}`);
+  for (const e of unsafe) console.log(`  warning: ignored unsafe manifest entry: ${tilde(ctx, e.path)}`);
   if (remaining.length) {
     console.log(`  Kept ${remaining.length} link/copy entries for remaining host(s) and ${tilde(ctx, ctx.store)}.`);
   }
@@ -631,7 +715,12 @@ async function cmdUninstall(ctx, o) {
 function inspect(ctx) {
   const manifest = loadManifest(ctx);
   const owned = new Map(manifest.entries.map((e) => [e.path, e]));
-  const names = [...new Set([...discoverSkills(SRC_SKILLS), ...manifest.entries.map((e) => e.skill)])].sort();
+  const names = [
+    ...new Set([
+      ...discoverSkills(SRC_SKILLS),
+      ...manifest.entries.map((e) => e.skill).filter((n) => isSafeSkillName(n, ctx.store)),
+    ]),
+  ].sort();
   const installed = readFileOr(ctx.versionFile);
   const rows = names.map((name) => {
     const states = {};
