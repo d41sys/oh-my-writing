@@ -12,10 +12,15 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-FENCE = re.compile(r"^```.*?^```", re.S | re.M)
+try:
+    from similarity_assets import blank_fences
+except ImportError:  # pragma: no cover - when imported as evals.similarity_rules
+    from .similarity_assets import blank_fences
+
 HEAD = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 ITEM = re.compile(r"^\s{0,3}(?:[-*+]|\d+[.)])\s+(.*)")
 BOLD_LEAD = re.compile(r"^\*\*(.+?)\*\*")
+_TABLE_SEP_CELL = re.compile(r"^[ \t]*:?-+:?[ \t]*$")
 BODY_WORDS = 70
 QUOTED = re.compile(r"`([^`]{3,40})`|[\"“]([^\"”]{4,50})[\"”]|\*\*([^*]{3,40})\*\*")
 
@@ -52,9 +57,22 @@ def first_words(s: str, n: int = BODY_WORDS) -> str:
     return " ".join(s.split()[:n])
 
 
+def _is_table_separator(line: str) -> bool:
+    """True when `line` is a GFM table header separator (at least one `|` and every cell matching `:?-+:?`)."""
+    s = line.strip()
+    if "|" not in s or "-" not in s:
+        return False
+    if s.startswith("|"):
+        s = s[1:]
+    if s.endswith("|"):
+        s = s[:-1]
+    cells = s.split("|")
+    return bool(cells) and all(_TABLE_SEP_CELL.match(c) for c in cells)
+
+
 def units_of(path: Path, rel: str) -> list[Unit]:
     raw = path.read_text(encoding="utf-8", errors="replace")
-    lines = FENCE.sub(lambda m: "\n" * m.group().count("\n"), raw).split("\n")
+    lines = blank_fences(raw).split("\n")
     heads = [(i, m.group(1), m.group(2)) for i, ln in enumerate(lines) if (m := HEAD.match(ln))]
     out: list[Unit] = []
     for k, (i, hashes, title) in enumerate(heads):
@@ -87,10 +105,10 @@ def units_of(path: Path, rel: str) -> list[Unit]:
                                 bool(lead)))
             i = j
             continue
-        if ln.lstrip().startswith("|") and not re.fullmatch(r"[\s|:\-]+", ln):
+        if ln.lstrip().startswith("|") and not _is_table_separator(ln):
             cells = [c.strip() for c in ln.strip().strip("|").split("|")]
             nxt = lines[i + 1] if i + 1 < len(lines) else ""
-            if not re.fullmatch(r"[\s|:\-]+", nxt) and len(plain(ln).split()) >= 6:   # skip header rows
+            if not _is_table_separator(nxt) and len(plain(ln).split()) >= 6:   # skip header rows
                 ctx = f"{parent}. " if parent else ""
                 out.append(Unit(plain(cells[0]), first_words(f"{ctx}{plain(ln)}"), plain(ln), rel, i + 1, "row", 0, parent))
         i += 1
