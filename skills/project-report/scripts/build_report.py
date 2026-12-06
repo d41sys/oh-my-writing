@@ -275,13 +275,20 @@ def scope_selector(sel: str, root: str) -> str:
     return f"#{root} {sel}"
 
 
+CSS_IMPORT_RE = re.compile(
+    r"""@import(?:\s+url\(\s*(?:"([^"]+)"|'([^']+)'|([^)\s]+))\s*\)|\s*(?:"([^"]+)"|'([^']+)'))[^;{}\n]*;?""",
+    re.I,
+)
+
+
 def scope_rules(css: str, root: str, imports: list[str], top: bool = True) -> str:
     out = []
     for prelude, body in split_blocks(css):
         if body is None:
-            m = re.match(r"@import\s+(?:url\(\s*)?['\"]?([^'\")\s]+)", prelude)
+            m = CSS_IMPORT_RE.match(prelude)
             if m:
-                imports.append(html.unescape(m.group(1)))
+                url = next(g for g in m.groups() if g is not None)
+                imports.append(html.unescape(url))
             continue
         if prelude.startswith("@"):
             name = (re.match(r"@([\w-]+)", prelude) or [None, ""])[1].lower()
@@ -335,10 +342,18 @@ DANGEROUS_SVG_TAGS = r"(?:script|foreignObject|iframe|object|embed)"
 
 
 def sanitize_svg(svg: str) -> str:
-    svg = re.sub(rf"<{DANGEROUS_SVG_TAGS}\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*/>", "", svg, flags=re.S | re.I)
-    svg = re.sub(rf"<({DANGEROUS_SVG_TAGS})\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*>.*?</\1\s*>", "", svg, flags=re.S | re.I)
-    svg = re.sub(rf"<{DANGEROUS_SVG_TAGS}\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*/?>", "", svg, flags=re.S | re.I)
-    svg = re.sub(r"\son[a-z]+\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s>]+)", "", svg, flags=re.I)
+    while True:
+        next_svg = re.sub(rf"<{DANGEROUS_SVG_TAGS}\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*/>", "", svg, flags=re.S | re.I)
+        next_svg = re.sub(rf"<({DANGEROUS_SVG_TAGS})\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*>.*?</\1\s*>", "", next_svg, flags=re.S | re.I)
+        next_svg = re.sub(rf"<{DANGEROUS_SVG_TAGS}\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*/?>", "", next_svg, flags=re.S | re.I)
+        if next_svg == svg:
+            break
+        svg = next_svg
+    while True:
+        next_svg = re.sub(r"\son[a-z]+\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s/>]+)", "", svg, flags=re.I)
+        if next_svg == svg:
+            break
+        svg = next_svg
     return re.sub(r"((?:xlink:)?href\s*=\s*[\"'])\s*javascript:[^\"']*", r"\1#", svg, flags=re.I)
 
 
@@ -373,7 +388,7 @@ def rename_ids(svg: str, css: str, prefix: str) -> tuple[str, str, dict[str, str
                  lambda m: f"{m.group(1)}{m.group(2)}#{mapping.get(m.group(3), m.group(3))}{m.group(2)}", svg)
     svg = re.sub(r"(aria-(?:labelledby|describedby)\s*=\s*)(\"|')([^\"']*)\2",
                  lambda m: f"{m.group(1)}{m.group(2)}{' '.join(mapping.get(t, t) for t in m.group(3).split())}{m.group(2)}", svg)
-    svg = re.sub(r"(<style\b[^>]*>)(.*?)(</style>)", lambda m: m.group(1) + fix_css(m.group(2)) + m.group(3), svg, flags=re.S | re.I)
+    svg = re.sub(r"(<style\b[^>]*>)(.*?)(</style\s*>)", lambda m: m.group(1) + fix_css(m.group(2)) + m.group(3), svg, flags=re.S | re.I)
     return svg, fix_css(css), mapping
 
 
@@ -388,8 +403,8 @@ def prepare_diagram(page: str, index: int, caption: str, ctx: Context, name: str
         clean = html.unescape(href).strip()
         if _is_allowed_font_url(clean):
             ctx.font_links.append(clean)
-    page_css = "\n".join(re.findall(r"<style\b[^>]*>(.*?)</style>", re.sub(r"<!--.*?-->", "", outside, flags=re.S), re.S | re.I))
-    page_css = re.sub(r"/\*.*?\*/", "", page_css, flags=re.S)
+    page_css = "\n".join(re.findall(r"<style\b[^>]*>(.*?)</style\s*>", re.sub(r"<!--.*?-->", "", outside, flags=re.S), re.S | re.I))
+    page_css = re.sub(r"/\*.*?\*/", " ", page_css, flags=re.S)
 
     prefix = f"f{index}-"
     root_tag = re.match(r"<svg\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*>", svg, re.I).group(0)
@@ -409,13 +424,13 @@ def prepare_diagram(page: str, index: int, caption: str, ctx: Context, name: str
     svg = new_root + svg[len(root_tag):]
 
     def strip_import(m):
-        body = m.group(2)
-        pattern = r"@import\s+(?:url\(\s*['\"]?([^'\")\s]+)['\"]?\s*\)|['\"]([^'\"]+)['\"])[^;{}\n]*;?"
-        for im in re.finditer(pattern, body, re.I):
-            _record_font_import(im.group(1) or im.group(2), ctx, name)
-        body = re.sub(pattern, "", body, flags=re.I)
+        body = re.sub(r"/\*.*?\*/", " ", m.group(2), flags=re.S)
+        for im in CSS_IMPORT_RE.finditer(body):
+            url = next(g for g in im.groups() if g is not None)
+            _record_font_import(url, ctx, name)
+        body = CSS_IMPORT_RE.sub("", body)
         return m.group(1) + body + m.group(3)
-    svg = re.sub(r"(<style\b[^>]*>)(.*?)(</style>)", strip_import, svg, flags=re.S | re.I)
+    svg = re.sub(r"(<style\b[^>]*>)(.*?)(</style\s*>)", strip_import, svg, flags=re.S | re.I)
 
     root_id = re.search(r"\sid\s*=\s*[\"']([^\"']+)[\"']", new_root, re.I).group(1)
     imports: list[str] = []
@@ -424,7 +439,7 @@ def prepare_diagram(page: str, index: int, caption: str, ctx: Context, name: str
         _record_font_import(url, ctx, name)
     svg, scoped, _ = rename_ids(svg, scoped, prefix)
     # scope selectors were written with the un-prefixed root id and renamed by rename_ids
-    if re.search(r"https?://(?!www\.w3\.org/)", re.sub(r"<style\b.*?</style>", "", svg, flags=re.S)):
+    if re.search(r"https?://(?!www\.w3\.org/)", re.sub(r"<style\b.*?</style\s*>", "", svg, flags=re.S | re.I)):
         ctx.warnings.append(f"{name}: diagram references an external URL")
     return svg, scoped
 

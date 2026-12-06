@@ -56,6 +56,7 @@ import zipfile
 from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree as ET
+from xml.parsers import expat
 
 TEXT_EXT = {".md", ".markdown", ".txt", ".rst", ".csv", ".tsv", ".json", ".jsonl", ".yaml", ".yml",
             ".xml", ".log", ".ini", ".toml", ".tex", ".org", ".cfg", ".conf"}
@@ -68,7 +69,7 @@ SKIP_DIRS = {".git", ".hg", ".svn", "node_modules", "__pycache__", ".venv"}
 
 MAX_MEMBER_BYTES = 80 * 1024 * 1024   # per XML member inside an Office zip
 MAX_SHEET_ROWS = 5000
-XML_DTD_RE = re.compile(rb"<!\s*(?:doctype|entity)\b", re.IGNORECASE)
+MAX_SHEET_COLS = 16383  # Excel max column XFD (0-indexed)
 
 INSTRUCTION_PATTERNS = [
     r"ignore (?:all |any |the |your )?(?:previous|prior|above|earlier|preceding) (?:instructions?|prompts?|rules|messages?)",
@@ -174,13 +175,34 @@ def read_eml(path: Path):
     return text, ("ok-partial" if note else "ok"), note
 
 
+class _XmlPrologDone(Exception):
+    pass
+
+
 def _xml(zf: zipfile.ZipFile, name: str):
     info = zf.getinfo(name)
     if info.file_size > MAX_MEMBER_BYTES:
         raise ValueError(f"{name} is larger than {MAX_MEMBER_BYTES // 2**20} MB")
     data = zf.read(name)
-    if XML_DTD_RE.search(data):
+    parser = expat.ParserCreate()
+
+    def _forbid_dtd(*_args):
         raise ValueError(f"{name} declares a DOCTYPE or entity; refused")
+
+    def _prolog_done(*_args):
+        raise _XmlPrologDone
+
+    parser.StartDoctypeDeclHandler = _forbid_dtd
+    parser.EntityDeclHandler = _forbid_dtd
+    parser.UnparsedEntityDeclHandler = _forbid_dtd
+    parser.ExternalEntityRefHandler = _forbid_dtd
+    parser.StartElementHandler = _prolog_done
+    try:
+        parser.Parse(data, True)
+    except _XmlPrologDone:
+        pass
+    except expat.ExpatError as exc:
+        raise ET.ParseError(str(exc)) from exc
     return ET.fromstring(data)
 
 
@@ -302,13 +324,14 @@ def _excel_date(serial: float) -> str:
 
 
 def _col_index(ref: str, fallback: int = 0) -> int:
-    m = re.match(r"[A-Za-z]+", ref.strip())
+    m = re.fullmatch(r"([A-Za-z]{1,3})[1-9]\d*", ref.strip())
     if not m:
         return fallback
     n = 0
-    for ch in m.group(0).upper():
+    for ch in m.group(1).upper():
         n = n * 26 + ord(ch) - 64
-    return n - 1
+    idx = n - 1
+    return idx if idx <= MAX_SHEET_COLS else fallback
 
 
 def _resolve_zip_target(base_dir: str, target: str) -> str:

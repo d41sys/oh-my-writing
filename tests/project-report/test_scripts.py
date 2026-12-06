@@ -216,13 +216,41 @@ def test_zip_with_late_lowercase_doctype_or_entity_is_refused(tmp_path):
     d = tmp_path / "d"
     d.mkdir()
     pad = "<!-- " + ("x" * 5000) + " -->"
+    with zipfile.ZipFile(d / "late-valid-doctype.docx", "w") as zf:
+        zf.writestr("word/document.xml", pad + '<!DOCTYPE root><w:document xmlns:w="urn:w"><w:body/></w:document>')
     with zipfile.ZipFile(d / "late-doctype.docx", "w") as zf:
         zf.writestr("word/document.xml", pad + '<!doctype root><w:document xmlns:w="urn:w"><w:body/></w:document>')
     with zipfile.ZipFile(d / "late-entity.docx", "w") as zf:
         zf.writestr("word/document.xml", pad + '<!  EnTiTy leak "val"><w:document xmlns:w="urn:w"><w:body/></w:document>')
     inv = by_path(inventory(d, tmp_path / "w"))
-    assert inv["late-doctype.docx"]["status"] == "error" and "DOCTYPE" in inv["late-doctype.docx"]["notes"]
-    assert inv["late-entity.docx"]["status"] == "error" and "DOCTYPE" in inv["late-entity.docx"]["notes"]
+    assert inv["late-valid-doctype.docx"]["status"] == "error" and "DOCTYPE" in inv["late-valid-doctype.docx"]["notes"]
+    assert inv["late-doctype.docx"]["status"] == "error" and inv["late-doctype.docx"]["text_file"] == ""
+    assert inv["late-entity.docx"]["status"] == "error" and inv["late-entity.docx"]["text_file"] == ""
+
+
+def test_zip_with_utf16_doctype_is_refused_and_cdata_is_allowed(tmp_path):
+    d = tmp_path / "d"
+    d.mkdir()
+    utf16_xml = (
+        '<?xml version="1.0" encoding="utf-16"?>'
+        '<!DOCTYPE x [<!ENTITY secret "EXPANDED_ENTITY">]>'
+        f'<w:document xmlns:w="{W}"><w:body><w:p><w:r><w:t>&secret;</w:t></w:r></w:p></w:body></w:document>'
+    ).encode("utf-16")
+    with zipfile.ZipFile(d / "utf16-xxe.docx", "w") as zf:
+        zf.writestr("word/document.xml", utf16_xml)
+    cdata_xml = (
+        f'<w:document xmlns:w="{W}"><w:body><w:p><w:r><w:t><![CDATA[<!DOCTYPE html>]]></w:t></w:r></w:p></w:body></w:document>'
+    )
+    with zipfile.ZipFile(d / "cdata-ok.docx", "w") as zf:
+        zf.writestr("word/document.xml", cdata_xml)
+    out = tmp_path / "w"
+    inv = by_path(inventory(d, out))
+    assert inv["utf16-xxe.docx"]["status"] == "error"
+    assert "DOCTYPE" in inv["utf16-xxe.docx"]["notes"]
+    assert inv["utf16-xxe.docx"]["text_file"] == ""
+    assert not any("EXPANDED_ENTITY" in p.read_text(encoding="utf-8", errors="ignore") for p in out.rglob("*") if p.is_file())
+    assert inv["cdata-ok.docx"]["status"] == "ok"
+    assert "<!DOCTYPE html>" in (out / inv["cdata-ok.docx"]["text_file"]).read_text(encoding="utf-8")
 
 
 def test_symlink_outside_docs_is_never_read_or_hashed(tmp_path):
@@ -763,3 +791,97 @@ def test_md_out_duplicate_raster_basenames_get_unique_files(tmp_path):
     assert "![Figure 2. Q2](diagrams/chart-2.png)" in md
     assert (tmp_path / "out" / "diagrams" / "chart.png").read_bytes() == png_a
     assert (tmp_path / "out" / "diagrams" / "chart-2.png").read_bytes() == png_b
+
+
+def test_svg_sanitizer_handles_nested_dangerous_tags(tmp_path):
+    diagrams = tmp_path / "diagrams"
+    diagrams.mkdir()
+    (diagrams / "nested.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80">'
+        '<scr<script>ipt src="https://example.com/a.js"/>'
+        '<scr<script>ipt>window.pwn=1</sc<script>ript>'
+        '<if<iframe >rame src="https://evil.example/f"/>'
+        '<text x="10" y="40">Safe 42</text>'
+        '</svg>',
+        encoding="utf-8",
+    )
+    proc, doc = build(tmp_path, '# T\n\nSafe 42.\n\n![Nested](nested.svg "Source: notes.md")\n', diagrams=diagrams)
+    assert proc.returncode == 0, proc.stderr
+    svg = re.search(r"<svg .*?</svg>", doc, re.S).group(0)
+    assert "<script" not in svg.lower()
+    assert "<iframe" not in svg.lower()
+    assert "window.pwn" not in svg and "example.com" not in svg and "evil.example" not in svg
+    assert "Safe 42" in svg
+    ET.fromstring(svg)
+
+
+def test_self_closing_svg_with_unquoted_event_handler_stays_valid_xml(tmp_path):
+    diagrams = tmp_path / "diagrams"
+    diagrams.mkdir()
+    (diagrams / "evt.svg").write_text('<svg viewBox="0 0 120 40" onload=x/>', encoding="utf-8")
+    out_md = tmp_path / "out" / "report.md"
+    proc, doc = build(tmp_path, '# T\n\n![Evt](evt.svg "Source: notes.md")\n', "--md-out", out_md, diagrams=diagrams)
+    assert proc.returncode == 0, proc.stderr
+    svg = re.search(r"<svg\b[^>]*/>", doc).group(0)
+    assert "onload" not in svg.lower()
+    assert ET.fromstring(svg).tag.endswith("svg")
+    assert ET.fromstring((tmp_path / "out" / "diagrams" / "evt.svg").read_text(encoding="utf-8")).tag.endswith("svg")
+
+
+def test_svg_style_import_bypass_variants_are_stripped_and_warn(tmp_path):
+    diagrams = tmp_path / "diagrams"
+    diagrams.mkdir()
+    (diagrams / "bypass.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80">'
+        '<style>'
+        '@import/*c*/url("https://evil.example/comment.css");'
+        '@import"https://evil.example/nospace.css";'
+        '@import url("https://evil.example/with space.css");'
+        '.lbl { fill: #111; }'
+        '</style >'
+        '<style>@import url("https://evil.example/ws-close.css");</style >'
+        '<text class="lbl" x="10" y="30">Value 7</text>'
+        '</svg>',
+        encoding="utf-8",
+    )
+    proc, doc = build(tmp_path, '# T\n\nValue 7.\n\n![Bypass](bypass.svg "Source: notes.md")\n', "--strict", "--json", diagrams=diagrams)
+    assert proc.returncode == 1
+    assert "evil.example" not in doc and "@import" not in doc.lower()
+    summary = json.loads(proc.stdout)
+    joined_warnings = "\n".join(summary["warnings"])
+    for expected in ("comment.css", "nospace.css", "with space.css", "ws-close.css"):
+        assert expected in joined_warnings
+
+
+def test_xlsx_col_index_rejects_malformed_and_out_of_range_refs(tmp_path):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("inventory_mod", INVENTORY)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod._col_index("invalid", 0) == 0
+    assert mod._col_index("XFE1", 2) == 2
+    assert mod._col_index("xfd1", 0) == 16383
+
+    d = tmp_path / "docs"
+    d.mkdir()
+    workbook = f'<workbook xmlns="{S}" xmlns:r="{R}"><sheets><sheet name="S1" sheetId="1" r:id="rId1"/></sheets></workbook>'
+    rels = '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>'
+    sheet1 = (
+        f'<worksheet xmlns="{S}"><sheetData>'
+        '<row r="1">'
+        '<c r="invalid" t="inlineStr"><is><t>BadRef</t></is></c>'
+        '<c r="XFE1" t="inlineStr"><is><t>TooWide</t></is></c>'
+        '</row>'
+        '</sheetData></worksheet>'
+    )
+    with zipfile.ZipFile(d / "malformed-ref.xlsx", "w") as zf:
+        zf.writestr("xl/workbook.xml", workbook)
+        zf.writestr("xl/_rels/workbook.xml.rels", rels)
+        zf.writestr("xl/worksheets/sheet1.xml", sheet1)
+    out = tmp_path / "work"
+    inv = by_path(inventory(d, out))
+    assert inv["malformed-ref.xlsx"]["status"] == "ok-partial"
+    text = (out / inv["malformed-ref.xlsx"]["text_file"]).read_text(encoding="utf-8")
+    assert "BadRef\tTooWide" in text
+    assert "\t\t\t" not in text
