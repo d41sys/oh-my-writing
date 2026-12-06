@@ -71,7 +71,7 @@ Concessions ("the data does not cover X") run at full strength in research and d
 
 **Density:** typically one to two pages of body; the appendix may be long.
 
-**Short memo (under about 600 words):** one opening paragraph holds the recommendation, the main reason, and the one doubt that matters and why, in plain sentences; the options and risks follow as short paragraphs under at most two or three plain headings. No separate summary, no labelled "Confidence:" or "Decision requested:" lines, no announced "my confidence is moderate", and no caveat that appears both in the opening and again below.
+**Short memo (under about 500 words):** skip the full multi-section template. Open in two or three lines with the decision (or open choice), headline totals and gaps, main reason, and concrete next action in plain sentences; follow with options and risks as short paragraphs under at most two or three plain headings. No separate summary, no labelled "Confidence:" or "Decision requested:" lines, no announced "my confidence is moderate", and no context or caveat repeated across the opening, body, and close.
 
 **Decision record variant:** for a standing technical or organizational decision, keep the same content as a compact record: status, context, options considered, decision, reasoning, consequences accepted. Keep it findable and short; link the evidence rather than paste it.
 
@@ -97,6 +97,13 @@ Concessions ("the data does not cover X") run at full strength in research and d
 **Finding quality test.** Strip a finding of the research behind it. If it still stands, the report did not need the research for it. If the opposite of a finding is absurd, it is a platitude. Findings that survive both are the report.
 
 **Depth through perspectives.** For an unfamiliar or many-sided topic, look at it from several stakeholder angles (for instance performance, reliability and security, operators, cost and governance), but pick the angles the topic needs, not a fixed number. Include one generalist angle that covers the basic facts so fundamentals are not crowded out. When angles disagree, the synthesis should integrate them rather than list what each said. Decompose the question into three to five concrete sub-questions before searching and structure the findings around them.
+
+**Experimental reproducibility checks.** For empirical and benchmark reports, report four details from the material where applicable:
+
+- **Variability factor:** state what error bars, intervals, or variance figures capture (random seeds, cross-validation splits, bootstrap resamples, or sample subpopulations) along with the run count.
+- **Budget parity:** state the hyperparameter search and compute budget for each compared method, and flag any baseline given less tuning, fewer runs, or weaker hardware than the proposed method.
+- **Split leakage:** check whether preprocessing, normalization, feature selection, duplicate records, or temporal overlap leak evaluation data into training or tuning, and note any exposure plainly.
+- **Dedicated limitations:** preserve a standalone Limitations section when the venue, committee, or reader expects one, naming scope boundaries, failure modes, and assumptions that do not transfer.
 
 **Density:** habit is roughly 1,500 to 6,000 words depending on whether it is a brief, competitive report, or white paper. Length follows the number of findings that matter, not the other way round.
 
@@ -177,6 +184,8 @@ The report settles three things: who the rivals are, on what grounds we meet the
 4. Risks and blockers, each with the effect on the plan, the owner, and the date by which a decision or action is needed.
 5. Asks: each decision as a specific question with its options, the impact of each, a recommended option when the author has one, who decides, the date, and what happens if the date slips. If none are needed, say "No decisions needed this period."
 6. Next period: the few things that will happen, not everything planned.
+
+**Short update (under about 500 words):** skip unused spine sections. Open in two or three lines with overall health, headline totals or budget variance, and the concrete next action, without repeating context below.
 
 **Voice:** terse and factual. Prefer a short table to paragraphs for dates and owners. Do not list activity ("held meetings, reviewed items") in place of outcomes.
 
@@ -262,7 +271,7 @@ A gap is something the notes do not say. The reader's document states it as a fa
 
 | Gap | In the document (reader language) | Marker line, in the reply and `open-questions.md` |
 |---|---|---|
-| no recommendation in the notes | "The source analysis makes no recommendation. The evidence points toward A (analysis, not the author's decision); B would need (...)." Lead with that direction, then the options and a decision rule from the notes' own thresholds and deadlines | `[ASK AUTHOR: notes support A or B; which do you recommend?]` |
+| no recommendation in the notes | "The choice between A and B stays open: A costs ..., B costs ..., and the evidence points toward A (analysis, not the author's decision); B would need (...)." Open with the open choice, headline costs, and direction, then the options and a decision rule from the notes' own thresholds and deadlines | `[ASK AUTHOR: notes support A or B; which do you recommend?]` |
 | no owner or date | "Owner: to be assigned." "Date: not set." | `[ASK AUTHOR: who owns the runbook update, and by when?]` |
 | missing figure (cost, lift, baseline) | "The notes give no cost for this option." or omit the sentence | `[ASK AUTHOR: is there a cost estimate for option B?]` |
 | cause not established | "The cause of the 7-minute alert delay is not known." | `[ASK AUTHOR: has the alert delay been investigated?]` |
@@ -275,7 +284,7 @@ A gap is something the notes do not say. The reader's document states it as a fa
 # Open questions: <report title>
 
 1. [ASK AUTHOR: notes support A or B; which do you recommend?]
-   Blocks: Recommendation. The summary says: "The source analysis makes no recommendation."
+   Blocks: Recommendation. The opening states that the choice between A and B stays open.
 2. [VERIFY: ...]
    Blocks: ...
 ```
