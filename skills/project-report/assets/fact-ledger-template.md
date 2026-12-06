@@ -35,7 +35,7 @@ Computed from ledger rows; each is reproducible and marked derived wherever it a
 |----|-------|---------|--------|
 | D01 | [result with unit] | [for example F03 - F04] | [F03, F04] |
 
-Do not derive anything from a row that is in the Conflicts table until the author picks a value. The one allowed value is the size of the gap between the two (their difference), shown in the report beside both values. In the report a derived value stands next to its inputs with the operation named; it is not restated as a fraction, multiplier or percentage the documents do not give.
+Do not feed a single conflicted row into downstream totals, percentages or trend lines until the author picks a value. From two conflicting rows you may derive the size of the gap between them and, for conflicting spend against an agreed budget, both paired remaining balances side by side (one per source). In the report a derived value stands beside its inputs; simple budget variance in amount and percent is allowed when inputs agree, while synthetic fractions and multipliers the documents do not support are not.
 
 ## Not read or out of scope
 
