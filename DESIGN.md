@@ -210,7 +210,7 @@ Square everywhere: `--radius-card` and `--radius-pill` are `0`. Borders are 1px 
 Newsprint Shade panel, padding clamp 24px to 64px. Struck "before" sentence in Ink Soft at Title size (clamp 1.25rem to 1.625rem), then a hairline-strong rule, then the "after" sentence in display-sized serif with a green label and a Margin Gray caption.
 
 ### Case Disclosure
-Native `<details name="cases">` (exclusive group); only the first case on the page is open on load. Hairline-strong top border (none on the first in a skill block), closing border on the last. Summary in Title type with a green marker, hover to green. Open content: ask paragraph, then an input/output pair. The output panel is newsprint with a 4px ink top rule; the input panel is Newsprint Shade. Cases drawn only from the usage guide have no pair: a single "You get" line (`p.gets`, 65ch) follows the request.
+Native `<details name="cases-<skill>">` (exclusive group per skill section); only the first case on the page is open on load. Hairline-strong top border (none on the first in a skill block), closing border on the last. Summary in Title type with a green marker, hover to green. Open content: ask paragraph, then an input/output pair. The output panel is newsprint with a 4px ink top rule; the input panel is Newsprint Shade. Cases drawn only from the usage guide have no pair: a single "You get" line (`p.gets`, 65ch) follows the request.
 
 ### Skill Jump Nav
 Wrapping row of eleven in-page links in UI type (Bricolage 500, 1rem, optical size 12), 24px column gap, 48px tap height, hover to green. Sits above the skill blocks.
