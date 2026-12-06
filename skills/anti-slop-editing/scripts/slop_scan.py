@@ -64,6 +64,7 @@ CITE_NEAR_RE = re.compile(r"\[\d[^\]]*\]|\([A-Z][^()]*\d{4}[a-z]?\)|\bet al\b|ht
 URL_RE = re.compile(r"(?:https?://|www\.)[^\s<>\"')\]]+")
 EMOJI_RE = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2705\u274C]")
 BOLD_RE = re.compile(r"\*\*[^*\n]+\*\*|__[^_\n]+__")
+RUN_IN_BOLD_PARA_RE = re.compile(r"^\s*(?:\*\*[^*\n]{1,60}(?:[.:]\*\*|\*\*[.:])|__[^_\n]{1,60}(?:[.:]__|__[.:]))[ \t]+\S")
 BOLD_LABEL_BULLET_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+\*\*[^*\n]+\*\*\s*(?:[:\-\u2013\u2014.]|$)")
 BULLET_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(.*\S)\s*$")
 HASHTAG_RE = re.compile(r"(?<![\w&])#[A-Za-z]\w+")
@@ -824,12 +825,21 @@ def _format(masked: str, text: str, locate, profile: str, words: int) -> list:
                 "unless the line is a real scope statement.", "weak")
 
     if profile != "technical":
+        run_in = []
         for b_start, b_end in prose_blocks(masked):
-            n = len(BOLD_RE.findall(masked[b_start:b_end]))
+            block = masked[b_start:b_end]
+            n = len(BOLD_RE.findall(block))
             if n >= 3:
                 add(b_start, "decorative-bold", text[b_start:b_end],
                     f"{n} bold spans in one paragraph. Fine for UI labels, warnings or a glossary; "
                     "otherwise put the point in the sentence's stress position.", "weak")
+            if RUN_IN_BOLD_PARA_RE.match(block):
+                run_in.append((b_start, b_end))
+        if len(run_in) >= 2:
+            first_start, first_end = run_in[0]
+            add(first_start, "run-in-bold-paragraph", text[first_start:first_end],
+                f"{len(run_in)} prose paragraphs open with bold run-in labels. Fine for glossaries, callouts or "
+                "reference entries; reads templated in letters, essays and running prose.", "weak")
 
         run = []
         for i, line in enumerate(lines + [""]):
@@ -869,7 +879,7 @@ def render_human(result: dict, label: str) -> str:
     for note in result["notes"]:
         out.append(f"-> note: {note}")
     if not result["findings"]:
-        out.append("[OK] no candidates found in the families this profile reports.")
+        out.append("[OK] no lexical or format candidates found in this profile; read for document structure, voice, and fit.")
     for f in result["findings"]:
         out.append(f"[FLAG] L{f['line']}:C{f['col']} {f['family']}/{f['pattern']} ({f['strength']}) \"{snippet(f['text'], 70)}\"")
         out.append(f"  -> consider: {f['consider']}")

@@ -53,6 +53,7 @@ Answer each check pass or fail. Fix every failure before returning.
 32. When a stock lead-in ("Studies show that") stood beside a citation, did you drop the lead-in and leave the citation byte-identical?
 33. In `detect`, when the user asked only what sounds off, does every finding name the problem and its cost without rewrite instructions, and are plain slips (a comma splice, a doubled word, two figures that measure different things set side by side) reported as ordinary findings?
 34. For a small or local request, does the answer list just the edited lines, each with a short reason, and leave out the full audit and the full text, naming any serious problem elsewhere in one line without fixing it?
+35. When `slop_scan.py` found zero candidates, did you still read for structural tells (run-in bold paragraph openers in letters or running prose, aphoristic cadence, generic mission framing, tidy closing lines) and report lexical-clean vs. structural findings honestly, without over-editing genuinely clean prose?
 
 ## Final read
 

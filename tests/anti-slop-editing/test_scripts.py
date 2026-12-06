@@ -816,3 +816,46 @@ def test_a_long_document_cannot_hide_a_disclaimer_habit(tmp_path):
     assert "caveat-stack" in found
     few = " ".join(f"Result {i} does not establish a trend." for i in range(5))
     assert "caveat-stack" not in patterns(scan_json(write(tmp_path, "h.md", few + " " + plain), "--profile", "professional"))
+
+
+def test_run_in_bold_paragraphs_trigger_on_two_or_more_in_non_technical_profiles(tmp_path):
+    doc = write(
+        tmp_path,
+        "letter.md",
+        "Introductory sentence without a label.\n\n"
+        "**Audit work.** I reviewed the authentication service and fixed two token bugs.\n\n"
+        "**Next steps:** Send the updated schedule before Friday.\n\n"
+        "__Open questions__: The staging database still needs a backup plan.\n",
+    )
+    for profile in ("professional", "academic"):
+        result = scan_json(doc, "--profile", profile)
+        hits = [f for f in result["findings"] if f["pattern"] == "run-in-bold-paragraph"]
+        assert len(hits) == 1, (profile, hits)
+        assert hits[0]["family"] == "format"
+        assert hits[0]["strength"] == "weak"
+        assert hits[0]["line"] == 3
+        assert "3 prose paragraphs" in hits[0]["consider"]
+    for profile in ("technical", "casual"):
+        assert "run-in-bold-paragraph" not in patterns(scan_json(doc, "--profile", profile))
+
+
+def test_run_in_bold_paragraph_ignores_single_paragraph_and_protected_or_list_regions(tmp_path):
+    single = write(tmp_path, "one.md", "**Summary.** Only one paragraph opens with a bold label.\n\nAnother plain paragraph.\n")
+    assert "run-in-bold-paragraph" not in patterns(scan_json(single))
+
+    protected = write(
+        tmp_path,
+        "prot.md",
+        "```md\n**Code A.** Inside a fence.\n\n**Code B:** Also inside a fence.\n```\n\n"
+        "> **Quote A.** Inside a blockquote.\n>\n> **Quote B:** Still quoted.\n\n"
+        "- **Item A.** Bullet one.\n- **Item B:** Bullet two.\n",
+    )
+    assert "run-in-bold-paragraph" not in patterns(scan_json(protected))
+
+
+def test_zero_hit_human_output_prompts_structural_reading():
+    proc = run(SCAN, str(FIX / "clean.md"))
+    assert proc.returncode == 0
+    assert "[OK] no " in proc.stdout
+    assert "structure" in proc.stdout.lower()
+    proc.stdout.encode("ascii")

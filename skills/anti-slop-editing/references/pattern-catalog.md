@@ -316,6 +316,12 @@ Found by reading shape, not words. Scanner hits here are always weak.
 - Fine when: reference entries, FAQs, option catalogs where order is arbitrary by design.
 - Fix: report it; restructure only if the user asked for structural work.
 
+### Aphoristic paragraph cadence and generic mission framing (found by reading)
+- Looks like: short maxims opening or closing successive paragraphs, or an opening mission statement broad enough to fit any team or applicant before naming the concrete work.
+- Cost: reads rehearsed even when every word passes a lexical scan, and hides what is specific to the reader and occasion.
+- Fine when: a deliberate essay voice backed by author samples, or a mission line tied immediately to a named project, constraint or reader need.
+- Fix: cut the maxim or ground the opening in the specific work the source already gives; if the source lacks a concrete tie, leave or cut the line and ask the author in the reply.
+
 ## 6. Formulaic endings
 
 ### Closing formulas and future-narrative closers (`closing-formula`, `future-narrative`)
@@ -342,6 +348,12 @@ Found by reading shape, not words. Scanner hits here are always weak.
 - Fine when: a summary sentence helps a skimming reader of a long, dense section.
 - Fix: end on the strongest concrete sentence, or hand off to the next point.
 
+### Tidy wrap-up lines (found by reading)
+- Looks like: a neat closing sentence that sums up a letter or essay with broad uplift or a moral after the concrete points have already finished.
+- Cost: leaves a packaged aftertaste even when the rest of the draft uses plain words.
+- Fine when: the closing line states a real next step, offer or concrete takeaway the source supports.
+- Fix: end on the last concrete fact or real request; cut the bow-tying sentence.
+
 ### Lead-in that states the next sentence's conclusion (found by reading)
 - Looks like: "Searches are faster." followed by "The index now answers in 40 ms, down from 90."; "The platform is built for every team." before the facts about who uses it.
 - Cost: the reader meets the claim twice, once as a bare adjective and once with the evidence.
@@ -367,6 +379,12 @@ Found by reading shape, not words. Scanner hits here are always weak.
 - Cost: nothing stands out when everything does.
 - Fine when: UI labels, warnings, glossaries, reference entries.
 - Fix: put the key point in the sentence's stress position; fold label-and-restatement bullets into prose only if the scope allows restructuring.
+
+### Run-in bold paragraph headings (`run-in-bold-paragraph`)
+- Looks like: two or more prose paragraphs opening with a bold label and a period or colon (`**Scope.** ...`, `**Next steps:** ...`).
+- Cost: turns a letter, essay or running narrative into a row of template cards.
+- Fine when: glossaries, callouts, FAQ entries or structured reference notes, or a single bold lead-in used for emphasis.
+- Fix: drop the bold labels and open each paragraph on its subject; merge or reorder paragraphs only when the scope allows structural edits.
 
 ### Fragment bullets (`short-fragment-bullets`)
 - Looks like: five or more bullets of two or three words with no verbs.
