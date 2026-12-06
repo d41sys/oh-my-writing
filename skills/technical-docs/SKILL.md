@@ -3,7 +3,7 @@ name: technical-docs
 description: Use when writing technical text from code, a diff, commits, a config or a methods passage, including a plain-language account of a method for lay readers. Read it before drafting even a short changelog entry or pull request description that looks easy, because the usual failures there are invented results and the wrong reader. Covers a README, API or CLI reference, tutorial, how-to, quickstart, design rationale, code walkthrough, ADR, commit message, release notes and migration guide.
 license: CC-BY-SA-4.0
 metadata:
-  version: "1.12.1"
+  version: "1.12.2"
   skill-author: d41sys
 ---
 
@@ -145,4 +145,4 @@ Reply:  [ASK AUTHOR: which license applies?]
 
 ## Attribution
 
-The four-type model (tutorial, how-to guide, reference, explanation) and its reader-need compass come from Diátaxis by Daniele Procida and contributors, licensed CC-BY-SA 4.0. This skill builds on that model in its own words and adds README, PR, changelog and code-walkthrough guidance. It is shared under the same license, CC-BY-SA 4.0.
+The four-type model (tutorial, how-to guide, reference, explanation) and its reader-need compass are adapted from [Diátaxis](https://diataxis.fr/) ([source repository](https://github.com/evildmp/diataxis-documentation-framework)) by Daniele Procida and contributors, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This skill rewrites that model in its own words and extends it with README, PR, changelog, ADR and code-walkthrough guidance; it is shared under the same [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license (see [LICENSE](LICENSE)).

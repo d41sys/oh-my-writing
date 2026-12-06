@@ -7,7 +7,7 @@
   },
   "homepage": "https://github.com/d41sys/oh-my-writing",
   "repository": "https://github.com/d41sys/oh-my-writing",
-  "license": "MIT",
+  "license": "MIT AND CC-BY-SA-4.0",
   "keywords": [
     "writing",
     "editing",
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "Oh My Writing",
     "shortDescription": "Draft, edit, and review writing without AI slop",
-    "longDescription": "Eleven writing skills: anti-slop editing with meaning preservation, author voice profiles from real samples, structured drafting from material, evidence-grounded claims, independent review, and genre skills for posts, reports, technical documentation, career documents, and project reports with diagrams.",
+    "longDescription": "Eleven writing skills: anti-slop editing with meaning preservation, author voice profiles from real samples, structured drafting from material, evidence-grounded claims, independent review, and genre skills for posts, reports, technical documentation, career documents, project reports with diagrams, and publication-ready results visualization.",
     "developerName": "d41sys",
     "category": "Productivity",
     "capabilities": [

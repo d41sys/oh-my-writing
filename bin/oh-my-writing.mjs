@@ -27,7 +27,7 @@ Usage: oh-my-writing [command] [flags]
 
 Commands:
   install      (default) copy skills to ~/.oh-my-writing and link them into the hosts
-  uninstall    remove the links/copies this tool created (add --restore to bring back the backup)
+  uninstall    remove the links/copies this tool created (add --hosts to scope, --restore for backups)
   list         show installed version and which hosts see each skill
   doctor       list + check for broken links and duplicate skills
 
@@ -37,7 +37,7 @@ Flags:
   --copy           copy skills into the host folders instead of symlinking
   --dry-run        print what would happen, change nothing
   --yes, -y        do not ask for confirmation
-  --force          back up and replace an existing folder that has a skill's name
+  --force          back up and replace an existing folder or link that has a skill's name
   --with-diagram-design     git clone ${DIAGRAM_REPO} and link it too
   --restore        (uninstall) move the latest backup of each path back
   --help, --version
@@ -140,6 +140,16 @@ function readJson(file, fallback) {
   }
 }
 
+const entryHost = (ctx, e) =>
+  e.host || Object.keys(ctx.hostDir).find((k) => e.path.startsWith(ctx.hostDir[k] + path.sep)) || null;
+
+function entryState(e) {
+  const st = lstat(e.path);
+  if (!st) return 'missing';
+  if (e.kind === 'link') return st.isSymbolicLink() && linkPointsTo(e.path, e.target) ? 'owned' : 'changed';
+  return st.isDirectory() && !st.isSymbolicLink() ? 'owned' : 'changed';
+}
+
 function loadManifest(ctx) {
   const m = readJson(ctx.manifestFile, null);
   return m && Array.isArray(m.entries) ? m : { version: null, entries: [] };
@@ -194,6 +204,7 @@ function parseArgs(argv) {
   const o = {
     command: null,
     hosts: [...ALL_HOSTS],
+    hostsExplicit: false,
     copy: false,
     dryRun: false,
     yes: false,
@@ -226,6 +237,7 @@ function parseArgs(argv) {
       const bad = hosts.filter((h) => !ALL_HOSTS.includes(h));
       if (bad.length || !hosts.length) throw new UsageError(`unknown host: ${bad.join(', ') || val} (use ${ALL_HOSTS.join(', ')})`);
       o.hosts = [...new Set(hosts)];
+      o.hostsExplicit = true;
     } else if (bools[flag] && inline === undefined) {
       o[bools[flag]] = true;
     } else if (flag.startsWith('-')) {
@@ -247,8 +259,9 @@ const hostDirKeys = (hosts) => [...new Set(hosts.flatMap((h) => HOST_KEYS[h]))];
 
 function planInstall(ctx, o, names, gitOk) {
   const manifest = loadManifest(ctx);
-  const owned = new Set(manifest.entries.map((e) => e.path));
+  const owned = new Map(manifest.entries.map((e) => [e.path, e]));
   const keys = hostDirKeys(o.hosts);
+  const keySet = new Set(keys);
   const mode = o.copy ? 'copy' : 'link';
   const items = [];
   const conflicts = [];
@@ -271,20 +284,31 @@ function planInstall(ctx, o, names, gitOk) {
         items.push({ ...item, op: 'create' });
         continue;
       }
-      const ours = owned.has(dest) || (st.isSymbolicLink() && linkPointsTo(dest, target));
+      const prev = owned.get(dest);
+      const ours = st.isSymbolicLink()
+        ? linkPointsTo(dest, target) || (prev?.kind === 'link' && linkPointsTo(dest, prev.target))
+        : prev?.kind === 'copy' && st.isDirectory();
       if (ours) {
         const same = mode === 'link' && st.isSymbolicLink() && linkPointsTo(dest, target);
         items.push({ ...item, op: same ? 'keep' : 'replace-own' });
-      } else if (st.isSymbolicLink()) {
-        items.push({ ...item, op: 'replace-foreign-link' });
       } else if (o.force) {
-        items.push({ ...item, op: 'replace-foreign-dir' });
+        items.push({ ...item, op: st.isSymbolicLink() ? 'replace-foreign-link' : 'replace-foreign-dir' });
       } else {
         conflicts.push(dest);
       }
     }
   }
-  return { items, conflicts, warnings, names, targetOf };
+
+  const srcSet = new Set(names.filter((n) => n !== DIAGRAM));
+  const pruneEntries = manifest.entries.filter((e) => e.skill !== DIAGRAM && !srcSet.has(e.skill) && keySet.has(entryHost(ctx, e)));
+  const prunedPaths = new Set(pruneEntries.map((e) => e.path));
+  const stillReferenced = new Set(manifest.entries.filter((e) => !prunedPaths.has(e.path)).map((e) => e.skill));
+  const storeCandidates = new Set([...discoverSkills(ctx.store), ...pruneEntries.map((e) => e.skill)]);
+  const pruneStore = [...storeCandidates]
+    .filter((name) => name !== DIAGRAM && !srcSet.has(name) && !stillReferenced.has(name) && lstat(path.join(ctx.store, name)))
+    .sort();
+
+  return { items, conflicts, warnings, names, targetOf, pruneEntries, pruneStore };
 }
 
 function place(ctx, item, report) {
@@ -311,18 +335,22 @@ async function cmdInstall(ctx, o) {
   const report = { warnings: [...plan.warnings] };
 
   if (plan.conflicts.length) {
-    console.error('Refusing to install: these folders already exist and are not links created by this tool:');
+    console.error('Refusing to install: these paths already exist and were not created by this tool:');
     for (const c of plan.conflicts) console.error(`  ${tilde(ctx, c)}`);
     console.error('Move them yourself, or re-run with --force to back them up to ~/.oh-my-writing/backup/ and replace them.');
     return 1;
   }
 
-  const copyCount = names.filter((n) => n !== DIAGRAM).length;
+  const copyCount = plan.names.filter((n) => n !== DIAGRAM).length;
   console.log(`Oh My Writing ${PKG.version}${dry ? ' (dry run, nothing will change)' : ''}`);
   console.log(`  copy ${copyCount} skills to ${tilde(ctx, ctx.store)}`);
   for (const key of hostDirKeys(o.hosts)) console.log(`  ${o.copy ? 'copy' : 'link'} into ${tilde(ctx, ctx.hostDir[key])}`);
   for (const i of plan.items.filter((x) => x.op === 'replace-foreign-link' || x.op === 'replace-foreign-dir')) {
     console.log(`  back up ${tilde(ctx, i.dest)} (not created by this tool)`);
+  }
+  const prunedSkillNames = [...new Set([...plan.pruneEntries.map((e) => e.skill), ...plan.pruneStore])].sort();
+  if (prunedSkillNames.length) {
+    console.log(`  prune removed skill(s): ${prunedSkillNames.join(', ')}`);
   }
 
   if (!dry && !o.yes && process.stdin.isTTY) {
@@ -336,21 +364,24 @@ async function cmdInstall(ctx, o) {
   const manifest = loadManifest(ctx);
   const linked = [];
   const copied = [];
-  let kept = 0;
+  const kept = [];
+  const pruned = [];
   let diagramReady = true;
+  let completed = false;
+  let dirty = false;
 
   try {
     if (!dry) {
       fs.mkdirSync(ctx.store, { recursive: true });
-      for (const name of names.filter((n) => n !== DIAGRAM)) {
+      for (const name of plan.names.filter((n) => n !== DIAGRAM)) {
         const dest = path.join(ctx.store, name);
         removePath(dest);
         copyTree(path.join(SRC_SKILLS, name), dest);
+        dirty = true;
       }
-      fs.writeFileSync(ctx.versionFile, PKG.version + '\n');
     }
 
-    if (o.withDiagram) {
+    if (plan.names.includes(DIAGRAM)) {
       const skillMd = path.join(plan.targetOf(DIAGRAM), 'SKILL.md');
       if (resolves(skillMd)) {
         console.log(`  ${DIAGRAM}: reusing ${tilde(ctx, ctx.diagramDir)}`);
@@ -371,25 +402,60 @@ async function cmdInstall(ctx, o) {
     for (const item of plan.items) {
       if (item.name === DIAGRAM && !diagramReady) continue;
       if (item.op === 'keep') {
-        kept++;
-        upsert(manifest, { path: item.dest, kind: 'link', skill: item.name, host: item.key, target: item.target });
+        kept.push(item);
+        if (!dry) {
+          upsert(manifest, { path: item.dest, kind: 'link', skill: item.name, host: item.key, target: item.target });
+          dirty = true;
+        }
         continue;
       }
       if (item.op === 'replace-foreign-link' || item.op === 'replace-foreign-dir') {
         backup.move(item.dest, `${item.key}-skills`);
+        if (!dry) dirty = true;
       } else if (item.op === 'replace-own' && !dry) {
         removePath(item.dest);
+        dirty = true;
       }
       let kind = item.mode;
-      if (!dry) kind = place(ctx, item, report);
+      if (!dry) {
+        kind = place(ctx, item, report);
+        dirty = true;
+      }
       (kind === 'link' ? linked : copied).push(item);
       if (!dry) upsert(manifest, { path: item.dest, kind, skill: item.name, host: item.key, target: item.target });
     }
-  } finally {
+
+    for (const e of plan.pruneEntries) {
+      const state = entryState(e);
+      if (state === 'owned') {
+        if (!dry) removePath(e.path);
+        pruned.push(e);
+      } else if (state === 'changed') {
+        report.warnings.push(`left ${tilde(ctx, e.path)} in place (no longer the ${e.kind} this tool made)`);
+      }
+      if (!dry) {
+        manifest.entries = manifest.entries.filter((x) => x.path !== e.path);
+        dirty = true;
+      }
+    }
+
     if (!dry) {
-      manifest.version = PKG.version;
-      manifest.installedAt = new Date().toISOString();
-      manifest.backups = [...(manifest.backups || []), ...(backup.dir ? [{ dir: backup.dir, entries: backup.entries }] : [])];
+      for (const name of plan.pruneStore) {
+        removePath(path.join(ctx.store, name));
+        dirty = true;
+      }
+      fs.writeFileSync(ctx.versionFile, PKG.version + '\n');
+    }
+    completed = true;
+  } finally {
+    if (!dry && (completed || dirty)) {
+      if (completed) {
+        manifest.version = PKG.version;
+        manifest.installedAt = new Date().toISOString();
+      }
+      if (backup.dir) {
+        manifest.backups = [...(manifest.backups || []), { dir: backup.dir, entries: backup.entries }];
+      }
       saveManifest(ctx, manifest);
     }
     backup.finish();
@@ -400,12 +466,17 @@ async function cmdInstall(ctx, o) {
   for (const key of hostDirKeys(o.hosts)) {
     const l = linked.filter((i) => i.key === key).length;
     const c = copied.filter((i) => i.key === key).length;
+    const k = kept.filter((i) => i.key === key).length;
+    const p = pruned.filter((e) => entryHost(ctx, e) === key).length;
     const parts = [];
     if (l) parts.push(`${l} ${dry ? 'to link' : 'linked'}`);
     if (c) parts.push(`${c} ${dry ? 'to copy' : 'copied'}`);
-    const keptHere = plan.items.filter((i) => i.key === key && i.op === 'keep').length;
-    if (keptHere) parts.push(`${keptHere} already linked`);
+    if (k) parts.push(`${k} already linked`);
+    if (p) parts.push(`${p} ${dry ? 'to prune' : 'pruned'}`);
     console.log(`  ${tilde(ctx, ctx.hostDir[key])}: ${parts.join(', ') || 'nothing'} (${hostsFor(o.hosts, key)})`);
+  }
+  if (plan.pruneStore.length) {
+    console.log(`  ${dry ? 'Would prune' : 'Pruned'} ${plan.pruneStore.length} removed skill(s) from ${tilde(ctx, ctx.store)}: ${plan.pruneStore.join(', ')}`);
   }
   if (backup.entries.length) {
     console.log(`  ${dry ? 'Would back up' : 'Backed up'} (moved, not deleted) to ${tilde(ctx, backup.dir)}:`);
@@ -439,16 +510,22 @@ function listBackups(ctx) {
     .sort((a, b) => (a.name < b.name ? 1 : -1)); // newest first
 }
 
-function restoreBackups(ctx, dry) {
+function restoreBackups(ctx, dry, keys = null) {
   const seen = new Set();
   const restored = [];
   const skipped = [];
+  const inScope = (p) => !keys || [...keys].some((k) => p.startsWith(ctx.hostDir[k] + path.sep));
   for (const b of listBackups(ctx)) {
     let remaining = 0;
     const left = [];
     for (const e of b.meta.entries) {
       const src = path.join(b.dir, e.backup);
       if (!lstat(src)) continue;
+      if (!inScope(e.original)) {
+        remaining++;
+        left.push(e);
+        continue;
+      }
       if (seen.has(e.original)) {
         remaining++;
         left.push(e);
@@ -475,45 +552,51 @@ function restoreBackups(ctx, dry) {
 async function cmdUninstall(ctx, o) {
   const dry = o.dryRun;
   const manifest = loadManifest(ctx);
+  const keys = o.hostsExplicit ? new Set(hostDirKeys(o.hosts)) : null;
+  const targets = keys ? manifest.entries.filter((e) => keys.has(entryHost(ctx, e))) : manifest.entries;
+  const remaining = keys ? manifest.entries.filter((e) => !keys.has(entryHost(ctx, e))) : [];
   const removed = [];
   const left = [];
 
   console.log(`Oh My Writing uninstall${dry ? ' (dry run, nothing will change)' : ''}`);
-  if (!manifest.entries.length && !o.restore) {
-    console.log('Nothing to remove: no manifest entries in ' + tilde(ctx, ctx.manifestFile));
+  if (!targets.length && !o.restore) {
+    const scope = o.hostsExplicit ? ` for ${o.hosts.join(', ')}` : '';
+    console.log(`Nothing to remove${scope}: no matching manifest entries in ${tilde(ctx, ctx.manifestFile)}`);
     return 0;
   }
   if (!dry && !o.yes && process.stdin.isTTY) {
-    if (!(await confirm(`Remove ${manifest.entries.length} link/copy entries${o.restore ? ' and restore the backup' : ''}? [y/N] `))) {
+    if (!(await confirm(`Remove ${targets.length} link/copy entries${o.restore ? ' and restore the backup' : ''}? [y/N] `))) {
       console.log('Cancelled. Nothing changed.');
       return 1;
     }
   }
 
-  for (const e of manifest.entries) {
-    const st = lstat(e.path);
-    if (!st) continue;
-    if (e.kind === 'link') {
-      if (st.isSymbolicLink() && linkPointsTo(e.path, e.target)) {
-        if (!dry) fs.unlinkSync(e.path);
-        removed.push(e.path);
-      } else left.push(`${e.path} (no longer the link this tool made)`);
-    } else if (st.isDirectory() && !st.isSymbolicLink()) {
-      if (!dry) fs.rmSync(e.path, { recursive: true, force: true });
+  for (const e of targets) {
+    const state = entryState(e);
+    if (state === 'missing') continue;
+    if (state === 'owned') {
+      if (!dry) removePath(e.path);
       removed.push(e.path);
-    } else left.push(`${e.path} (no longer the copy this tool made)`);
+    } else {
+      left.push(`${e.path} (no longer the ${e.kind} this tool made)`);
+    }
   }
 
   if (!dry) {
-    removePath(ctx.store);
-    removePath(ctx.versionFile);
-    removePath(ctx.manifestFile);
+    if (remaining.length) {
+      manifest.entries = remaining;
+      saveManifest(ctx, manifest);
+    } else {
+      removePath(ctx.store);
+      removePath(ctx.versionFile);
+      removePath(ctx.manifestFile);
+    }
   }
 
   let restore = { restored: [], skipped: [] };
-  if (o.restore) restore = restoreBackups(ctx, dry);
+  if (o.restore) restore = restoreBackups(ctx, dry, keys);
 
-  if (!dry) {
+  if (!dry && !remaining.length) {
     for (const d of [ctx.backupRoot, ctx.root]) {
       try {
         fs.rmdirSync(d);
@@ -526,6 +609,9 @@ async function cmdUninstall(ctx, o) {
   console.log(`  ${dry ? 'Would remove' : 'Removed'} ${removed.length} link/copy entries:`);
   for (const p of removed) console.log(`    ${tilde(ctx, p)}`);
   for (const p of left) console.log(`  left in place: ${tilde(ctx, p)}`);
+  if (remaining.length) {
+    console.log(`  Kept ${remaining.length} link/copy entries for remaining host(s) and ${tilde(ctx, ctx.store)}.`);
+  }
   if (o.restore) {
     console.log(`  ${dry ? 'Would restore' : 'Restored'} ${restore.restored.length} path(s) from backup:`);
     for (const p of restore.restored) console.log(`    ${tilde(ctx, p)}`);
@@ -534,7 +620,9 @@ async function cmdUninstall(ctx, o) {
   } else if (listBackups(ctx).length) {
     console.log(`  Backups are kept in ${tilde(ctx, ctx.backupRoot)}. Add --restore to move the latest ones back.`);
   }
-  if (fs.existsSync(ctx.diagramDir)) console.log(`  ${tilde(ctx, ctx.diagramDir)} was left in place; delete it yourself if you no longer want it.`);
+  if (!remaining.length && fs.existsSync(ctx.diagramDir)) {
+    console.log(`  ${tilde(ctx, ctx.diagramDir)} was left in place; delete it yourself if you no longer want it.`);
+  }
   return 0;
 }
 
@@ -641,6 +729,14 @@ function cmdList(ctx, o, doctor) {
     for (const r of have.filter((x) => x.states[key] === 'foreign')) {
       warns.push(`${tilde(ctx, path.join(ctx.hostDir[key], r.name))} is a folder this tool did not create`);
     }
+  }
+
+  const ownPresent = (s) => s === 'linked' || s === 'copy';
+  const ompDual = info.rows.filter((r) => ownPresent(r.states.agents) && ownPresent(r.states.claude));
+  if (ompDual.length) {
+    warns.push(
+      `omp scans both ${tilde(ctx, ctx.hostDir.agents)} and ${tilde(ctx, ctx.hostDir.claude)}: ${ompDual.length} skill(s) are installed in both folders. If you use omp, deduplicate by keeping one folder (e.g. uninstall --hosts claude or --hosts codex).`,
+    );
   }
 
   const dupes = findPluginDuplicates(ctx, info.names);

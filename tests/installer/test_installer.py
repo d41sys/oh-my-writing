@@ -219,8 +219,19 @@ def test_with_diagram_design_without_git_warns_not_fails(home, tmp_path):
     )
     assert r.returncode == 0, r.stderr
     assert "git not found" in r.stdout
+    assert "git clone of diagram-design failed" not in r.stdout
+    assert r.stdout.count("warning:") == 1
+    assert f"{len(SKILLS)} linked" in r.stdout
     assert not (home / ".agents" / "skills" / "diagram-design").exists()
     assert len(list((home / ".agents" / "skills").iterdir())) == len(SKILLS)
+    # re-running keeps exact count and still warns once
+    r2 = subprocess.run(
+        [str(bindir / "node"), str(CLI), "install", "--yes", "--with-diagram-design"],
+        env=env, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=120,
+    )
+    assert r2.returncode == 0, r2.stderr
+    assert r2.stdout.count("warning:") == 1
+    assert f"{len(SKILLS)} already linked" in r2.stdout
 
 
 def test_unknown_flag_is_usage_error(home):
@@ -256,3 +267,191 @@ def test_with_diagram_design_clones_and_links(home, tmp_path):
     assert r.returncode == 0
     assert not (home / ".agents" / "skills" / "diagram-design").exists()
     assert clone.exists()  # the clone is left for the user to delete
+
+
+def test_upgrade_prunes_removed_skills_and_keeps_diagram_and_user_files(home):
+    assert run(home, "install", "--yes").returncode == 0
+    store = home / ".oh-my-writing" / "skills"
+    manifest_path = home / ".oh-my-writing" / "manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+
+    # Seed a removed skill in store + both hosts, a user-replaced removed skill, an active diagram-design, and an unmanaged folder.
+    old_store = store / "academic-writing"
+    old_store.mkdir()
+    (old_store / "SKILL.md").write_text("# old\n")
+    for key, host_dir in (("claude", home / ".claude" / "skills"), ("agents", home / ".agents" / "skills")):
+        link = host_dir / "academic-writing"
+        link.symlink_to(old_store)
+        manifest["entries"].append({"path": str(link), "kind": "link", "skill": "academic-writing", "host": key, "target": str(old_store)})
+
+    replaced = home / ".claude" / "skills" / "old-replaced"
+    replaced.mkdir()
+    (replaced / "SKILL.md").write_text("user owns this\n")
+    manifest["entries"].append({
+        "path": str(replaced), "kind": "link", "skill": "old-replaced", "host": "claude",
+        "target": str(store / "old-replaced"),
+    })
+
+    diag_target = home / ".oh-my-writing" / "diagram-design" / "skills" / "diagram-design"
+    diag_target.mkdir(parents=True)
+    (diag_target / "SKILL.md").write_text("# diag\n")
+    diag_link = home / ".claude" / "skills" / "diagram-design"
+    diag_link.symlink_to(diag_target)
+    manifest["entries"].append({"path": str(diag_link), "kind": "link", "skill": "diagram-design", "host": "claude", "target": str(diag_target)})
+
+    unmanaged = home / ".claude" / "skills" / "my-custom"
+    unmanaged.mkdir()
+    (unmanaged / "SKILL.md").write_text("custom\n")
+
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+
+    # Dry run reports pruning and changes nothing
+    before = tree(home)
+    dry = run(home, "install", "--dry-run", "--yes")
+    assert dry.returncode == 0, dry.stderr
+    assert "academic-writing" in dry.stdout and "to prune" in dry.stdout
+    assert tree(home) == before
+
+    # Host-scoped upgrade prunes only claude and keeps store while agents still references it
+    r1 = run(home, "install", "--yes", "--hosts", "claude")
+    assert r1.returncode == 0, r1.stderr
+    assert not (home / ".claude" / "skills" / "academic-writing").exists()
+    assert (home / ".agents" / "skills" / "academic-writing").is_symlink()
+    assert old_store.exists()
+
+    # Full upgrade finishes pruning agents + store, keeping diagram-design and user folders
+    r2 = run(home, "install", "--yes")
+    assert r2.returncode == 0, r2.stderr
+    assert "1 pruned" in r2.stdout
+    assert not (home / ".agents" / "skills" / "academic-writing").exists()
+    assert not old_store.exists()
+    assert diag_link.is_symlink() and Path(os.readlink(diag_link)) == diag_target
+    assert (unmanaged / "SKILL.md").read_text() == "custom\n"
+    assert (replaced / "SKILL.md").read_text() == "user owns this\n"
+    updated = json.loads(manifest_path.read_text())
+    skills_in_manifest = {e["skill"] for e in updated["entries"]}
+    assert "academic-writing" not in skills_in_manifest
+    assert "old-replaced" not in skills_in_manifest
+    assert "diagram-design" in skills_in_manifest
+
+
+def test_uninstall_hosts_scopes_removal_and_keeps_store_until_empty(home):
+    assert run(home, "install", "--yes").returncode == 0
+    r1 = run(home, "uninstall", "--yes", "--hosts", "claude")
+    assert r1.returncode == 0, r1.stderr
+    assert not list((home / ".claude" / "skills").iterdir())
+    assert sorted(p.name for p in (home / ".agents" / "skills").iterdir()) == SKILLS
+    assert (home / ".oh-my-writing" / "skills").is_dir()
+    assert (home / ".oh-my-writing" / "VERSION").exists()
+    manifest = json.loads((home / ".oh-my-writing" / "manifest.json").read_text())
+    assert {e["host"] for e in manifest["entries"]} == {"agents"}
+    assert run(home, "doctor").returncode == 0
+
+    # Repeating uninstall for an already-removed host is a safe no-op
+    r_noop = run(home, "uninstall", "--yes", "--hosts", "claude")
+    assert r_noop.returncode == 0
+    assert (home / ".oh-my-writing" / "skills").is_dir()
+    assert len(list((home / ".agents" / "skills").iterdir())) == len(SKILLS)
+
+    # Removing the final remaining host deletes the shared store and manifest
+    r2 = run(home, "uninstall", "--yes", "--hosts", "codex")
+    assert r2.returncode == 0, r2.stderr
+    assert not list((home / ".agents" / "skills").iterdir())
+    assert not (home / ".oh-my-writing" / "skills").exists()
+    assert not (home / ".oh-my-writing" / "manifest.json").exists()
+    assert not (home / ".oh-my-writing" / "VERSION").exists()
+
+
+def test_uninstall_hosts_restore_scopes_backups(home):
+    claude_foreign = home / ".claude" / "skills" / "author-voice"
+    claude_foreign.mkdir(parents=True)
+    (claude_foreign / "SKILL.md").write_text("mine claude\n")
+    agents_foreign = home / ".agents" / "skills" / "author-voice"
+    agents_foreign.mkdir(parents=True)
+    (agents_foreign / "SKILL.md").write_text("mine agents\n")
+
+    assert run(home, "install", "--yes", "--force").returncode == 0
+    assert run(home, "uninstall", "--yes", "--hosts", "claude", "--restore").returncode == 0
+    assert not claude_foreign.is_symlink() and (claude_foreign / "SKILL.md").read_text() == "mine claude\n"
+    assert agents_foreign.is_symlink()
+
+    assert run(home, "uninstall", "--yes", "--hosts", "codex", "--restore").returncode == 0
+    assert not agents_foreign.is_symlink() and (agents_foreign / "SKILL.md").read_text() == "mine agents\n"
+    assert not (home / ".oh-my-writing").exists()
+
+
+def test_foreign_symlink_requires_force_and_restores(home, tmp_path):
+    ext = tmp_path / "external-skill"
+    ext.mkdir()
+    (ext / "SKILL.md").write_text("external\n")
+    foreign_link = home / ".claude" / "skills" / "author-voice"
+    foreign_link.parent.mkdir(parents=True)
+    foreign_link.symlink_to(ext)
+
+    before = tree(home)
+    blocked = run(home, "install", "--yes")
+    assert blocked.returncode == 1
+    assert "author-voice" in blocked.stderr and "--force" in blocked.stderr
+    assert tree(home) == before
+
+    forced = run(home, "install", "--yes", "--force")
+    assert forced.returncode == 0, forced.stderr
+    assert foreign_link.is_symlink()
+    assert Path(os.readlink(foreign_link)) == home / ".oh-my-writing" / "skills" / "author-voice"
+
+    restored = run(home, "uninstall", "--restore", "--yes")
+    assert restored.returncode == 0, restored.stderr
+    assert foreign_link.is_symlink() and Path(os.readlink(foreign_link)) == ext
+
+
+def test_partial_install_failure_does_not_stamp_version(home):
+    # Fresh install fails midway when ~/.agents/skills is a regular file after ~/.claude/skills succeeds
+    (home / ".agents").mkdir(parents=True)
+    (home / ".agents" / "skills").write_text("blocker\n")
+
+    r = run(home, "install", "--yes")
+    assert r.returncode == 1
+    manifest_path = home / ".oh-my-writing" / "manifest.json"
+    assert manifest_path.exists()
+    manifest = json.loads(manifest_path.read_text())
+    assert manifest["version"] is None
+    assert len(manifest["entries"]) == len(SKILLS)
+    assert not (home / ".oh-my-writing" / "VERSION").exists()
+    # Partial entries can still be rolled back cleanly via uninstall
+    assert run(home, "uninstall", "--yes").returncode == 0
+    assert not list((home / ".claude" / "skills").iterdir())
+
+    # Upgrade failure preserves previous installed version
+    (home / ".agents" / "skills").unlink()
+    assert run(home, "install", "--yes", "--hosts", "claude").returncode == 0
+    m = json.loads(manifest_path.read_text())
+    m["version"] = "1.0.0"
+    manifest_path.write_text(json.dumps(m, indent=2) + "\n")
+    (home / ".oh-my-writing" / "VERSION").write_text("1.0.0\n")
+    (home / ".agents" / "skills").write_text("blocker\n")
+
+    r2 = run(home, "install", "--yes")
+    assert r2.returncode == 1
+    assert json.loads(manifest_path.read_text())["version"] == "1.0.0"
+    assert (home / ".oh-my-writing" / "VERSION").read_text().strip() == "1.0.0"
+
+
+def test_doctor_warns_on_omp_dual_folder_duplicates(home):
+    assert run(home, "install", "--yes").returncode == 0
+    r = run(home, "doctor")
+    assert r.returncode == 0
+    assert "omp scans both" in r.stdout and "--hosts" in r.stdout
+
+    assert run(home, "uninstall", "--yes", "--hosts", "claude").returncode == 0
+    r2 = run(home, "doctor")
+    assert r2.returncode == 0
+    assert "omp scans both" not in r2.stdout
+
+
+def test_installed_technical_docs_retains_cc_by_sa_license(home):
+    assert run(home, "install", "--yes").returncode == 0
+    lic = home / ".oh-my-writing" / "skills" / "technical-docs" / "LICENSE"
+    assert lic.exists()
+    text = lic.read_text()
+    assert "https://creativecommons.org/licenses/by-sa/4.0/legalcode" in text
+    assert "https://diataxis.fr/" in text
