@@ -94,6 +94,9 @@ Related traps:
 - A p-value does not give the probability that the hypothesis is true.
 - Many comparisons make chance findings likely. If many were run, say how many and how they were handled; label unplanned patterns as exploratory.
 - One run is an anecdote for a noisy quantity. Report runs or seeds and the spread.
+- **Name the factor of variability.** For every error bar, shaded band, or spread figure, state both the statistic (standard deviation, standard error, or confidence interval) and what varies across repetitions (random seeds, data splits, decoding samples, or annotators).
+- **Match statistical test assumptions to the data.** Use paired tests when systems are evaluated on the same items, and do not apply tests that assume independent samples to overlapping cross-validation folds or repeated runs on a single fixed test set without accounting for dependence.
+- **Explain omitted error bars.** If error bars or repeated runs are omitted because compute limits prevented reruns, state that reason and the exact run count explicitly instead of leaving a bare point estimate.
 - Say what population an interval speaks for (this sample, or a wider group).
 - Separate confirmed claims (planned test) from exploratory ones (noticed later).
 - Practical size: say whether the difference matters in terms the reader cares about (minutes saved, money, risk), with the numbers.

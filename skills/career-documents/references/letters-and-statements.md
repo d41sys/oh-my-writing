@@ -33,15 +33,20 @@ Write the cover letter after the tailored résumé so the two agree. If only one
 A cover letter is a short argument that the candidate meets this employer's stated needs. It does not restate the résumé. It answers three questions the résumé cannot carry well: why this role, why this organization, and what two or three concrete experiences prove fit.
 
 ### 2.2 Before drafting
-1. List three to five requirements from the posting and the two or three true achievements that answer them.
-2. Find one organization-specific hook that is publicly checkable (a product, method, public project, stated problem in the posting). If none can be found, write without a fake one and tell the user in the reply that the letter has no organization-specific hook.
-3. Write a one-sentence thesis of fit naming two or three true qualifications mapped to the requirements. The body proves it.
-4. Check each fact against the candidate's material. A claim without support is removed from the letter; if it matters, the question goes to the reply as an `[ASK AUTHOR: ...]` line, never into the letter.
+1. Pick the candidate's career mission and positioning for the target role family before drafting. Work from an adjacent role family belongs in the body as supporting evidence, never in the opening as the stated career goal.
+2. List three to five requirements from the posting and the two or three true achievements that answer them.
+3. Find one organization-specific hook that is publicly checkable (a product, method, public project, stated problem in the posting). If none can be found, write without a fake one and tell the user in the reply that the letter has no organization-specific hook.
+4. Write a one-sentence thesis of fit naming two or three true qualifications mapped to the requirements. The body proves it.
+5. Check each fact against the candidate's material. A claim without support is removed from the letter; if it matters, the question goes to the reply as an `[ASK AUTHOR: ...]` line, never into the letter.
+
+When the candidate asks what a professional or domain term in a posting means, explain it briefly at the definition level so they can decide what they have done. Never use textbook formalism or a strict document format to rule out hands-on experience the candidate describes.
 
 ### 2.3 Structure (about three to four short paragraphs)
-1. **Opening (two to three sentences):** name the role (and the requisition ID if the employer uses one), land a specific hook, and state the thesis. If the candidate has a direct link to the role (uses the product, knows someone who works there and has permission to name them, has deep field knowledge), put it first.
+Write plain prose paragraphs with no run-in bold paragraph headings (starting every paragraph with a bold label such as `**Topic.**` reads templated; public-sector criteria letters in section 2.8 are the exception).
+
+1. **Opening (two to three sentences):** name the role (and the requisition ID if the employer uses one), land a specific hook, and state the thesis and career mission for this role family. If the candidate has a direct link to the role (uses the product, knows someone who works there and has permission to name them, has deep field knowledge), put it first.
 2. **Evidence paragraph one:** the strongest match. Their need, then the candidate's parallel experience, then the result or what was learned.
-3. **Evidence paragraph two:** a second match or a different requirement. This is also the place for a short, honest gap note if one matters.
+3. **Evidence paragraph two:** a second match or a different requirement. Candidate-supplied evidence outside the CV (such as stakeholder communication or project coordination) may take a short paragraph here when it answers the posting and ties to real roles and dates. A short note on a confirmed gap also fits here if one matters.
 4. **Close (two to three sentences):** one specific contribution the candidate would bring, an invitation to talk, thanks, and any necessary logistics (relocation timing, pending credential date).
 
 ### 2.4 Openings
@@ -53,7 +58,8 @@ Test: a reader who knows the company can tell which company and which role the o
 
 ### 2.5 Evidence paragraphs
 - Pick the two or three strongest matches. Do not tour the whole résumé.
-- Add what the résumé cannot hold: constraints, stakeholders, trade-offs, why the result mattered.
+- Add what the résumé cannot hold: constraints, stakeholders, trade-offs, why the result mattered. When the candidate supplies real experience outside the CV (such as stakeholder communication or project coordination), allow a short paragraph for it tied to actual roles and dates.
+- Write plain prose paragraphs with no run-in bold paragraph headings.
 - Skeleton: brief situation, what the candidate personally did, the result with a true figure if one exists.
 - Match sentence shape: employer need, then parallel experience, then specific result.
 - Tie each paragraph to a need the employer stated or a problem the research revealed. Explain how the experience carries into the new role.
@@ -63,7 +69,7 @@ Test: a reader who knows the company can tell which company and which role the o
 - Break long paragraphs.
 
 ### 2.6 Gaps and complications
-- **Skill gap:** acknowledge once, name what is being learned, point to the closest true proof.
+- **Skill gap:** state a gap or "I have not yet..." in the letter only when the candidate explicitly confirmed that gap. Acknowledge a confirmed gap once in one short sentence, point to the closest true proof, and note active learning. When the candidate's record is simply silent on a requirement, never assert a first-person negative from silence; omit the negative claim and ask in the reply (`[ASK AUTHOR: have you done X, and with which tools or systems?]`).
 - **Career change:** lead with transferable skills and bridge work; keep old titles out of the lead.
 - **Employment gap:** one clean sentence of context (study, care, health, travel, layoff), then recent relevant activity.
 - **Over-qualified:** say plainly why this scope is wanted.
@@ -172,20 +178,21 @@ Each program needs its own version. Swapping a faculty name is not tailoring. Ke
 3. At least one specific, true result appears.
 4. Every prompt question or criterion has a home.
 5. Length is verified against the governing limit, not against these heuristics.
-6. Clichés and template phrases replaced by evidence, in the author's voice.
+6. Plain prose paragraphs with no run-in bold paragraph headings (except public-sector criteria letters), and clichés or template phrases replaced by evidence in the author's voice.
 7. Regional salutation, sign-off and spelling consistent.
 8. The statement or letter itself holds no marker, bracket placeholder or note to the author; open items and `[VERIFY: ...]` lines are in the reply (and in `open-questions.md` when a file is written).
 
 ## 6. Gaps in a letter or statement
 
-The reader is a hiring manager or a committee. A gap is stated as a fact about the candidate's record, in one plain sentence, or the sentence is left out; the question goes to the author.
+The reader is a hiring manager or a committee. State a gap or "I have not yet..." in reader-facing prose only when the candidate explicitly confirmed that gap. When the record is silent, omit any first-person negative claim and ask the author.
 
 | Gap | In the letter or statement | In the reply and `open-questions.md` |
 | --- | --- | --- |
 | no result or figure for an example | the action and what is known to have happened, without a number | `[ASK AUTHOR: how many users, and what changed after the migration?]` |
 | no fit detail about the employer or program | a shorter fit paragraph naming only what the user supplied or the posting states; no flattery filler | `[ASK AUTHOR: one course, lab or project at the program that matters to you, and why?]` |
 | no faculty or lab the user has read | directions of interest and the expertise wanted, no named person | `[ASK AUTHOR: a faculty member whose current work you have read?]` |
-| prompt question with no material (a failure, a leadership example) | omitted, or one plain sentence on the situation as it is ("My thesis is my first research project.") | `[ASK AUTHOR: is there an example for the prompt on teamwork?]` |
+| required skill not mentioned in the record | no "I have not done X" claim; omit the negative and lead with the nearest true proof | `[ASK AUTHOR: have you done X, and with which tools or systems?]` |
+| prompt question with no material (a failure, a leadership example) | omit any negative claim and keep only confirmed facts; write a gap statement only if the candidate explicitly confirmed it | `[ASK AUTHOR: do you have a concrete example for the prompt on teamwork, and in which role?]` |
 | a program fact from memory (deadline, limit, course name) | used only as the user stated it; no hedge in the text | `[VERIFY: course name against the current curriculum page]` |
 | weak grade or career gap that informs readiness | one factual line, dates accurate | none unless the cause is unknown: `[ASK AUTHOR: one-line reason for the gap in 2022?]` |
 

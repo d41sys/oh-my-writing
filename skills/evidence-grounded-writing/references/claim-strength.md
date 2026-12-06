@@ -45,7 +45,7 @@ A hedge is right when the uncertainty is real and about the effect itself (for e
 
 Stacked hedges collapse to one: "may possibly be able to reduce" becomes "may reduce". Keep the single hedge that carries the real uncertainty (a preclinical result, an interval that spans zero); never collapse to none when the evidence is that weak.
 
-Guarantee claims deserve extra suspicion. Words like "always", "never", "all", "guarantees", "proven" ask for a proof or exhaustive check. A benchmark, however large, is a systematic claim. If you cannot find the proof, downgrade the wording and keep the number.
+Guarantee claims deserve extra suspicion. Words like "always", "never", "all", "guarantees", "proven" ask for a proof or exhaustive check. A benchmark, however large, is a systematic claim. If you cannot find the proof, downgrade the wording and keep the number. When a claim rests on a theoretical guarantee, state the assumptions the proof requires and check whether the empirical setting satisfies them; a theorem under strict assumptions does not extend past empirical scope.
 
 ## 2. Claim types and the verbs that fit
 
@@ -123,6 +123,8 @@ Also:
 - Where the gain is small, show raw numbers next to the relative change so the reader can judge scale.
 - Each metric shows one property. A metric for accuracy says nothing about cost or fairness; state which property the claim is about.
 - Baseline numbers say where they came from: reproduced by the author, or taken from a paper.
+- Check for leakage across training, validation, and test splits (shared entities, duplicate examples, preprocessing fit across the whole dataset, or tuning on the test split). A metric computed on leaked splits does not support an out-of-sample claim.
+- Check whether the proposed method and each baseline received comparable hyperparameter and compute search budgets. When the proposed method was tuned more heavily than a baseline, state the budget difference instead of claiming an equal-footing win.
 - Report ties and parity as results. When a metric exists in raw and adjusted form, give both; showing only the flattering one is a credibility failure.
 - Do not blend figures that use different definitions, windows, currencies or price bases into one number without converting and saying so. Do not average two conflicting measurements into a made-up midpoint.
 
@@ -130,6 +132,7 @@ Also:
 
 - State a limit where it changes what the reader should do or believe, directly beside the claim it limits.
 - State it once. If a limit applies to the whole result, put it in one clear place (a limits paragraph or the sentence introducing the result), not on every line.
+- Keep a dedicated Limitations section (listing implicit assumptions, failure modes, and scope bounds) when an academic venue requires one, rather than stripping it under the inline-caveat rule.
 - Make it specific: what is unknown, why, and in which direction it could move the result. "Results may vary" tells the reader nothing; "we tested one dataset, so the gain on noisier data is unknown" does.
 - Keep real uncertainty (an interval, a disagreement between sources) in the text; do not smooth it into confident prose.
 - Do not apologise for a solid result. If the evidence is strong, say it plainly.

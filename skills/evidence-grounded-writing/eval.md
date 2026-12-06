@@ -14,20 +14,20 @@ Answer each check pass or fail. Fix every failure before returning.
 
 6. Is each claim worded at the strongest level its evidence supports (existence, narrow scope, systematic, guarantee), with the scope stated in the sentence?
 7. Were hedge words replaced by a stated level and scope wherever the evidence is known, and kept (once, not stacked) only where the uncertainty is real?
-8. Is every guarantee-style word (always, never, all, proven, guarantees) backed by a proof or exhaustive check, or reworded?
+8. Is every guarantee-style word (always, never, all, proven, guarantees) backed by a proof or exhaustive check, or reworded, and does every theoretical guarantee state its assumptions without extending past empirical scope?
 9. Does causal wording (causes, leads to, drives, because) appear only where the design isolates the cause, with correlational wording elsewhere?
 10. Is every non-significant or negative result described as "not detected", with the limit of the study, rather than as "no effect"?
 11. Are null results, conflicts (between sources, or two answers in one set of notes) and failure conditions still in the text, with both values and who gave each, a plain statement that they differ when the author could not be asked, no limit cancelled by a superlative and no midpoint invented between conflicting figures?
 
 ## Comparisons, numbers and statistics
 
-12. Does every comparison name or imply the same baseline, metric, conditions and time, or state the differences?
+12. Does every comparison name or imply the same baseline, metric, conditions and time, or state the differences, including checking for train, validation and test split leakage and equal hyperparameter and compute search budgets across compared methods?
 13. Does every percentage change say its base, and is it clear whether the change is relative or in percentage points?
 14. Does each important figure carry its unit, denominator and period, or is the missing item stated plainly (or the figure left out of the reader's text) with the question in the reply? When editing or shortening an existing text, does every figure it states (a duration beside its endpoints, a position in a schedule) survive? When drafting a new document from material, are the figures chosen for the point, with none changed?
 15. Did you recompute the arithmetic (changes, sums, ratios) rather than trusting the text?
 16. Is each number that appears more than once identical everywhere, or is the difference named?
 17. Is rounding free of changes to meaning, and is precision no finer than the measurement?
-18. When result files were supplied, was every number traced to its raw value (including run counts and whether a figure is best, mean or median), and does the report say what happens when the files are missing?
+18. When result files were supplied, was every number traced to its raw value (including run counts and whether a figure is best, mean or median), and does the report say what happens when the files are missing? For error bars and significance tests, does the text name the factor of variability (random seeds, data splits, decoding samples, annotators), match test assumptions to the data (paired versus unpaired, non-independent folds or repeated runs), and state compute-limit reasons explicitly when error bars are omitted?
 
 ## Citations, quotes and attribution
 
@@ -40,10 +40,10 @@ Answer each check pass or fail. Fix every failure before returning.
 
 ## Uncertainty, stakes and preservation
 
-25. Is each real limit stated once, beside the claim it limits, without blanket caveats and without echoes in a summary, a closing line or a second section of the report?
+25. Is each real limit stated once, beside the claim it limits, without blanket caveats and without echoes in a summary, a closing line or a second section of the report, while keeping a dedicated Limitations section (implicit assumptions, failure modes, scope bounds) where an academic venue requires one?
 26. Are health, legal, financial and safety statements in the prose either quoted from or attributed to a supplied source, with `[VERIFY: qualified source for ...]` kept in the ledger and reply, and no confident advice from memory?
 27. Did editing keep every qualifier, negation, number, name, scope word (species, population, setting, period) and the author's voice unless the ledger says it was the defect, and did no edit raise a claim's strength?
-28. Is every gap either stated plainly in the reader's text ("the sources do not report X") or left out, and logged in the ledger, reply and (for saved files) `open-questions.md` as an `[ASK AUTHOR: ...]`, `[VERIFY: ...]` or `[UNTESTED]` line, with no invented fact, number, source or experience and no other marker spelling (to-do, citation-needed or confirm tags) left anywhere?
+28. Is every gap either stated plainly in the reader's text ("the sources do not report X") or left out, never turned from a silent record into a factual or first-person negative assertion ("X was not done" or "I have not done X"), and logged in the ledger, reply and (for saved files) `open-questions.md` as an `[ASK AUTHOR: ...]`, `[VERIFY: ...]` or `[UNTESTED]` line, with no invented fact, number, source or experience and no other marker spelling (to-do, citation-needed or confirm tags) left anywhere?
 29. If the text is not English, were only structural checks applied and the limits of lexical checks stated?
 
 ## Final read
