@@ -343,18 +343,14 @@ DANGEROUS_SVG_TAGS = r"(?:script|foreignObject|iframe|object|embed)"
 
 def sanitize_svg(svg: str) -> str:
     while True:
-        next_svg = re.sub(rf"<{DANGEROUS_SVG_TAGS}\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*/>", "", svg, flags=re.S | re.I)
-        next_svg = re.sub(rf"<({DANGEROUS_SVG_TAGS})\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*>.*?</\1\s*>", "", next_svg, flags=re.S | re.I)
-        next_svg = re.sub(rf"<{DANGEROUS_SVG_TAGS}\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*/?>", "", next_svg, flags=re.S | re.I)
-        if next_svg == svg:
-            break
-        svg = next_svg
-    while True:
-        next_svg = re.sub(r"\son[a-z]+\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s/>]+)", "", svg, flags=re.I)
-        if next_svg == svg:
-            break
-        svg = next_svg
-    return re.sub(r"((?:xlink:)?href\s*=\s*[\"'])\s*javascript:[^\"']*", r"\1#", svg, flags=re.I)
+        prev = svg
+        svg = re.sub(rf"<{DANGEROUS_SVG_TAGS}\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*/>", "", svg, flags=re.S | re.I)
+        svg = re.sub(rf"<({DANGEROUS_SVG_TAGS})\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*>.*?</\1\s*>", "", svg, flags=re.S | re.I)
+        svg = re.sub(rf"<{DANGEROUS_SVG_TAGS}\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*/?>", "", svg, flags=re.S | re.I)
+        svg = re.sub(r"\son[a-z]+\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s/>]+)", "", svg, flags=re.I)
+        svg = re.sub(r"((?:xlink:)?href\s*=\s*[\"'])\s*javascript:[^\"']*", r"\1#", svg, flags=re.I)
+        if svg == prev:
+            return svg
 
 
 def _is_allowed_font_url(url: str) -> bool:

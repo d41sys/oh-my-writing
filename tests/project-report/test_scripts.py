@@ -815,6 +815,31 @@ def test_svg_sanitizer_handles_nested_dangerous_tags(tmp_path):
     ET.fromstring(svg)
 
 
+def test_svg_sanitizer_blocks_event_handler_tag_fusion(tmp_path):
+    diagrams = tmp_path / "diagrams"
+    diagrams.mkdir()
+    (diagrams / "fusion.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80">'
+        '<scr onload="x"ipt>alert(1)</script>'
+        '<scr onload="x"ipt src="https://evil.example/a.js"/>'
+        '<if onclick="1"rame src="https://evil.example/f"/>'
+        '<text x="10" y="40">Safe 99</text>'
+        '</svg>',
+        encoding="utf-8",
+    )
+    proc, doc = build(tmp_path, '# T\n\nSafe 99.\n\n![Fusion](fusion.svg "Source: notes.md")\n', diagrams=diagrams)
+    assert proc.returncode == 0, proc.stderr
+    svg = re.search(r"<svg .*?</svg>", doc, re.S).group(0)
+    assert "<script" not in svg.lower()
+    assert "<iframe" not in svg.lower()
+    assert "onload" not in svg.lower()
+    assert "onclick" not in svg.lower()
+    assert "alert(1)" not in svg
+    assert "evil.example" not in svg
+    assert "Safe 99" in svg
+    ET.fromstring(svg)
+
+
 def test_self_closing_svg_with_unquoted_event_handler_stays_valid_xml(tmp_path):
     diagrams = tmp_path / "diagrams"
     diagrams.mkdir()
