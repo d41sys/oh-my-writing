@@ -1,6 +1,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 EVALS = Path(__file__).resolve().parents[2] / "evals"
 sys.path.insert(0, str(EVALS))
 
@@ -139,3 +141,76 @@ def test_verbatim_pass_finds_longest_run_with_lines(tmp_path):
     n = len(shared.split())
     assert sum(cov[0]) == n
     assert runs[0].length == n and runs[0].src_line == (2, 2) and runs[0].our_start == 5
+
+
+def test_build_doc_handles_nested_and_tilde_fences_preserving_line_numbers(tmp_path):
+    f = tmp_path / "SKILL.md"
+    f.write_text(
+        "Keep every figure the author gave, with its unit.\n"
+        "````markdown\n"
+        "```python\n"
+        "leaked code token one two three four five six\n"
+        "```\n"
+        "still inside outer four backtick fence one two three\n"
+        "````\n"
+        "~~~bash\n"
+        "leaked tilde fence command one two three four five\n"
+        "~~~\n"
+        "Name the source of a claim beside the claim.\n",
+        encoding="utf-8",
+    )
+    d = ss.build_doc(f, "SKILL.md")
+    texts = [s.text for s in d.sents]
+    assert len(texts) == 2
+    assert texts[0].startswith("Keep every figure")
+    assert texts[1].startswith("Name the source")
+    assert d.sents[0].line == 1 and d.sents[1].line == 11
+
+
+def test_study_guards_zero_sentence_and_zero_word_skills(tmp_path):
+    short_only = tmp_path / "short.md"
+    short_only.write_text("One two.\nThree four.\n", encoding="utf-8")
+    empty_doc = tmp_path / "empty.md"
+    empty_doc.write_text("```\ncode only here\n```\n", encoding="utf-8")
+    src = tmp_path / "src.md"
+    src.write_text("Keep every figure the author gave, with its unit and its period.\n", encoding="utf-8")
+
+    ours = {
+        "short-skill": [ss.build_doc(short_only, "short.md", "short-skill")],
+        "empty-skill": [ss.build_doc(empty_doc, "empty.md", "empty-skill")],
+    }
+    corpora = [ss.Corpus("src", docs=[ss.build_doc(src, "src.md")])]
+    study = ss.Study(ours, corpora, ["src"], ss.TfidfBackend(), threshold=0.6)
+    for sk in ("short-skill", "empty-skill"):
+        assert study.S["src"][sk] == (0.0, 0.0, 0.0)
+        assert study.band_share("src", sk, 0.4) == 0.0
+        assert study.any_same_idea(sk, 0.4) == (0.0, 0.0)
+        assert study.any_verbatim(sk) == 0.0
+        assert study.by_kind(sk)["md"][2] == 0.0
+
+
+def test_tfidf_backend_scores_small_corpora_and_keeps_large_corpus_df_cap():
+    backend = ss.TfidfBackend()
+    exact = "Keep every figure the author gave, with its unit and its period."
+    paraphrase = "Keep every figure the author gave, with its unit and its date."
+    unrelated = "Configure database pooling timeouts before launching worker threads."
+    sources = {
+        "src": [
+            exact,
+            "Verify citations against original manuscripts before submission.",
+            "Measure latency across representative production payloads.",
+            "Archive deprecated endpoints after migrating every consumer.",
+            "Document rollback procedures alongside deployment checklists.",
+        ]
+    }
+    best, arg = backend.match([exact, paraphrase, unrelated], sources)["src"]
+    assert float(best[0]) == pytest.approx(1.0, abs=1e-5) and int(arg[0]) == 0
+    assert float(best[1]) > 0.7 and int(arg[1]) == 0
+    assert float(best[2]) < 0.2
+
+    # On a large corpus (n_docs >= 100), terms appearing in >3% of docs are still dropped as stop terms.
+    large_src = [f"commonword alpha{i} beta{i} gamma{i} delta{i} epsilon{i}" for i in range(10)] + [
+        f"unique{i} filler{i} token{i} sample{i} phrase{i} entry{i}" for i in range(90)
+    ]
+    large_best, _ = backend.match(["commonword zed1 zed2 zed3 zed4 zed5"], {"big": large_src})["big"]
+    assert float(large_best[0]) == 0.0

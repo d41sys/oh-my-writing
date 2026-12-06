@@ -214,7 +214,7 @@ def build_doc(path: Path, rel: str, skill: str = "", legacy: bool = True) -> Doc
         return None   # not English (a translation, or a Chinese-language skill)
     if path.suffix == ".rst":
         text = rst_to_text(text)
-    text = sd.FENCE.sub(lambda m: "\n" * m.group().count("\n"), text)
+    text = sd.strip_fences(text)
     return doc_from_text(text, path, rel, skill, sa.kind_of(path), legacy)
 
 
@@ -629,7 +629,8 @@ class TfidfBackend:
         for t in everything:
             df.update(set(self._terms(t)))
         n_docs = len(everything)
-        idf = {w: math.log((1 + n_docs) / (1 + c)) + 1 for w, c in df.items() if c <= 0.03 * n_docs}
+        max_df = 0.03 * n_docs if n_docs >= 100 else n_docs
+        idf = {w: math.log((1 + n_docs) / (1 + c)) + 1 for w, c in df.items() if c <= max_df}
 
         def vec(t: str) -> dict[str, float]:
             tf = Counter(w for w in self._terms(t) if w in idf)
@@ -732,6 +733,8 @@ def analyse(ours: dict[str, list[Doc]], corpora: list[Corpus], backend, threshol
 def shares(res: Result, our_sents: list, skill: str, threshold: float) -> tuple[float, float, float]:
     idx = [k for k, (_, d) in enumerate(our_sents) if d.skill == skill]
     n = len(idx)
+    if not n:
+        return res.verbatim[skill], 0.0, 0.0
     c = sum(1 for k in idx if not res.verb_flag[k] and res.jac[k][0] >= JACCARD)
     s = sum(1 for k in idx if res.cos[k] >= threshold)
     return res.verbatim[skill], c / n, s / n
@@ -771,8 +774,11 @@ class Study:
         return self.S[n][sk][level], n
 
     def band_share(self, name: str, sk: str, lo: float) -> float:
+        idx = self.idx[sk]
+        if not idx:
+            return 0.0
         cos = self.results[name].cos
-        return sum(1 for k in self.idx[sk] if lo <= cos[k] < self.threshold) / len(self.idx[sk])
+        return sum(1 for k in idx if lo <= cos[k] < self.threshold) / len(idx)
 
     def adjusted(self, sk: str, band) -> tuple[float, str]:
         """Highest same-idea share over sources once the sampled band [lo, threshold) is added at its hit rate."""
@@ -784,7 +790,10 @@ class Study:
         """Over the real sources together: (share of our sentences whose best sentence anywhere is at or above the cut,
         share whose best is in [lo, cut)). This is how the band sample was drawn, so the band rate applies to it."""
         np = self.np
-        cos = np.max(np.stack([np.asarray(self.results[n].cos) for n in self.names]), axis=0)[self.idx[sk]]
+        idx = self.idx[sk]
+        if not idx or not self.names:
+            return 0.0, 0.0
+        cos = np.max(np.stack([np.asarray(self.results[n].cos) for n in self.names]), axis=0)[idx]
         return float(np.mean(cos >= self.threshold)), float(np.mean((cos >= lo) & (cos < self.threshold)))
 
     def any_verbatim(self, sk: str) -> float:
@@ -794,7 +803,7 @@ class Study:
                 continue
             total += len(d.words)
             covered += sum(1 for j in range(len(d.words)) if any(self.results[n].cov[i][j] for n in self.names))
-        return covered / total
+        return covered / total if total else 0.0
 
     def by_kind(self, sk: str) -> dict[str, tuple[int, str, float]]:
         """kind -> (words, source with the highest verbatim share, that share) for the skill's prose of that kind."""
@@ -802,7 +811,7 @@ class Study:
         for kind in sorted({d.kind for d in self.docs if d.skill == sk}):
             ids = [i for i, d in enumerate(self.docs) if d.skill == sk and d.kind == kind]
             words = sum(len(self.docs[i].words) for i in ids)
-            share_by = {n: sum(sum(self.results[n].cov[i]) for i in ids) / words for n in self.names}
+            share_by = {n: sum(sum(self.results[n].cov[i]) for i in ids) / words if words else 0.0 for n in self.names}
             top = max(share_by, key=share_by.get)
             out[kind] = (words, top, share_by[top])
         return out
