@@ -816,3 +816,84 @@ def test_a_long_document_cannot_hide_a_disclaimer_habit(tmp_path):
     assert "caveat-stack" in found
     few = " ".join(f"Result {i} does not establish a trend." for i in range(5))
     assert "caveat-stack" not in patterns(scan_json(write(tmp_path, "h.md", few + " " + plain), "--profile", "professional"))
+
+
+def test_invalid_calendar_days_are_not_dates_and_zero_stays_a_plain_number(tmp_path):
+    before = write(tmp_path, "b.md", "Spent to 10 October: 0.\n")
+    after = write(tmp_path, "a.md", "Patient communications spent 0 to 10 October.\n")
+    proc, report = diff_json(before, after)
+    assert proc.returncode == 0, report["categories"]["numbers"]
+    assert added_items(report, "numbers") == set()
+    assert lost_items(report, "numbers") == set()
+
+    # Impossible calendar dates (day 0, Feb 30, Apr 31, ISO month 13) stay flagged as plain numbers, not bogus dates
+    bad = write(tmp_path, "bad.md", "Spent 0 to 10 October, then 30 February, 31 April, and 2026-13-01.\n")
+    _, report = diff_json(before, bad)
+    added = added_items(report, "numbers")
+    assert not any(it.startswith("date:") for it in added), added
+    assert {"30", "31"} <= added
+
+    # Real leap day is still accepted as a date
+    leap_before = write(tmp_path, "lb.md", "Audit due 2024-02-29.\n")
+    leap_after = write(tmp_path, "la.md", "Audit due 29 February 2024.\n")
+    _, leap_report = diff_json(leap_before, leap_after)
+    assert leap_report["categories"]["numbers"]["added"] == []
+    assert leap_report["categories"]["numbers"]["lost"] == []
+
+
+def test_local_multiplication_division_and_bare_unit_arithmetic_in_wider_window(tmp_path):
+    before = write(tmp_path, "b.md",
+                   "640 accounts had no onboarding call. A call takes 1.5 hours.\n"
+                   "Budget is 24,000 GBP across 3 clinics. Limit: 300 ms; measured 310.\n")
+    after = write(tmp_path, "a.md",
+                  "Extending onboarding calls to the 640 accounts without one at 1.5 hours per call "
+                  "would require 960 hours of CSM time.\n"
+                  "Dividing 24,000 GBP across 3 clinics gives 8,000 GBP per clinic.\n"
+                  "Measured 310, which is 10 ms over the 300 ms limit.\n")
+    _, report = diff_json(before, after)
+    numbers = report["categories"]["numbers"]
+    assert added_items(report, "numbers") == set(), numbers
+    assert {d["item"] for d in numbers.get("derived", [])} == {"960 h", "8000 gbp", "10 ms"}
+
+    # ASCII 'x' between two numbers is treated as multiplication, not a multiplier unit; '3x' still stays flagged
+    after_x = write(tmp_path, "ax.md", "640 x 1.5 hours = 960 hours, which is 3x faster.\n")
+    _, report_x = diff_json(before, after_x)
+    assert added_items(report_x, "numbers") == {"3 x"}
+    assert {d["item"] for d in report_x["categories"]["numbers"].get("derived", [])} == {"960 h"}
+
+    # Unshown product/quotient guesses, non-exact quotients, and percent/multiplier traps stay flagged
+    traps = write(tmp_path, "t.md",
+                  "This requires 960 hours overall.\n"
+                  "Dividing 24,000 GBP across 3 clinics is roughly 7,999 GBP and 33.3% per clinic.\n"
+                  "Measured 320, 20 ms over the 300 ms limit.\n")
+    _, report_t = diff_json(before, traps)
+    assert {"960 h", "7999 gbp", "33.3%", "320", "20 ms"} <= added_items(report_t, "numbers")
+
+    # Division by zero in context never crashes and does not derive anything
+    zero_before = write(tmp_path, "zb.md", "Budget is 24,000 GBP across 0 clinics.\n")
+    zero_after = write(tmp_path, "za.md", "24,000 GBP across 0 clinics leaves 500 GBP.\n")
+    _, report_z = diff_json(zero_before, zero_after)
+    assert "500 gbp" in added_items(report_z, "numbers")
+
+
+def test_unit_echo_of_bare_csv_number_requires_unit_in_source(tmp_path):
+    before = write(tmp_path, "b.md",
+                   "Line ; Approved GBP ; Spent to 10 October GBP\n"
+                   "Gateway licence ; 14000 ; 12600\n"
+                   "Tell us what Ms. Okafor approved: 60% complete.\n")
+    ok = write(tmp_path, "ok.md",
+               "| Line | Approved |\n|---|---|\n| Gateway licence | 14,000 |\n\n"
+               "The gateway licence budget is 14,000 GBP (or £14,000) and spent is 12,600 GBP. 60% complete.\n")
+    _, report_ok = diff_json(before, ok)
+    assert added_items(report_ok, "numbers") == set(), report_ok["categories"]["numbers"]
+
+    # Snake-case CSV headers like budget_usd also expose the unit token
+    usd_before = write(tmp_path, "ub.md", "line ; budget_usd\ndemolition ; 6400\n")
+    usd_after = write(tmp_path, "ua.md", "Demolition is 6,400 ($6,400).\n")
+    assert added_items(diff_json(usd_before, usd_after)[1], "numbers") == set()
+
+    # Units absent from source (USD/EUR), strict units (%), and ambiguous prose words ('us', 'Ms.') stay flagged
+    bad = write(tmp_path, "bad.md",
+                "Gateway licence is 14,000: 14,000 USD, 14,000%, 14,000 us, and 14,000 ms. 60% complete.\n")
+    _, report_bad = diff_json(before, bad)
+    assert {"14000 usd", "14000%", "14000 us", "14000 ms"} <= added_items(report_bad, "numbers")

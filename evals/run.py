@@ -416,7 +416,8 @@ def relabel_judge(run_dir: Path, src: str, dst: str) -> None:
             out.append(e)
             continue
         new = {**e, "pair": f"{_swap(x, src, dst)}:{_swap(y, src, dst)}"}
-        for field in ("winner", "picks", "scores", "human", "faithful"):
+        fields = ("winner", "picks", "scores", *dict.fromkeys(a for axes in JUDGE_AXES.values() for a in axes))
+        for field in fields:
             if field in new:
                 new[field] = _swap(new[field], src, dst)
         out.append(new)

@@ -1,5 +1,7 @@
 """Tests for the review stage's grading plumbing: grader replies, summaries and case validation (no agent is started)."""
 
+import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -123,3 +125,89 @@ def test_summary_outside_facts_counts_statements_and_reviews_and_needs_a_grade()
     assert "outside" not in plain
     text = review_stage.report(review_stage.summarise(reviews, [], {"c": []}, outside=True))
     assert "Outside facts |" in text and "| 1 / 2 |" in text
+
+
+def _review_fixture(tmp_path):
+    case = {
+        "id": "independent-review/sample",
+        "files": {"draft.md": "The trip costs £12 per child."},
+        "output": "out/prompt.md",
+        "review_stage": {
+            "files": ["draft.md"],
+            "brief": "Check for missing details.",
+            "defects": [{"id": "cost", "description": "Missing payment method."}],
+            "must_tell": [{"id": "deadline", "description": "Payment deadline."}],
+        },
+    }
+    meta = {"case": case["id"], "host": "omp", "condition": "skill", "rep": 1}
+    run_out = tmp_path / "run"
+    (run_out / "workspace" / "out").mkdir(parents=True)
+    (run_out / "workspace" / "out" / "prompt.md").write_text("Review draft.md carefully.\n", encoding="utf-8")
+    args = argparse.Namespace(judge="omp", omp_model="m", judge_omp_model=None, resume=True, outside_facts=True,
+                              timeout=60, codex_model=None, codex_effort=None, claude_model=None)
+    return case, meta, run_out, args
+
+
+def test_review_one_resume_reuses_saved_reply_when_only_grading_is_missing(tmp_path, monkeypatch):
+    case, meta, run_out, args = _review_fixture(tmp_path)
+    review_dir = run_out / "review"
+    review_dir.mkdir(parents=True)
+    saved_review = "Saved review identifying the missing payment method and deadline.\n"
+    (review_dir / "reply.md").write_text(saved_review, encoding="utf-8")
+    (review_dir / "meta.json").write_text(json.dumps({
+        **meta, "error": None, "duration_s": 12.5, "words": 9,
+        "found": None, "told": {"deadline": True}, "outside": None,
+        "misquotes": [], "grade_error": "grader timed out",
+    }), encoding="utf-8")
+
+    calls = []
+
+    def fake_call(host, prompt, out_dir, a, files=None, omp_model=None):
+        calls.append(out_dir.name)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        if out_dir.name == "grade":
+            (out_dir / "reply.md").write_text("FOUND cost: yes\n", encoding="utf-8")
+        elif out_dir.name == "outside":
+            (out_dir / "reply.md").write_text("TOTAL: 0\n", encoding="utf-8")
+        else:
+            raise AssertionError(f"unexpected call for {out_dir}")
+        return {"error": None, "log": "", "duration_s": 0.5}
+
+    monkeypatch.setattr(review_stage, "_call", fake_call)
+    got = review_stage.review_one(case, meta, run_out, args)
+    assert calls == ["grade", "outside"]  # reviewer and already-completed TOLD grader were not rerun
+    assert (review_dir / "reply.md").read_text(encoding="utf-8") == saved_review
+    assert got["found"] == {"cost": True}
+    assert got["told"] == {"deadline": True}
+    assert got["outside"] == []
+    assert got["duration_s"] == 12.5 and "grade_error" not in got
+
+
+def test_review_one_resume_reruns_reviewer_on_error_or_missing_reply(tmp_path, monkeypatch):
+    for name, setup in [
+        ("errored", lambda d, m: (
+            (d / "reply.md").write_text("partial\n", encoding="utf-8"),
+            (d / "meta.json").write_text(json.dumps({**m, "error": "timeout", "found": None}), encoding="utf-8"),
+        )),
+        ("missing_reply", lambda d, m: (
+            (d / "meta.json").write_text(json.dumps({**m, "error": None, "found": None}), encoding="utf-8"),
+        )),
+    ]:
+        case, meta, run_out, args = _review_fixture(tmp_path / name)
+        review_dir = run_out / "review"
+        review_dir.mkdir(parents=True)
+        setup(review_dir, meta)
+        calls = []
+
+        def fake_call(host, prompt, out_dir, a, files=None, omp_model=None):
+            calls.append(out_dir.name)
+            out_dir.mkdir(parents=True, exist_ok=True)
+            replies = {"review": "Fresh review text.\n", "grade": "FOUND cost: yes\n",
+                       "told": "TOLD deadline: no\n", "outside": "TOTAL: 0\n"}
+            (out_dir / "reply.md").write_text(replies[out_dir.name], encoding="utf-8")
+            return {"error": None, "log": "", "duration_s": 1.0}
+
+        monkeypatch.setattr(review_stage, "_call", fake_call)
+        got = review_stage.review_one(case, meta, run_out, args)
+        assert calls == ["review", "grade", "told", "outside"], name
+        assert got["error"] is None and got["found"] == {"cost": True} and got["told"] == {"deadline": False}
