@@ -611,3 +611,69 @@ def test_partial_install_failure_writes_backup_metadata_for_restore(home):
     r_restore = run(home, "uninstall", "--yes", "--restore")
     assert r_restore.returncode == 0, r_restore.stderr
     assert not foreign.is_symlink() and (foreign / "SKILL.md").read_text() == "mine\n"
+
+
+def test_crafted_manifest_trailing_slash_symlink_cannot_delete_external_target(home, tmp_path):
+    assert run(home, "install", "--yes").returncode == 0
+    manifest_path = home / ".oh-my-writing" / "manifest.json"
+    outside = tmp_path / "outside-target"
+    outside.mkdir()
+    (outside / "precious.txt").write_text("precious\n")
+    evil_link = home / ".claude" / "skills" / "evil-link"
+    evil_link.symlink_to(outside)
+
+    crafted = {
+        "path": f"{evil_link}/",
+        "kind": "copy",
+        "skill": "evil-link",
+        "host": "claude",
+        "target": str(home / ".oh-my-writing" / "skills" / "evil-link"),
+    }
+
+    def inject():
+        m = json.loads(manifest_path.read_text())
+        m["entries"] = [e for e in m["entries"] if e.get("path") != crafted["path"]] + [crafted]
+        manifest_path.write_text(json.dumps(m, indent=2) + "\n")
+
+    inject()
+    r_install = run(home, "install", "--yes")
+    assert r_install.returncode == 0, r_install.stderr
+    assert "ignored unsafe manifest entry" in r_install.stdout
+    assert outside.is_dir() and (outside / "precious.txt").read_text() == "precious\n"
+    assert evil_link.is_symlink()
+
+    inject()
+    r_uninstall = run(home, "uninstall", "--yes", "--hosts", "claude")
+    assert r_uninstall.returncode == 0, r_uninstall.stderr
+    assert "ignored unsafe manifest entry" in r_uninstall.stdout
+    assert outside.is_dir() and (outside / "precious.txt").read_text() == "precious\n"
+    assert evil_link.is_symlink()
+
+
+def test_crafted_manifest_dot_segment_symlink_ignored_cleanly(home, tmp_path):
+    assert run(home, "install", "--yes").returncode == 0
+    manifest_path = home / ".oh-my-writing" / "manifest.json"
+    outside = tmp_path / "outside-target"
+    outside.mkdir()
+    (outside / "precious.txt").write_text("precious\n")
+    evil_link = home / ".claude" / "skills" / "evil-link"
+    evil_link.symlink_to(outside)
+
+    m = json.loads(manifest_path.read_text())
+    m["entries"].append(
+        {
+            "path": f"{evil_link}/.",
+            "kind": "copy",
+            "skill": "evil-link",
+            "host": "claude",
+            "target": str(home / ".oh-my-writing" / "skills" / "evil-link"),
+        }
+    )
+    manifest_path.write_text(json.dumps(m, indent=2) + "\n")
+
+    r_install = run(home, "install", "--yes")
+    assert r_install.returncode == 0, r_install.stderr
+    assert "EINVAL" not in r_install.stderr
+    assert "ignored unsafe manifest entry" in r_install.stdout
+    assert outside.is_dir() and (outside / "precious.txt").read_text() == "precious\n"
+    assert evil_link.is_symlink()

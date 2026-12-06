@@ -150,12 +150,19 @@ function isSafeSkillName(name, storeDir) {
 }
 
 function directChildHost(ctx, p) {
-  if (typeof p !== 'string' || !p.length || p.split(/[/\\]/).includes('..')) return null;
+  if (typeof p !== 'string' || !p.length || /[/\\]$/.test(p)) return null;
+  if (p.split(/[/\\]/).some((s) => s === '.' || s === '..')) return null;
   const resolved = path.resolve(p);
+  if (p !== resolved) return null;
   const base = path.basename(resolved);
   if (!base || base === '.' || base === '..') return null;
   const parent = path.dirname(resolved);
-  return Object.keys(ctx.hostDir).find((k) => parent === path.resolve(ctx.hostDir[k])) || null;
+  return (
+    Object.keys(ctx.hostDir).find((k) => {
+      const host = path.resolve(ctx.hostDir[k]);
+      return parent === host && p === path.join(host, base);
+    }) || null
+  );
 }
 
 const entryHost = (ctx, e) => directChildHost(ctx, e?.path);
