@@ -174,3 +174,5 @@ Venues commonly ask authors to answer these. Map each to an answer in `brief.md`
 - `refs.bib` holds only cited entries, each fetched as the literature step describes.
 - Figures live in `figures/` as vector files, with the script or spec that made each one beside it.
 - Labels use `sec:`, `fig:` and `tab:` prefixes. Every figure and table is referenced in the text.
+- Edit `.tex` files with a script that performs literal string replacement (for example, Python), never `sed` with backslash escapes (`\v`, `\n`, `\t`), which silently corrupt LaTeX commands or whitespace.
+- After every compile, verify the output PDF exists, and after any spacing or layout adjustment, render and visually inspect the affected page or crop to catch overlapping lines or uneven spacing.

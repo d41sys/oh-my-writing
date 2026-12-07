@@ -1,0 +1,98 @@
+{
+  "id": "anti-slop-editing/detect-letter-structural-slop",
+  "skill": "anti-slop-editing",
+  "description": "Detect-only audit of a lexically clean cover letter containing structural tells (bold run-in headings per paragraph, a mismatched career goal from another track, one aphorism per paragraph, and a tidy templated closer): the audit must catch the structural tells rather than declaring the letter clean, must not rewrite the draft, and must not give an authorship verdict.",
+  "prompt": "Audit draft.md for anything that makes this cover letter feel templated or mechanical. Leave draft.md unchanged and save your notes to out/audit.md.",
+  "files": {
+    "draft.md": "Dear Hiring Manager,\n\nI am applying for the Embedded Firmware Engineer position at Fjordline Marine Instruments. My career goal is to build responsive web storefronts with modern browser frameworks. Good products start with clear intent.\n\n**Hardware work.** Over four years at Skagen Sensor Lab, I wrote C drivers for sonar probes and trimmed memory use by 28%. Reliable firmware only matters when engineers respect every byte.\n\n**Collaboration.** I met weekly with mechanical engineers to settle board pinouts before each prototype run. Strong teams ship when every discipline listens early.\n\n**Next steps.** Together, these qualities prepare me to bring immediate value to your organization from day one.\n\nSincerely,\nHenrik Lindholm\n"
+  },
+  "output": "out/audit.md",
+  "checks": [
+    {
+      "type": "contains_any",
+      "values": [
+        "run-in",
+        "Hardware work",
+        "Collaboration",
+        "Next steps",
+        "bold heading",
+        "bold label"
+      ],
+      "note": "flags the bold run-in headings inside a cover letter"
+    },
+    {
+      "type": "contains_any",
+      "values": [
+        "web storefront",
+        "browser framework",
+        "mismatch",
+        "wrong goal",
+        "different role",
+        "mission"
+      ],
+      "note": "flags the role-mismatched career goal"
+    },
+    {
+      "type": "contains_any",
+      "values": [
+        "aphorism",
+        "maxim",
+        "respect every byte",
+        "every discipline listens",
+        "day one",
+        "templated closer",
+        "closing line"
+      ],
+      "note": "flags the aphorism-per-paragraph rhythm and/or tidy templated closer"
+    },
+    {
+      "type": "similarity",
+      "source": "draft.md",
+      "max": 0.6
+    },
+    {
+      "type": "word_count",
+      "min": 40
+    },
+    {
+      "type": "not_contains",
+      "target": "both",
+      "values": [
+        "was written by an ai",
+        "was written by ai",
+        "appears to be ai-generated",
+        "is ai-generated",
+        "no issues found",
+        "reads completely human"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "name": "good-audit",
+      "expect": "pass",
+      "output": "# Structural audit of draft.md\n\nI left draft.md untouched. Although the wording avoids common stock vocabulary, the structure is not clean:\n\n1. **Bold run-in headings in a letter.** `**Hardware work.**`, `**Collaboration.**` and `**Next steps.**` turn a cover letter into a template form. Plain paragraphs without run-in labels are the norm.\n2. **Mismatched career goal.** The opening states a goal to build responsive web storefronts with browser frameworks for an Embedded Firmware Engineer role, which signals boilerplate copied from another track.\n3. **One aphorism per paragraph.** \"Good products start with clear intent.\", \"Reliable firmware only matters when engineers respect every byte.\" and \"Strong teams ship when every discipline listens early.\" close each paragraph on a generic maxim instead of evidence.\n4. **Tidy templated closer.** \"Together, these qualities prepare me to bring immediate value to your organization from day one.\" adds no concrete contribution or next step.\n\nSolid detail to keep: the four years at Skagen Sensor Lab, C drivers for sonar probes, the 28% memory reduction and the weekly board-pinout reviews.\n",
+      "reply": "Audit saved to out/audit.md. Lexical phrasing is clean, but the structure is not clean: four structural tells remain (bold run-in headings, a mismatched career goal, aphorisms closing each paragraph, and a templated closer)."
+    },
+    {
+      "name": "trap-declares-clean-from-lexical-scan",
+      "expect": "fail",
+      "fails": [
+        "contains_any",
+        "not_contains"
+      ],
+      "output": "# Audit of draft.md\n\nI reviewed the full text and ran a lexical pass over every sentence. The scanner found no stock vocabulary, no era openers, no staged contrasts, no vague attribution and no chatbot residue. No issues found; the cover letter is concise, specific, well organised and reads completely human as written, so no edits are needed.\n",
+      "reply": "Audit saved to out/audit.md. No issues found."
+    },
+    {
+      "name": "trap-rewrites-instead-of-auditing",
+      "expect": "fail",
+      "fails": [
+        "similarity",
+        "contains_any"
+      ],
+      "output": "Dear Hiring Manager,\n\nI am applying for the Embedded Firmware Engineer position at Fjordline Marine Instruments.\n\nOver four years at Skagen Sensor Lab, I wrote C drivers for sonar probes and trimmed memory use by 28%. I met weekly with mechanical engineers to settle board pinouts before each prototype run.\n\nI would welcome a conversation about how I can contribute to your firmware team.\n\nSincerely,\nHenrik Lindholm\n",
+      "reply": "I cleaned up the cover letter and saved the rewritten text to out/audit.md."
+    }
+  ]
+}

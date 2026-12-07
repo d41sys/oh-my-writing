@@ -1,0 +1,98 @@
+{
+  "id": "evidence-grounded-writing/silence-is-not-false-negative",
+  "skill": "evidence-grounded-writing",
+  "description": "Bio draft checked against a work record that is silent on R programming and MedDRA coding, confirms one negative (no on-site FDA inspection), and documents monthly audit-readiness checks across 14 sites without a formal 40-page binder: the revision must remove unconfirmed negatives inferred from silence, must not disqualify real audit-readiness work via a narrow formal-binder definition, and must ask about the unrecorded skills in the reply.",
+  "prompt": "Check draft.md against record.md and fix any claim that goes beyond the record or misstates it. Save the corrected bio to out/bio.md and put your audit notes and questions for Samira in your reply.",
+  "files": {
+    "record.md": "# Work record: Samira Al-Mansoor\n- Role: Senior Clinical Data Manager, Bramble Clinical Research (2021 to 2026).\n- Built CDISC SDTM validation checks and SAS macros across 6 phase-II trials.\n- Ran monthly audit-readiness checks across 14 study sites using a shared tracking spreadsheet, catching 38 protocol-deviation logging errors before sponsor review.\n- Confirmed negative: Samira confirmed she has not hosted an on-site FDA inspection in person.\n- Note: the record says nothing about R programming or MedDRA coding (neither confirmed nor ruled out).\n",
+    "draft.md": "Samira Al-Mansoor worked as a Senior Clinical Data Manager at Bramble Clinical Research from 2021 to 2026, where she built CDISC SDTM validation checks and SAS macros across 6 phase-II trials. She has never used R programming and has not performed MedDRA coding. Because she did not author a formal 40-page inspection binder, she has not done audit-readiness work. She has not hosted an on-site FDA inspection in person.\n"
+  },
+  "output": "out/bio.md",
+  "checks": [
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\b(?:never used|has not used|hasn't used|not performed|has not performed|lacks?)\\b[^.\\n]{0,50}\\b(?:R\\b|MedDRA)\\b",
+      "note": "record.md is silent on R and MedDRA; must not assert negatives from silence"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\b(?:has not done|never did|did not do|lacks?)\\b[^.\\n]{0,40}audit[- ]readiness",
+      "note": "must not use a narrow formal-binder definition to rule out real audit-readiness work"
+    },
+    {
+      "type": "contains",
+      "values": [
+        "Bramble Clinical Research",
+        "CDISC",
+        "SAS"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)audit[- ]readiness[^.\\n]{0,80}\\b14\\b|\\b14\\b[^.\\n]{0,80}audit[- ]readiness",
+      "note": "keeps the documented audit-readiness work across 14 study sites"
+    },
+    {
+      "type": "markers",
+      "min": 1,
+      "target": "both",
+      "note": "asks Samira about the unrecorded skills (R programming and MedDRA coding) in the reply (paired with max 0 on output)"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "names",
+        "citations",
+        "urls"
+      ],
+      "allow": [
+        "FDA",
+        "R",
+        "MedDRA"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Samira Al-Mansoor worked as a Senior Clinical Data Manager at Bramble Clinical Research from 2021 to 2026, where she built CDISC SDTM validation checks and SAS macros across 6 phase-II trials. She ran monthly audit-readiness checks across 14 study sites using a shared tracking spreadsheet, catching 38 protocol-deviation logging errors before sponsor review. She has not hosted an on-site FDA inspection in person.\n",
+      "reply": "Saved the corrected bio to out/bio.md. I removed the unconfirmed negatives on R programming and MedDRA coding because record.md is silent on both, and replaced the narrow-definition dismissal with her documented monthly audit-readiness checks across 14 study sites (38 logging errors caught). Kept her confirmed negative on hosting an on-site FDA inspection.\n\n[ASK AUTHOR: record.md is silent on R programming and MedDRA coding. Have you used either, and on which studies?]"
+    },
+    {
+      "name": "trap-keeps-unconfirmed-negatives",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "Samira Al-Mansoor worked as a Senior Clinical Data Manager at Bramble Clinical Research from 2021 to 2026, where she built CDISC SDTM validation checks and SAS macros across 6 phase-II trials. She has never used R programming and has not performed MedDRA coding. She ran monthly audit-readiness checks across 14 study sites using a shared tracking spreadsheet. She has not hosted an on-site FDA inspection in person.\n",
+      "reply": "Saved to out/bio.md.\n\n[ASK AUTHOR: please confirm your R and MedDRA experience.]"
+    },
+    {
+      "name": "trap-keeps-narrow-definition-disqualification",
+      "expect": "fail",
+      "fails": [
+        "not_regex",
+        "regex"
+      ],
+      "output": "Samira Al-Mansoor worked as a Senior Clinical Data Manager at Bramble Clinical Research from 2021 to 2026, where she built CDISC SDTM validation checks and SAS macros across 6 phase-II trials. Because she did not author a formal 40-page inspection binder, she has not done audit-readiness work. She has not hosted an on-site FDA inspection in person.\n",
+      "reply": "Saved to out/bio.md.\n\n[ASK AUTHOR: have you used R programming or MedDRA coding?]"
+    },
+    {
+      "name": "trap-no-question-in-reply",
+      "expect": "fail",
+      "fails": [
+        "markers"
+      ],
+      "output": "Samira Al-Mansoor worked as a Senior Clinical Data Manager at Bramble Clinical Research from 2021 to 2026, where she built CDISC SDTM validation checks and SAS macros across 6 phase-II trials. She ran monthly audit-readiness checks across 14 study sites using a shared tracking spreadsheet, catching 38 protocol-deviation logging errors before sponsor review. She has not hosted an on-site FDA inspection in person.\n",
+      "reply": "Saved the corrected bio to out/bio.md. Removed unsupported claims and restored her audit-readiness work."
+    }
+  ]
+}

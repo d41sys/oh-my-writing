@@ -4,7 +4,7 @@ description: Use when the user's message contains /paper or $paper, or asks by n
 license: MIT
 compatibility: Needs the other Oh My Writing skills installed beside it. Uses web access for the literature search and LaTeX for the PDF; without either, the step is reported as not done.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   skill-author: d41sys
   kind: command
 ---
@@ -91,6 +91,7 @@ Conduct:
 - **The author's code is read, never run.** New experiments are the author's to run. The command names the ones a reviewer will ask for and writes the paper the existing results support.
 - **Anonymity is decided at the interview.** For double-blind review: no names, affiliations, acknowledgements, funding or repository links, and the authors' earlier work is cited in the third person.
 - **The page limit shapes the storyline.** Never change template margins, fonts or spacing to make text fit.
+- **LaTeX edits use literal replacement and visual checks.** Edit `.tex` files with a script that uses literal string replacement (such as Python), never `sed` with backslash escapes (`\v`, `\n`, `\t`), which corrupt LaTeX commands. After compiling, verify that the PDF file exists, and render and inspect affected pages or crops after any spacing or layout change.
 - **Language is fixed at the interview.** English or Vietnamese: what the venue requires, otherwise the one the author names, otherwise the language of the request. Notes or sources in another language are translated or cited; they never switch the paper.
 - **One pass, then report.** Steps 7 to 9 each run once. The review score is reported as the reviewer gave it. What remains is listed for the author, not looped on.
 - **The repository stays as the author left it.** Files are written only where `Output` says. No commit, push, branch or package install unless the author asks.

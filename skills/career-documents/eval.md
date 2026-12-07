@@ -18,17 +18,17 @@ Answer each check pass or fail. Fix every failure before returning.
 9. Was the target (posting, prompt, recipient) read in full, and are the requirements ranked and mapped to direct, adjacent or transferable evidence, or named as gaps?
 10. Do posting terms appear only where they describe work the candidate really did, with no keyword pile or hidden text?
 11. Is every required or preferred skill that is missing from the candidate's material kept out of Skills, summary and bullets (including as "familiar with" or "exposure to"), and listed as a gap in the note with the nearest true evidence?
-12. Does each reason for a role, program or recipient name something real and checkable, so the sentence would break if the organization name were swapped?
-13. Are gaps (skill, career change, employment gap, stretch role) handled once, in plain words, with the closest true evidence and accurate dates?
+12. Does the summary or letter select a mission statement matching the target's role family (using adjacent-track work only as supporting evidence rather than as the stated career goal), and does each reason for a role, program or recipient name something real and checkable so the sentence would break if the organization name were swapped?
+13. Are gap statements and first-person negatives ("I have not done X") strictly user-confirmed (never inferred from silence in the record), handled once in plain words with the closest true evidence and accurate dates, with unrecorded requirements asked in the reply instead?
 14. Is there no invented faculty link, mutual contact, referral, prior conversation ("as we discussed") or "loved your work" claim without a named piece of work the user supplied?
 
 ## Format and conventions
 
 15. Does the document type, length, file type and section order match the target's written instructions, or the stated common-practice norm that the user is told to verify?
 16. Were region-dependent items (photo, birth date, marital status, nationality, referees, spelling, date order, sign-off) handled for the stated market, or omitted and flagged when the market is unknown? Does the salutation use the recipient's name as the source gives it, with no title or gender the source does not state?
-17. For a résumé or CV: is every bullet an action with a scope or result, one to two lines, with varied openers and no duty-list phrasing?
-18. For a résumé or CV: do titles, dates and structure match the master or the candidate's original headings, and is the plain-text reading order coherent?
-19. For a letter or statement: does it answer every prompt question or criterion, include at least one specific true result, and stay inside the governing limit?
+17. For a résumé or CV: is the summary one paragraph leading with the target domain, is every bullet a short single claim with varied openers (repeated-verb bullets merged and grammar-checked), are housekeeping items that do not move reader judgment dropped, is candidate-confirmed phrasing preserved over cautious paraphrase, and is bold applied only to verified metrics and impacts (never bare scope counts)?
+18. For a résumé or CV: do titles, dates and structure match the master or the candidate's original headings, is the plain-text reading order coherent, and for `.tex` sources were edits applied via a literal-replacement script (never `sed` escapes) with the compiled PDF verified and rendered pages inspected after spacing changes?
+19. For a letter or statement: is it written in plain paragraphs with no bold run-in headings, focused on the target domain, answering every prompt question or criterion, including at least one specific true result, and staying inside the governing limit?
 20. For outreach or a form answer: is there one ask, one reader, a source for each fact about the recipient, and a length suited to the channel (first message to a stranger or an academic: a few short sentences, well under 200 words)?
 21. For outreach to an academic or program contact: does the message name only work the user said they read, state the user's real relation to it, and avoid implying an agreement or an earlier exchange?
 

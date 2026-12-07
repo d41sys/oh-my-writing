@@ -32,8 +32,9 @@ Answer each check pass or fail. Fix every failure before returning.
 17. Does the PDF contain no marker text, with every unresolved point in `open-questions.md`?
 18. For a double-blind venue, is the draft free of names, affiliations, acknowledgements and repository links?
 19. Is the counted length within the page limit, with no change to the template's margins or fonts?
+20. Were `.tex` edits applied with a literal-replacement script (never `sed` escapes), was the output PDF verified to exist after compilation, and were rendered pages or crops inspected after any spacing edit?
 
 ## Review and reply
 
-20. Did the review use a fresh reviewer who saw only the paper, and is the score saved with the review?
-21. Does the reply give the score as received, what blocks submission, which answers were assumed, and which steps were skipped?
+21. Did the review use a fresh reviewer who saw only the paper, and is the score saved with the review?
+22. Does the reply give the score as received, what blocks submission, which answers were assumed, and which steps were skipped?

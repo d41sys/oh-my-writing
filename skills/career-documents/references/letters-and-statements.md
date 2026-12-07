@@ -32,16 +32,19 @@ Write the cover letter after the tailored résumé so the two agree. If only one
 A cover letter is a short argument that the candidate meets this employer's stated needs. It does not restate the résumé. It answers three questions the résumé cannot carry well: why this role, why this organization, and what two or three concrete experiences prove fit.
 
 ### 2.2 Before drafting
-1. List three to five requirements from the posting and the two or three true achievements that answer them.
-2. Find one organization-specific hook that is publicly checkable (a product, method, public project, stated problem in the posting). If none can be found, write without a fake one and tell the user in the reply that the letter has no organization-specific hook.
-3. Write a one-sentence thesis of fit naming two or three true qualifications mapped to the requirements. The body proves it.
-4. Check each fact against the candidate's material. A claim without support is removed from the letter; if it matters, the question goes to the reply as an `[ASK AUTHOR: ...]` line, never into the letter.
+1. Select the candidate's mission statement for the target's role family (for example, security, engineering, research) from their profile or inventory. Work from adjacent tracks serves as supporting evidence, never as the stated career goal.
+2. List three to five requirements from the posting and the two or three true achievements that answer them. Stay focused on the target domain and drop side projects or activities that do not serve the role.
+3. Find one organization-specific hook that is publicly checkable (a product, method, public project, stated problem in the posting). If none can be found, write without a fake one and tell the user in the reply that the letter has no organization-specific hook.
+4. Write a one-sentence thesis of fit naming two or three true qualifications mapped to the requirements. The body proves it.
+5. Check each fact against the candidate's material. A claim without support is removed from the letter; if the record is silent on a requirement, do not assert a gap—ask a concrete, small question in the reply (`[ASK AUTHOR: ...]`), never in the letter.
 
-### 2.3 Structure (about three to four short paragraphs)
-1. **Opening (two to three sentences):** name the role (and the requisition ID if the employer uses one), land a specific hook, and state the thesis. If the candidate has a direct link to the role (uses the product, knows someone who works there and has permission to name them, has deep field knowledge), put it first.
+### 2.3 Structure (plain paragraphs, about three to five short paragraphs)
+Write continuous plain paragraphs with no bold run-in headings (such as **Experience.** or **Gaps.**).
+1. **Opening (two to three sentences):** name the role (and the requisition ID if the employer uses one), state the role-family mission and path, land a specific hook, and state the thesis. If the candidate has a direct link to the role (uses the product, knows someone who works there and has permission to name them, has deep field knowledge), put it first.
 2. **Evidence paragraph one:** the strongest match. Their need, then the candidate's parallel experience, then the result or what was learned.
-3. **Evidence paragraph two:** a second match or a different requirement. This is also the place for a short, honest gap note if one matters.
-4. **Close (two to three sentences):** one specific contribution the candidate would bring, an invitation to talk, thanks, and any necessary logistics (relocation timing, pending credential date).
+3. **Evidence paragraph two:** a second match or a different requirement. Where grounded in candidate-stated facts, this or a third short paragraph can cover work beyond the core technical résumé—such as stakeholder communication, project management or analysing the job description—backed by concrete evidence from the record and tied to the candidate's current role or study context.
+4. **Confirmed gap paragraph (optional, user-confirmed only):** include only when the candidate explicitly confirmed a gap that matters to the role. One short paragraph: the gap they named, the closest real evidence, and willingness to learn. Never assert a negative from silence in the record.
+5. **Close (two to three sentences):** return to the role-family mission and one specific contribution the candidate would bring, an invitation to talk, thanks, and any necessary logistics (relocation timing, pending credential date).
 
 ### 2.4 Openings
 Hook types (use one true one): company-specific knowledge the candidate actually engaged with; a referral, with permission; a problem named in the posting paired with a short true parallel; one verified achievement that answers the primary need; a defensible observation about the market the employer serves.
@@ -52,7 +55,9 @@ Test: a reader who knows the company can tell which company and which role the o
 
 ### 2.5 Evidence paragraphs
 - Pick the two or three strongest matches. Do not tour the whole résumé.
-- Add what the résumé cannot hold: constraints, stakeholders, trade-offs, why the result mattered.
+- Add what the résumé cannot hold: constraints, stakeholders, trade-offs, project management, stakeholder conversations, job-description analysis tied to the candidate's current context, and why the result mattered—always backed by evidence the record holds.
+- Stay focused on the target's domain; drop unrelated side projects or activities that do not serve this role.
+- Where bold emphasis is used in a cover letter, bold verified metrics and impacts only, never bare scope counts (such as counts of offices or sites) and never run-in paragraph headings.
 - Skeleton: brief situation, what the candidate personally did, the result with a true figure if one exists.
 - Match sentence shape: employer need, then parallel experience, then specific result.
 - Tie each paragraph to a need the employer stated or a problem the research revealed. Explain how the experience carries into the new role.
@@ -62,7 +67,7 @@ Test: a reader who knows the company can tell which company and which role the o
 - Break long paragraphs.
 
 ### 2.6 Gaps and complications
-- **Skill gap:** acknowledge once, name what is being learned, point to the closest true proof.
+- **Skill gap (user-confirmed only):** include a gap sentence or paragraph only when the candidate explicitly confirmed that gap. Silence in the résumé or notes is not a confirmed negative: never write "I have not done X" unless the candidate confirmed it; ask instead in the reply. When confirmed, keep it to one short paragraph naming the gap, the closest true proof, and willingness to learn.
 - **Career change:** lead with transferable skills and bridge work; keep old titles out of the lead.
 - **Employment gap:** one clean sentence of context (study, care, health, travel, layoff), then recent relevant activity.
 - **Over-qualified:** say plainly why this scope is wanted.
@@ -72,7 +77,7 @@ Test: a reader who knows the company can tell which company and which role the o
 - Close on a named contribution and an easy next step. "Please find my résumé attached" is not a close. Promise a follow-up call only if the candidate will make it.
 - Tone follows the employer: direct and concrete for startups and product tech; measured for large corporations; formal and criteria-explicit for public sector; some personality allowed in creative fields if still specific; mission linked to evidence in non-profits; formal with credentials and analysis early for finance and consulting.
 - Length: no source sets a universal word count. Career offices describe half to three-quarters of a page in the US; the UK National Careers Service says usually three to five paragraphs; a German letter is typically one paragraph of motivation, two or three on qualifications and a short close. A range of about 250 to 400 words fits all of these. Prefer the short end unless the sector expects fuller narrative. A portal limit or an employer's instruction overrides this.
-- Sentence pass: break very long sentences, replace jargon with plain words, avoid starting consecutive sentences the same way, prefer active voice.
+- Sentence pass: break very long sentences, replace jargon with plain words, avoid starting consecutive sentences the same way, prefer active voice. Use plain paragraphs without bold run-in headings, and match the register expected by the target (full sentences without contractions when the target expects formal direct prose).
 - Natural first person, confident and approachable, no template phrases ("aligns perfectly", "excited about the opportunity" as filler).
 
 ### 2.8 Format and regional conventions
@@ -171,7 +176,7 @@ The reader is a hiring manager or a committee. A gap is stated as a fact about t
 | no result or figure for an example | the action and what is known to have happened, without a number | `[ASK AUTHOR: how many users, and what changed after the migration?]` |
 | no fit detail about the employer or program | a shorter fit paragraph naming only what the user supplied or the posting states; no flattery filler | `[ASK AUTHOR: one course, lab or project at the program that matters to you, and why?]` |
 | no faculty or lab the user has read | directions of interest and the expertise wanted, no named person | `[ASK AUTHOR: a faculty member whose current work you have read?]` |
-| prompt question with no material (a failure, a leadership example) | omitted, or one plain sentence on the situation as it is ("My thesis is my first research project.") | `[ASK AUTHOR: is there an example for the prompt on teamwork?]` |
+| prompt question with no material (a failure, a leadership example) | omitted, or kept to what the material supports; state a first-person negative ("I have not yet...") only when the candidate explicitly confirmed it | `[ASK AUTHOR: is there an example for the prompt on teamwork?]` |
 | a program fact from memory (deadline, limit, course name) | used only as the user stated it; no hedge in the text | `[VERIFY: course name against the current curriculum page]` |
 | weak grade or career gap that informs readiness | one factual line, dates accurate | none unless the cause is unknown: `[ASK AUTHOR: one-line reason for the gap in 2022?]` |
 

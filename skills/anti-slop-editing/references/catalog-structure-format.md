@@ -59,6 +59,18 @@ Entries follow the layout in the [pattern catalog](pattern-catalog.md): Looks li
 - Fix: report it; restructure only if the user asked for structural work.
 - Evidence: opinion.
 
+### One-aphorism-per-paragraph rhythm (found by reading)
+- Looks like: each paragraph opens or closes on a neat general maxim ("Good software only matters when teams trust it", "Reliability starts with clear ownership") rather than concrete evidence.
+- Cost: prose reads as templated wisdom even when no stock vocabulary appears; a clean lexical scan does not catch it.
+- Fine when: an essay or speech whose author deliberately uses aphorisms in their own samples.
+- Fix: cut the maxim or replace it with the concrete fact or result already in the source.
+
+### Generic or mismatched mission statements (found by reading)
+- Looks like: an opening goal or positioning line in a letter, bio or statement that could fit any application or states a career goal from a different role family than the target opening.
+- Cost: signals boilerplate copy-paste and misleads the reader about why the author is writing; lexical scans miss it completely.
+- Fine when: the goal is specific to the target role and backed by the evidence that follows.
+- Fix: in `detect`, flag the mismatch and name what it costs the reader; in `edit`, narrow to what the author's material supports for this target or ask the author (`[ASK AUTHOR: ...]`).
+
 ## 2. Formulaic endings
 
 ### Closing formulas and future-narrative closers (`closing-formula`, `future-narrative`)
@@ -100,6 +112,12 @@ Entries follow the layout in the [pattern catalog](pattern-catalog.md): Looks li
 - Fine when: a particular experiment or open question follows.
 - Fix: name the next experiment, or omit.
 
+### Tidy templated closers (found by reading)
+- Looks like: a neat wrap-up sentence at the end of a letter, statement or update that sounds polished and balanced while adding no concrete fact, contribution or next step ("Together, these experiences equip me to contribute from day one").
+- Cost: reads as machine-finished even when zero stock words appear ("scanner clean, structure not clean").
+- Fine when: the final sentence names a concrete contribution, date or next step grounded in the author's material.
+- Fix: end on the specific contribution or next step, or stop one sentence earlier.
+
 ## 3. Formatting and typography
 
 ### Dash density (`em-dash-density`)
@@ -115,6 +133,12 @@ Entries follow the layout in the [pattern catalog](pattern-catalog.md): Looks li
 - Fine when: UI labels, warnings, glossaries, reference entries.
 - Fix: put the key point in the sentence's stress position; fold label-and-restatement bullets into prose only if the scope allows restructuring.
 - Evidence: measured. Bold ran about 40 times the human rate in plain-text contexts on a vendor corpus; in forum answers it split by model (two models wrote far more bold than people, three wrote almost none).
+
+### Bold run-in headings in letters (`bold-runin-heading`)
+- Looks like: prose paragraphs inside a cover letter or personal letter opening with bold run-in labels such as `**Background.**`, `**Technical work.**` or `**Gaps.**`.
+- Cost: turns a personal letter into a template form; readers flag it immediately even when the vocabulary scan returns zero hits.
+- Fine when: a structured report, chapter progress update, glossary, or public-sector selection-criteria form where the employer explicitly requires headings.
+- Fix: remove the bold run-in labels and open each paragraph with its substantive topic sentence in plain prose.
 
 ### Fragment bullets and parallel openers (`short-fragment-bullets`)
 - Looks like: five or more bullets of two or three words with no verbs; a list where every bullet opens with the same verb ("Ensures", "Provides", "Enables"); bullets that are bare noun phrases.

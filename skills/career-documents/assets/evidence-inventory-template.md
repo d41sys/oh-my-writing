@@ -17,10 +17,14 @@ Privacy: when pasting this into a hosted tool, replace name, address, phone, ID 
 ## 2. Candidate overview
 
 - Core expertise in two or three sentences, in the candidate's words:
+- Mission statements by role family (one short block per target track, for example security, engineering, research; pick the matching block before drafting, and use adjacent tracks only as evidence):
+  - Role family A:
+  - Role family B:
 - Throughline of the career or studies:
 - Roles or programs being targeted:
 - What the candidate wants more and less of in the next step:
 - Things that must not appear (confidential topics, former employers, personal matters):
+- Facts added during a session (record date and mark any still-missing detail so later drafts and fact checks stay aligned):
 
 ## 3. Roles and episodes
 
@@ -63,7 +67,9 @@ Questions still open about numbers:
 | --- | --- | --- | --- | --- |
 | | | | | |
 
-Skills the candidate lacks but the target asks for, and any honest way to close the gap (course, project):
+Name specific tools behind bare category acronyms (so the candidate can answer "with what?" at interview).
+
+Confirmed skill gaps the candidate explicitly named (never infer a gap from silence; ask first), plus any honest way to close each gap (course, project):
 
 ## 6. Education, credentials and outputs
 

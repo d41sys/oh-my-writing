@@ -51,21 +51,21 @@ Reverse-chronological order inside Experience and Education is the default. Put 
 
 **Contact block:** name, professional email, phone, city and region. Add profile or portfolio links when relevant. Put it in the page body, not only in a header or footer, because some parsers skip those areas. Leave out the street address, a photo, birth date, marital status and national ID numbers unless the market expects them (regional matrix in the conventions reference).
 
-**Summary versus objective:** use one or neither. A summary states identity, years or domain, one signature proof, and optionally the target. An objective names the role sought. Skip it when space is tight and the path is linear. Use it for career changes, returns to work, specialized fits, or long careers. Cut hollow openers such as "seeking a challenging position" or "dynamic team player".
+**Summary versus objective:** use one or neither. Keep a summary to one short paragraph with no bullets. Lead with the target job's domain, state identity and years or focus, give one signature proof, and use active phrasing ("working with...") rather than tacking on "I also work...". An objective names the role sought. Skip the summary when space is tight and the path is linear. Use it for career changes, returns to work, specialized fits, or long careers. Cut hollow openers such as "seeking a challenging position" or "dynamic team player".
 
-**Skills:** list tools and methods the candidate can use with little supervision, grouped when the list is long (for example languages, frameworks, cloud, domain). Mirror the posting's wording where true. Soft skills belong in bullets as evidence, not as a list of adjectives. Leave out trivial defaults and anything the candidate could not discuss. Proficiency labels only when honest. Skill bars and star ratings are subjective and often parse badly.
+**Skills:** list tools and methods the candidate can use with little supervision, ordered with the target domain first and secondary domains shorter, grouped when the list is long (for example languages, frameworks, cloud, domain). Ask for specific tool names behind bare category acronyms so the candidate is ready for "with what?" at interview. Mirror the posting's wording where true. Add relevant certificates using their full official names. Soft skills belong in bullets as evidence, not as a list of adjectives. Leave out trivial defaults and anything the candidate could not discuss. Proficiency labels only when honest. Skill bars and star ratings are subjective and often parse badly.
 
 **Experience entry:** organization, location, title, dates in one consistent format, then bullets. Several titles at one employer: list the employer once with nested roles. Freelance: one banner with a "clients include" line when accurate. Short tenures: keep if relevant and frame by what was delivered; do not apologize on the page.
 
-**Projects:** for early-career, career-change, technical or portfolio-led candidates. Title, dates or context, two to three bullets on problem, depth and outcome. Prefer real users and substantial work over tutorial copies.
+**Projects:** for early-career, career-change, technical or portfolio-led candidates. Title, dates or context, two to three bullets on problem, depth and outcome. List only work that shifts the reader's judgment: drop routine housekeeping items (such as adding a boilerplate policy or configuration file) and prefer real users and substantial work over tutorial copies.
 
-**Education:** degree names as the institution writes them, concentration, expected date if in progress. Thesis title, fellowship or relevant coursework only when they strengthen fit.
+**Education:** degree names as the institution writes them, concentration, expected date if in progress (avoid vague "in progress" wording on work entries). Thesis title, fellowship or relevant coursework only when they strengthen fit.
 
-**Volunteer and unpaid work:** if it relates to the target, list it in Experience with dates. Keep a separate Activities or Volunteer section for ongoing, meaningful involvement outside the career goal. List single events nowhere.
+**Volunteer and unpaid work:** if it relates to the target, list it in Experience with dates. Keep a separate Activities, Volunteer or Service section only when it adds evidence for the target; remove a Service section when it adds nothing. List single events nowhere.
 
 **Languages:** say how each is used (reading, writing, speaking) with wording matching the posting.
 
-**Leave out by default:** salary expectations, reasons for leaving, hobbies unless relevant, a "references available on request" line (UK government guidance still shows it, US and Canadian guidance says drop it; follow the market), and old jobs superseded by later work (a common window is the last 10 to 15 years of relevant work, and Canada's job-board guidance says 15, unless an early role is uniquely probative).
+**Leave out by default:** salary expectations, reasons for leaving, unverifiable scale claims, vague "in progress" status lines, hobbies unless relevant or requested by the candidate (keep to one short line if included), a "references available on request" line (UK government guidance still shows it, US and Canadian guidance says drop it; follow the market), and old jobs superseded by later work (a common window is the last 10 to 15 years of relevant work, and Canada's job-board guidance says 15, unless an early role is uniquely probative).
 
 ## 4. Accomplishment bullets
 
@@ -78,11 +78,11 @@ A bullet shows what the candidate did and what it led to. Openers such as "Assis
 - Challenge, action, result, compressed into one line.
 - Technical: action + what was built or changed + scale + stack + effect.
 
-**Density:** one or two lines per bullet. Recent roles carry more bullets than older ones; the most recent role may have five to seven, older roles two to three. Do not pad. Not every bullet needs a number. A true qualitative result ("adopted as the team's standard review checklist") beats an invented figure.
+**Density:** keep bullets short—one claim each, one or two lines per bullet. Recent roles carry more bullets than older ones; the most recent role may have five to seven, older roles two to three. Do not pad. Not every bullet needs a number. A true qualitative result ("adopted as the team's standard review checklist") beats an invented figure.
 
 **The "so what" test:** after the bullet, ask what changed because of this work. If nothing is stated, find out: what was faster, cheaper, safer, larger, more accurate? What would have happened without the candidate?
 
-**Verbs:** match the verb to the real contribution: led, directed, mentored; built, launched, designed; reduced, streamlined, rebuilt; analyzed, evaluated; presented, negotiated; migrated, automated. Vary openers. Do not use "led" for work done as a participant.
+**Verbs and merging:** match the verb to the real contribution: led, directed, mentored; built, launched, designed; reduced, streamlined, rebuilt; analyzed, evaluated; presented, negotiated; migrated, automated. Vary openers and merge bullets that repeat the same opening verb across both Experience and Projects. Grammar-check every merged bullet so the clauses join cleanly rather than splicing with "and ... also ...". Do not use "led" for work done as a participant. When the candidate confirms specific wording for a claim or scale, keep their confirmed phrasing instead of replacing it with a cautious paraphrase.
 
 **Metric families to ask about:**
 
@@ -107,7 +107,7 @@ Role prompts: sales (quota attainment, pipeline, retention); marketing (leads, e
 5. For team results, state the candidate's share only if they confirm it.
 6. Entry-level work can still carry numbers on volume, accuracy and speed of learning.
 
-**Number hygiene:** at most two or three numbers per bullet; every percentage with a baseline or context; no figure that reveals confidential data, that the candidate cannot explain, or that makes them look worse without need. When absolute values are confidential, use percentages or ranges the candidate may share. If a bullet is too long, keep the most meaningful number and cut the rest.
+**Number hygiene and bold emphasis:** at most two or three numbers per bullet; every percentage with a baseline or context; no figure that reveals confidential data, cannot be verified, cannot be explained by the candidate, or makes them look worse without need. When absolute values are confidential, use percentages or ranges the candidate may share. If a bullet is too long, keep the most meaningful number and cut the rest. Where bold emphasis is used, bold numbers, metrics and impacts only—never bare scope descriptions or counts (such as number of sites, offices or countries that describe setting rather than outcome).
 
 **Failure modes:** passive voice; no result; vague nouns ("stakeholders", "processes"); a stack of three claims in one bullet; trailing "demonstrating leadership" or "showcasing expertise" clauses; every bullet in the same shape; adjective chains; "leveraging" as a prefix. Fix by moving the verb to the front, splitting the bullet, or replacing the tail with the real result.
 
@@ -199,3 +199,4 @@ Volume note: a few deeply tailored applications to roles that match well usually
 6. Tailoring: requirements mapped; terms true; summary and top bullets show fit; version named and logged.
 7. Special cases: career-change wording; creative pair; academic completeness.
 8. Human pass: spelling, tense, links, phone and email, confidential details removed, and a trusted reader (mentor, counselor, colleague) has seen it before sending.
+9. LaTeX builds (when editing a `.tex` source): apply edits with a script using literal string replacement (for example, Python), never `sed` with backslash escapes (`\v`, `\n`, `\t`), which corrupt LaTeX commands. After compiling, verify the PDF file exists, and after any spacing or layout edit, render and inspect the affected page or crop to confirm consistent heading spacing and no overlapping text.

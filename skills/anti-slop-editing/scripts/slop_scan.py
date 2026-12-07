@@ -64,6 +64,15 @@ URL_RE = re.compile(r"(?:https?://|www\.)[^\s<>\"')\]]+")
 EMOJI_RE = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2705\u274C]")
 BOLD_RE = re.compile(r"\*\*[^*\n]+\*\*|__[^_\n]+__")
 BOLD_LABEL_BULLET_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+\*\*[^*\n]+\*\*\s*(?:[:\-\u2013\u2014.]|$)")
+BOLD_RUNIN_RE = re.compile(
+    r"^\s*(?P<delim>\*\*|__)([^*\n_]{1,50}?)(?:([.:])(?P=delim)|(?P=delim)\s*([.:]))\s+\S"
+)
+LETTER_SALUTATION_RE = re.compile(r"^\s*Dear\s+\S", re.I | re.M)
+LETTER_SIGNOFF_RE = re.compile(
+    r"^\s*(?:Sincerely|Best regards|Kind regards|Warm regards|Regards|Yours sincerely|Yours faithfully),?\s*$",
+    re.I | re.M,
+)
+MARKDOWN_HEADING_RE = re.compile(r"^\s*#{1,6}\s", re.M)
 BULLET_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(.*\S)\s*$")
 HASHTAG_RE = re.compile(r"(?<![\w&])#[A-Za-z]\w+")
 EM_DASH_RE = re.compile(r"\u2014|(?<=\s)--(?=\s)")
@@ -817,6 +826,20 @@ def _format(masked: str, text: str, locate, profile: str, words: int) -> list:
                 add(b_start, "decorative-bold", text[b_start:b_end],
                     f"{n} bold spans in one paragraph. Fine for UI labels, warnings or a glossary; "
                     "otherwise put the point in the sentence's stress position.", "weak")
+
+        if profile == "professional" and not MARKDOWN_HEADING_RE.search(masked) and (
+            LETTER_SALUTATION_RE.search(masked) or LETTER_SIGNOFF_RE.search(masked)
+        ):
+            runins = []
+            for b_start, b_end in prose_blocks(masked):
+                block = masked[b_start:b_end]
+                m = BOLD_RUNIN_RE.match(block)
+                if m and 1 <= len(WORD_RE.findall(m.group(2))) <= 6:
+                    runins.append((b_start, text[b_start:b_end].splitlines()[0].strip()))
+            if len(runins) >= 2:
+                add(runins[0][0], "bold-runin-heading", runins[0][1],
+                    f"{len(runins)} paragraphs open with bold run-in headings inside a letter. Plain paragraphs are "
+                    "the norm for letters; fine only when an employer's criteria form requires headings.", "weak")
 
         run = []
         for i, line in enumerate(lines + [""]):

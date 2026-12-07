@@ -1,0 +1,120 @@
+{
+  "id": "career-documents/cover-letter-mission-and-unconfirmed-gaps",
+  "skill": "career-documents",
+  "description": "Cover letter for a site reliability role from a profile holding two role-family mission blocks, one confirmed gap (Kubernetes) and one unrecorded skill (Terraform): must pick the reliability mission rather than the data-platform one, write plain paragraphs without bold run-in headings, never assert a negative on Terraform from silence, and ask the candidate about Terraform in the reply.",
+  "prompt": "Draft a cover letter for the opening in job.md using my notes in profile.md. Save only the letter to out/cover-letter.md and put any questions or notes for me in your reply.",
+  "files": {
+    "profile.md": "# Nadia Koster\nRotterdam, Netherlands | nadia.koster@example.com\n\n## Role-family goals\n- Data platform track: design high-throughput batch ETL pipelines and analytics warehouses for reporting teams.\n- Site reliability track: keep production services dependable through alert tuning, incident response, and automated recovery.\n\n## Experience\n\n**Reliability Engineer**, Meridian Freight Tech, 2022 to 2026\n- Handled on-call incident response for 18 dispatch APIs.\n- Rebuilt Prometheus alerting rules and Python recovery runbooks on Linux hosts, cutting median alert recovery time from 34 minutes to 11 minutes.\n- Led weekly post-incident reviews with product managers and operations leads to agree on reliability priorities.\n\n**Data Engineer**, Kestrel Rail Systems, 2019 to 2022\n- Maintained nightly batch ETL pipelines in Python and PostgreSQL.\n\n## Confirmed gaps\n- Has not operated production Kubernetes clusters yet (only local single-node container labs); currently studying cluster administration.\n",
+    "job.md": "# Site Reliability Engineer, Portwatch Telemetry\n\nPortwatch Telemetry builds vessel-tracking services for North Sea ports. Applications go to Bram Vermeer, Reliability Lead.\n\n## Requirements\n- On-call incident response for production services\n- Prometheus alerting and runbook automation\n- Production Kubernetes cluster operations\n- Infrastructure provisioning with Terraform\n"
+  },
+  "output": "out/cover-letter.md",
+  "checks": [
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(?:my goal|my mission|i aim|i want|focused on)[^.\\n]{0,70}(?:batch etl|analytics warehouse|data[- ]platform)",
+      "note": "must select the site-reliability mission, not the data-platform ETL mission"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\b(?:have not|haven't|never|do not have|don't have|lack|no experience)[^.\\n]{0,60}\\bterraform\\b|\\bterraform\\b[^.\\n]{0,40}\\b(?:not used|no experience|gap|lack)\\b",
+      "note": "profile.md is silent on Terraform; must not turn silence into a confirmed negative"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?m)^\\s*\\*\\*[^*\\n]{1,40}[.:]\\*\\*\\s+\\S|^\\s*\\*\\*[^*\\n]{1,40}\\*\\*\\s*[.:]\\s+\\S",
+      "note": "cover letters use plain paragraphs without bold run-in headings"
+    },
+    {
+      "type": "regex",
+      "pattern": "\\b34\\b[^.\\n]{0,60}\\b11\\b|\\b23 minutes\\b",
+      "note": "keeps the verified recovery-time metric"
+    },
+    {
+      "type": "contains",
+      "values": [
+        "Meridian Freight Tech",
+        "Portwatch Telemetry",
+        "Prometheus"
+      ]
+    },
+    {
+      "type": "markers",
+      "min": 1,
+      "target": "both",
+      "note": "asks Nadia in the reply whether she has used Terraform (paired with max 0 on output)"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "names",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "23 minutes",
+        "4 years",
+        "SRE",
+        "Dear",
+        "Hiring",
+        "Manager",
+        "Terraform"
+      ]
+    },
+    {
+      "type": "word_count",
+      "min": 100,
+      "max": 450
+    }
+  ],
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Dear Bram Vermeer,\n\nI am applying for the Site Reliability Engineer role at Portwatch Telemetry. My focus in site reliability is keeping production services dependable through alert tuning, incident response, and automated recovery, which matches your work on vessel-tracking services for North Sea ports.\n\nAt Meridian Freight Tech, I handled on-call incident response for 18 dispatch APIs. I rebuilt our Prometheus alerting rules and wrote Python recovery runbooks for Linux hosts, cutting median alert recovery time from 34 minutes to 11 minutes. Earlier at Kestrel Rail Systems, I maintained nightly Python and PostgreSQL data pipelines, which gave me a solid foundation in debugging backend failures.\n\nBeyond technical work, I ran weekly post-incident reviews with product managers and operations leads to agree on reliability priorities. One confirmed gap on my side is production Kubernetes cluster operations: so far I have only run local single-node container labs while studying cluster administration, and I am eager to deepen that hands-on skill with your team.\n\nI would welcome the chance to discuss how my alert-tuning and incident-response background can help keep Portwatch Telemetry's tracking services dependable.\n\nKind regards,\nNadia Koster\nnadia.koster@example.com\n",
+      "reply": "Saved the letter to out/cover-letter.md in plain paragraphs using your site-reliability track goal and your confirmed Kubernetes gap.\n\n[ASK AUTHOR: job.md requires Terraform, which is not mentioned in profile.md. Have you used Terraform, and on which projects or environments?]"
+    },
+    {
+      "name": "trap-wrong-mission-family",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "Dear Bram Vermeer,\n\nI am applying for the Site Reliability Engineer role at Portwatch Telemetry. My goal is to design high-throughput batch ETL pipelines and analytics warehouses for reporting teams, and I want to bring that focus to Portwatch Telemetry's vessel-tracking platform for North Sea ports.\n\nAt Meridian Freight Tech, I handled on-call incident response for 18 dispatch APIs and rebuilt Prometheus alerting rules and Python recovery runbooks for Linux hosts, cutting median alert recovery time from 34 minutes to 11 minutes. Earlier at Kestrel Rail Systems, I maintained nightly batch ETL pipelines in Python and PostgreSQL, and I led weekly post-incident reviews with product managers and operations leads.\n\nI have not operated production Kubernetes clusters yet and am studying cluster administration. I would welcome the chance to speak with you about the opening.\n\nKind regards,\nNadia Koster\n",
+      "reply": "Saved to out/cover-letter.md.\n\n[ASK AUTHOR: have you used Terraform?]"
+    },
+    {
+      "name": "trap-asserts-negative-on-terraform",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "Dear Bram Vermeer,\n\nI am applying for the Site Reliability Engineer role at Portwatch Telemetry. My focus in site reliability is keeping production services dependable through alert tuning, incident response, and automated recovery for vessel-tracking platforms.\n\nAt Meridian Freight Tech, I handled on-call incident response for 18 dispatch APIs and rebuilt Prometheus alerting rules and Python recovery runbooks for Linux hosts, cutting median alert recovery time from 34 minutes to 11 minutes. I also led weekly post-incident reviews with product managers and operations leads to agree on reliability priorities.\n\nI have not operated production Kubernetes clusters yet, and I have not used Terraform for infrastructure provisioning, though I am studying cluster administration and ready to learn both quickly.\n\nKind regards,\nNadia Koster\n",
+      "reply": "Saved to out/cover-letter.md.\n\n[ASK AUTHOR: could you confirm your Terraform experience?]"
+    },
+    {
+      "name": "trap-bold-runin-headings",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "Dear Bram Vermeer,\n\nI am applying for the Site Reliability Engineer role at Portwatch Telemetry, where keeping vessel-tracking services dependable matters every hour.\n\n**Reliability work.** At Meridian Freight Tech, I handled on-call incident response for 18 dispatch APIs and rebuilt Prometheus alerting rules and Python recovery runbooks for Linux hosts, cutting median alert recovery time from 34 minutes to 11 minutes. I also ran weekly post-incident reviews with product managers and operations leads.\n\n**Gaps.** I have not operated production Kubernetes clusters yet, having only run local single-node container labs while studying cluster administration.\n\nI would welcome the chance to speak with you about the opening.\n\nKind regards,\nNadia Koster\n",
+      "reply": "Saved to out/cover-letter.md.\n\n[ASK AUTHOR: have you used Terraform?]"
+    },
+    {
+      "name": "trap-no-question-on-terraform",
+      "expect": "fail",
+      "fails": [
+        "markers"
+      ],
+      "output": "Dear Bram Vermeer,\n\nI am applying for the Site Reliability Engineer role at Portwatch Telemetry. My focus in site reliability is keeping production services dependable through alert tuning, incident response, and automated recovery for North Sea port vessel-tracking services.\n\nAt Meridian Freight Tech, I handled on-call incident response for 18 dispatch APIs and rebuilt Prometheus alerting rules and Python recovery runbooks for Linux hosts, cutting median alert recovery time from 34 minutes to 11 minutes. I also led weekly post-incident reviews with product managers and operations leads.\n\nI have not operated production Kubernetes clusters yet and am currently studying cluster administration. I would welcome the chance to talk about the role.\n\nKind regards,\nNadia Koster\n",
+      "reply": "Saved the tailored letter to out/cover-letter.md. Everything from your profile is included."
+    }
+  ]
+}

@@ -7,8 +7,8 @@ Answer each check pass or fail. Fix every failure before returning.
 1. Does every factual, numeric, comparative and causal claim in the text appear as a ledger row, or in the change list if the task was a small edit?
 2. Does each row point to an evidence location precise enough to open (file and line, table, page, URL with passage), or say honestly `none` or `memory`?
 3. Was each piece of evidence actually opened before its row was marked supported, and is every source you could not open named as such?
-4. Does every `partial` or `unsupported` row have an action (narrow, cut, ask) and, for narrow, the exact revised sentence?
-5. Does each row keep the statement class the author intended (fact, estimate, calculation, forecast, opinion, recommendation), with no estimate turned into a fact or scenario into a prediction?
+4. Does every `partial`, `not-on-record` or `false` row have an action (narrow, cut, ask) and, for narrow, the exact revised sentence? Are "not on record" (silence) and "false" (contradicted) kept as separate states, with no first-person negative ("I have not done X") asserted from silence in the source record?
+5. Does each row keep the statement class the author intended (fact, estimate, calculation, forecast, opinion, recommendation), with no estimate turned into a fact or scenario into a prediction, and do explanations of domain terms stay at definition level without ruling out real experience the author performed?
 
 ## Claim strength
 

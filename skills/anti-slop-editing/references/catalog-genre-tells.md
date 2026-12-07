@@ -73,6 +73,12 @@ These entries add to the general patterns in the [pattern catalog](pattern-catal
 - Fix: open on the ask or the news; if the author named a real piece of the recipient's work, keep it, and never invent one.
 - Evidence: measured as phrase fragments on a vendor corpus (for example "i am writing to provide"); documented for the flattery form.
 
+### Cover-letter and CV structural tells (`bold-runin-heading`; others found by reading)
+- Looks like: bold run-in headings opening letter paragraphs (`**Experience.**`, `**Gaps.**`), an opening mission statement that belongs to a different role family or could fit any employer, one aphorism per paragraph ("Tools only matter when teams adopt them"), or a tidy templated closer that adds no concrete contribution.
+- Cost: a hiring reader rejects the letter as templated even when `slop_scan.py` reports zero lexical hits ("scanner clean, structure not clean").
+- Fine when: a public-sector criteria letter that requires headings, or an author whose own samples use a single earned maxim.
+- Fix: report "scanner clean, structure not clean" when structural tells remain after a clean scan; in `edit`, remove run-in headings, cut aphorisms and templated closers, and align the mission to the target role from the author's material (or ask the author).
+
 ## 6. Replies and comments
 
 ### Reply as article (found by reading)

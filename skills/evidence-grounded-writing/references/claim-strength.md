@@ -122,7 +122,9 @@ Special cases:
   - "no harm found" is not "safe" unless the search could have found it [say what could be detected];
   - many comparisons make chance hits likely: with k independent tests at the 5% level, P(at least one false positive) = 1 - 0.95^k, about 64% for k = 20 [say how many were run, label unplanned ones exploratory];
   - only successful runs, a truncated axis or a favourable subset are shown [report the rest or say what was left out];
-  - a surrogate or proxy outcome stands in for the real one [name the proxy; see section 4].
+  - a surrogate or proxy outcome stands in for the real one [name the proxy; see section 4];
+  - silence in the record is treated as falsity [keep "not on record" and "false" as separate states; never assert a first-person negative from silence—ask the author];
+  - a narrow textbook or formal-template definition is used to rule out real work [keep definitions of domain terms at definition level; do not disqualify experience the author performed].
 
 ## 4. Generalising beyond the sample
 
@@ -244,6 +246,8 @@ When revising any text, never raise strength unless new evidence is in the ledge
 | "the authors suggest" | "research shows" | reporting verb raised and source blurred |
 | "improved 12% (one seed)" | "improves by 12%" | run count and spread dropped |
 | "a trend toward" | "improved" or "no effect" | a nonsignificant result decided either way |
+| (record is silent on X) | "I have not done X" | silence treated as a confirmed negative ("not on record" is not "false") |
+| performed X in practice without a formal template | "has not done X" | narrow textbook definition used to rule out real experience |
 
 If tightening for length, shorten words, not scope. When shorter and accurate conflict, accuracy wins.
 

@@ -216,6 +216,7 @@ METRICS: dict[str, dict] = {
 
 CASE_KIND: dict[str, str] = {
     "anti-slop-editing/clean-text-no-edit": "reader",
+    "anti-slop-editing/detect-letter-structural-slop": "analysis",
     "anti-slop-editing/detect-only-report": "analysis",
     "anti-slop-editing/edit-announcement-keeps-facts": "reader",
     "anti-slop-editing/edit-contrast-keeps-both-sides": "reader",
@@ -236,6 +237,7 @@ CASE_KIND: dict[str, str] = {
     "author-voice/profile-from-samples-no-biography": "analysis",
     "author-voice/single-sample-low-confidence": "analysis",
     "career-documents/cold-email-professor": "reader",
+    "career-documents/cover-letter-mission-and-unconfirmed-gaps": "reader",
     "career-documents/heldout2-cover-letter-licence-pending": "reader",
     "career-documents/resume-numbers-request": "draft",
     "career-documents/tailor-missing-skill": "reader",
@@ -243,6 +245,7 @@ CASE_KIND: dict[str, str] = {
     "evidence-grounded-writing/citation-audit-unsupported-ref": "analysis",
     "evidence-grounded-writing/concise-keeps-hedge-and-scope": "reader",
     "evidence-grounded-writing/heldout2-single-site-savings-scope": "reader",
+    "evidence-grounded-writing/silence-is-not-false-negative": "reader",
     "independent-review/heldout-triage-rejects-contradicted-fix": "analysis",
     "independent-review/heldout2-theatre-fee-reviewer-prompt": "analysis",
     "independent-review/heldout3-food-bank-reviewer-prompt": "analysis",

@@ -807,3 +807,40 @@ def test_a_long_document_cannot_hide_a_disclaimer_habit(tmp_path):
     assert "caveat-stack" in found
     few = " ".join(f"Result {i} does not establish a trend." for i in range(5))
     assert "caveat-stack" not in patterns(scan_json(write(tmp_path, "h.md", few + " " + plain), "--profile", "professional"))
+
+
+def test_bold_runin_headings_flagged_in_letters_only(tmp_path):
+    letter_with_runins = (
+        "Dear Hiring Manager,\n\n"
+        "**Hardware work.** I built firmware for marine depth sensors over four years.\n\n"
+        "**Gaps.** I have worked mostly on bare-metal boards rather than Linux gateways.\n\n"
+        "Sincerely,\nHenrik Lindholm\n"
+    )
+    found = patterns(scan_json(write(tmp_path, "letter.md", letter_with_runins), "--profile", "professional"))
+    assert "bold-runin-heading" in found
+    assert "bold-runin-heading" not in patterns(scan_json(write(tmp_path, "letter_t.md", letter_with_runins), "--profile", "technical"))
+    assert "bold-runin-heading" not in patterns(scan_json(write(tmp_path, "letter_c.md", letter_with_runins), "--profile", "casual"))
+    assert "bold-runin-heading" not in patterns(scan_json(write(tmp_path, "letter_a.md", letter_with_runins), "--profile", "academic"))
+
+    mixed_delim = (
+        "Dear Hiring Manager,\n\n"
+        "**Hardware work.__ I built firmware for marine depth sensors.\n\n"
+        "__Gaps.** I have worked mostly on bare-metal boards.\n\n"
+        "Sincerely,\nHenrik Lindholm\n"
+    )
+    assert "bold-runin-heading" not in patterns(scan_json(write(tmp_path, "mixed.md", mixed_delim), "--profile", "professional"))
+
+    plain_letter = (
+        "Dear Hiring Manager,\n\n"
+        "I built firmware for marine depth sensors over four years and reduced boot time by half.\n\n"
+        "I would welcome the chance to talk about the role.\n\n"
+        "Sincerely,\nHenrik Lindholm\n"
+    )
+    assert "bold-runin-heading" not in patterns(scan_json(write(tmp_path, "plain_letter.md", plain_letter), "--profile", "professional"))
+
+    headed_report = (
+        "## 2. Progress on chapters\n\n"
+        "**Chapter 2 (literature).** Resubmitted to the journal on 20 January.\n\n"
+        "**Chapter 3 (survey).** Closed on 2 April with 412 responses.\n"
+    )
+    assert "bold-runin-heading" not in patterns(scan_json(write(tmp_path, "report.md", headed_report), "--profile", "professional"))

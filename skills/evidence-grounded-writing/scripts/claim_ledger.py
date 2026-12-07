@@ -18,6 +18,7 @@ A sentence is listed when at least one signal fires:
     causal                               cause-and-effect wording
     absolute                             always / never / all / none ...
     vague-attribution                    "studies show", "experts say" ...
+    first-person-negative                "I have not ...", "I do not have ..." (confirm; silence is not falsity)
 
 Citation column: yes (a citation marker, link or identifier is in the
 sentence), pending (a gap marker is in the sentence), no (neither).
@@ -153,6 +154,13 @@ VAGUE_RE = re.compile(
     r"|\beveryone\s+knows\b|\bas\s+we\s+all\s+know\b"
     r"|\baccording\s+to\s+(?:some|many|most|experts|critics|insiders)\b"
     r"|\bthey\s+say\b",
+    _FLAGS,
+)
+
+FIRST_PERSON_NEG_RE = re.compile(
+    r"\b(?:I|we)\s+(?:have\s+not|haven['\u2019]t|have\s+never|did\s+not|didn['\u2019]t|never\s+(?:used|built|led|configured|worked|ran)|"
+    r"do\s+not\s+have|don['\u2019]t\s+have|"
+    r"have\s+no\s+(?:experience|background|exposure)|lack\s+(?:experience|background|exposure))\b",
     _FLAGS,
 )
 
@@ -337,6 +345,8 @@ def analyse(sentence: str) -> dict:
         reasons.append("absolute")
     if VAGUE_RE.search(work):
         reasons.append("vague-attribution")
+    if FIRST_PERSON_NEG_RE.search(work):
+        reasons.append("first-person-negative")
     return {"reasons": reasons, "citation_present": cited, "pending_marker": pending}
 
 
@@ -376,7 +386,7 @@ def render_markdown(ledger: dict) -> str:
     out = [
         f"[FLAG] {ledger['flagged']} of {ledger['sentences_total']} sentences need a check; "
         f"{uncited} have no citation -> fill the status column "
-        "(supported / partial / unsupported / needs-check) and decide keep / narrow / cut / ask.",
+        "(supported / partial / not-on-record / false / needs-check) and decide keep / narrow / cut / ask.",
         "",
         "| id | line | sentence | reasons | citation | status |",
         "|----|------|----------|---------|----------|--------|",

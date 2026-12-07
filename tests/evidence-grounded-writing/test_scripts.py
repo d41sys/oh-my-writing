@@ -65,6 +65,10 @@ REASON_CASES = [
     ("vague-attribution", "Research suggests the effect is small."),
     ("vague-attribution", "Many believe the tool is safe."),
     ("vague-attribution", "It is widely known that sleep matters."),
+    ("first-person-negative", "I have not led a formal architecture review."),
+    ("first-person-negative", "I haven't configured automated dependency scanning."),
+    ("first-person-negative", "I do not have experience with cluster upgrades."),
+    ("first-person-negative", "I lack experience in cloud operations."),
 ]
 
 

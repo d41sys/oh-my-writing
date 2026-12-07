@@ -6,8 +6,8 @@ A draft is finished when a reader who knows nothing about how it was made finds 
 
 ## Compile first
 
-1. Build with `latexmk -pdf` (or `pdflatex`, `bibtex`, `pdflatex` twice). Fix every error.
-2. No undefined reference or citation, no duplicate label, no text running into the margin.
+1. Edit `.tex` files with a script using literal string replacement (such as Python), never `sed` with backslash escapes (`\v`, `\n`, `\t`). Build with `latexmk -pdf` (or `pdflatex`, `bibtex`, `pdflatex` twice) and verify that the output PDF exists and updated. Fix every error.
+2. No undefined reference or citation, no duplicate label, no text running into the margin. After any spacing or layout adjustment, render and visually inspect the affected page or crop for overlapping lines or uneven heading spacing.
 3. Count the pages the venue counts (usually the body up to the references). Over the limit: cut by priority from the storyline, never by shrinking type or margins. Far under the limit: name the section that came in short and what it is missing; do not pad.
 4. Read the first sentence of every paragraph in order. They should tell the story on their own. A paragraph whose opening does not move the story is rewritten or cut.
 

@@ -40,7 +40,7 @@ Answer each check pass or fail. Fix every failure before returning.
 ## Honesty of the report
 
 24. Does the What changed list match the delivered text, with no phrase listed as removed that is still present?
-25. Does the report say which checks did not run, labelling reading-only checks as model-only, and call a clean script run "no mechanical errors" rather than "meaning verified", without padding the report with process claims the reader cannot use?
+25. Does the report say which checks did not run, labelling reading-only checks as model-only, call a clean script run "no mechanical errors" rather than "meaning verified", and report "scanner clean, structure not clean" whenever `slop_scan.py` returns zero candidates while structural tells remain (bold run-in headings in letters, generic or mismatched mission, one-aphorism-per-paragraph rhythm, tidy templated closer), without padding the report with process claims the reader cannot use?
 26. Are residuals (kept, protected, source-blocked, pass limit, still vague after the edit) listed with a one-line reason each?
 27. Did you stay within two editing passes, and state how many were used and why you stopped?
 28. Is the edit in the language of the draft? For Vietnamese text, did you skip the English word lists and say that lexical lists do not transfer?
