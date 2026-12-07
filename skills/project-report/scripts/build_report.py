@@ -275,10 +275,39 @@ def scope_selector(sel: str, root: str) -> str:
     return f"#{root} {sel}"
 
 
+def _normalize_css(css: str) -> str:
+    """Strip CSS comments and decode backslash escapes outside quoted strings."""
+    out, i, n = [], 0, len(css)
+    while i < n:
+        ch = css[i]
+        if ch in "\"'":
+            end = _skip_string(css, i)
+            out.append(css[i:end + 1])
+            i = end + 1
+        elif ch == "/" and i + 1 < n and css[i + 1] == "*":
+            end = css.find("*/", i + 2)
+            out.append(" ")
+            i = n if end == -1 else end + 2
+        elif ch == "\\" and i + 1 < n and css[i + 1] not in "\r\n\f":
+            m = re.match(r"\\([0-9a-fA-F]{1,6})[ \t\r\n\f]?", css[i:])
+            if m:
+                cp = int(m.group(1), 16)
+                out.append(chr(cp) if 0 < cp <= 0x10FFFF else "\ufffd")
+                i += len(m.group(0))
+            else:
+                out.append(css[i + 1])
+                i += 2
+        else:
+            out.append(ch)
+            i += 1
+    return "".join(out)
+
+
 CSS_IMPORT_RE = re.compile(
     r"""@import(?:\s+url\(\s*(?:"([^"]+)"|'([^']+)'|([^)\s]+))\s*\)|\s*(?:"([^"]+)"|'([^']+)'))[^;{}\n]*;?""",
     re.I,
 )
+CSS_URL_RE = re.compile(r"""url\(\s*(?:"([^"]*)"|'([^']*)'|([^)\s]+))\s*\)""", re.I)
 
 
 def scope_rules(css: str, root: str, imports: list[str], top: bool = True) -> str:
@@ -338,19 +367,94 @@ def find_svg(page: str) -> tuple[int, int] | None:
     return None
 
 
-DANGEROUS_SVG_TAGS = r"(?:script|foreignObject|iframe|object|embed)"
+DANGEROUS_SVG_TAGS = r"(?:[a-z_][\w.-]*:)?(?:script|foreignObject|iframe|object|embed|handler|animate|set)"
+SAFE_RASTER_DATA_RE = re.compile(r"^data:image/(?:png|jpeg|jpg|gif|webp);base64,[A-Za-z0-9+/=\s]+$", re.I)
+SVG_OPEN_TAG_RE = re.compile(r"<([a-zA-Z_][\w:.-]*)\b((?:\"[^\"]*\"|'[^']*'|[^>\"'])*)>")
+
+
+def _is_dangerous_href(val: str, tag_local: str) -> bool:
+    compact = re.sub(r"[\x00-\x20]+", "", html.unescape(val))
+    m = re.match(r"^([a-zA-Z][a-zA-Z0-9+.-]*):", compact)
+    if not m:
+        return False
+    scheme = m.group(1).lower()
+    if scheme in {"javascript", "vbscript"}:
+        return True
+    if scheme == "data":
+        return not (tag_local == "image" and bool(SAFE_RASTER_DATA_RE.match(compact)))
+    return False
+
+
+def _sanitize_tag_attrs(m: re.Match) -> str:
+    tag_name, attrs = m.group(1), m.group(2)
+    tag_local = tag_name.rsplit(":", 1)[-1].lower()
+    stripped = attrs.rstrip()
+    self_close = stripped.endswith("/")
+    body = stripped[:-1] if self_close else attrs
+
+    def strip_event(em: re.Match) -> str:
+        text = em.group(0)
+        if text[0].isspace():
+            return ""
+        nxt = body[em.end():em.end() + 1]
+        return " " if nxt and not nxt.isspace() else ""
+
+    body = re.sub(
+        r"(?:[\s/]+|(?<=[\"']))(?:[a-z_][\w.-]*:)?on[a-z]+\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s/>]+)",
+        strip_event,
+        body,
+        flags=re.I,
+    )
+
+    def fix_href(hm: re.Match) -> str:
+        sep, attr, raw_val = hm.group(1), hm.group(2), hm.group(3)
+        val = raw_val[1:-1] if len(raw_val) >= 2 and raw_val[0] in "\"'" and raw_val[-1] == raw_val[0] else raw_val
+        if not _is_dangerous_href(val, tag_local):
+            return hm.group(0)
+        clean_sep = " " if (not sep or "/" in sep) else sep
+        return f'{clean_sep}{attr}="#"'
+
+    body = re.sub(
+        r"([\s/]+|(?<=[\"']))((?:[a-z_][\w.-]*:)?href)\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s/>]+)",
+        fix_href,
+        body,
+        flags=re.I,
+    )
+    return f"<{tag_name}{body}{'/>' if self_close else '>'}"
 
 
 def sanitize_svg(svg: str) -> str:
     while True:
         prev = svg
-        svg = re.sub(rf"<{DANGEROUS_SVG_TAGS}\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*/>", "", svg, flags=re.S | re.I)
-        svg = re.sub(rf"<({DANGEROUS_SVG_TAGS})\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*>.*?</\1\s*>", "", svg, flags=re.S | re.I)
-        svg = re.sub(rf"<{DANGEROUS_SVG_TAGS}\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*/?>", "", svg, flags=re.S | re.I)
-        svg = re.sub(r"\son[a-z]+\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s/>]+)", "", svg, flags=re.I)
-        svg = re.sub(r"((?:xlink:)?href\s*=\s*[\"'])\s*javascript:[^\"']*", r"\1#", svg, flags=re.I)
+        while True:
+            inner_prev = svg
+            svg = re.sub(rf"<{DANGEROUS_SVG_TAGS}\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*/>", "", svg, flags=re.S | re.I)
+            svg = re.sub(rf"<({DANGEROUS_SVG_TAGS})\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*>.*?</\1(?:\s[^>]*)?>", "", svg, flags=re.S | re.I)
+            svg = re.sub(rf"<{DANGEROUS_SVG_TAGS}\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*/?>", "", svg, flags=re.S | re.I)
+            svg = SVG_OPEN_TAG_RE.sub(_sanitize_tag_attrs, svg)
+            if svg == inner_prev:
+                break
+        svg = re.sub(rf"</{DANGEROUS_SVG_TAGS}(?:\s[^>]*)?>", "", svg, flags=re.S | re.I)
         if svg == prev:
             return svg
+
+
+def _sanitize_css_urls(css: str, ctx: Context, name: str) -> str:
+    def repl(m: re.Match) -> str:
+        raw = next(g for g in m.groups() if g is not None)
+        clean = html.unescape(raw).strip()
+        compact = re.sub(r"[\x00-\x20]+", "", clean)
+        if compact.startswith("#") or SAFE_RASTER_DATA_RE.match(compact):
+            return m.group(0)
+        ctx.warnings.append(f"{name}: disallowed CSS url() dropped: {clean}")
+        return "none"
+    return CSS_URL_RE.sub(repl, css)
+
+
+def _neutralize_css_breakout(css: str) -> str:
+    css = re.sub(r"</", lambda _: r"\3c /", css)
+    css = re.sub(rf"<(?={DANGEROUS_SVG_TAGS}\b)", lambda _: r"\3c ", css, flags=re.I)
+    return css.replace("]]>", r"]]\3e ")
 
 
 def _is_allowed_font_url(url: str) -> bool:
@@ -400,18 +504,27 @@ def prepare_diagram(page: str, index: int, caption: str, ctx: Context, name: str
         if _is_allowed_font_url(clean):
             ctx.font_links.append(clean)
     page_css = "\n".join(re.findall(r"<style\b[^>]*>(.*?)</style\s*>", re.sub(r"<!--.*?-->", "", outside, flags=re.S), re.S | re.I))
-    page_css = re.sub(r"/\*.*?\*/", " ", page_css, flags=re.S)
+    page_css = _normalize_css(page_css)
 
     prefix = f"f{index}-"
     root_tag = re.match(r"<svg\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*>", svg, re.I).group(0)
     self_closing = root_tag.endswith("/>")
     open_head = root_tag[:-2].rstrip() if self_closing else root_tag[:-1].rstrip()
     for attr in ("width", "height"):
-        open_head = re.sub(rf"\s{attr}\s*=\s*(\"[^\"]*\"|'[^']*')", "", open_head)
+        open_head = re.sub(rf"\s{attr}\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s/>]+)", "", open_head, flags=re.I)
     if not re.search(r"\sxmlns\s*=", open_head, re.I):
         open_head += ' xmlns="http://www.w3.org/2000/svg"'
-    if not re.search(r"\sid\s*=", open_head, re.I):
+    id_m = re.search(r"""\sid\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s/>"']+))""", open_head, re.I)
+    raw_id = (id_m.group(1) or id_m.group(2) or id_m.group(3) or "").strip() if id_m else ""
+    if not raw_id:
+        if id_m:
+            open_head = open_head[:id_m.start()] + open_head[id_m.end():]
         open_head += ' id="root"'
+        root_id = "root"
+    else:
+        if id_m.group(3) is not None:
+            open_head = open_head[:id_m.start()] + f' id="{esc(raw_id)}"' + open_head[id_m.end():]
+        root_id = raw_id
     if not re.search(r"\srole\s*=", open_head, re.I):
         open_head += ' role="img"'
     if "<title" not in svg[:600].lower() and not re.search(r"\saria-label\s*=", open_head, re.I):
@@ -420,19 +533,23 @@ def prepare_diagram(page: str, index: int, caption: str, ctx: Context, name: str
     svg = new_root + svg[len(root_tag):]
 
     def strip_import(m):
-        body = re.sub(r"/\*.*?\*/", " ", m.group(2), flags=re.S)
+        body = _normalize_css(m.group(2))
         for im in CSS_IMPORT_RE.finditer(body):
             url = next(g for g in im.groups() if g is not None)
             _record_font_import(url, ctx, name)
         body = CSS_IMPORT_RE.sub("", body)
+        body = _sanitize_css_urls(body, ctx, name)
+        body = _neutralize_css_breakout(body)
         return m.group(1) + body + m.group(3)
     svg = re.sub(r"(<style\b[^>]*>)(.*?)(</style\s*>)", strip_import, svg, flags=re.S | re.I)
+    svg = sanitize_svg(svg)
 
-    root_id = re.search(r"\sid\s*=\s*[\"']([^\"']+)[\"']", new_root, re.I).group(1)
     imports: list[str] = []
     scoped = scope_rules(page_css, root_id, imports)
     for url in imports:
         _record_font_import(url, ctx, name)
+    scoped = _sanitize_css_urls(scoped, ctx, name)
+    scoped = _neutralize_css_breakout(scoped)
     svg, scoped, _ = rename_ids(svg, scoped, prefix)
     # scope selectors were written with the un-prefixed root id and renamed by rename_ids
     if re.search(r"https?://(?!www\.w3\.org/)", re.sub(r"<style\b.*?</style\s*>", "", svg, flags=re.S | re.I)):
@@ -445,7 +562,8 @@ def standalone_svg(svg: str, css: str) -> str:
     root = re.match(r"<svg\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*>", svg, re.I)
     if not css.strip() or root is None or root.group(0).endswith("/>"):
         return svg + "\n"
-    return svg[:root.end()] + f"<style><![CDATA[\n{css.strip()}\n]]></style>" + svg[root.end():] + "\n"
+    safe_css = css.strip().replace("]]>", "]]]]><![CDATA[>")
+    return svg[:root.end()] + f"<style><![CDATA[\n{safe_css}\n]]></style>" + svg[root.end():] + "\n"
 
 
 def svg_description(svg: str) -> str:
@@ -594,7 +712,12 @@ def resolve_target(target: str, ctx: Context) -> Path | None:
 def viewbox_width(svg: str) -> float | None:
     root = re.match(r"<svg\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*>", svg, re.I)
     m = re.search(r"\sviewBox\s*=\s*[\"']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+[\d.]+", root.group(0)) if root else None
-    return float(m.group(1)) if m else None
+    if not m:
+        return None
+    try:
+        return float(m.group(1))
+    except ValueError:
+        return None
 
 
 def figure_html(ctx: Context, art: str, caption: str, source: str, slug: str, note: str = "", vbw: float | None = None) -> str:
@@ -920,7 +1043,11 @@ def portable_markdown(meta: dict[str, str], body: str, title: str, ctx: Context,
 
 
 def css_string(text: str) -> str:
-    return re.sub(r"[\\\"\n]", lambda m: "\\" + ("A " if m.group(0) == "\n" else m.group(0)), text)
+    return re.sub(
+        r"[\\\"\n<>]",
+        lambda m: {"\n": "\\A ", "<": "\\3c ", ">": "\\3e "}.get(m.group(0), "\\" + m.group(0)),
+        text,
+    )
 
 
 def build(report_md: Path, args) -> tuple[str, dict, tuple[str, dict[Path, str | bytes]] | None]:

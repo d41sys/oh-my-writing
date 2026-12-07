@@ -878,9 +878,10 @@ def test_svg_style_import_bypass_variants_are_stripped_and_warn(tmp_path):
         assert expected in joined_warnings
 
 
-def test_xlsx_col_index_rejects_malformed_and_out_of_range_refs(tmp_path):
+def test_xlsx_col_index_rejects_malformed_and_out_of_range_refs(tmp_path, monkeypatch):
     import importlib.util
 
+    monkeypatch.setattr(sys, "dont_write_bytecode", True)
     spec = importlib.util.spec_from_file_location("inventory_mod", INVENTORY)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -910,3 +911,148 @@ def test_xlsx_col_index_rejects_malformed_and_out_of_range_refs(tmp_path):
     text = (out / inv["malformed-ref.xlsx"]["text_file"]).read_text(encoding="utf-8")
     assert "BadRef\tTooWide" in text
     assert "\t\t\t" not in text
+
+
+def test_symlink_dir_loop_and_broken_symlink_are_flagged_not_followed(tmp_path):
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "secret.txt").write_text("OUTSIDE_SECRET_DATA\n", encoding="utf-8")
+    d = tmp_path / "docs"
+    d.mkdir()
+    (d / "ok.txt").write_text("Inside doc\n", encoding="utf-8")
+    (d / "ext-dir").symlink_to(outside)
+    (d / "loop").symlink_to(d)
+    (d / "broken").symlink_to(tmp_path / "missing-target")
+    out = tmp_path / "work"
+    inv = by_path(inventory(d, out))
+    assert set(inv) == {"ok.txt", "ext-dir", "loop", "broken"}
+    for name in ("ext-dir", "loop", "broken"):
+        assert inv[name]["type"] == "symlink"
+        assert inv[name]["status"] == "flagged"
+        assert inv[name]["sha256"] == ""
+    all_out = "".join(p.read_text(encoding="utf-8", errors="ignore") for p in out.rglob("*") if p.is_file())
+    assert "OUTSIDE_SECRET_DATA" not in all_out
+
+
+def test_inventory_survives_malformed_xlsx_cells_corrupt_deflate_and_billion_laughs(tmp_path):
+    d = tmp_path / "docs"
+    d.mkdir()
+    workbook = f'<workbook xmlns="{S}" xmlns:r="{R}"><sheets><sheet name="S1" sheetId="1" r:id="rId1"/></sheets></workbook>'
+    rels = '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>'
+    styles = f'<styleSheet xmlns="{S}"><cellXfs count="2"><xf numFmtId="0"/><xf numFmtId="14"/></cellXfs></styleSheet>'
+    # Negative sharedStrings index (with no sharedStrings.xml) + overflowing date serial + non-numeric style
+    sheet = (
+        f'<worksheet xmlns="{S}"><sheetData><row r="1">'
+        '<c r="A1" t="s"><v>-1</v></c>'
+        '<c r="B1" s="1"><v>999999999999</v></c>'
+        '<c r="C1" s="bad" t="inlineStr"><is><t>Survived</t></is></c>'
+        '</row></sheetData></worksheet>'
+    )
+    with zipfile.ZipFile(d / "edge.xlsx", "w") as zf:
+        zf.writestr("xl/workbook.xml", workbook)
+        zf.writestr("xl/_rels/workbook.xml.rels", rels)
+        zf.writestr("xl/styles.xml", styles)
+        zf.writestr("xl/worksheets/sheet1.xml", sheet)
+
+    # Corrupt deflate payload inside a valid zip container
+    corrupt = d / "corrupt-stream.docx"
+    with zipfile.ZipFile(corrupt, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("word/document.xml", f'<w:document xmlns:w="{W}"><w:body><w:p><w:r><w:t>Hello</w:t></w:r></w:p></w:body></w:document>' * 8)
+    raw = bytearray(corrupt.read_bytes())
+    off = 30 + len("word/document.xml")
+    for k in range(off, min(off + 12, len(raw))):
+        raw[k] ^= 0xFF
+    corrupt.write_bytes(bytes(raw))
+
+    # Billion laughs XML bomb inside .docx
+    laughs = (
+        '<!DOCTYPE lolz ['
+        '<!ENTITY lol "lol">'
+        '<!ENTITY lol2 "&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;">'
+        '<!ENTITY lol3 "&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;">'
+        f']><w:document xmlns:w="{W}"><w:body><w:p><w:r><w:t>&lol3;</w:t></w:r></w:p></w:body></w:document>'
+    )
+    with zipfile.ZipFile(d / "laughs.docx", "w") as zf:
+        zf.writestr("word/document.xml", laughs)
+
+    out = tmp_path / "work"
+    inv = by_path(inventory(d, out))
+    assert inv["edge.xlsx"]["status"] == "ok-partial"
+    text = (out / inv["edge.xlsx"]["text_file"]).read_text(encoding="utf-8")
+    assert "999999999999" in text and "Survived" in text
+    assert inv["corrupt-stream.docx"]["status"] == "error"
+    assert inv["laughs.docx"]["status"] == "error" and "DOCTYPE" in inv["laughs.docx"]["notes"]
+
+
+def test_svg_sanitizer_blocks_obfuscated_handlers_uris_smil_and_namespaces(tmp_path):
+    diagrams = tmp_path / "diagrams"
+    diagrams.mkdir()
+    (diagrams / "adv.svg").write_text(
+        '<svg/onload="alert(1)" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+        'xmlns:s="http://www.w3.org/2000/svg" viewBox="0 0 200 80">'
+        '<rect/onload="alert(2)" width="10" height="10"/>'
+        '<rect x="0"onclick="alert(3)"y="1"/>'
+        '<a href=javascript:alert(4)><text>L1</text></a>'
+        '<a href="&#106;avascript:alert(5)"><text>L2</text></a>'
+        '<a href="data:text/html,&lt;script&gt;alert(6)&lt;/script&gt;"><text>L3</text></a>'
+        '<use xlink:href="data:image/svg+xml,&lt;svg/&gt;"/>'
+        '<a><animate attributeName="href" to="javascript:alert(7)"/><set attributeName="xlink:href" to="javascript:alert(8)"/></a>'
+        '<s:script>alert(9)</s:script>'
+        '<foreignObject><img/src=x/onerror=alert(10)></foreignObject foo>'
+        '<text x="10" y="40">Safe 55</text>'
+        '</svg>',
+        encoding="utf-8",
+    )
+    proc, doc = build(tmp_path, '# T\n\nSafe 55.\n\n![Adv](adv.svg "Source: notes.md")\n', diagrams=diagrams)
+    assert proc.returncode == 0, proc.stderr
+    svg = re.search(r"<svg .*?</svg>", doc, re.S).group(0)
+    low = svg.lower()
+    for bad in ("onload", "onclick", "onerror", "javascript:", "avascript:", "data:text/html",
+                "data:image/svg", "<animate", "<set", "s:script", "foreignobject", "<img", "alert("):
+        assert bad not in low, bad
+    assert "Safe 55" in svg
+    ET.fromstring(svg)
+
+
+def test_css_breakout_escaped_import_external_url_and_root_id_edge_cases(tmp_path):
+    diagrams = tmp_path / "diagrams"
+    diagrams.mkdir()
+    (diagrams / "breakout.html").write_text(
+        '<!doctype html><html><head><style>'
+        '.a { content: "</style/*x*/><script>alert(1)</script>"; }'
+        '.b { content: "]]><script>alert(2)</script><![CDATA["; }'
+        '@\\69mport \\75rl("https://evil.example/escaped.css");'
+        '.c { background: url("https://evil.example/track.png"); }'
+        '</style></head><body>'
+        '<svg id="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80">'
+        '<style>'
+        '.x { content: "</style/*x*/><scr@import "a";ipt>alert(3)</scr@import "b";ipt>"; }'
+        'rect { fill: url("https://evil.example/ext.svg#p"); }'
+        '</style>'
+        '<text x="10" y="40">Safe 77</text>'
+        '</svg></body></html>',
+        encoding="utf-8",
+    )
+    (diagrams / "unquoted-id.svg").write_text(
+        '<svg id=custom viewBox="0 0 120 40"><text x="10" y="20">Safe 77</text></svg>',
+        encoding="utf-8",
+    )
+    out_md = tmp_path / "out" / "report.md"
+    md = (
+        '---\ntitle: Bad</style><script>alert(4)</script>\n---\n\nSafe 77.\n\n'
+        '![B](breakout.html "Source: notes.md")\n\n'
+        '![U](unquoted-id.svg "Source: notes.md")\n'
+    )
+    proc, doc = build(tmp_path, md, "--md-out", out_md, "--json", diagrams=diagrams)
+    assert proc.returncode == 0, proc.stderr
+    standalone = (tmp_path / "out" / "diagrams" / "breakout.svg").read_text(encoding="utf-8")
+    combined = doc + "\n" + standalone
+    assert "<script" not in combined.lower()
+    assert "evil.example" not in combined.lower()
+    assert "</style >" not in combined.lower()
+    ET.fromstring(standalone)
+    ET.fromstring((tmp_path / "out" / "diagrams" / "unquoted-id.svg").read_text(encoding="utf-8"))
+    warnings = "\n".join(json.loads(proc.stdout)["warnings"])
+    assert "escaped.css" in warnings
+    assert "track.png" in warnings
+    assert "ext.svg#p" in warnings

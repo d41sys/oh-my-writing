@@ -53,6 +53,7 @@ import shutil
 import subprocess
 import sys
 import zipfile
+import zlib
 from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -183,7 +184,10 @@ def _xml(zf: zipfile.ZipFile, name: str):
     info = zf.getinfo(name)
     if info.file_size > MAX_MEMBER_BYTES:
         raise ValueError(f"{name} is larger than {MAX_MEMBER_BYTES // 2**20} MB")
-    data = zf.read(name)
+    with zf.open(info) as fh:
+        data = fh.read(MAX_MEMBER_BYTES + 1)
+    if len(data) > MAX_MEMBER_BYTES:
+        raise ValueError(f"{name} is larger than {MAX_MEMBER_BYTES // 2**20} MB")
     parser = expat.ParserCreate()
 
     def _forbid_dtd(*_args):
@@ -267,8 +271,7 @@ def read_docx(path: Path):
             items = [i for i in items if i]
             if items:
                 lines.append(f"[{'header' if 'header' in part else 'footer'}] " + " / ".join(items))
-        raw = zf.read("word/document.xml")
-        if b"<w:del " in raw or b"<w:del>" in raw:
+        if any(_local(el.tag) == "del" for el in root.iter()):
             notes.append("tracked deletions are excluded, tracked insertions are included")
         text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip() + "\n"
     return text, ("ok-partial" if notes else "ok"), "; ".join(notes)
@@ -356,12 +359,18 @@ def read_xlsx(path: Path):
             styles = _xml(zf, "xl/styles.xml")
             custom = {}
             for nf in styles.iter():
-                if _local(nf.tag) == "numFmt":
-                    custom[int(nf.attrib["numFmtId"])] = nf.attrib.get("formatCode", "")
+                if _local(nf.tag) == "numFmt" and "numFmtId" in nf.attrib:
+                    try:
+                        custom[int(nf.attrib["numFmtId"])] = nf.attrib.get("formatCode", "")
+                    except ValueError:
+                        pass
             for xfs in styles.iter():
                 if _local(xfs.tag) == "cellXfs":
                     for i, xf in enumerate(c for c in xfs if _local(c.tag) == "xf"):
-                        fid = int(xf.attrib.get("numFmtId", "0"))
+                        try:
+                            fid = int(xf.attrib.get("numFmtId", "0") or 0)
+                        except ValueError:
+                            continue
                         code = re.sub(r'"[^"]*"|\[[^\]]*\]|\\.', "", custom.get(fid, ""))
                         if fid in _BUILTIN_DATE_FMTS or (fid in custom and re.search(r"[ymd]", code, re.I)
                                                           and not re.search(r"[#0]", code)):
@@ -393,11 +402,19 @@ def read_xlsx(path: Path):
                 for c in row:
                     if _local(c.tag) != "c":
                         continue
-                    kind, style = c.attrib.get("t", ""), int(c.attrib.get("s", "0") or 0)
+                    kind = c.attrib.get("t", "")
+                    try:
+                        style = int(c.attrib.get("s", "0") or 0)
+                    except ValueError:
+                        style = 0
                     v = next((x for x in c if _local(x.tag) == "v"), None)
                     val = ""
                     if kind == "s" and v is not None and v.text:
-                        val = shared[int(v.text)] if int(v.text) < len(shared) else ""
+                        try:
+                            idx = int(v.text)
+                        except ValueError:
+                            idx = -1
+                        val = shared[idx] if 0 <= idx < len(shared) else ""
                     elif kind == "inlineStr":
                         val = "".join(t.text or "" for t in c.iter() if _local(t.tag) == "t")
                     elif kind == "b" and v is not None:
@@ -407,7 +424,7 @@ def read_xlsx(path: Path):
                         if kind in ("", "n") and style in date_styles:
                             try:
                                 val = _excel_date(float(val))
-                            except ValueError:
+                            except (ValueError, OverflowError):
                                 pass
                     fallback = (max(cells) + 1) if cells else 0
                     cells[_col_index(c.attrib.get("r", ""), fallback)] = val.replace("\t", " ").replace("\n", " ")
@@ -488,7 +505,8 @@ def extract(path: Path, size: int, max_bytes: int):
             note = (note + "; " if note else "") + "unrecognised extension, read as text"
             status = "ok-partial" if status == "ok" else status
         return kind, text, status, note
-    except (zipfile.BadZipFile, ET.ParseError, ValueError, OSError, KeyError) as exc:
+    except (zipfile.BadZipFile, zipfile.LargeZipFile, zlib.error, EOFError, RuntimeError,
+            ET.ParseError, ValueError, OSError, KeyError, LookupError) as exc:
         return ext.lstrip(".") or "file", "", "error", f"{type(exc).__name__}: {exc}"[:200]
 
 
