@@ -13,12 +13,15 @@ for (const button of document.querySelectorAll('[data-copy]')) {
     clearTimeout(clearTimer);
     if (announceFrame !== undefined) cancelAnimationFrame(announceFrame);
     status.textContent = '';
+    // Commit one painted frame with empty text so assistive tech sees a mutation on repeat clicks.
     announceFrame = requestAnimationFrame(() => {
-      announceFrame = undefined;
-      status.textContent = message;
-      clearTimer = setTimeout(() => {
-        status.textContent = '';
-      }, STATUS_CLEAR_MS);
+      announceFrame = requestAnimationFrame(() => {
+        announceFrame = undefined;
+        status.textContent = message;
+        clearTimer = setTimeout(() => {
+          status.textContent = '';
+        }, STATUS_CLEAR_MS);
+      });
     });
   };
 

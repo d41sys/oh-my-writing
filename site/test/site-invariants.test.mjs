@@ -308,7 +308,7 @@ test('main.js handles tabs without target.role (Firefox), supports Home/End/Arro
 
   const flush = () => new Promise((r) => setImmediate(r));
 
-  // Clipboard live-region: clears first, sets on rAF, clears after timeout, rapid clicks cancel prior timer
+  // Clipboard live-region: clears first, commits one empty frame (double-rAF), clears after timeout, rapid clicks cancel prior frame/timer
   status.textContent = 'Command copied.';
   copyBtn.dispatch('click', {});
   await flush();
@@ -316,13 +316,28 @@ test('main.js handles tabs without target.role (Firefox), supports Home/End/Arro
   assert.equal(status.textContent, '', 'must clear before rAF re-announces');
   assert.equal(rafQueue.length, 1);
 
-  // Second click before rAF runs cancels first rAF
+  // Second click before Frame 1 runs cancels Frame 1
   copyBtn.dispatch('click', {});
   await flush();
   assert.equal(rafQueue[0].cancelled, true);
   assert.equal(rafQueue[1].cancelled, false);
 
+  // Frame 1 leaves status empty so AT observes the cleared frame, and schedules Frame 2
   rafQueue[1].fn();
+  assert.equal(status.textContent, '');
+  assert.equal(rafQueue.length, 3);
+  assert.equal(timeoutQueue.length, 0);
+
+  // Rapid click between Frame 1 and Frame 2 cancels Frame 2
+  copyBtn.dispatch('click', {});
+  await flush();
+  assert.equal(rafQueue[2].cancelled, true);
+  assert.equal(rafQueue[3].cancelled, false);
+
+  // Running both frames writes the message and arms the clear timer
+  rafQueue[3].fn();
+  assert.equal(status.textContent, '');
+  rafQueue[4].fn();
   assert.equal(status.textContent, 'Command copied.');
   assert.equal(timeoutQueue.length, 1);
 
@@ -332,7 +347,9 @@ test('main.js handles tabs without target.role (Firefox), supports Home/End/Arro
   await flush();
   assert.equal(timeoutQueue[0].cancelled, true);
   assert.equal(status.textContent, '');
-  rafQueue[2].fn();
+  rafQueue[5].fn();
+  assert.equal(status.textContent, '');
+  rafQueue[6].fn();
   assert.equal(status.textContent, 'Clipboard unavailable. Select the command to copy it.');
 
   // Running the active clear timer clears stale status

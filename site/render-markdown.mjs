@@ -14,15 +14,18 @@ const decodeForSchemeCheck = (value) => value
   })
   .replace(/&colon;/gi, ':')
   .replace(/&tab;/gi, '\t')
-  .replace(/&newline;/gi, '\n');
+  .replace(/&newline;/gi, '\n')
+  .replace(/&sol;/gi, '/')
+  .replace(/&bsol;/gi, '\\');
 
 export function sanitizeHref(href) {
   if (typeof href !== 'string') return null;
   const trimmed = href.trim();
   if (!trimmed) return null;
-  const inspected = decodeForSchemeCheck(trimmed).trim();
-  if (/[\u0000-\u001f\u007f]/.test(trimmed) || /[\u0000-\u001f\u007f]/.test(inspected)) return null;
-  if (inspected.startsWith('#')) return trimmed;
+  const decoded = decodeForSchemeCheck(trimmed);
+  if (/[\u0000-\u001f\u007f]/.test(trimmed) || /[\u0000-\u001f\u007f]/.test(decoded)) return null;
+  const inspected = decoded.trim();
+  if (trimmed.startsWith('#') && inspected.startsWith('#')) return trimmed;
   if (/^[/\\]{2}/.test(inspected) || /^[/\\]{2}/.test(trimmed)) return null;
   if (/^[^/?#]*:/.test(inspected) || /^[^/?#]*:/.test(trimmed)) {
     return /^(https?|mailto):/i.test(trimmed) && /^(https?|mailto):/i.test(inspected) ? trimmed : null;
