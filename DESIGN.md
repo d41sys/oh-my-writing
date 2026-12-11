@@ -204,13 +204,13 @@ Square everywhere: `--radius-card` and `--radius-pill` are `0`. Borders are 1px 
 - **Default:** ink fill, newsprint text, UI type (Bricolage 500).
 - **Hover:** green fill, green-ink text. Active: nudges down 1px (120ms, ease-out).
 - **On the band:** inverted to newsprint fill with ink text; hover goes to Newsprint Deep.
-- **Behavior:** hidden unless the Clipboard API exists; the command is always selectable (`user-select: all`). The confirmation line below (label size, 1.5em high) is space-reserved once the button shows, so copying causes no layout shift.
+- **Behavior:** hidden unless the Clipboard API exists; the command is always selectable (`user-select: all`). The confirmation line below (label size, 1.5em high) is space-reserved once the button shows, so copying causes no layout shift. It empties before each message, so a repeat click is announced again, and clears itself after a few seconds.
 
 ### Proof Sheet
 Newsprint Shade panel, padding clamp 24px to 64px. Struck "before" sentence in Ink Soft at Title size (clamp 1.25rem to 1.625rem), then a hairline-strong rule, then the "after" sentence in display-sized serif with a green label and a Margin Gray caption.
 
 ### Case Disclosure
-Native `<details name="cases">` (exclusive group); only the first case on the page is open on load. Hairline-strong top border (none on the first in a skill block), closing border on the last. Summary in Title type with a green marker, hover to green. Open content: ask paragraph, then an input/output pair. The output panel is newsprint with a 4px ink top rule; the input panel is Newsprint Shade. Cases drawn only from the usage guide have no pair: a single "You get" line (`p.gets`, 65ch) follows the request.
+Native `<details name="cases-<skill>">` (exclusive group per skill section); only the first case on the page is open on load. Hairline-strong top border (none on the first in a skill block), closing border on the last. Summary in Title type with a green marker, hover to green. Open content: ask paragraph, then an input/output pair. The output panel is newsprint with a 4px ink top rule; the input panel is Newsprint Shade. Cases drawn only from the usage guide have no pair: a single "You get" line (`p.gets`, 65ch) follows the request.
 
 ### Skill Jump Nav
 Wrapping row of eleven in-page links in UI type (Bricolage 500, 1rem, optical size 12), 24px column gap, 48px tap height, hover to green. Sits above the skill blocks.
@@ -219,7 +219,7 @@ Wrapping row of eleven in-page links in UI type (Bricolage 500, 1rem, optical si
 One per skill. A 4px ink rule on top, 24px above and 64px below the content. Left: H3 skill name as a link to the skill's folder (Title type, no underline until hover, no wrap) and a one-line description in Ink Soft (max 32ch). Right: that skill's disclosures. Stacks to one column under 60rem.
 
 ### Comparison Table
-Full-bleed Newsprint Shade section holding a four-column table (Skill, You ask for, You give, You get). The head row has a 4px ink rule above it; body rows are separated by Hairline Strong 1px rules. Column heads and the "label: " prefix are in the display face. Row heads are condensed display type linking to the skill block. Under 49rem the head row is hidden and each row becomes a block with labelled lines.
+Full-bleed Newsprint Shade section holding a four-column table (Skill, You ask for, You give, You get). The head row has a 4px ink rule above it; body rows are separated by Hairline Strong 1px rules. Column heads and the "label: " prefix are in the display face. Row heads are condensed display type linking to the skill block. Under 49rem the head row is hidden and each row becomes a block with labelled lines. Because that block layout drops table semantics in some screen readers, every `.compare` table (this one and the benchmark tables) carries explicit table, rowgroup, row, header and cell roles, and a name from its heading or caption.
 
 ### Install Band
 Full-bleed Ink section with newsprint text; headline and command left, host list right with Margin Gray hairline dividers.
