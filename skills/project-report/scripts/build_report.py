@@ -406,7 +406,7 @@ def _sanitize_tag_attrs(m: re.Match) -> str:
         return f'{clean_sep}{attr}="#"'
 
     body = re.sub(
-        r"([\s/]+|(?<=[\"']))((?:[a-z_][\w.-]*:)?href)\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s/>]+)",
+        r"([\s/]+|(?<=[\"']))((?:[a-z_][\w.-]*:)?(?:href|action|formaction))\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s/>]+)",
         fix_href,
         body,
         flags=re.I,
@@ -524,13 +524,17 @@ def prepare_diagram(page: str, index: int, caption: str, ctx: Context, name: str
     svg = new_root + svg[len(root_tag):]
 
     def strip_import(m):
-        body = _normalize_css(m.group(2))
+        raw = m.group(2)
+        cdata = "<![CDATA[" in raw
+        body = _normalize_css(re.sub(r"<!\[CDATA\[(.*?)(?:\]\]>|$)", r"\1", raw, flags=re.S))
         for im in CSS_IMPORT_RE.finditer(body):
             url = next(g for g in im.groups() if g is not None)
             _record_font_import(url, ctx, name)
         body = CSS_IMPORT_RE.sub("", body)
         body = _sanitize_css_urls(body, ctx, name)
         body = _neutralize_css_breakout(body)
+        if cdata:
+            body = f"<![CDATA[{body}]]>"
         return m.group(1) + body + m.group(3)
     svg = re.sub(r"(<style\b[^>]*>)(.*?)(</style\s*>)", strip_import, svg, flags=re.S | re.I)
     svg = sanitize_svg(svg)

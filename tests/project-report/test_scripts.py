@@ -1036,3 +1036,41 @@ def test_css_breakout_escaped_import_external_url_and_root_id_edge_cases(tmp_pat
     assert "escaped.css" in warnings
     assert "track.png" in warnings
     assert "ext.svg#p" in warnings
+
+
+def test_svg_form_action_javascript_urls_are_neutralized(tmp_path):
+    diagrams = tmp_path / "diagrams"
+    diagrams.mkdir()
+    (diagrams / "form.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80">'
+        '<div><form action="javascript:alert(1)"><button formaction=javascript:alert(2)>Go</button></form></div>'
+        '<text x="10" y="40">Safe 31</text>'
+        '</svg>',
+        encoding="utf-8",
+    )
+    proc, doc = build(tmp_path, '# T\n\nSafe 31.\n\n![Form](form.svg "Source: notes.md")\n', diagrams=diagrams)
+    assert proc.returncode == 0, proc.stderr
+    assert "javascript:" not in doc.lower() and "alert(" not in doc
+    assert "Safe 31" in doc
+
+
+def test_svg_style_wrapped_in_cdata_stays_well_formed(tmp_path):
+    diagrams = tmp_path / "diagrams"
+    diagrams.mkdir()
+    (diagrams / "cdata.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80">'
+        '<style><![CDATA[ .lbl > tspan { fill: #111; } .x { content: "]]><script>alert(1)</script><![CDATA["; } ]]></style>'
+        '<text class="lbl" x="10" y="40"><tspan>Safe 32</tspan></text>'
+        '</svg>',
+        encoding="utf-8",
+    )
+    out_md = tmp_path / "out" / "report.md"
+    proc, doc = build(tmp_path, '# T\n\nSafe 32.\n\n![C](cdata.svg "Source: notes.md")\n\nAfter the figure.\n', "--md-out", out_md, diagrams=diagrams)
+    assert proc.returncode == 0, proc.stderr
+    svg = re.search(r"<svg\b.*?</svg>", doc, re.S).group(0)
+    root = ET.fromstring(svg)
+    style = next(el for el in root.iter() if el.tag.endswith("style"))
+    assert "fill: #111" in style.text and "<script" not in style.text.lower()
+    assert "After the figure." in doc[doc.index("</svg>"):]
+    ET.fromstring((tmp_path / "out" / "diagrams" / "cdata.svg").read_text(encoding="utf-8"))
+    assert "<script" not in doc.lower()
