@@ -47,14 +47,17 @@ import email
 import email.policy
 import hashlib
 import json
+import posixpath
 import re
 import shutil
 import subprocess
 import sys
 import zipfile
+import zlib
 from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree as ET
+from xml.parsers import expat
 
 TEXT_EXT = {".md", ".markdown", ".txt", ".rst", ".csv", ".tsv", ".json", ".jsonl", ".yaml", ".yml",
             ".xml", ".log", ".ini", ".toml", ".tex", ".org", ".cfg", ".conf"}
@@ -67,6 +70,7 @@ SKIP_DIRS = {".git", ".hg", ".svn", "node_modules", "__pycache__", ".venv"}
 
 MAX_MEMBER_BYTES = 80 * 1024 * 1024
 MAX_SHEET_ROWS = 5000
+MAX_SHEET_COLS = 16383
 
 INSTRUCTION_PATTERNS = [
     r"ignore (?:all |any |the |your )?(?:previous|prior|above|earlier|preceding) (?:instructions?|prompts?|rules|messages?)",
@@ -154,7 +158,8 @@ def read_html(path: Path):
 
 
 def read_eml(path: Path):
-    msg = email.message_from_binary_file(path.open("rb"), policy=email.policy.default)
+    with path.open("rb") as fh:
+        msg = email.message_from_binary_file(fh, policy=email.policy.default)
     head = [f"{h}: {msg[h]}" for h in ("From", "To", "Cc", "Date", "Subject") if msg[h]]
     body_part = msg.get_body(preferencelist=("plain", "html"))
     body = ""
@@ -167,13 +172,37 @@ def read_eml(path: Path):
     return text, ("ok-partial" if note else "ok"), note
 
 
+class _XmlPrologDone(Exception):
+    pass
+
+
 def _xml(zf: zipfile.ZipFile, name: str):
     info = zf.getinfo(name)
     if info.file_size > MAX_MEMBER_BYTES:
         raise ValueError(f"{name} is larger than {MAX_MEMBER_BYTES // 2**20} MB")
-    data = zf.read(name)
-    if b"<!DOCTYPE" in data[:2048] or b"<!ENTITY" in data[:4096]:
+    with zf.open(info) as fh:
+        data = fh.read(MAX_MEMBER_BYTES + 1)
+    if len(data) > MAX_MEMBER_BYTES:
+        raise ValueError(f"{name} is larger than {MAX_MEMBER_BYTES // 2**20} MB")
+    parser = expat.ParserCreate()
+
+    def _forbid_dtd(*_args):
         raise ValueError(f"{name} declares a DOCTYPE or entity; refused")
+
+    def _prolog_done(*_args):
+        raise _XmlPrologDone
+
+    parser.StartDoctypeDeclHandler = _forbid_dtd
+    parser.EntityDeclHandler = _forbid_dtd
+    parser.UnparsedEntityDeclHandler = _forbid_dtd
+    parser.ExternalEntityRefHandler = _forbid_dtd
+    parser.StartElementHandler = _prolog_done
+    try:
+        parser.Parse(data, True)
+    except _XmlPrologDone:
+        pass
+    except expat.ExpatError as exc:
+        raise ET.ParseError(str(exc)) from exc
     return ET.fromstring(data)
 
 
@@ -238,8 +267,7 @@ def read_docx(path: Path):
             items = [i for i in items if i]
             if items:
                 lines.append(f"[{'header' if 'header' in part else 'footer'}] " + " / ".join(items))
-        raw = zf.read("word/document.xml")
-        if b"<w:del " in raw or b"<w:del>" in raw:
+        if any(_local(el.tag) == "del" for el in root.iter()):
             notes.append("tracked deletions are excluded, tracked insertions are included")
         text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip() + "\n"
     return text, ("ok-partial" if notes else "ok"), "; ".join(notes)
@@ -294,12 +322,23 @@ def _excel_date(serial: float) -> str:
     return value.strftime("%Y-%m-%d") if value.time() == dt.time(0) else value.strftime("%Y-%m-%d %H:%M")
 
 
-def _col_index(ref: str) -> int:
-    letters = re.match(r"[A-Z]+", ref).group(0)
+def _col_index(ref: str, fallback: int = 0) -> int:
+    m = re.fullmatch(r"([A-Za-z]{1,3})[1-9]\d*", ref.strip())
+    if not m:
+        return fallback
     n = 0
-    for ch in letters:
+    for ch in m.group(1).upper():
         n = n * 26 + ord(ch) - 64
-    return n - 1
+    idx = n - 1
+    return idx if idx <= MAX_SHEET_COLS else fallback
+
+
+def _resolve_zip_target(base_dir: str, target: str) -> str:
+    if not target:
+        return ""
+    clean = target.replace("\\", "/")
+    joined = clean if clean.startswith("/") else posixpath.join(base_dir, clean)
+    return posixpath.normpath(joined).lstrip("/")
 
 
 def read_xlsx(path: Path):
@@ -316,12 +355,18 @@ def read_xlsx(path: Path):
             styles = _xml(zf, "xl/styles.xml")
             custom = {}
             for nf in styles.iter():
-                if _local(nf.tag) == "numFmt":
-                    custom[int(nf.attrib["numFmtId"])] = nf.attrib.get("formatCode", "")
+                if _local(nf.tag) == "numFmt" and "numFmtId" in nf.attrib:
+                    try:
+                        custom[int(nf.attrib["numFmtId"])] = nf.attrib.get("formatCode", "")
+                    except ValueError:
+                        pass
             for xfs in styles.iter():
                 if _local(xfs.tag) == "cellXfs":
                     for i, xf in enumerate(c for c in xfs if _local(c.tag) == "xf"):
-                        fid = int(xf.attrib.get("numFmtId", "0"))
+                        try:
+                            fid = int(xf.attrib.get("numFmtId", "0") or 0)
+                        except ValueError:
+                            continue
                         code = re.sub(r'"[^"]*"|\[[^\]]*\]|\\.', "", custom.get(fid, ""))
                         if fid in _BUILTIN_DATE_FMTS or (fid in custom and re.search(r"[ymd]", code, re.I)
                                                           and not re.search(r"[#0]", code)):
@@ -332,7 +377,7 @@ def read_xlsx(path: Path):
         out, notes, truncated = [], [], False
         for sheet in (s for s in wb.iter() if _local(s.tag) == "sheet"):
             target = rels.get(sheet.attrib.get(rid, ""), "")
-            part = target.lstrip("/") if target.startswith("/") else "xl/" + target
+            part = _resolve_zip_target("xl", target)
             hidden = sheet.attrib.get("state") in {"hidden", "veryHidden"}
             out.append(f"## Sheet: {sheet.attrib.get('name', '?')}" + (" (hidden)" if hidden else ""))
             if hidden:
@@ -353,11 +398,19 @@ def read_xlsx(path: Path):
                 for c in row:
                     if _local(c.tag) != "c":
                         continue
-                    kind, style = c.attrib.get("t", ""), int(c.attrib.get("s", "0") or 0)
+                    kind = c.attrib.get("t", "")
+                    try:
+                        style = int(c.attrib.get("s", "0") or 0)
+                    except ValueError:
+                        style = 0
                     v = next((x for x in c if _local(x.tag) == "v"), None)
                     val = ""
                     if kind == "s" and v is not None and v.text:
-                        val = shared[int(v.text)] if int(v.text) < len(shared) else ""
+                        try:
+                            idx = int(v.text)
+                        except ValueError:
+                            idx = -1
+                        val = shared[idx] if 0 <= idx < len(shared) else ""
                     elif kind == "inlineStr":
                         val = "".join(t.text or "" for t in c.iter() if _local(t.tag) == "t")
                     elif kind == "b" and v is not None:
@@ -367,9 +420,10 @@ def read_xlsx(path: Path):
                         if kind in ("", "n") and style in date_styles:
                             try:
                                 val = _excel_date(float(val))
-                            except ValueError:
+                            except (ValueError, OverflowError):
                                 pass
-                    cells[_col_index(c.attrib.get("r", "A1"))] = val.replace("\t", " ").replace("\n", " ")
+                    fallback = (max(cells) + 1) if cells else 0
+                    cells[_col_index(c.attrib.get("r", ""), fallback)] = val.replace("\t", " ").replace("\n", " ")
                 if cells:
                     out.append("\t".join(cells.get(i, "") for i in range(max(cells) + 1)).rstrip())
             out.append("")
@@ -447,7 +501,8 @@ def extract(path: Path, size: int, max_bytes: int):
             note = (note + "; " if note else "") + "unrecognised extension, read as text"
             status = "ok-partial" if status == "ok" else status
         return kind, text, status, note
-    except (zipfile.BadZipFile, ET.ParseError, ValueError, OSError, KeyError) as exc:
+    except (zipfile.BadZipFile, zipfile.LargeZipFile, zlib.error, EOFError, RuntimeError,
+            ET.ParseError, ValueError, OSError, KeyError, LookupError) as exc:
         return ext.lstrip(".") or "file", "", "error", f"{type(exc).__name__}: {exc}"[:200]
 
 
@@ -498,7 +553,7 @@ def build_inventory(docs: Path, out_dir: Path, max_bytes: int) -> dict:
             "path": rel,
             "size": stat.st_size,
             "modified": dt.datetime.fromtimestamp(stat.st_mtime, dt.timezone.utc).strftime("%Y-%m-%d"),
-            "sha256": sha256(path) if path.is_file() else "",
+            "sha256": sha256(path) if (not path.is_symlink() and path.is_file()) else "",
         }
         kind, text, status, note = extract(path, stat.st_size, max_bytes)
         entry.update(type=kind, status=status, notes=note, text_file="", words=0, suspect_instructions=[])

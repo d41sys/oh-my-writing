@@ -204,6 +204,127 @@ def test_zip_with_doctype_is_refused(tmp_path):
     assert inv["evil.docx"]["status"] == "error" and "DOCTYPE" in inv["evil.docx"]["notes"]
 
 
+def test_zip_with_late_lowercase_doctype_or_entity_is_refused(tmp_path):
+    d = tmp_path / "d"
+    d.mkdir()
+    pad = "<!-- " + ("x" * 5000) + " -->"
+    with zipfile.ZipFile(d / "late-valid-doctype.docx", "w") as zf:
+        zf.writestr("word/document.xml", pad + '<!DOCTYPE root><w:document xmlns:w="urn:w"><w:body/></w:document>')
+    with zipfile.ZipFile(d / "late-doctype.docx", "w") as zf:
+        zf.writestr("word/document.xml", pad + '<!doctype root><w:document xmlns:w="urn:w"><w:body/></w:document>')
+    with zipfile.ZipFile(d / "late-entity.docx", "w") as zf:
+        zf.writestr("word/document.xml", pad + '<!  EnTiTy leak "val"><w:document xmlns:w="urn:w"><w:body/></w:document>')
+    inv = by_path(inventory(d, tmp_path / "w"))
+    assert inv["late-valid-doctype.docx"]["status"] == "error" and "DOCTYPE" in inv["late-valid-doctype.docx"]["notes"]
+    assert inv["late-doctype.docx"]["status"] == "error" and inv["late-doctype.docx"]["text_file"] == ""
+    assert inv["late-entity.docx"]["status"] == "error" and inv["late-entity.docx"]["text_file"] == ""
+
+
+def test_zip_with_utf16_doctype_is_refused_and_cdata_is_allowed(tmp_path):
+    d = tmp_path / "d"
+    d.mkdir()
+    utf16_xml = (
+        '<?xml version="1.0" encoding="utf-16"?>'
+        '<!DOCTYPE x [<!ENTITY secret "EXPANDED_ENTITY">]>'
+        f'<w:document xmlns:w="{W}"><w:body><w:p><w:r><w:t>&secret;</w:t></w:r></w:p></w:body></w:document>'
+    ).encode("utf-16")
+    with zipfile.ZipFile(d / "utf16-xxe.docx", "w") as zf:
+        zf.writestr("word/document.xml", utf16_xml)
+    cdata_xml = (
+        f'<w:document xmlns:w="{W}"><w:body><w:p><w:r><w:t><![CDATA[<!DOCTYPE html>]]></w:t></w:r></w:p></w:body></w:document>'
+    )
+    with zipfile.ZipFile(d / "cdata-ok.docx", "w") as zf:
+        zf.writestr("word/document.xml", cdata_xml)
+    out = tmp_path / "w"
+    inv = by_path(inventory(d, out))
+    assert inv["utf16-xxe.docx"]["status"] == "error"
+    assert "DOCTYPE" in inv["utf16-xxe.docx"]["notes"]
+    assert inv["utf16-xxe.docx"]["text_file"] == ""
+    assert not any("EXPANDED_ENTITY" in p.read_text(encoding="utf-8", errors="ignore") for p in out.rglob("*") if p.is_file())
+    assert inv["cdata-ok.docx"]["status"] == "ok"
+    assert "<!DOCTYPE html>" in (out / inv["cdata-ok.docx"]["text_file"]).read_text(encoding="utf-8")
+
+
+def test_symlink_outside_docs_is_never_read_or_hashed(tmp_path):
+    secret = tmp_path / "outside-secret.txt"
+    secret.write_text("TOP SECRET OUTSIDE CONTENT\n", encoding="utf-8")
+    locked = tmp_path / "locked-secret.txt"
+    locked.write_text("UNREADABLE SECRET\n", encoding="utf-8")
+    d = tmp_path / "docs"
+    d.mkdir()
+    (d / "copy.txt").write_text("TOP SECRET OUTSIDE CONTENT\n", encoding="utf-8")
+    (d / "leak.txt").symlink_to(secret)
+    (d / "locked-link.txt").symlink_to(locked)
+    locked.chmod(0o000)
+    try:
+        out = tmp_path / "work"
+        inv = by_path(inventory(d, out))
+    finally:
+        locked.chmod(0o600)
+    for name in ("leak.txt", "locked-link.txt"):
+        assert inv[name]["type"] == "symlink"
+        assert inv[name]["status"] == "flagged"
+        assert inv[name]["sha256"] == ""
+        assert inv[name]["text_file"] == ""
+        assert "duplicate" not in inv[name]["notes"]
+    assert "duplicate" not in inv["copy.txt"]["notes"]
+    assert not (out / "text" / "leak.txt.txt").exists()
+
+
+def test_eml_reader_closes_file_without_resource_warning(tmp_path):
+    d = tmp_path / "docs"
+    d.mkdir()
+    (d / "msg.eml").write_bytes(b"From: a@example.com\nSubject: Hi\n\nBody text.\n")
+    proc = subprocess.run(
+        [sys.executable, "-W", "error::ResourceWarning", str(INVENTORY), str(d), "--out", str(tmp_path / "work")],
+        capture_output=True, text=True, encoding="utf-8",
+    )
+    assert proc.returncode == 0, proc.stderr
+
+
+def test_xlsx_relative_targets_and_lowercase_or_malformed_cell_refs(tmp_path):
+    d = tmp_path / "docs"
+    d.mkdir()
+    workbook = (
+        f'<workbook xmlns="{S}" xmlns:r="{R}"><sheets>'
+        '<sheet name="ParentRel" sheetId="1" r:id="rId1"/>'
+        '<sheet name="BackToXl" sheetId="2" r:id="rId2"/>'
+        '<sheet name="RootAbs" sheetId="3" r:id="rId3"/>'
+        '</sheets></workbook>'
+    )
+    rels = (
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        '<Relationship Id="rId1" Target="../worksheets/sheet1.xml"/>'
+        '<Relationship Id="rId2" Target="../xl/worksheets/sheet2.xml"/>'
+        '<Relationship Id="rId3" Target="/xl/worksheets/sheet3.xml"/>'
+        '</Relationships>'
+    )
+    sheet1 = (
+        f'<worksheet xmlns="{S}"><sheetData>'
+        '<row r="1"><c r="a1" t="inlineStr"><is><t>Alpha</t></is></c>'
+        '<c r="b1" t="inlineStr"><is><t>Beta</t></is></c>'
+        '<c r="99" t="inlineStr"><is><t>MalformedRef</t></is></c>'
+        '<c t="inlineStr"><is><t>NoRef</t></is></c></row>'
+        '</sheetData></worksheet>'
+    )
+    sheet2 = f'<worksheet xmlns="{S}"><sheetData><row r="1"><c r="a1" t="inlineStr"><is><t>FromXl</t></is></c></row></sheetData></worksheet>'
+    sheet3 = f'<worksheet xmlns="{S}"><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>FromRoot</t></is></c></row></sheetData></worksheet>'
+    with zipfile.ZipFile(d / "libre.xlsx", "w") as zf:
+        zf.writestr("xl/workbook.xml", workbook)
+        zf.writestr("xl/_rels/workbook.xml.rels", rels)
+        zf.writestr("worksheets/sheet1.xml", sheet1)
+        zf.writestr("xl/worksheets/sheet2.xml", sheet2)
+        zf.writestr("xl/worksheets/sheet3.xml", sheet3)
+    out = tmp_path / "work"
+    inv = by_path(inventory(d, out))
+    assert inv["libre.xlsx"]["status"] == "ok-partial"
+    text = (out / inv["libre.xlsx"]["text_file"]).read_text(encoding="utf-8")
+    assert "[sheet data missing]" not in text
+    assert "Alpha\tBeta\tMalformedRef\tNoRef" in text
+    assert "FromXl" in text and "FromRoot" in text
+
+
+
 def build(tmp_path, md, *extra, diagrams=FIX, name="report.md"):
     report = tmp_path / name
     report.write_text(md, encoding="utf-8")
@@ -533,3 +654,385 @@ def test_md_out_copies_image_figures_and_keeps_existing_svg(tmp_path):
     assert proc.returncode == 0, proc.stderr
     assert "![Figure 1. Chart](diagrams/chart.png)" in out_md.read_text(encoding="utf-8")
     assert (tmp_path / "out" / "diagrams" / "chart.png").read_bytes() == png
+
+
+def test_svg_sanitizer_strips_self_closing_dangerous_tags_and_preserves_content(tmp_path):
+    diagrams = tmp_path / "diagrams"
+    diagrams.mkdir()
+    (diagrams / "risk.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80">'
+        '<script href="https://evil.example/a.js"/>'
+        '<foreignObject width="20" height="20"/>'
+        '<iframe src="https://evil.example/frame"/>'
+        '<object data="https://evil.example/obj"/>'
+        '<embed src="https://evil.example/emb"/>'
+        '<text x="10" y="40">Budget 100</text>'
+        '<script>alert(1)</script>'
+        '</svg>',
+        encoding="utf-8",
+    )
+    proc, doc = build(tmp_path, '# T\n\nBudget 100.\n\n![Risk](risk.svg "Source: notes.md")\n', diagrams=diagrams)
+    assert proc.returncode == 0, proc.stderr
+    svg = re.search(r"<svg .*?</svg>", doc, re.S).group(0)
+    for bad in ("<script", "<foreignObject", "<iframe", "<object", "<embed", "evil.example", "alert(1)"):
+        assert bad not in svg
+    assert "Budget 100" in svg
+    ET.fromstring(svg)
+
+
+def test_self_closing_svg_root_receives_valid_attributes(tmp_path):
+    diagrams = tmp_path / "diagrams"
+    diagrams.mkdir()
+    (diagrams / "empty.svg").write_text('<svg viewBox="0 0 120 40"/>', encoding="utf-8")
+    out_md = tmp_path / "out" / "report.md"
+    proc, doc = build(tmp_path, '# T\n\n![Empty](empty.svg "Source: notes.md")\n', "--md-out", out_md, diagrams=diagrams)
+    assert proc.returncode == 0, proc.stderr
+    svg = re.search(r"<svg\b[^>]*/>", doc).group(0)
+    assert "/ role=" not in svg and "/ aria-label=" not in svg
+    assert 'role="img"' in svg and 'aria-label="Empty"' in svg and 'id="f1-root"' in svg
+    root = ET.fromstring(svg)
+    assert root.tag.endswith("svg")
+    assert ET.fromstring((tmp_path / "out" / "diagrams" / "empty.svg").read_text(encoding="utf-8")).tag.endswith("svg")
+
+
+def test_svg_import_urls_restricted_to_google_fonts(tmp_path):
+    diagrams = tmp_path / "diagrams"
+    diagrams.mkdir()
+    (diagrams / "styled.html").write_text(
+        '<!doctype html><html><head><style>'
+        '@import url("https://fonts.googleapis.com.evil.example/fake.css");'
+        '</style></head><body>'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60"><style>'
+        '@import url("https://fonts.googleapis.com/css2?family=Inter&display=swap");'
+        '@import url("https://evil.example/steal.css");'
+        '@import "relative.css";'
+        '.lbl { fill: #111; }'
+        '</style><text class="lbl" x="10" y="30">Metric 42</text></svg>'
+        '</body></html>',
+        encoding="utf-8",
+    )
+    proc, doc = build(tmp_path, '# T\n\nMetric 42.\n\n![Styled](styled.html "Source: notes.md")\n', "--json", diagrams=diagrams)
+    assert proc.returncode == 0, proc.stderr
+    summary = json.loads(proc.stdout)
+    assert summary["font_links"] == ["https://fonts.googleapis.com/css2?family=Inter&display=swap"]
+    assert "evil.example" not in doc and "relative.css" not in doc
+    assert '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&amp;display=swap">' in doc
+    joined_warnings = "\n".join(summary["warnings"])
+    assert "evil.example/steal.css" in joined_warnings
+    assert "fonts.googleapis.com.evil.example/fake.css" in joined_warnings
+    assert "relative.css" in joined_warnings
+
+
+def test_untested_marker_with_note_is_recognized(tmp_path):
+    md = "# T\n\nA [UNTESTED] and B [UNTESTED: staging DB offline].\n"
+    proc, doc = build(tmp_path, md, "--json", diagrams=None)
+    assert proc.returncode == 0, proc.stderr
+    assert json.loads(proc.stdout)["markers"] == {"ask": 0, "verify": 0, "untested": 2}
+    assert '<mark class="marker marker-untested">[UNTESTED]</mark>' in doc
+    assert '<mark class="marker marker-untested">[UNTESTED: staging DB offline]</mark>' in doc
+
+
+def test_four_backtick_fence_does_not_close_on_three_backticks(tmp_path):
+    md = (
+        "# T\n\n"
+        "````markdown\n"
+        "Example:\n"
+        "```python\n"
+        "x = 1\n"
+        "```\n"
+        "keep [[fig:not-a-ref]] inside\n"
+        "````\n\n"
+        "After fence.\n"
+    )
+    out_md = tmp_path / "out" / "report.md"
+    proc, doc = build(tmp_path, md, "--md-out", out_md, diagrams=None)
+    assert proc.returncode == 0, proc.stderr
+    blocks = re.findall(r"<pre><code>(.*?)</code></pre>", doc, re.S)
+    assert len(blocks) == 1
+    assert "```python\nx = 1\n```\nkeep [[fig:not-a-ref]] inside" in blocks[0]
+    assert "<p>After fence.</p>" in doc
+    portable = out_md.read_text(encoding="utf-8")
+    assert "````markdown\nExample:\n```python\nx = 1\n```\nkeep [[fig:not-a-ref]] inside\n````" in portable
+
+
+def test_md_out_duplicate_raster_basenames_get_unique_files(tmp_path):
+    png_a = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360000002000001e221bc330000000049454e44ae426082")
+    png_b = png_a + b"B"
+    (tmp_path / "src" / "q1").mkdir(parents=True)
+    (tmp_path / "src" / "q2").mkdir(parents=True)
+    (tmp_path / "src" / "q1" / "chart.png").write_bytes(png_a)
+    (tmp_path / "src" / "q2" / "chart.png").write_bytes(png_b)
+    (tmp_path / "src" / "report-source.md").write_text(
+        '# T\n\n![Q1](q1/chart.png "Source: q1")\n\n![Q2](q2/chart.png "Source: q2")\n',
+        encoding="utf-8",
+    )
+    out_md = tmp_path / "out" / "report.md"
+    proc = run(BUILD, tmp_path / "src" / "report-source.md", "--out", tmp_path / "out" / "report.html", "--md-out", out_md)
+    assert proc.returncode == 0, proc.stderr
+    md = out_md.read_text(encoding="utf-8")
+    assert "![Figure 1. Q1](diagrams/chart.png)" in md
+    assert "![Figure 2. Q2](diagrams/chart-2.png)" in md
+    assert (tmp_path / "out" / "diagrams" / "chart.png").read_bytes() == png_a
+    assert (tmp_path / "out" / "diagrams" / "chart-2.png").read_bytes() == png_b
+
+
+def test_svg_sanitizer_handles_nested_dangerous_tags(tmp_path):
+    diagrams = tmp_path / "diagrams"
+    diagrams.mkdir()
+    (diagrams / "nested.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80">'
+        '<scr<script>ipt src="https://example.com/a.js"/>'
+        '<scr<script>ipt>window.pwn=1</sc<script>ript>'
+        '<if<iframe >rame src="https://evil.example/f"/>'
+        '<text x="10" y="40">Safe 42</text>'
+        '</svg>',
+        encoding="utf-8",
+    )
+    proc, doc = build(tmp_path, '# T\n\nSafe 42.\n\n![Nested](nested.svg "Source: notes.md")\n', diagrams=diagrams)
+    assert proc.returncode == 0, proc.stderr
+    svg = re.search(r"<svg .*?</svg>", doc, re.S).group(0)
+    assert "<script" not in svg.lower()
+    assert "<iframe" not in svg.lower()
+    assert "window.pwn" not in svg and "example.com" not in svg and "evil.example" not in svg
+    assert "Safe 42" in svg
+    ET.fromstring(svg)
+
+
+def test_svg_sanitizer_blocks_event_handler_tag_fusion(tmp_path):
+    diagrams = tmp_path / "diagrams"
+    diagrams.mkdir()
+    (diagrams / "fusion.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80">'
+        '<scr onload="x"ipt>alert(1)</script>'
+        '<scr onload="x"ipt src="https://evil.example/a.js"/>'
+        '<if onclick="1"rame src="https://evil.example/f"/>'
+        '<text x="10" y="40">Safe 99</text>'
+        '</svg>',
+        encoding="utf-8",
+    )
+    proc, doc = build(tmp_path, '# T\n\nSafe 99.\n\n![Fusion](fusion.svg "Source: notes.md")\n', diagrams=diagrams)
+    assert proc.returncode == 0, proc.stderr
+    svg = re.search(r"<svg .*?</svg>", doc, re.S).group(0)
+    assert "<script" not in svg.lower()
+    assert "<iframe" not in svg.lower()
+    assert "onload" not in svg.lower()
+    assert "onclick" not in svg.lower()
+    assert "alert(1)" not in svg
+    assert "evil.example" not in svg
+    assert "Safe 99" in svg
+    ET.fromstring(svg)
+
+
+def test_self_closing_svg_with_unquoted_event_handler_stays_valid_xml(tmp_path):
+    diagrams = tmp_path / "diagrams"
+    diagrams.mkdir()
+    (diagrams / "evt.svg").write_text('<svg viewBox="0 0 120 40" onload=x/>', encoding="utf-8")
+    out_md = tmp_path / "out" / "report.md"
+    proc, doc = build(tmp_path, '# T\n\n![Evt](evt.svg "Source: notes.md")\n', "--md-out", out_md, diagrams=diagrams)
+    assert proc.returncode == 0, proc.stderr
+    svg = re.search(r"<svg\b[^>]*/>", doc).group(0)
+    assert "onload" not in svg.lower()
+    assert ET.fromstring(svg).tag.endswith("svg")
+    assert ET.fromstring((tmp_path / "out" / "diagrams" / "evt.svg").read_text(encoding="utf-8")).tag.endswith("svg")
+
+
+def test_svg_style_import_bypass_variants_are_stripped_and_warn(tmp_path):
+    diagrams = tmp_path / "diagrams"
+    diagrams.mkdir()
+    (diagrams / "bypass.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80">'
+        '<style>'
+        '@import/*c*/url("https://evil.example/comment.css");'
+        '@import"https://evil.example/nospace.css";'
+        '@import url("https://evil.example/with space.css");'
+        '.lbl { fill: #111; }'
+        '</style >'
+        '<style>@import url("https://evil.example/ws-close.css");</style >'
+        '<text class="lbl" x="10" y="30">Value 7</text>'
+        '</svg>',
+        encoding="utf-8",
+    )
+    proc, doc = build(tmp_path, '# T\n\nValue 7.\n\n![Bypass](bypass.svg "Source: notes.md")\n', "--strict", "--json", diagrams=diagrams)
+    assert proc.returncode == 1
+    assert "evil.example" not in doc and "@import" not in doc.lower()
+    summary = json.loads(proc.stdout)
+    joined_warnings = "\n".join(summary["warnings"])
+    for expected in ("comment.css", "nospace.css", "with space.css", "ws-close.css"):
+        assert expected in joined_warnings
+
+
+def test_xlsx_col_index_rejects_malformed_and_out_of_range_refs(tmp_path, monkeypatch):
+    import importlib.util
+
+    monkeypatch.setattr(sys, "dont_write_bytecode", True)
+    spec = importlib.util.spec_from_file_location("inventory_mod", INVENTORY)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod._col_index("invalid", 0) == 0
+    assert mod._col_index("XFE1", 2) == 2
+    assert mod._col_index("xfd1", 0) == 16383
+
+    d = tmp_path / "docs"
+    d.mkdir()
+    workbook = f'<workbook xmlns="{S}" xmlns:r="{R}"><sheets><sheet name="S1" sheetId="1" r:id="rId1"/></sheets></workbook>'
+    rels = '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>'
+    sheet1 = (
+        f'<worksheet xmlns="{S}"><sheetData>'
+        '<row r="1">'
+        '<c r="invalid" t="inlineStr"><is><t>BadRef</t></is></c>'
+        '<c r="XFE1" t="inlineStr"><is><t>TooWide</t></is></c>'
+        '</row>'
+        '</sheetData></worksheet>'
+    )
+    with zipfile.ZipFile(d / "malformed-ref.xlsx", "w") as zf:
+        zf.writestr("xl/workbook.xml", workbook)
+        zf.writestr("xl/_rels/workbook.xml.rels", rels)
+        zf.writestr("xl/worksheets/sheet1.xml", sheet1)
+    out = tmp_path / "work"
+    inv = by_path(inventory(d, out))
+    assert inv["malformed-ref.xlsx"]["status"] == "ok-partial"
+    text = (out / inv["malformed-ref.xlsx"]["text_file"]).read_text(encoding="utf-8")
+    assert "BadRef\tTooWide" in text
+    assert "\t\t\t" not in text
+
+
+def test_symlink_dir_loop_and_broken_symlink_are_flagged_not_followed(tmp_path):
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "secret.txt").write_text("OUTSIDE_SECRET_DATA\n", encoding="utf-8")
+    d = tmp_path / "docs"
+    d.mkdir()
+    (d / "ok.txt").write_text("Inside doc\n", encoding="utf-8")
+    (d / "ext-dir").symlink_to(outside)
+    (d / "loop").symlink_to(d)
+    (d / "broken").symlink_to(tmp_path / "missing-target")
+    out = tmp_path / "work"
+    inv = by_path(inventory(d, out))
+    assert set(inv) == {"ok.txt", "ext-dir", "loop", "broken"}
+    for name in ("ext-dir", "loop", "broken"):
+        assert inv[name]["type"] == "symlink"
+        assert inv[name]["status"] == "flagged"
+        assert inv[name]["sha256"] == ""
+    all_out = "".join(p.read_text(encoding="utf-8", errors="ignore") for p in out.rglob("*") if p.is_file())
+    assert "OUTSIDE_SECRET_DATA" not in all_out
+
+
+def test_inventory_survives_malformed_xlsx_cells_corrupt_deflate_and_billion_laughs(tmp_path):
+    d = tmp_path / "docs"
+    d.mkdir()
+    workbook = f'<workbook xmlns="{S}" xmlns:r="{R}"><sheets><sheet name="S1" sheetId="1" r:id="rId1"/></sheets></workbook>'
+    rels = '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>'
+    styles = f'<styleSheet xmlns="{S}"><cellXfs count="2"><xf numFmtId="0"/><xf numFmtId="14"/></cellXfs></styleSheet>'
+    sheet = (
+        f'<worksheet xmlns="{S}"><sheetData><row r="1">'
+        '<c r="A1" t="s"><v>-1</v></c>'
+        '<c r="B1" s="1"><v>999999999999</v></c>'
+        '<c r="C1" s="bad" t="inlineStr"><is><t>Survived</t></is></c>'
+        '</row></sheetData></worksheet>'
+    )
+    with zipfile.ZipFile(d / "edge.xlsx", "w") as zf:
+        zf.writestr("xl/workbook.xml", workbook)
+        zf.writestr("xl/_rels/workbook.xml.rels", rels)
+        zf.writestr("xl/styles.xml", styles)
+        zf.writestr("xl/worksheets/sheet1.xml", sheet)
+
+    corrupt = d / "corrupt-stream.docx"
+    with zipfile.ZipFile(corrupt, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("word/document.xml", f'<w:document xmlns:w="{W}"><w:body><w:p><w:r><w:t>Hello</w:t></w:r></w:p></w:body></w:document>' * 8)
+    raw = bytearray(corrupt.read_bytes())
+    off = 30 + len("word/document.xml")
+    for k in range(off, min(off + 12, len(raw))):
+        raw[k] ^= 0xFF
+    corrupt.write_bytes(bytes(raw))
+
+    laughs = (
+        '<!DOCTYPE lolz ['
+        '<!ENTITY lol "lol">'
+        '<!ENTITY lol2 "&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;">'
+        '<!ENTITY lol3 "&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;">'
+        f']><w:document xmlns:w="{W}"><w:body><w:p><w:r><w:t>&lol3;</w:t></w:r></w:p></w:body></w:document>'
+    )
+    with zipfile.ZipFile(d / "laughs.docx", "w") as zf:
+        zf.writestr("word/document.xml", laughs)
+
+    out = tmp_path / "work"
+    inv = by_path(inventory(d, out))
+    assert inv["edge.xlsx"]["status"] == "ok-partial"
+    text = (out / inv["edge.xlsx"]["text_file"]).read_text(encoding="utf-8")
+    assert "999999999999" in text and "Survived" in text
+    assert inv["corrupt-stream.docx"]["status"] == "error"
+    assert inv["laughs.docx"]["status"] == "error" and "DOCTYPE" in inv["laughs.docx"]["notes"]
+
+
+def test_svg_sanitizer_blocks_obfuscated_handlers_uris_smil_and_namespaces(tmp_path):
+    diagrams = tmp_path / "diagrams"
+    diagrams.mkdir()
+    (diagrams / "adv.svg").write_text(
+        '<svg/onload="alert(1)" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+        'xmlns:s="http://www.w3.org/2000/svg" viewBox="0 0 200 80">'
+        '<rect/onload="alert(2)" width="10" height="10"/>'
+        '<rect x="0"onclick="alert(3)"y="1"/>'
+        '<a href=javascript:alert(4)><text>L1</text></a>'
+        '<a href="&#106;avascript:alert(5)"><text>L2</text></a>'
+        '<a href="data:text/html,&lt;script&gt;alert(6)&lt;/script&gt;"><text>L3</text></a>'
+        '<use xlink:href="data:image/svg+xml,&lt;svg/&gt;"/>'
+        '<a><animate attributeName="href" to="javascript:alert(7)"/><set attributeName="xlink:href" to="javascript:alert(8)"/></a>'
+        '<s:script>alert(9)</s:script>'
+        '<foreignObject><img/src=x/onerror=alert(10)></foreignObject foo>'
+        '<text x="10" y="40">Safe 55</text>'
+        '</svg>',
+        encoding="utf-8",
+    )
+    proc, doc = build(tmp_path, '# T\n\nSafe 55.\n\n![Adv](adv.svg "Source: notes.md")\n', diagrams=diagrams)
+    assert proc.returncode == 0, proc.stderr
+    svg = re.search(r"<svg .*?</svg>", doc, re.S).group(0)
+    low = svg.lower()
+    for bad in ("onload", "onclick", "onerror", "javascript:", "avascript:", "data:text/html",
+                "data:image/svg", "<animate", "<set", "s:script", "foreignobject", "<img", "alert("):
+        assert bad not in low, bad
+    assert "Safe 55" in svg
+    ET.fromstring(svg)
+
+
+def test_css_breakout_escaped_import_external_url_and_root_id_edge_cases(tmp_path):
+    diagrams = tmp_path / "diagrams"
+    diagrams.mkdir()
+    (diagrams / "breakout.html").write_text(
+        '<!doctype html><html><head><style>'
+        '.a { content: "</style/*x*/><script>alert(1)</script>"; }'
+        '.b { content: "]]><script>alert(2)</script><![CDATA["; }'
+        '@\\69mport \\75rl("https://evil.example/escaped.css");'
+        '.c { background: url("https://evil.example/track.png"); }'
+        '</style></head><body>'
+        '<svg id="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80">'
+        '<style>'
+        '.x { content: "</style/*x*/><scr@import "a";ipt>alert(3)</scr@import "b";ipt>"; }'
+        'rect { fill: url("https://evil.example/ext.svg#p"); }'
+        '</style>'
+        '<text x="10" y="40">Safe 77</text>'
+        '</svg></body></html>',
+        encoding="utf-8",
+    )
+    (diagrams / "unquoted-id.svg").write_text(
+        '<svg id=custom viewBox="0 0 120 40"><text x="10" y="20">Safe 77</text></svg>',
+        encoding="utf-8",
+    )
+    out_md = tmp_path / "out" / "report.md"
+    md = (
+        '---\ntitle: Bad</style><script>alert(4)</script>\n---\n\nSafe 77.\n\n'
+        '![B](breakout.html "Source: notes.md")\n\n'
+        '![U](unquoted-id.svg "Source: notes.md")\n'
+    )
+    proc, doc = build(tmp_path, md, "--md-out", out_md, "--json", diagrams=diagrams)
+    assert proc.returncode == 0, proc.stderr
+    standalone = (tmp_path / "out" / "diagrams" / "breakout.svg").read_text(encoding="utf-8")
+    combined = doc + "\n" + standalone
+    assert "<script" not in combined.lower()
+    assert "evil.example" not in combined.lower()
+    assert "</style >" not in combined.lower()
+    ET.fromstring(standalone)
+    ET.fromstring((tmp_path / "out" / "diagrams" / "unquoted-id.svg").read_text(encoding="utf-8"))
+    warnings = "\n".join(json.loads(proc.stdout)["warnings"])
+    assert "escaped.css" in warnings
+    assert "track.png" in warnings
+    assert "ext.svg#p" in warnings
