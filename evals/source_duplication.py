@@ -28,7 +28,7 @@ SKIP_NAMES = {"readme.md", "license", "license.md", "license.txt", "changelog.md
 SKIP_DIRS = {"tests", "test", ".git", ".github", "node_modules", "__pycache__", "evals", "examples-output", "docs"}
 COPY_SHARE = 0.8
 TEXT_SUFFIXES = {".md", ".txt", ".markdown"}
-FENCE = re.compile(r"^```.*?^```", re.S | re.M)
+_FENCE_OPEN = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 WORD = re.compile(r"[a-z0-9']+")
 SENT_SPLIT = re.compile(r"(?<=[.!?])\s+|\n+")
 MIN_WORDS = 6
@@ -48,8 +48,37 @@ def skill_files(folder: Path) -> list[Path]:
     return out
 
 
+def strip_fences(text: str) -> str:
+    """Blank CommonMark §4.5 fenced code blocks while preserving line numbers."""
+    out: list[str] = []
+    fence_char = ""
+    fence_len = 0
+    for line in text.split("\n"):
+        raw = line.rstrip("\r")
+        if fence_char:
+            stripped = raw.lstrip(" ")
+            indent = len(raw) - len(stripped)
+            if indent <= 3 and stripped.startswith(fence_char * fence_len):
+                rest = stripped.lstrip(fence_char)
+                if not rest.strip(" \t"):
+                    fence_char = ""
+                    fence_len = 0
+            out.append("")
+            continue
+        m = _FENCE_OPEN.match(raw)
+        if m:
+            seq, info = m.group(1), m.group(2)
+            if not (seq[0] == "`" and "`" in info):
+                fence_char = seq[0]
+                fence_len = len(seq)
+                out.append("")
+                continue
+        out.append(line)
+    return "\n".join(out)
+
+
 def text_of(files: list[Path]) -> str:
-    return "\n\n".join(FENCE.sub("", p.read_text(encoding="utf-8", errors="replace")) for p in files)
+    return "\n\n".join(strip_fences(p.read_text(encoding="utf-8", errors="replace")) for p in files)
 
 
 def sentences(text: str) -> list[tuple[str, ...]]:
@@ -98,7 +127,7 @@ def whole_file_copies(files: list[Path]) -> list[Path]:
     mutual copies, the larger one (the bundle) is reported."""
     runs = {}
     for p in files:
-        w = WORD.findall(FENCE.sub("", p.read_text(encoding="utf-8", errors="replace")).lower())
+        w = WORD.findall(strip_fences(p.read_text(encoding="utf-8", errors="replace")).lower())
         runs[p] = {tuple(w[i:i + GRAM]) for i in range(len(w) - GRAM + 1)}
     copies = []
     for p in sorted(files, key=lambda f: -len(runs[f])):

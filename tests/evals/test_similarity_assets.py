@@ -100,3 +100,166 @@ def test_rule_match_grades_follow_the_cuts_and_a_same_named_heading_wins():
     assert [m.grade for m in ms] == ["strong", "covered", "strong"]
     assert ms[2].named and ms[2].best.heading == "Copula avoidance"
     assert sr.share(ms) == 1.0 and abs(sr.share(ms, firm_only=True) - 2 / 3) < 1e-9
+
+
+def test_nested_four_backtick_fence_does_not_leak_mermaid_into_prose_or_units(tmp_path):
+    md = (
+        "### Mermaid fallback\n"
+        "\n"
+        "````markdown\n"
+        '```mermaid caption="Delivery plan" source="plan.xlsx, sheet Schedule" id="delivery-plan"\n'
+        "gantt\n"
+        "  title Delivery plan\n"
+        "  ...\n"
+        "```\n"
+        "````\n"
+        "\n"
+        "The block is shown as labelled source inside a numbered figure.\n"
+    )
+    e = sa.extract_text(md, ".md")
+    prose_lines = e.prose.split("\n")
+    assert prose_lines[0] == "### Mermaid fallback"
+    assert all(prose_lines[i] == "" for i in range(2, 9))
+    assert prose_lines[10] == "The block is shown as labelled source inside a numbered figure."
+    assert "gantt" not in e.prose and "mermaid" not in e.prose and "`" not in e.prose
+
+    _, blocks = sa.scan_fences(md)
+    assert len(blocks) == 1
+    assert (blocks[0].start_line, blocks[0].end_line, blocks[0].lang) == (3, 9, "markdown")
+    assert blocks[0].body[0].startswith("```mermaid") and blocks[0].body[-1] == "```"
+    assert e.code == [(4, '```mermaidcaption="Deliveryplan"source="plan.xlsx,sheetSchedule"id="delivery-plan"')]
+
+    f = tmp_path / "assembly.md"
+    f.write_text(md, encoding="utf-8")
+    us = sr.units_of(f, "assembly.md")
+    assert len(us) == 1 and us[0].kind == "section" and us[0].heading == "Mermaid fallback"
+    assert "gantt" not in us[0].full and "Delivery plan" not in us[0].full
+    assert "labelled source" in us[0].full
+
+
+def test_tilde_and_indented_fences_and_commonmark_closing_rules(tmp_path):
+    md = (
+        "Intro line.\n"
+        "~~~python extra info\n"
+        "# Fake Heading Inside Tilde Fence\n"
+        "result_value = compute_total_amount(items, tax_rate)\n"
+        "~~~\n"
+        "~~~~\n"
+        "~~~\n"
+        "~~~ not a closing fence because of trailing text\n"
+        "kept_verbatim_line_inside_four_tilde_block = 42\n"
+        "~~~~  \t\n"
+        "   ```bash\n"
+        "# Fake Heading Inside Three-Space Indented Fence\n"
+        "export TARGET_DIRECTORY=/tmp/example-output\n"
+        "   ```\n"
+        "    ```python\n"
+        "    not_a_fence_because_four_spaces = 1234567890\n"
+        "    ```\n"
+        "\t```python\n"
+        "\tnot_a_fence_because_leading_tab = 1234567890\n"
+        "\t```\n"
+        "Inline ```code_not_a_fence_on_same_line``` stays prose.\n"
+        "```inline_backtick_info_string```\n"
+        "After inline line.\n"
+    )
+    e = sa.extract_text(md, ".md")
+    prose_lines = e.prose.split("\n")
+    assert prose_lines[0] == "Intro line."
+    assert "Fake Heading" not in e.prose
+    assert "result_value" not in e.prose
+    assert "kept_verbatim_line_inside_four_tilde_block" not in e.prose
+    assert "TARGET_DIRECTORY" not in e.prose
+    assert "not_a_fence_because_four_spaces" in e.prose
+    assert "not_a_fence_because_leading_tab" in e.prose
+    assert prose_lines[20] == "Inline ```code_not_a_fence_on_same_line``` stays prose."
+    assert prose_lines[21] == "```inline_backtick_info_string```"
+    assert prose_lines[22] == "After inline line."
+
+    assert e.code == [
+        (4, "result_value=compute_total_amount(items,tax_rate)"),
+        (8, "~~~notaclosingfencebecauseoftrailingtext"),
+        (9, "kept_verbatim_line_inside_four_tilde_block=42"),
+        (13, "exportTARGET_DIRECTORY=/tmp/example-output"),
+    ]
+
+    f = tmp_path / "fences.md"
+    f.write_text("# Real Heading\n\n" + md, encoding="utf-8")
+    sections = [u for u in sr.units_of(f, "fences.md") if u.kind == "section"]
+    assert [u.heading for u in sections] == ["Real Heading"]
+
+
+def test_unclosed_fence_extends_to_eof_and_crlf_preserves_line_numbers():
+    crlf = (
+        "Line one.\r\n"
+        "```python\r\n"
+        "# comment line\r\n"
+        "alpha_beta_gamma = compute_value(1, 2, 3)\r\n"
+        "```\r\n"
+        "Line six.\r\n"
+    )
+    e = sa.extract_text(crlf, ".md")
+    prose_lines = e.prose.split("\n")
+    assert prose_lines[0] == "Line one."
+    assert prose_lines[1:5] == ["", "", "", ""]
+    assert prose_lines[5] == "Line six."
+    assert e.code == [(4, "alpha_beta_gamma=compute_value(1,2,3)")]
+
+    unclosed = (
+        "Before fence.\n"
+        "````sh\n"
+        "```\n"
+        "# comment inside unclosed fence\n"
+        "export LONG_UNCLOSED_VARIABLE=/var/tmp/report\n"
+    )
+    eu = sa.extract_text(unclosed, ".md")
+    assert eu.prose.split("\n") == ["Before fence.", "", "", "", "", ""]
+    assert eu.code == [(5, "exportLONG_UNCLOSED_VARIABLE=/var/tmp/report")]
+
+    empty = sa.extract_text("", ".md")
+    assert empty.prose == "" and empty.code == []
+
+
+def test_non_matching_closing_fences_do_not_close_block():
+    md = (
+        "````\n"
+        "```\n"
+        "```` trailing text does not close\n"
+        "    ````\n"
+        "\t````\n"
+        "kept_after_fake_closers_inside_block = True\n"
+        "`````\n"
+        "Real prose after closing.\n"
+    )
+    e = sa.extract_text(md, ".md")
+    prose_lines = e.prose.split("\n")
+    assert prose_lines[:7] == ["", "", "", "", "", "", ""]
+    assert prose_lines[7] == "Real prose after closing."
+    assert (3, "````trailingtextdoesnotclose") in e.code
+    assert (6, "kept_after_fake_closers_inside_block=True") in e.code
+
+
+def test_table_rows_followed_by_whitespace_or_non_separators_are_kept(tmp_path):
+    md = (
+        "# Rubric\n"
+        "\n"
+        "| Trait name | Description of what to inspect | Evidence required |\n"
+        "| --- | --- | --- |\n"
+        "| Openings | How a piece begins across the sample | Quote three openings |\n"
+        "   \n"
+        "| Metric name | Another table with pipe-optional separator | Notes |\n"
+        "--- | :---: | ---:\n"
+        "| Cadence | Sentence length variation across paragraphs | Measure five paragraphs |\n"
+        "|||\n"
+        "| Closings | How each section ends in the draft | Quote three endings |\n"
+        "---\n"
+    )
+    f = tmp_path / "tables.md"
+    f.write_text(md, encoding="utf-8")
+    rows = [u for u in sr.units_of(f, "tables.md") if u.kind == "row"]
+    assert [u.heading for u in rows] == ["Openings", "Cadence", "Closings"]
+    assert [u.line for u in rows] == [5, 9, 11]
+
+    empty = tmp_path / "empty.md"
+    empty.write_text("", encoding="utf-8")
+    assert sr.units_of(empty, "empty.md") == []

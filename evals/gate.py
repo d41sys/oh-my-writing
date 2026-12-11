@@ -86,7 +86,8 @@ def freeze(run_dir: Path, condition: str = "skill", model: str | None = None, ho
     chosen = [r for r in records if r["condition"] == condition and not r["host_error"]]
     runs = _gated_records(records, condition)
     if not runs:
-        raise SystemExit(f"no '{condition}' runs in {run_dir}")
+        print(f"no '{condition}' runs in {run_dir}", file=sys.stderr)
+        raise SystemExit(2)
     versions = run_skill_versions(chosen)
     return {
         "schema": SCHEMA, "metrics_version": stats.METRICS_VERSION, "tools": stats.tool_fingerprint(),
@@ -434,7 +435,10 @@ def main(argv=None) -> int:
     w.add_argument("--out", default=str(WEAK_SPOTS))
     args = parser.parse_args(argv)
     if args.cmd == "freeze":
-        ref = freeze(Path(args.run_dir), args.condition, args.model, set(args.host or []))
+        try:
+            ref = freeze(Path(args.run_dir), args.condition, args.model, set(args.host or []))
+        except SystemExit as exc:
+            return exc.code if isinstance(exc.code, int) else 2
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.out).write_text(json.dumps(ref, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"froze {len(ref['runs'])} '{args.condition}' runs of {ref['run']['id']} -> {args.out} "
@@ -456,7 +460,9 @@ def main(argv=None) -> int:
             print(f"no '{ref['condition']}' runs in {args.other_run_dir}", file=sys.stderr)
             return 2
         report = weak_spots_report(ref, other, info.get("id", Path(args.other_run_dir).name), config)
-        Path(args.out).write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        out_path = Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"{len(report['spots'])} weak spots of {report['reference_run']} vs {report['other_run']} -> {args.out}")
         return 0
     if args.reference_condition:

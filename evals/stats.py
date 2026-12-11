@@ -1151,7 +1151,7 @@ def render_run(info: dict, records: list[dict], agg: dict) -> str:
             lines += _table(["metric", "better", "baseline", cond, "diff", "95% CI", "sign p", "cases", "verdict"], rows) + [""]
         if "baseline" not in conditions:
             continue
-        cond = next((c for c in conditions if c != "baseline"), None)
+        cond = "skill" if "skill" in conditions else next((c for c in conditions if c != "baseline"), None)
         if cond is None:
             continue
         lines += [f"-- {host}: per skill, {cond} minus baseline "
@@ -1172,6 +1172,9 @@ def render_run(info: dict, records: list[dict], agg: dict) -> str:
 
 def render_describe(agg: dict, records: list[dict], scope: str = "ALL") -> str:
     """Mean [CI] and median of every metric per host and condition for one scope (a skill name or ALL)."""
+    scopes = _scopes(records)
+    if scope not in scopes:
+        raise ValueError(f"unknown scope {scope!r}; available: {', '.join(scopes)}")
     lines = []
     for host in sorted({r["host"] for r in records}):
         conds = sorted({r["condition"] for r in records})
@@ -1358,6 +1361,9 @@ def main(argv=None) -> int:
     if not records:
         print("no runs found", file=sys.stderr)
         return 1
+    if args.detail is not None and args.detail not in (scopes := _scopes(records)):
+        print(f"unknown --detail scope {args.detail!r}; available: {', '.join(scopes)}", file=sys.stderr)
+        return 2
     agg = aggregate(records)
     print(render_run(info, records, agg))
     if competitor_conditions(records):

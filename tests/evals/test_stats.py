@@ -555,3 +555,41 @@ def test_image_alt_text_followed_by_its_caption_is_not_a_repeat():
     md = ("![The new platform separates scan ingest, tracking and export](diagrams/platform.svg)\n\n"
           "Figure 1. The new platform separates scan ingest, tracking and export.\n")
     assert stats.repeated_sentences(md) == 0
+
+
+def test_render_run_prefers_skill_over_alphabetically_earlier_competitor():
+    recs = []
+    for i in range(6):
+        recs += [
+            rec(f"s/c{i}", "s", "baseline", 1, slop_per_1000w=4.0 + i),
+            rec(f"s/c{i}", "s", "competitor-alpha", 1, slop_per_1000w=5.0 + i),
+            rec(f"s/c{i}", "s", "skill", 1, slop_per_1000w=1.0 + i),
+        ]
+    out = stats.render_run({"id": "r1"}, recs, stats.aggregate(recs))
+    assert "-- h: per skill, skill minus baseline" in out
+    assert "-- h: per skill, competitor-alpha minus baseline" not in out
+
+    no_skill = [r for r in recs if r["condition"] != "skill"]
+    out_fallback = stats.render_run({"id": "r2"}, no_skill, stats.aggregate(no_skill))
+    assert "-- h: per skill, competitor-alpha minus baseline" in out_fallback
+
+
+def test_unknown_detail_scope_exits_cleanly_instead_of_keyerror(tmp_path, capsys):
+    run_dir = tmp_path / "detail"
+    make_run(run_dir, GOOD)
+    _, records = stats.read_run(run_dir)
+    agg = stats.aggregate(records)
+    with pytest.raises(ValueError, match="unknown scope 'no-such-skill'"):
+        stats.render_describe(agg, records, "no-such-skill")
+
+    code = stats.main([str(run_dir), "--detail", "no-such-skill"])
+    captured = capsys.readouterr()
+    assert code == 2
+    assert "unknown --detail scope 'no-such-skill'" in captured.err
+    assert "structured-drafting" in captured.err and "ALL" in captured.err
+
+    empty_code = stats.main([str(run_dir), "--detail", ""])
+    empty_captured = capsys.readouterr()
+    assert empty_code == 2
+    assert "unknown --detail scope ''" in empty_captured.err
+    assert "structured-drafting" in empty_captured.err and "ALL" in empty_captured.err

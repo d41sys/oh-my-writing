@@ -174,7 +174,8 @@ def decide(metric: str, shuffle: dict | None, agree: dict) -> tuple[str, str]:
 def validate(run_dir: Path) -> dict:
     info, records = stats.read_run(run_dir)
     items = read_outputs(run_dir)
-    entries = json.loads((run_dir / "judge.json").read_text(encoding="utf-8"))
+    judge_path = run_dir / "judge.json"
+    entries = json.loads(judge_path.read_text(encoding="utf-8")) if judge_path.is_file() else []
     pairs = judged_pairs(entries)
     shuffles = {m: shuffle_test(items, m) for m in SHUFFLE_METRICS}
     table = {}
@@ -354,6 +355,7 @@ def main(argv=None) -> int:
     run_dir = Path(args.run_dir)
     out_dir = Path(args.out_dir) if args.out_dir else run_dir
     result = validate(run_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "flow-validation.md").write_text(render_validation(result), encoding="utf-8")
     (out_dir / "duplication.md").write_text(render_duplication(result["run"], result["records"]), encoding="utf-8")
     print(render_validation(result))

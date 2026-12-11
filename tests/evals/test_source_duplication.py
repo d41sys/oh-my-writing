@@ -39,3 +39,42 @@ def test_readme_license_and_eval_are_not_skill_text(tmp_path):
     for name in ("SKILL.md", "README.zh.md", "LICENSE", "eval.md", "notes.md"):
         (tmp_path / name).write_text(RULE, encoding="utf-8")
     assert sorted(p.name for p in sd.skill_files(tmp_path)) == ["SKILL.md", "notes.md"]
+
+
+def test_strip_fences_handles_commonmark_nested_tilde_info_and_indent():
+    md = "\n".join([
+        RULE,
+        "````markdown",
+        "```python",
+        RULE,
+        "```",
+        RULE,
+        "````",
+        "~~~python",
+        RULE,
+        "```",
+        "~~~",
+        "```python",
+        RULE,
+        "```javascript",
+        RULE,
+        "```",
+        "```inline``` " + OTHER,
+        "   ```",
+        RULE,
+        "    ```",
+        RULE,
+        "   ````   ",
+    ])
+    stripped = sd.strip_fences(md)
+    assert stripped.count("\n") == md.count("\n")
+    sents = sd.sentences(stripped)
+    assert len(sents) == 2
+    assert sd.duplication(stripped)["dup_sentence_share"] == 0.0
+
+
+def test_strip_fences_blanks_unclosed_fence_to_eof():
+    md = f"{RULE}\n~~~~\n{RULE}\n{RULE}\n"
+    stripped = sd.strip_fences(md)
+    assert stripped.count("\n") == md.count("\n")
+    assert len(sd.sentences(stripped)) == 1

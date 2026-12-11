@@ -461,7 +461,7 @@ def slop_findings(text: str, profile: str) -> list[dict]:
 
 _MARKER_TOKEN = re.compile(r"(?:\*{1,2}|_{1,2})?\[(?:" + "|".join(map(re.escape, MARKER_KINDS)) + r")\b[^\]\n]*\](?:\*{1,2}|_{1,2})?")
 _EMPTY_LINE = re.compile(r"^[\s>*+\-\u2022]*(?:\d+[.)])?[\s>*]*$")
-_HEADING = re.compile(r"^\s*#{1,6}\s")
+_HEADING = re.compile(r"^\s*(#{1,6})\s")
 
 
 def strip_markers(text: str) -> str:
@@ -479,14 +479,18 @@ def strip_markers(text: str) -> str:
         cut = re.sub(r"(?<=\S)[ \t]{2,}", " ", cut)
         cut = re.sub(r" +([.,;:!?)])", r"\1", cut).rstrip()
         out.append(None if _EMPTY_LINE.match(cut) else indent + cut.lstrip(" \t"))
-    for i, line in enumerate(lines):
-        if out[i] is not None and _HEADING.match(line):
-            j, saw_removed = i + 1, False
-            while j < len(lines) and not _HEADING.match(lines[j]) and (out[j] is None or not out[j].strip()):
-                saw_removed |= out[j] is None
-                j += 1
-            if saw_removed:
-                out[i] = None
+    for i in range(len(lines) - 1, -1, -1):
+        if out[i] is None or not (m := _HEADING.match(lines[i])):
+            continue
+        level = len(m.group(1))
+        j, saw_removed = i + 1, False
+        while j < len(lines) and (out[j] is None or not out[j].strip()):
+            if (hm := _HEADING.match(lines[j])) and len(hm.group(1)) <= level:
+                break
+            saw_removed |= out[j] is None
+            j += 1
+        if saw_removed and (j == len(lines) or ((nm := _HEADING.match(lines[j])) is not None and len(nm.group(1)) <= level)):
+            out[i] = None
     joined = re.sub(r"\n{3,}", "\n\n", "\n".join(l for l in out if l is not None)).strip("\n")
     return joined + "\n" if joined and text.endswith("\n") else joined
 
