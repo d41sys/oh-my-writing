@@ -445,6 +445,19 @@ def test_four_space_indented_backticks_do_not_open_fence(tmp_path):
     assert [c["sentence"] for c in data["claims"]] == ["Revenue grew 50%."]
 
 
+def test_fence_indented_under_a_list_item_is_skipped(tmp_path):
+    text = (
+        "1. Install the tool:\n\n"
+        "    ```python\n"
+        "    import x\n\n"
+        "    speedup = 50  # 50% faster than v1\n"
+        "    ```\n\n"
+        "2. Revenue grew 50%.\n"
+    )
+    data = ledger(tmp_path, text)
+    assert [(c["line"], c["sentence"]) for c in data["claims"]] == [(9, "Revenue grew 50%.")]
+
+
 @pytest.mark.parametrize(
     "sentence",
     [

@@ -236,28 +236,35 @@ ABBREVIATIONS = {
 SENT_BREAK_RE = re.compile(r"([.!?]+[\"'”’)\]]*)\s+(?=[\"“‘(\[]?[A-Z0-9])")
 LIST_MARKER_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?")
 HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s")
-FENCE_OPEN_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
-FENCE_CLOSE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})[ \t]*$")
+FENCE_OPEN_RE = re.compile(r"^([ \t]*)(`{3,}|~{3,})(.*)$")
+FENCE_CLOSE_RE = re.compile(r"^([ \t]*)(`{3,}|~{3,})[ \t]*$")
 TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)*\|?\s*$")
 RULE_RE = re.compile(r"^\s*(?:-{3,}|\*{3,}|_{3,})\s*$")
 _YAML_KEY_RE = re.compile(r"^(?:[A-Za-z_][A-Za-z0-9_.-]*|\"[^\"\n]+\"|'[^'\n]+')\s*:(?:\s|$)")
 
 
-def _match_fence_open(line: str) -> tuple[str, int] | None:
+def _indent(prefix: str) -> int:
+    return len(prefix.expandtabs(4))
+
+
+def _match_fence_open(line: str, list_base: int) -> tuple[str, int, int] | None:
     m = FENCE_OPEN_RE.match(line)
     if not m:
         return None
-    seq, info = m.group(1), m.group(2)
+    indent = _indent(m.group(1))
+    if indent > 3 and not (list_base and list_base <= indent <= list_base + 3):
+        return None
+    seq, info = m.group(2), m.group(3)
     if seq[0] == "`" and "`" in info:
         return None
-    return seq[0], len(seq)
+    return seq[0], len(seq), indent
 
 
-def _is_fence_close(line: str, fence: tuple[str, int]) -> bool:
+def _is_fence_close(line: str, fence: tuple[str, int, int]) -> bool:
     m = FENCE_CLOSE_RE.match(line)
-    if not m:
+    if not m or _indent(m.group(1)) > fence[2] + 3:
         return False
-    seq = m.group(1)
+    seq = m.group(2)
     return seq[0] == fence[0] and len(seq) >= fence[1]
 
 
@@ -323,8 +330,9 @@ def _blocks(text: str) -> list[tuple[str, int]]:
     lines = text.splitlines()
     units: list[tuple[list[tuple[str, int]], bool]] = []
     current: list[tuple[str, int]] = []
-    in_fence: tuple[str, int] | None = None
+    in_fence: tuple[str, int, int] | None = None
     in_comment = False
+    list_base = 0
     i = 0
     if lines and lines[0].strip() == "---":
         for j in range(1, len(lines)):
@@ -349,7 +357,7 @@ def _blocks(text: str) -> list[tuple[str, int]]:
         if in_comment:
             raw, in_comment = _strip_html_comments(raw, in_comment)
         else:
-            fence = _match_fence_open(raw)
+            fence = _match_fence_open(raw, list_base)
             if fence is not None:
                 flush()
                 in_fence = fence
@@ -359,6 +367,8 @@ def _blocks(text: str) -> list[tuple[str, int]]:
         if not stripped:
             flush()
             continue
+        if list_base and _indent(raw[: len(raw) - len(raw.lstrip())]) < list_base:
+            list_base = 0
         if HEADING_RE.match(raw) or RULE_RE.match(raw) or TABLE_SEP_RE.match(raw):
             flush()
             continue
@@ -368,9 +378,11 @@ def _blocks(text: str) -> list[tuple[str, int]]:
             units.append(([(cells, lineno)], True))
             continue
         body = re.sub(r"^\s*>+\s?", "", raw)
-        if LIST_MARKER_RE.match(body):
+        marker = LIST_MARKER_RE.match(body)
+        if marker:
             flush()
-            body = LIST_MARKER_RE.sub("", body)
+            list_base = _indent(marker.group(0)) if body == raw else 0
+            body = body[marker.end():]
         current.append((body.strip(), lineno))
     flush()
 
