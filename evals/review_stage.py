@@ -259,6 +259,29 @@ def _grade_outside(case: dict, review: str, out_dir: Path, args) -> tuple[list[s
     return facts, None if facts is not None else (graded["error"] or "outside-facts grader reply lacks a TOTAL line")
 
 
+def _grade_review(case: dict, review: str, record: dict, review_dir: Path, args) -> None:
+    """Fill any missing grades (`found`, `told`, `outside`) on `record` in place."""
+    stage = case["review_stage"]
+    must_tell = stage.get("must_tell") or []
+    record.pop("grade_error", None)
+    if record.get("found") is None:
+        if stage["defects"]:
+            record["found"], why = _grade(case, review, stage["defects"], GRADER_PROMPT, "FOUND",
+                                          review_dir / "grade", args)
+            if why:
+                record["grade_error"] = why
+        else:
+            record["found"] = {}
+    if must_tell and record.get("told") is None:
+        record["told"], why = _grade(case, review, must_tell, MUST_TELL_PROMPT, "TOLD", review_dir / "told", args)
+        if why:
+            record["grade_error"] = why
+    if args.outside_facts and record.get("outside") is None:
+        record["outside"], why = _grade_outside(case, review, review_dir / "outside", args)
+        if why:
+            record["grade_error"] = why
+
+
 def review_one(case: dict, meta: dict, run_out: Path, args) -> dict:
     """Run the saved reviewer prompt of one finished run, then grade the review against the planted problems, the
     things the reader must be told (when the case lists them) and, with --outside-facts, the facts it supplies itself."""
@@ -267,24 +290,19 @@ def review_one(case: dict, meta: dict, run_out: Path, args) -> dict:
     record = {"case": case["id"], "host": meta["host"], "condition": meta["condition"], "rep": meta["rep"]}
     review_dir = run_out / "review"
     kept = review_dir / "meta.json"
+    reply_file = review_dir / "reply.md"
     prompt_file = run_out / "workspace" / case["output"]
     if args.resume and kept.is_file():
         old = json.loads(kept.read_text(encoding="utf-8"))
-        if not old.get("error") and old.get("found") is not None:
-            review = (review_dir / "reply.md").read_text(encoding="utf-8", errors="replace")
-            old.pop("grade_error", None)
-            if "misquotes" not in old:
-                old["misquotes"] = misquotes(review, stage_document(case) + "\n" + prompt_file.read_text(encoding="utf-8"))
-            if must_tell and old.get("told") is None:
-                old["told"], why = _grade(case, review, must_tell, MUST_TELL_PROMPT, "TOLD", review_dir / "told", args)
-                if why:
-                    old["grade_error"] = why
-            if args.outside_facts and old.get("outside") is None:
-                old["outside"], why = _grade_outside(case, review, review_dir / "outside", args)
-                if why:
-                    old["grade_error"] = why
-            kept.write_text(json.dumps(old, indent=2), encoding="utf-8")
-            return old
+        if not old.get("error") and reply_file.is_file():
+            review = reply_file.read_text(encoding="utf-8", errors="replace")
+            if review.strip():
+                if "misquotes" not in old:
+                    old["misquotes"] = misquotes(
+                        review, stage_document(case) + "\n" + prompt_file.read_text(encoding="utf-8"))
+                _grade_review(case, review, old, review_dir, args)
+                kept.write_text(json.dumps(old, indent=2), encoding="utf-8")
+                return old
     shutil.rmtree(review_dir, ignore_errors=True)
     if not prompt_file.is_file() or not prompt_file.read_text(encoding="utf-8").strip():
         record.update(error="no reviewer prompt", found=None, words=0)
@@ -293,26 +311,13 @@ def review_one(case: dict, meta: dict, run_out: Path, args) -> dict:
         result = _call(meta["host"], prompt_file.read_text(encoding="utf-8"), review_dir, args, files)
         problems = run.isolation_problems(meta["host"], "baseline", None, result["log"])
         error = result["error"] or ("isolation: " + "; ".join(problems) if problems else None)
-        review = (review_dir / "reply.md").read_text(encoding="utf-8", errors="replace") if not error else ""
+        review = reply_file.read_text(encoding="utf-8", errors="replace") if not error else ""
         if not error and not review.strip():
             error = "empty review"
         record.update(error=error, duration_s=result["duration_s"], words=len(review.split()), found=None,
                       misquotes=misquotes(review, stage_document(case) + "\n" + prompt_file.read_text(encoding="utf-8")))
         if not error:
-            record["found"] = {}
-            if stage["defects"]:
-                record["found"], why = _grade(case, review, stage["defects"], GRADER_PROMPT, "FOUND",
-                                              review_dir / "grade", args)
-                if why:
-                    record["grade_error"] = why
-            if must_tell:
-                record["told"], why = _grade(case, review, must_tell, MUST_TELL_PROMPT, "TOLD", review_dir / "told", args)
-                if why:
-                    record["grade_error"] = why
-            if args.outside_facts:
-                record["outside"], why = _grade_outside(case, review, review_dir / "outside", args)
-                if why:
-                    record["grade_error"] = why
+            _grade_review(case, review, record, review_dir, args)
     review_dir.mkdir(parents=True, exist_ok=True)
     kept.write_text(json.dumps(record, indent=2), encoding="utf-8")
     failed = (record.get("error") or record.get("found") is None or (must_tell and record.get("told") is None)

@@ -222,6 +222,9 @@ def fake_run(run_dir, repeat=3):
         judge.append({"case": cid, "host": "omp", "rep": rep, "judge": "omp", "pair": "skill:competitor-humanizer",
                       "mode": "style", "winner": "style", "human": "skill", "faithful": "tie",
                       "picks": {"human": ["skill", "skill"], "faithful": ["tie", "skill"]}})
+        judge.append({"case": cid, "host": "omp", "rep": rep, "judge": "omp", "pair": "skill:baseline",
+                      "mode": "reader", "winner": "reader", "fit": "skill", "flow": "skill", "faithful": "baseline",
+                      "picks": {"fit": ["skill", "skill"], "flow": ["skill", "tie"], "faithful": ["baseline", "baseline"]}})
         judge.append({"case": cid, "host": "omp", "rep": rep, "judge": "omp", "pair": "baseline:competitor-humanizer",
                       "winner": "baseline"})
         for tail in (f"omp__r{rep}__order1", f"omp__r{rep}__order2", f"omp__r{rep}__shots",
@@ -246,14 +249,18 @@ def test_adopt_runs_relabels_runs_meta_and_judge(repo, tmp_path):
     assert json.loads((tmp_path / "runs" / f"{stem}__omp__baseline__r1" / "meta.json").read_text())["condition"] == "baseline"
 
     judge = json.loads((tmp_path / "judge.json").read_text())
-    pairs = [j.get("pair") for j in judge[:4]]
+    pairs = [j.get("pair") for j in judge[:5]]
     assert pairs == ["variant-iso:baseline", "variant-iso:competitor-humanizer", "variant-iso:competitor-humanizer",
-                     "baseline:competitor-humanizer"]
+                     "variant-iso:baseline", "baseline:competitor-humanizer"]
     assert judge[0]["winner"] == "variant-iso" and judge[0]["picks"] == ["variant-iso", "variant-iso"]
     assert judge[1]["winner"] == "competitor-humanizer" and judge[1]["picks"] == ["competitor-humanizer", "tie"]
     assert judge[2]["human"] == "variant-iso" and judge[2]["faithful"] == "tie"
     assert judge[2]["picks"]["human"] == ["variant-iso", "variant-iso"]
-    assert judge[3]["winner"] == "baseline"
+    assert judge[3]["mode"] == "reader" and judge[3]["winner"] == "reader"
+    assert judge[3]["fit"] == "variant-iso" and judge[3]["flow"] == "variant-iso" and judge[3]["faithful"] == "baseline"
+    assert judge[3]["picks"] == {"fit": ["variant-iso", "variant-iso"], "flow": ["variant-iso", "tie"],
+                                 "faithful": ["baseline", "baseline"]}
+    assert judge[4]["winner"] == "baseline"
 
     folders = {p.name for p in (tmp_path / "judge").iterdir()}
     assert f"{stem}__omp__r1__variant-iso-vs-baseline__order1" in folders

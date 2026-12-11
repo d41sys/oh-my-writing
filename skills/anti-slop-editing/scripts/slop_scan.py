@@ -879,7 +879,7 @@ def render_human(result: dict, label: str) -> str:
     for note in result["notes"]:
         out.append(f"-> note: {note}")
     if not result["findings"]:
-        out.append("[OK] no candidates found in the families this profile reports.")
+        out.append("[OK] no lexical or format candidates found in this profile; read for document structure, voice, and fit.")
     for f in result["findings"]:
         out.append(f"[FLAG] L{f['line']}:C{f['col']} {f['family']}/{f['pattern']} ({f['strength']}) \"{snippet(f['text'], 70)}\"")
         out.append(f"  -> consider: {f['consider']}")
