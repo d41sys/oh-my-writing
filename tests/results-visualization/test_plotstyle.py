@@ -518,6 +518,20 @@ def test_grouped_bars_wrapped_legend_clears_panel_titles_on_paper_single(n_panel
         {"type": "lines", "dpi": 0, "panels": [{"x": [1, 2], "series": {"A": [0.2, 0.8]}}]},
         {"type": "lines", "panels": [{"x": [1, 2], "series": {"A": [0.2, 0.8]}, "yerr": {"A": 0.1}}]},
         {"type": "lines", "panels": [{"x": [1, 2], "series": {"A": [0.2, 0.8]}, "yerr": {"A": "0.1"}}]},
+        {"type": "lines", "panels": "bad"},
+        {"type": "lines", "panels": [123]},
+        {"type": "lines", "panels": [{"x": [1, 2], "series": [1, 2]}]},
+        {"type": "lines", "panels": [{"x": [1, 2], "series": {"A": 123}}]},
+        {"type": "lines", "panels": [{"x": 123, "series": {"A": [1]}}]},
+        {"type": "lines", "panels": [{"x": [1, 2], "series": {"A": [1, 2]}, "xlim": 5}]},
+        {"type": "lines", "panels": [{"x": [1, 2], "series": {"A": [1, 2]}, "ylim": [0, 1, 2]}]},
+        {"type": "lines", "panels": [{"csv": 123, "x": "a", "series": ["b"]}]},
+        {"type": "stacked_bars", "panels": [{"categories": ["a"], "parts": ["bad"]}]},
+        {"type": "stacked_bars", "panels": [{"categories": 123, "parts": {"p": [1]}}]},
+        {"type": "confusion", "matrices": [{"labels": 123, "matrix": [[1]]}]},
+        {"type": "confusion", "matrices": [123]},
+        {"type": "bubbles", "rows": 123, "cols": [1], "counts": [[1]], "xlabel": "x", "ylabel": "y"},
+        {"type": "lines", "panels": [{"x": [1, 2], "series": {"A": [1, 2]}, "yerr": {"A": [1e309, 0.1]}}]},
     ],
 )
 def test_cli_exits_2_on_invalid_palette_dpi_and_yerr_types(tmp_path, capsys, spec):
@@ -525,3 +539,80 @@ def test_cli_exits_2_on_invalid_palette_dpi_and_yerr_types(tmp_path, capsys, spe
     spec_path.write_text(json.dumps(spec), encoding="utf-8")
     assert ps.main(["render", str(spec_path), "--out", str(tmp_path / "out"), "--no-tex"]) == 2
     assert "error:" in capsys.readouterr().err
+
+
+def test_tex_escape_escapes_braces_outside_math_and_preserves_math_braces(tmp_path):
+    ps.apply_style("paper-double", tex=True)
+    try:
+        assert ps.plain("Set {1, 2}") == r"Set \{1, 2\}"
+        assert ps.plain("Unmatched } brace") == r"Unmatched \} brace"
+        assert ps.plain(r"Set {a, b} and $\frac{1}{2}$ + $x_{i,j}$") == r"Set \{a, b\} and $\frac{1}{2}$ + $x_{i,j}$"
+        if ps.tex_available():
+            fig, _ = ps.method_lines([{
+                "title": "Unmatched } brace",
+                "xlabel": r"Set {a, b} and $\frac{1}{2}$",
+                "x": [1, 2],
+                "series": {"A": [0.2, 0.8]},
+                "ylim": [0, 1],
+            }])
+            paths = ps.save(fig, tmp_path / "tex_braces")
+            assert all(p.is_file() and p.stat().st_size > 0 for p in paths)
+    finally:
+        ps.apply_style("paper-double", tex=False)
+
+
+def test_confusion_grid_handles_int_labels_under_tex_and_rejects_invalid_matrices():
+    ps.apply_style("paper-double", tex=True)
+    try:
+        fig, warnings = ps.confusion_grid([{"labels": [0, 1, 2], "matrix": [[5, 0, 0], [0, 4, 1], [0, 0, 5]]}])
+        assert warnings == []
+        assert [t.get_text() for t in fig.axes[0].get_xticklabels()] == ["0", "1", "2"]
+        assert [t.get_text() for t in fig.axes[0].get_yticklabels()] == ["0", "1", "2"]
+    finally:
+        ps.apply_style("paper-double", tex=False)
+    with pytest.raises(ValueError, match="labels must not be empty"):
+        ps.confusion_grid([{"labels": [], "matrix": np.empty((0, 0))}])
+    with pytest.raises(ValueError, match="finite and non-negative"):
+        ps.confusion_grid([{"labels": ["a", "b"], "matrix": [[-1, 2], [0, 3]]}])
+    with pytest.raises(ValueError, match="finite and non-negative"):
+        ps.confusion_grid([{"labels": ["a", "b"], "matrix": [[float("nan"), 1], [0, 3]]}])
+    with pytest.raises(ValueError, match="finite and non-negative"):
+        ps.confusion_grid([{"labels": ["a", "b"], "matrix": [[float("inf"), 1], [0, 3]]}])
+
+
+def test_non_finite_and_negative_inputs_are_rejected_cleanly():
+    with pytest.raises(ValueError, match="finite"):
+        ps.method_lines([{"x": [1, 2], "series": {"A": [0.5, 0.6]}, "yerr": {"A": [float("inf"), 0.1]}}])
+    with pytest.raises(ValueError, match="finite"):
+        ps.method_lines([{"x": [1, float("inf")], "series": {"A": [0.5, 0.6]}}])
+    with pytest.raises(ValueError, match="finite"):
+        ps.method_lines([{"x": [1, 2], "series": {"A": [0.5, float("inf")]}}])
+    with pytest.raises(ValueError, match="finite"):
+        ps.grouped_bars([{"categories": ["a", "b"], "series": {"A": [1, 2]}, "yerr": {"A": [float("inf"), 0.1]}}])
+    with pytest.raises(ValueError, match="finite"):
+        ps.grouped_bars([{"categories": ["a", "b"], "series": {"A": [1, float("inf")]}}])
+    with pytest.raises(ValueError, match="finite"):
+        ps.stacked_bars([{"categories": ["a", "b"], "parts": {"p": [1, float("inf")]}}])
+    with pytest.raises(ValueError, match="finite and non-negative"):
+        ps.bubble_matrix(["r"], [0, 1], [[-5, -2]], "x", "y")
+    with pytest.raises(ValueError, match="finite and non-negative"):
+        ps.bubble_matrix(["r"], [0, 1], [[float("nan"), 5]], "x", "y")
+    with pytest.raises(ValueError, match="finite and non-negative"):
+        ps.bubble_matrix(["r"], [0, 1], [[float("inf"), 5]], "x", "y")
+    with pytest.raises(ValueError, match="positive finite"):
+        ps.bubble_matrix(["r"], [0, 1], [[1, 2]], "x", "y", scale=-1)
+
+
+def test_nan_in_numeric_x_and_empty_series_do_not_crash():
+    fig, _ = ps.method_lines([{"x": [float("nan"), 1, 2], "series": {"A": [0.5, 0.6, 0.7]}}])
+    assert fig.axes[0].get_xlim() == (1.0, 2.0)
+    fig_empty_l, _ = ps.method_lines([{"x": [1, 2], "series": {}}])
+    assert fig_empty_l.axes[0].get_legend() is None
+    fig_empty_s, _ = ps.stacked_bars([{"categories": ["a"], "parts": {}}])
+    assert fig_empty_s.axes[0].get_legend() is None
+
+
+def test_value_labels_on_negative_bars_get_room_below_not_above():
+    fig, _ = ps.grouped_bars([{"categories": ["a", "b"], "series": {"A": [-1, -2]}}], value_labels=True)
+    lo, hi = fig.axes[0].get_ylim()
+    assert hi == 0 and lo < -2.2

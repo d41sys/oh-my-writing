@@ -114,6 +114,8 @@ def _has_tex_package(name: str) -> bool:
 
 TEX_ESCAPES = {
     "\\": r"\textbackslash{}",
+    "{": r"\{",
+    "}": r"\}",
     "%": r"\%",
     "&": r"\&",
     "#": r"\#",
@@ -167,18 +169,22 @@ def _tex_escape(text: str) -> str:
     return "".join(out)
 
 
-def bold(text: str) -> str:
+def bold(text) -> str:
     """Bold label text in either mode (LaTeX ignores fontweight, so it needs \\textbf)."""
-    if not text:
-        return text
+    if text is None or text == "":
+        return ""
+    text = str(text)
     if _STATE["tex"]:
         return r"\textbf{" + _tex_escape(text) + "}"
     return text
 
 
-def plain(text: str) -> str:
+def plain(text) -> str:
     """Tick and legend text, escaped for LaTeX when it is on."""
-    if _STATE["tex"] and text:
+    if text is None or text == "":
+        return ""
+    text = str(text)
+    if _STATE["tex"]:
         return _tex_escape(text)
     return text
 
@@ -192,9 +198,46 @@ def _thousands(ax) -> None:
             lambda v, _: f"${v:,.0f}$".replace(",", "{,}") if tex else f"{v:,.0f}"))
 
 
+def _require_seq(val, name: str):
+    if isinstance(val, (str, bytes, bytearray, dict)) or not isinstance(val, (Sequence, np.ndarray)) or (
+            isinstance(val, np.ndarray) and val.ndim == 0):
+        raise ValueError(f"{name} must be a sequence, got {type(val).__name__}")
+    return val
+
+
+def _require_dict(val, name: str) -> dict:
+    if not isinstance(val, dict):
+        raise ValueError(f"{name} must be a mapping, got {type(val).__name__}")
+    return val
+
+
+def _require_panels(items, name: str = "panels"):
+    items = _require_seq(items, name)
+    if len(items) == 0:
+        raise ValueError(f"{name} must not be empty")
+    for i, item in enumerate(items):
+        if not isinstance(item, dict):
+            raise ValueError(f"{name}[{i}] must be a mapping, got {type(item).__name__}")
+    return items
+
+
+def _parse_bounds(raw, name: str, where: str) -> tuple[float, float]:
+    seq = _require_seq(raw, f"{where} {name}")
+    if len(seq) != 2 or any(isinstance(v, bool) or not isinstance(v, (int, float, np.number)) or not np.isfinite(v)
+                            for v in seq):
+        raise ValueError(f"{where}: {name} must be a pair of finite numbers, got {raw!r}")
+    return float(seq[0]), float(seq[1])
+
+
 def _values(vals) -> np.ndarray:
     """Numbers as floats. None (JSON null) and NaN are missing values: lines and bars draw a gap there."""
-    return np.array([np.nan if v is None else v for v in vals], dtype=float)
+    vals = _require_seq(vals, "series values")
+    if any(isinstance(v, bool) for v in vals):
+        raise ValueError("series values must be numbers, not booleans")
+    arr = np.array([np.nan if v is None else v for v in vals], dtype=float)
+    if arr.ndim != 1:
+        raise ValueError(f"series values must be 1-D, got shape {arr.shape}")
+    return arr
 
 
 def _gap_warning(where: str, name: str, y: np.ndarray) -> str | None:
@@ -262,9 +305,10 @@ def zoom_warning(values, ylim, where: str) -> str | None:
     return None
 
 
-def _letter(i: int, title: str | None) -> str:
-    if not title:
+def _letter(i: int, title) -> str:
+    if title is None or title == "":
         return ""
+    title = str(title)
     return title if title.lstrip().startswith("(") else f"({chr(97 + i)}) {title}"
 
 
@@ -291,6 +335,8 @@ def _parse_yerr(raw, n: int, where: str) -> np.ndarray:
         err = _values(raw)
         if err.ndim != 1 or len(err) != n:
             raise ValueError(f"{where}: {err.size if err.ndim == 1 else err.shape} yerr values for {n} points")
+    if np.isinf(err).any():
+        raise ValueError(f"{where}: yerr values must be finite")
     finite = err[~np.isnan(err)]
     if finite.size and (finite < 0).any():
         raise ValueError(f"{where}: yerr values must be non-negative")
@@ -305,8 +351,9 @@ def method_lines(panels: list[dict], highlight: str | None = None, legend: str =
                  palette: str | Sequence[str] = "okabe-ito"):
     """Side-by-side line panels comparing methods over a shared x (rounds, clients, ratio...).
     Each panel: {"title", "x", "series": {name: values}, "xlabel", "ylabel", optional "yerr"/"band", "ylim", "xlim"}."""
-    if not panels:
-        raise ValueError("panels must not be empty")
+    _require_panels(panels)
+    for i, p in enumerate(panels):
+        _require_dict(p["series"], f"panel {i + 1} series")
     names = list(dict.fromkeys(n for p in panels for n in p["series"]))
     if highlight and highlight in names:
         names = [n for n in names if n != highlight] + [highlight]
@@ -314,8 +361,10 @@ def method_lines(panels: list[dict], highlight: str | None = None, legend: str =
     fig, axes = plt.subplots(1, len(panels), figsize=figsize(len(panels)), squeeze=False)
     warnings = []
     for i, (ax, panel) in enumerate(zip(axes[0], panels)):
-        x = panel["x"]
+        x = _require_seq(panel["x"], f"panel {i + 1} x")
         numeric_x = _is_numeric_sequence(x)
+        if numeric_x and any(np.isinf(v) for v in x):
+            raise ValueError(f"panel {i + 1}: x values must be finite")
         plot_x = x if numeric_x else [plain(str(v)) for v in x]
         yerr_map = _panel_yerr(panel, f"panel {i + 1}")
         unknown_err = [k for k in yerr_map if k not in panel["series"]]
@@ -328,6 +377,8 @@ def method_lines(panels: list[dict], highlight: str | None = None, legend: str =
             y = _values(panel["series"][name])
             if len(y) != len(x):
                 raise ValueError(f"panel {i + 1}, {name}: {len(y)} values for {len(x)} x points")
+            if np.isinf(y).any():
+                raise ValueError(f"panel {i + 1}, {name}: values must be finite")
             gap = _gap_warning(f"panel {i + 1}", name, y)
             if gap:
                 warnings.append(gap)
@@ -342,17 +393,20 @@ def method_lines(panels: list[dict], highlight: str | None = None, legend: str =
         ax.set_ylabel(bold(panel.get("ylabel", "")))
         if panel.get("title"):
             ax.set_title(bold(_letter(i, panel["title"]) if len(panels) > 1 else panel["title"]), pad=8)
-        if panel.get("xlim"):
-            ax.set_xlim(*panel["xlim"])
-        elif numeric_x and min(x) != max(x):
-            ax.set_xlim(min(x), max(x))
-        if panel.get("ylim"):
-            ax.set_ylim(*panel["ylim"])
+        if panel.get("xlim") is not None:
+            ax.set_xlim(*_parse_bounds(panel["xlim"], "xlim", f"panel {i + 1}"))
+        elif numeric_x:
+            finite_x = [float(v) for v in x if np.isfinite(v)]
+            if finite_x and min(finite_x) != max(finite_x):
+                ax.set_xlim(min(finite_x), max(finite_x))
+        if panel.get("ylim") is not None:
+            ax.set_ylim(*_parse_bounds(panel["ylim"], "ylim", f"panel {i + 1}"))
         elif values and 0 <= min(values) and max(values) <= 1 < ax.get_ylim()[1]:
             ax.set_ylim(top=1.0)
             for line in ax.get_lines():
                 line.set_clip_on(False)
-        ax.legend(loc=legend)
+        if ax.get_legend_handles_labels()[0]:
+            ax.legend(loc=legend)
         w = zoom_warning(values, ax.get_ylim(), f"panel {i + 1}") if values else None
         if w:
             warnings.append(w)
@@ -364,21 +418,23 @@ def stacked_bars(panels: list[dict], legend: str = "best", hatch: bool = False,
                  palette: str | Sequence[str] = "okabe-ito"):
     """Bars per category; a panel with several parts stacks them (a cost or time breakdown).
     Each panel: {"title", "categories", "parts": {name: values}, "xlabel", "ylabel"}."""
-    if not panels:
-        raise ValueError("panels must not be empty")
+    _require_panels(panels)
     colors = _resolve_palette(palette)
     stack_hatches = ["///", *HATCHES]
     fig, axes = plt.subplots(1, len(panels), figsize=figsize(len(panels)), squeeze=False)
     warnings = []
     for i, (ax, panel) in enumerate(zip(axes[0], panels)):
-        cats = [str(c) for c in panel["categories"]]
+        cats = [str(c) for c in _require_seq(panel["categories"], f"panel {i + 1} categories")]
+        parts = _require_dict(panel["parts"], f"panel {i + 1} parts")
         x = np.arange(len(cats))
         bottom = np.zeros(len(cats))
-        for k, (name, vals) in enumerate(panel["parts"].items()):
+        for k, (name, vals) in enumerate(parts.items()):
             vals = _values(vals)
             if np.isnan(vals).any():
                 raise ValueError(f"panel {i + 1}, {name}: missing value; a stack needs every part, so plot the "
                                  "parts as grouped bars or get the value from the source")
+            if np.isinf(vals).any():
+                raise ValueError(f"panel {i + 1}, {name}: values must be finite")
             if len(vals) != len(cats):
                 raise ValueError(f"panel {i + 1}, {name}: {len(vals)} values for {len(cats)} categories")
             if (vals < 0).any():
@@ -396,7 +452,8 @@ def stacked_bars(panels: list[dict], legend: str = "best", hatch: bool = False,
         ax.set_axisbelow(True)
         if panel.get("title"):
             ax.set_title(bold(_letter(i, panel["title"]) if len(panels) > 1 else panel["title"]))
-        ax.legend(loc=legend)
+        if ax.get_legend_handles_labels()[0]:
+            ax.legend(loc=legend)
         _thousands(ax)
         if ax.get_ylim()[0] != 0:
             warnings.append(f"panel {i + 1}: bars must start at zero")
@@ -414,8 +471,9 @@ def grouped_bars(panels: list[dict], highlight: str | None = None, value_labels:
     A method keeps its colour in every panel; the highlighted method is vermillion. hatch=True adds a pattern per
     method (diagonal for the highlighted one) for figures that may be printed in greyscale.
     One legend serves the whole figure."""
-    if not panels:
-        raise ValueError("panels must not be empty")
+    _require_panels(panels)
+    for i, p in enumerate(panels):
+        _require_dict(p["series"], f"panel {i + 1} series")
     names = list(dict.fromkeys(n for p in panels for n in p["series"]))
     styles = series_styles(names, highlight, palette=palette)
     patterns, k = {}, 0
@@ -429,13 +487,16 @@ def grouped_bars(panels: list[dict], highlight: str | None = None, value_labels:
     fig, axes = plt.subplots(1, len(panels), figsize=figsize(len(panels)), squeeze=False)
     warnings = []
     for i, (ax, panel) in enumerate(zip(axes[0], panels)):
-        cats = [str(c) for c in panel.get("categories", panel.get("x", []))]
+        cats = [str(c) for c in _require_seq(panel.get("categories", panel.get("x", [])), f"panel {i + 1} categories")]
         present = [n for n in names if n in panel["series"]]
         series = {n: _values(panel["series"][n]) for n in present}
         yerr_map = _panel_yerr(panel, f"panel {i + 1}")
         unknown_err = [n for n in yerr_map if n not in panel["series"]]
         if unknown_err:
             raise ValueError(f"panel {i + 1}: yerr names unknown series {unknown_err}")
+        for name, vals in series.items():
+            if np.isinf(vals).any():
+                raise ValueError(f"panel {i + 1}, {name}: values must be finite")
         finite = [float(v) for y in series.values() for v in y if not np.isnan(v)]
         decimals = _label_decimals(finite)
         width = 0.8 / max(len(present), 1)
@@ -460,7 +521,8 @@ def grouped_bars(panels: list[dict], highlight: str | None = None, value_labels:
                              fontsize=max(PRESETS[_STATE["preset"]]["tick"] - 1.5, 6))
         if value_labels:
             lo, hi = ax.get_ylim()
-            ax.set_ylim(lo, hi + (hi - lo) * (0.18 if len(present) > 2 else 0.08))
+            pad = (hi - lo) * (0.18 if len(present) > 2 else 0.08)
+            ax.set_ylim(lo - pad if lo < 0 else lo, hi + pad if hi > 0 else hi)
         _thousands(ax)
         ax.set_xticks(x, [plain(c) for c in cats])
         ax.set_xlabel(bold(panel.get("xlabel", "")))
@@ -509,8 +571,7 @@ def confusion_grid(matrices: list[dict], color_by: str = "row-share"):
     color_by "row-share" shades each cell by its share of the true class, so a 9-sample class is as visible as a
     90,000-sample one; "count" shades by raw count (the majority class then dominates the colour).
     Each item: {"title", "labels", "matrix"}."""
-    if not matrices:
-        raise ValueError("matrices must not be empty")
+    _require_panels(matrices, "matrices")
     if not isinstance(color_by, str) or color_by not in {"row-share", "count"}:
         raise ValueError("color_by is 'row-share' or 'count'")
     n = len(matrices)
@@ -518,10 +579,14 @@ def confusion_grid(matrices: list[dict], color_by: str = "row-share"):
     fig, axes = plt.subplots(1, n, figsize=(w, max(w / n * 0.9, 2.2)), squeeze=False)
     warnings = []
     for i, (ax, item) in enumerate(zip(axes[0], matrices)):
+        labels = _require_seq(item["labels"], f"matrix {i + 1} labels")
+        if len(labels) == 0:
+            raise ValueError(f"matrix {i + 1}: labels must not be empty")
         m = np.asarray(item["matrix"], dtype=float)
-        labels = item["labels"]
         if m.shape != (len(labels), len(labels)):
             raise ValueError(f"matrix {i + 1}: shape {m.shape} does not match {len(labels)} labels")
+        if not np.isfinite(m).all() or (m < 0).any():
+            raise ValueError(f"matrix {i + 1}: entries must be finite and non-negative")
         rows = m.sum(axis=1, keepdims=True)
         shade = np.divide(m, rows, out=np.zeros_like(m), where=rows > 0) if color_by == "row-share" else m
         im = ax.imshow(shade, cmap=CONFUSION_CMAP, vmin=0, vmax=1 if color_by == "row-share" else None)
@@ -533,8 +598,9 @@ def confusion_grid(matrices: list[dict], color_by: str = "row-share"):
                 cell = f"{m[r, c]:,.0f}" if whole else f"{m[r, c]:.2f}"
                 ax.text(c, r, cell.replace(",", "{,}") if _STATE["tex"] else cell,
                         ha="center", va="center", fontsize=size, color="white" if shade[r, c] > cut else "black")
-        ax.set_xticks(range(len(labels)), [plain(l) for l in labels], fontsize=size)
-        ax.set_yticks(range(len(labels)), [plain(l) for l in labels], fontsize=size, rotation=0, va="center")
+        label_texts = [plain(str(l)) for l in labels]
+        ax.set_xticks(range(len(labels)), label_texts, fontsize=size)
+        ax.set_yticks(range(len(labels)), label_texts, fontsize=size, rotation=0, va="center")
         ax.set_xlabel(bold("Predicted label"))
         ax.set_ylabel(bold("True label"))
         ax.grid(False)
@@ -564,14 +630,22 @@ def bubble_matrix(rows: list[str], cols: list, counts, xlabel: str, ylabel: str,
                   palette: str | Sequence[str] = "okabe-ito"):
     """Count per (row, column) as bubble area, e.g. samples per class on each client. A size key is always drawn,
     because area alone cannot be read as a number."""
+    rows = _require_seq(rows, "rows")
+    cols = _require_seq(cols, "cols")
     if len(rows) == 0 or len(cols) == 0:
         raise ValueError("rows and cols must not be empty")
     counts = np.asarray(counts, dtype=float)
     if counts.shape != (len(rows), len(cols)):
         raise ValueError(f"counts shape {counts.shape} does not match {len(rows)} rows x {len(cols)} columns")
+    if not np.isfinite(counts).all() or (counts < 0).any():
+        raise ValueError("counts must be finite and non-negative")
     colors = _resolve_palette(palette)
     top = float(counts.max()) or 1.0
-    scale = scale or 1500.0 / top
+    if scale is not None:
+        if isinstance(scale, bool) or not isinstance(scale, (int, float, np.number)) or not np.isfinite(scale) or scale <= 0:
+            raise ValueError(f"scale must be a positive finite number, got {scale!r}")
+    else:
+        scale = 1500.0 / top
     w = PRESETS[_STATE["preset"]]["width"]
     fig, ax = plt.subplots(figsize=(w, max(w * 0.45, 2.0)))
     for j, name in enumerate(rows):
@@ -672,14 +746,23 @@ def _require_numeric_column(cols: dict[str, list], col: str, csv_name: str) -> l
 
 def _resolve_panel(panel: dict, root: Path) -> dict:
     """A panel may name a CSV instead of inline numbers: {"csv": "file.csv", "x": "col", "series": ["c1", "c2"]}."""
+    _require_dict(panel, "panel")
     if "csv" not in panel:
         return panel
     csv_name = panel["csv"]
+    if not isinstance(csv_name, str) or not csv_name:
+        raise ValueError(f"csv must be a non-empty path string, got {csv_name!r}")
+    x_col = panel["x"]
+    if not isinstance(x_col, str):
+        raise ValueError(f"{csv_name}: x must be a column name string, got {type(x_col).__name__}")
+    series_cols = _require_seq(panel["series"], f"{csv_name} series")
+    if not all(isinstance(c, str) for c in series_cols):
+        raise ValueError(f"{csv_name}: series must list column name strings")
     cols = _csv_columns(root / csv_name)
-    missing = [c for c in [panel["x"], *panel["series"]] if c not in cols]
+    missing = [c for c in [x_col, *series_cols] if c not in cols]
     if missing:
         raise ValueError(f"{csv_name}: no column {missing}; columns are {list(cols)}")
-    series = {c: _require_numeric_column(cols, c, csv_name) for c in panel["series"]}
+    series = {c: _require_numeric_column(cols, c, csv_name) for c in series_cols}
     yerr_spec = _panel_yerr(panel, csv_name)
     if yerr_spec:
         yerr = {
@@ -689,10 +772,10 @@ def _resolve_panel(panel: dict, root: Path) -> dict:
     else:
         yerr = {
             c: _require_numeric_column(cols, f"{c}_err", csv_name)
-            for c in panel["series"] if f"{c}_err" in cols
+            for c in series_cols if f"{c}_err" in cols
         }
     resolved = {**{k: v for k, v in panel.items() if k not in {"csv", "x", "series", "yerr", "band"}},
-                "x": cols[panel["x"]], "series": series}
+                "x": cols[x_col], "series": series}
     if yerr:
         resolved["yerr"] = yerr
     return resolved
@@ -700,6 +783,7 @@ def _resolve_panel(panel: dict, root: Path) -> dict:
 
 def _stack_panel(panel: dict, root: Path) -> dict:
     """A stacked panel read from a CSV: the x column gives the categories, the series columns the parts."""
+    _require_dict(panel, "panel")
     if "csv" not in panel:
         return panel
     p = _resolve_panel(panel, root)
@@ -715,13 +799,16 @@ def render(spec: dict, out: str | Path, root: Path | None = None) -> tuple[list[
         _resolve_palette(palette)
     dpi = _validate_dpi(spec.get("dpi", 300))
     if kind == "lines":
-        fig, warnings = method_lines([_resolve_panel(p, root) for p in spec["panels"]], spec.get("highlight"),
+        panels = _require_panels(spec["panels"])
+        fig, warnings = method_lines([_resolve_panel(p, root) for p in panels], spec.get("highlight"),
                                      palette=palette)
     elif kind == "stacked_bars":
-        fig, warnings = stacked_bars([_stack_panel(p, root) for p in spec["panels"]],
+        panels = _require_panels(spec["panels"])
+        fig, warnings = stacked_bars([_stack_panel(p, root) for p in panels],
                                      hatch=spec.get("hatch", False), palette=palette)
     elif kind == "grouped_bars":
-        fig, warnings = grouped_bars([_resolve_panel(p, root) for p in spec["panels"]], spec.get("highlight"),
+        panels = _require_panels(spec["panels"])
+        fig, warnings = grouped_bars([_resolve_panel(p, root) for p in panels], spec.get("highlight"),
                                      spec.get("value_labels", False), spec.get("hatch", False), palette=palette)
     elif kind == "confusion":
         fig, warnings = confusion_grid(spec["matrices"], spec.get("color_by", "row-share"))
