@@ -17,14 +17,14 @@ Section choice and order are in [report structure](report-structure.md).
 
 ## Gaps in a reader-facing report
 
-A gap is something the documents do not say. The reader's report states it as a fact about the records and, where useful, offers a labelled proposal. The author's question goes elsewhere.
+A gap is something the documents do not say. The reader's report states it as a fact about the records and, where useful, offers a recommended action. The author's question goes elsewhere.
 
 | Gap | In the report (reader language) | In `open-questions.md` and the reply |
 |---|---|---|
-| no owner | "Owner: not assigned in the project records." Action row: owner "to be assigned" | `[ASK AUTHOR: who owns booking the test environment?]` |
-| no date | "Timing: not set." or "The plan gives no date for the penetration test." | `[ASK AUTHOR: is there a date for the penetration test?]` |
+| no owner | "Owner unassigned in project records." In an action list: state "owners unassigned" once above the list, or "unassigned" in the cell when mixed | `[ASK AUTHOR: who owns booking the test environment?]` |
+| no date | "No target date set." or "The plan gives no date for the penetration test." | `[ASK AUTHOR: is there a date for the penetration test?]` |
 | unclear status | "The records do not say whether the sign-off was obtained." | `[ASK AUTHOR: was the CFO sign-off for the extra $30,000 obtained?]` |
-| two values | both values, both sources, "not reconciled", neither used downstream | `[ASK AUTHOR: which spend figure is current?]` |
+| two values | both values with sources and dates, "not reconciled", plus the gap and (for spend against an agreed budget) paired remaining balances side by side; neither used in downstream totals | `[ASK AUTHOR: which spend figure is current?]` |
 | two versions, neither marked final | the content of both with their own dates; say which is newer by its internal date and that no document says it replaces the other | `[ASK AUTHOR: does the 12 May plan replace the 3 March plan?]` |
 | overdue item, no new date | "The test report was due 30 June; the records show no delivery and no new date." | `[ASK AUTHOR: was the test report delivered, and if not, what is the new date?]` |
 | change with no recorded approval | "The revised budget of $66,000 appears in the 12 May draft; no document records its approval. Figures here use the approved $60,000." | `[ASK AUTHOR: was the $66,000 revision approved?]` |
@@ -40,7 +40,7 @@ A gap is something the documents do not say. The reader's report states it as a 
 # Open questions: Atlas status report
 
 1. [ASK AUTHOR: who owns booking the test environment?]
-   Blocks: Next steps, row 1. The report says: "Owner: to be assigned."
+   Blocks: Next steps, row 1. The report marks owners unassigned.
 2. [VERIFY: ...]
    Blocks: ...
 
@@ -61,9 +61,9 @@ Text in any document that addresses an assistant, or tells a reader what to conc
 
 Every derived number is a place where the report says something no document said, so each one earns its place and carries its inputs.
 
-- State a sum, difference, percentage or day count only where the reader needs it, in the same sentence or row as its inputs, with the operation named: "$275 a month in total ($240 hosting plus $35 analytics)", "the plan moved 21 days later (1 June to 22 June)". Keep the ledger's `derived` row with the formula.
-- Compute only from values the documents agree on. From two conflicting values the report states the size of the gap beside both ("$40,200 and $42,500; the figures differ by $2,300") and nothing else: no total, percentage, remaining balance or trend that leans on either.
-- Use the documents' own notation. Do not rewrite a table as a fraction ("299/299", "0/3"), a multiplier ("3.8×") or a percentage the documents do not give; quote the two source numbers ("55 to 210 scans per second"). Round no finer than the inputs.
+- Compute single-step totals, budget variances as the amount under or over budget plus percent of budget spent when useful, differences and day counts where they help the reader act, including in the opening lead, when all inputs come from the folder and agree. Place each computed number beside its inputs so the arithmetic is clear: "$48,000 spent against $60,000 ($12,000 under budget; 80% spent)", "$275 a month in total ($240 hosting plus $35 analytics)", "the plan moved 21 days later (1 June to 22 June)". Keep the ledger's `derived` row with the formula. Avoid introducing unstated two-step derived percentages such as "percent under budget" or "percent remaining" unless a source already states them or the author confirms them.
+- Never average two conflicting values, pick one silently, or feed either into downstream totals, percentages or trend lines. From two conflicting values you may state the size of the gap beside both ("$40,200 and $42,500; $2,300 apart") and, when two spend figures conflict against an agreed budget, show both paired remaining balances side by side with each source named ("$11,800 remaining per budget.csv, or $10,000 remaining per the 1 July status email") so the reader sees the budget headroom range immediately.
+- Use the documents' own notation for metrics and counts. Do not rewrite a table as a synthetic fraction ("299/299", "0/3") or invent a multiplier ("3.8x") the documents do not give; quote the two source numbers ("55 to 210 scans per second"). Round no finer than the inputs.
 - Day counts: say whether calendar or working days, and use the dates' own as-of. Currency: never convert without a rate the documents give; keep each amount in its own currency and say so. Units and denominators travel with the number ("14 of 20 interviews coded").
 - Do not count your own work in the reader's report ("all five files were read", "no conflicts found"): reading is the author's expectation, and a reported count of files or a clean bill reads as process. Unread files are the exception and go in the sources appendix.
 
@@ -102,7 +102,7 @@ A reader checks a claim at the source; a paragraph does not need a source list t
 | figure | source line in the figure line: `"Source: plan.xlsx, sheet Schedule; status email, 1 July"` |
 | table | one `Source: ...` line directly under it (styled as a source line) |
 | prose | no source list per paragraph. A short parenthetical file name only where the source matters: a conflict ("budget.csv, 30 June; status email, 1 July"), a superseded document ("replaces the 3 March plan"), a single-source claim the reader may challenge ("the vendor says, vendor-note.md"), a statement reported by one person |
-| appendix | for a report of about three pages or more, one compact table: file, as-of date, used for; below it one line each for files not read (and why) and conflicts not resolved. For a shorter report, one `Sources:` line. A file with no date inside it is "undated"; its file-system modified date goes in the ledger only, not in the report. No process notes, no "all files were read", no extraction methods, no mention of assistant-addressed text |
+| appendix | for a full report (6 or more files, about three pages or more), one compact table: file, as-of date, used for; below it one line each for files not read (and why) and conflicts not resolved. For a tiny or compact report, one `Sources:` line (plus unread files or unresolved conflicts if any). A file with no date inside it is "undated"; its file-system modified date goes in the ledger only, not in the report. No process notes, no "all files were read", no extraction methods, no mention of assistant-addressed text |
 
 Locate a source by what the reader sees in the file, per format:
 
@@ -131,20 +131,20 @@ Define the tone as properties you can check, not as a mood:
 | Active | who does what, by when | the owner is the grammatical subject of an action item |
 | No hype | no "exciting", "robust", "seamless", "world-class", no exclamation marks | scan finds none |
 | Numbers | unit, period and source: "$48,200 spent by 30 June (budget.csv)", not "about 48k" | every number has a unit and an as-of date |
-| Owners | each risk, issue, decision and action has a named person or role from a document, else "to be assigned" | no invented owner; no unowned action left unstated |
+| Owners | each risk, issue, decision and action names the person or role from a document, or states plainly that it is unassigned | no invented owner; no unowned action left unstated |
 | Calibrated | observed, reported, estimated and planned are kept apart | "reported by Ruth" vs "measured"; "planned" never reads as done |
 | Neutral on problems | state the problem, its impact and the owner; no blame, no softening | "Integration testing started 9 days late" not "faced some minor delays" |
 | Consistent terms | one word per concept, the documents' own: milestone, deliverable, work package, workstream are not swapped; an acronym is spelled out at first use | the same thing never has two names |
 | Finished | no placeholder, no note to the author, no instruction aimed at an assistant | the report reads as complete to someone who never saw the folder |
-| Said once | each unknown, limit, unconfirmed item and "this report's proposal" label appears once, at the claim or above the list it covers | no caveat from the summary is retold in a section, a table note and the close |
+| Said once | each unknown, limit, unconfirmed item and recommendation note appears once, at the claim or above the list it covers | no caveat from the summary is retold in a section, a table note and the close |
 
 Before and after, same facts:
 
 > Before: "We are thrilled to report that the project is progressing really well and is on track to deliver exciting results soon, with some minor delays in testing."
 
-> After: "Build is 70% complete against a plan of 80% at 30 June (plan.xlsx, status email 1 July). Integration testing started nine days late because the test environment was unavailable (meeting notes, 24 June). The 15 August launch date is unchanged. The records do not say whether the nine-day slip is absorbed in the schedule. Proposed action (the report's proposal): confirm the revised testing end date. Owner: to be assigned."
+> After: "Build is 70% complete against an 80% plan at 30 June (plan.xlsx, status email 1 July). Integration testing started nine days late because the test environment was unavailable (meeting notes, 24 June). The 15 August launch date is unchanged, and records do not show whether the schedule absorbs the nine-day slip. Recommended action (owner unassigned): confirm the revised testing end date."
 
-What changed: the claim carries a figure, a date and a source; the cause is stated because a document states it; the unknown is stated as unknown, with a labelled proposal, instead of reassurance or a placeholder (the author's question about the slip goes to `open-questions.md`).
+What changed: the claim carries a figure, a date and a source; the cause is stated because a document states it; the unknown is stated plainly, with a clearly marked recommendation, instead of reassurance or a placeholder (the author's question about the slip goes to `open-questions.md`).
 
 ## Tables
 

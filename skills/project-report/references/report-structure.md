@@ -30,14 +30,14 @@ Use the sections the documents support; cut the rest and say so in the reply. Th
 | # | Section | What it holds | Source in the folder |
 |---|---|---|---|
 | - | Title block | title, reader, period, report date, evidence cut-off | brief |
-| 1 | Summary | the one-line overall assessment, then three to five key points ([first screen](#first-screen)) | everything, written last |
-| 2 | Next steps | the decisions and actions the reader owes: priority, action, owner or "to be assigned", timing or "not set", basis; a table when there are several, sentences when there are one or two | notes, emails, plan, ledger gaps |
+| 1 | Summary | status line, headline totals and variance (or paired conflict balances), required action, then three to five key points ([first screen](#first-screen)) | everything, written last |
+| 2 | Next steps | decisions and actions needed: priority, action (distinguishing recommendations from recorded decisions), owner (or unassigned), timing (or not set), basis; a table for several items, concise bullets or sentences for one or two | notes, emails, plan, ledger gaps |
 | 3 | Progress and schedule | planned vs actual: milestones, deliverables, how completion is measured; the timeline figure | plan, status emails, notes |
 | 4 | Budget and results | spend and effort vs plan, measured outcomes; each figure with unit, date and source; limits and sign-off steps | spreadsheets, reports, minutes |
 | 5 | Risks and issues | every open risk and issue the documents record: description, impact, status; open first. The actions hold only the response and the Summary only the one that changes a decision, so each fact sits under its own heading once | risk log, notes, emails, plan notes |
 | A | Appendix: sources | [compact table](report-style.md#citations): file, as-of date, used for; not read; unresolved conflicts | inventory, ledger |
 
-Headings carry the names above, in the words a reader scans for; never a private label ("Delivery position", "Assessment and decisions"). Where the folder is small, fold sections 3 to 5 together by joining their names ("Progress, schedule and risks"), and keep a risks section whenever a document records a risk, an at-risk item or an open issue. "Decisions needed" and "Next steps" are one section near the top; do not repeat it later. A one-page report has no headings.
+Headings carry the names above, in the words a reader scans for; never a private label ("Delivery position", "Assessment and decisions"). In a compact report (4 to 5 files), open under a short `Summary` heading with no second narrative summary that repeats its facts, and keep plain headings for the material present: thin detail sections may join their names ("Progress, schedule and risks"), and a risks section stays whenever a document records a risk, an at-risk item or an open issue. "Decisions needed" and "Next steps" are one `Next steps` section near the top; do not repeat it later. A tiny report (2 to 3 short files) has no headings.
 
 ### Progress, periodic or interim report to a funder or board (looks back, then forward)
 
@@ -60,14 +60,14 @@ Do not repeat in the narrative what the tables already hold; point to the table.
 
 ### Final or closing report (looks back)
 
-First screen: outcome against objectives, then one sentence for what the reader must assign, sign or confirm (the decision comes before the evidence for it), then three to five key points, then outstanding items and handover.
+First screen, under a `Summary` heading: headline outcome, budget total and variance (or paired balances when spend figures conflict), key measured KPIs, and what the reader must sign off, assign or confirm, followed by three to five brief key points if needed, all before any multi-row table.
 
 | # | Section | What it holds |
 |---|---|---|
-| 1 | Outcome against objectives | table: objective, result with figure and date, status (met, partly met, not met, not measured) |
-| 2 | Key points | three to five: what was delivered, what was not, cost and schedule against baseline, what is unresolved |
-| 3 | Outstanding items and handover | table: item, owner or "to be assigned", timing or "not set" |
-| 4 | Results and metrics | measured outcomes, budget and effort against plan |
+| 1 | Summary | opening lead with headline outcome, budget total and variance, key KPIs, and required handover or sign-off action; optional three to five key points |
+| 2 | Outcome against objectives | table: objective, result with figure and date, status (met, partly met, not met, not measured) |
+| 3 | Outstanding items and handover | table or bullets: item, owner (or unassigned), timing (or not set) |
+| 4 | Results and metrics | detailed measured outcomes, budget and effort against plan |
 | 5 | Timeline | dates achieved, dates that moved and why (only if a document says why) |
 | 6 | Cost and schedule against baseline | approved, revised (with approval), actual; variance explained only from documents |
 | 7 | Performance of delivery | what helped or hindered the work, where a document says so: team, suppliers, governance, change control |
@@ -91,7 +91,7 @@ Fields per row and the rule that keeps each section honest. Every field comes fr
 | Milestones | ID, name, means of verification, due, revised due, actual date, achieved (yes/no), comment | A milestone is a control point checked by evidence or a decision point. "Achieved" needs the document that verifies it; quote the plan's means of verification. |
 | Deviations | what differed, planned vs actual, cause if documented, effect on other tasks, corrective action, approval | Group: tasks and objectives; resources (effort per workstream, transfers between cost categories, corrections to earlier statements); unplanned subcontracting (task, reason, supplier, amount); in-kind use. A change with no recorded approval stays "not approved". |
 | Risks and issues | ID, description, risk or issue, impact, likelihood only if a document rates it, mitigation, mitigation applied, materialised, status, owner | A risk may happen; an issue has happened. Open first; planned risks and new ones apart. Where a planned mitigation was not applied, give the document's reason or state that none is given. Do not rate, rank or colour a risk the documents did not rate. |
-| Budget and resources | approved baseline, approved revision, spent, committed, claimed, paid, forecast; effort in person-days or months; per category or workstream | Each value has currency, as-of date, tax treatment and source. Approved, released, committed, spent and claimed are different facts; never merge them. Funds released below the approved budget go in the key points. Variance is a difference of two agreed values; with a conflict, give only the gap beside both. |
+| Budget and resources | approved baseline, approved revision, spent, committed, claimed, paid, forecast; effort in person-days or months; per category or workstream | Each value has currency, as-of date, tax treatment and source. Approved, released, committed, spent and claimed are different facts; never merge them. Funds released below the approved budget go in the key points. Variance is a difference of two agreed values; with a conflict, give the gap beside both values and, against an agreed budget, one remaining balance per figure with its source. |
 | Results and outcomes | indicator, baseline, target, actual, date, status (met, partly met, not met, not measured) | An output is something produced; an outcome is a change in users or the system; an impact is a longer-term effect on society, economy or science. Report each at its own level; never promote an output count to an outcome. Judge against the approved target, or the changed target with the document that changed it. "Not measured" is a result. |
 | Lessons | what happened, documented cause, what to do differently, who should know | Only documented lessons. Start from unexpected risks and issues, then estimates against actuals, then the controls used (reporting, stage gates, change control). Include what worked. Neutral wording about events, not people ("the test environment was not booked", not "X failed to book"). |
 | Closure and handover | acceptance (who, date), open items with owner, transition to operations, contracts and obligations closed, resources released, archive location, benefits review, sign-off | A sign-off, acceptance or closure exists only if a document records it; otherwise "sign-off not recorded". |
@@ -122,27 +122,29 @@ Deadlines named in these sources (the grant or award terms can override them; do
 
 ## First screen
 
-Everything under the `Summary` heading (a final report: under Outcome against objectives; a one-page report has no heading), about the top third of page one. The reader should be able to stop here.
+Everything under the `Summary` heading (only a tiny 2 to 3 file report omits headings altogether; a compact 4 to 5 file report keeps a brief `Summary` heading without repeating a second narrative summary), about the top third of page one. The reader should be able to stop here.
 
-1. **Overall assessment**, one line, labelled once as the report's own and derived from facts stated in the documents: "Overall assessment (this report's view): Amber. Integration testing starts 13 July and its test environment was unbooked on 1 July." A colour word or rating is allowed only with the facts behind it in the same line, and only on a scale defined in the same report or in a document. When the records do not support one: "The records do not support an overall assessment: the latest status is dated 1 July and the pilot outcome is not recorded." A one-page report skips the rating and the label: it opens with the state and its date ("As of 12 September, 8 of 12 pages are done; the rest wait on legal review, with no date back"), because the plain sentence already is the assessment.
-2. **Three to five key points**, each carrying its number, date and, where it matters, source. Include any material constraint (funds released below the approved budget, a sign-off step) and any unreconciled conflict, because the reader can act on them.
-3. **Next steps** (status reports; a table when there are several actions, sentences when there are one or two). One row per decision or action, highest priority first.
+1. **Status and headline lead**, opening with the decision or status, headline totals and budget variance (or paired conflict balances), and the main action required. In a full status report, back any colour word or rating with recorded facts in the same line, use only a scale defined in the same report or in a document, and mark it briefly as an assessment: "Status: Amber (overall assessment). Integration testing starts 13 July and the test environment was still unbooked on 1 July." When the records do not support a rating: "Status: not rated (latest status is dated 1 July and the pilot outcome is not recorded)." Tiny and compact small-folder reports skip the colour rating and open directly with the state, headline numbers and date ("As of 12 September, 8 of 12 pages are done; the rest wait on legal review, with no date back"), because the plain sentence already is the assessment.
+2. **Three to five key points**, each carrying its number, date and, where it matters, source. Include reconciled budget totals and variance ("$48,000 spent against $60,000 ($12,000 under budget; 80% spent) as of 30 June"), any material constraint (funds released below the approved budget, a sign-off step) and any unreconciled conflict (with paired remaining balances where relevant), because the reader can act on them.
+3. **Next steps** (status reports; a table when there are several actions, concise bullets or sentences when there are one or two). One item per decision or action, highest priority first.
 
-| Priority | Action | Owner | Timing | Basis |
-|---|---|---|---|---|
-| 1 | Book the integration test environment (report's proposal) | to be assigned | before 13 July (plan.md) | no booking owner in the project records |
-| 2 | Confirm which spend figure is current: $48,200 or $50,000 | to be assigned | not set | two unreconciled figures |
+Recommended actions (owners unassigned):
 
-Rules for the table: an action is a proposal unless a document records it as agreed (then it says so and names the document); an owner is named only if a document names one; a timing comes from a document or reads "not set"; the basis states why the row exists. When every row would carry the same label or the same "to be assigned" or "not set", say that once in a sentence above the table ("These are this report's proposals; no document names an owner or a date for any of them") and drop the repeated cells or the columns.
+| Priority | Action | Timing | Basis |
+|---|---|---|---|
+| 1 | Book the integration test environment | before 13 July (plan.md) | no booking owner recorded |
+| 2 | Reconcile spend ($48,200 vs $50,000) | not set | two unreconciled figures |
+
+Rules for the list or table: distinguish recommended actions from actions a document records as agreed (name the source when agreed); name an owner only when a document gives one; give a timing only from a document, otherwise write "not set"; state the basis briefly. When recommendations, unassigned owners or missing dates apply to every row, say so once in a plain lead-in above the list ("Recommended actions (owners unassigned; dates not set):") and drop the redundant cells or columns instead of repeating boilerplate on every line.
 
 Also first screen: no scene-setting, no restated title, no "this report provides an overview", no inventory of sources, no note about how the report was produced. Draft it last; every number in it appears in a later section.
 
 ## Length
 
-| Folder | Report |
-|---|---|
-| a few short documents (two or three, about a page of facts) | one page of about 120 to 250 words: a plain opening sentence with the state and the date it holds for, three or four bullets, one "Next" line, a one-line sources list. No rating label, no proposals label, no appendix, no table |
-| a typical project folder (5-30 files) | status report about two to four printed pages, two to five diagrams |
-| a large or final-report folder | three to six pages, a results section by workstream, an appendix per major source set; longer only when a funder template demands its tables, and then the narrative stays short and the tables carry the detail |
+| Tier | Folder | Report |
+|---|---|---|
+| Tiny | 2 to 3 short files (about a page of facts) | 120 to 250 words: a plain opening sentence with the state, headline numbers and date, three or four bullets, one `Next` line, and a one-line `Sources:` list. No headings, no rating label, no appendix, no table, no diagram |
+| Small (compact) | 4 to 5 files | about one page (300 to 550 words): concise `Summary` heading with one tight lead paragraph (state, headline totals and amount under or over budget or paired balances, required action) and no duplicate narrative summary; plain scannable headings for the folder's topics; a short `Sources:` list; one compact diagram when the request asks for diagrams or when a visual clarifies a multi-item schedule, budget breakdown or conflict (omit diagrams otherwise) |
+| Full | 6 or more files (status, migration or final folder) | multi-section report with a `Summary` section, detail sections, compact sources appendix, and two to five designed diagrams (about two to four printed pages for a status report; three to six pages for a large or final report, longer only when a funder template demands its tables, and then the narrative stays short and the tables carry the detail) |
 
 For decision memos, post-mortems and research reports use `report-writing`.
