@@ -33,7 +33,7 @@ Cards for these types are in [report types](report-types.md). Comparison method 
 
 **Option table.** A grid of options against criteria is a good aid, but it supports the prose; it does not replace the argument for why one option wins.
 
-**Short memo (under about 600 words):** one opening paragraph holds the recommendation, the main reason, and the one doubt that matters and why, in plain sentences; the options and risks follow as short paragraphs under at most two or three plain headings. No separate summary, no labelled "Confidence:" or "Decision requested:" lines, no announced "my confidence is moderate", and no caveat that appears both in the opening and again below.
+**Short memo (under about 500 words):** skip the full multi-section template. Open in two or three lines with the decision (or open choice), headline totals and gaps, main reason, and concrete next action in plain sentences; follow with options and risks as short paragraphs under at most two or three plain headings. No separate summary, no labelled "Confidence:" or "Decision requested:" lines, no announced "my confidence is moderate", and no context or caveat repeated across the opening, body, and close.
 
 **Traps:** a recommendation buried after the background; options listed without what each costs; a "balanced" memo that never takes a position; a risk section that lists risks without the effect on the recommendation; weights hidden in a score.
 

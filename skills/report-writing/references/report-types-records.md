@@ -43,6 +43,8 @@ The rating is a judgment, not a score from a formula; give the reason beside it.
 
 **Recommendations in an assurance review** carry a priority and a date: critical (do now), essential (do by a stated milestone), recommended (good practice). Tie each to the milestone it protects.
 
+**Short update (under about 500 words):** skip unused spine sections. Open in two or three lines with overall health, headline totals or budget variance, and the concrete next action, without repeating context below.
+
 **Voice:** terse and factual. Prefer a short table to paragraphs for dates and owners. Do not list activity ("held meetings, reviewed items") in place of outcomes.
 
 **Habits:** keep the same layout every period so the reader scans to what moved; mark each status with a word, never color alone; report a slip when you know about it, with its cause and recovery plan; keep hard failures separate from hunches.

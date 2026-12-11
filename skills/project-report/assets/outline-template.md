@@ -18,14 +18,14 @@ One line per section, each line a full message that the ledger supports. Reading
 
 | # | Section | Message (a complete sentence) | Ledger IDs | Table or figure |
 |---|---------|-------------------------------|------------|-----------------|
-| 1 | Summary (heading `Summary`): assessment and key points | [one-line overall assessment, labelled as the report's own, or "the records do not support one"; three to five key points, including any material constraint] | [IDs] | none |
-| 2 | Next steps (decisions and actions) | [priority, action (report's proposal unless a document says agreed), owner from a document or "to be assigned", timing from a document or "not set"] | [IDs] | [Table 1] |
+| 1 | Summary (heading `Summary`): status, totals and key points | [status line (briefly marked as an assessment, or "not rated" if unsupported), headline totals and variance or paired conflict balances, required action; three to five key points including any material constraint] | [IDs] | none |
+| 2 | Next steps (decisions and actions) | [priority, action (distinguishing recommendations from recorded decisions), owner from a document or unassigned, timing from a document or not set] | [IDs] | [Table 1] |
 | 3 | Progress and schedule | [planned vs actual, and what moved] | [IDs] | [Figure 1] |
 | 4 | Budget and results | [measured outcomes and spend with units and dates; limits and sign-off steps] | [IDs] | [Table 2] |
 | 5 | Risks and issues | [every open risk or issue a document records, with impact and status; the actions hold only the response] | [IDs] | |
 | A | Appendix: sources | [file, as-of date, used for; not read; unresolved conflicts] | all | [Table 3] |
 
-Status report spine shown. A final or closing report opens with outcome against objectives, key points and outstanding items and handover; a migration report opens with what changed, current state and what remains (see `references/report-structure.md#spine`). Target length for a status report: about two to four printed pages.
+Status report spine shown. A final or closing report opens with a `Summary` (headline outcome, budget total and variance, key KPIs, required handover or sign-off action) before Outcome against objectives and handover; a migration report opens with what changed and cut-over status (see `references/report-structure.md#spine`). Fit length to the folder tier (tiny 2 to 3 files, compact 4 to 5 files, full 6 or more files).
 
 ## Decisions about scope
 

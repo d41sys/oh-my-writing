@@ -51,6 +51,13 @@ The wording of likelihood and confidence is in the evidence file.
 
 **Depth through perspectives.** For an unfamiliar or many-sided topic, look at it from several stakeholder angles (for instance performance, reliability and security, operators, cost and governance), but pick the angles the topic needs, not a fixed number. Include one generalist angle that covers the basic facts so fundamentals are not crowded out. When angles disagree, the synthesis should integrate them rather than list what each said. Decompose the question into three to five concrete sub-questions before searching and structure the findings around them.
 
+**Experimental reproducibility checks.** For empirical and benchmark reports, report four details from the material where applicable:
+
+- **Variability factor:** state what error bars, intervals, or variance figures capture (random seeds, cross-validation splits, bootstrap resamples, or sample subpopulations) along with the run count.
+- **Budget parity:** state the hyperparameter search and compute budget for each compared method, and flag any baseline given less tuning, fewer runs, or weaker hardware than the proposed method.
+- **Split leakage:** check whether preprocessing, normalization, feature selection, duplicate records, or temporal overlap leak evaluation data into training or tuning, and note any exposure plainly.
+- **Dedicated limitations:** preserve a standalone Limitations section when the venue, committee, or reader expects one, naming scope boundaries, failure modes, and assumptions that do not transfer.
+
 **Density:** habit is roughly 1,500 to 6,000 words depending on whether it is a brief, competitive report, or white paper. Length follows the number of findings that matter, not the other way round.
 
 **Traps:** a catalog of facts with no thesis; findings without "so what"; background longer than findings; predictions with no basis; numbers without comparison; a method section that hides what data was missing; assumptions the conclusion depends on left unstated.
