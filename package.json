@@ -2,7 +2,7 @@
   "name": "oh-my-writing",
   "version": "2.3.0",
   "description": "Installer for Oh My Writing v2: eleven writing Agent Skills and five guided commands for Claude Code, Codex and omp.",
-  "license": "MIT",
+  "license": "MIT AND CC-BY-SA-4.0",
   "author": "d41sys",
   "homepage": "https://github.com/d41sys/oh-my-writing",
   "repository": {

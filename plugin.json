@@ -2,13 +2,13 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "oh-my-writing",
   "version": "2.3.0",
-  "description": "Writing skills for AI-assisted drafting and editing: anti-slop editing, author voice, structured drafting, evidence-grounded claims, independent review, and genre skills for posts, reports, technical docs, career documents, and project reports with diagrams built from a folder of documents.",
+  "description": "Eleven writing skills for AI-assisted drafting and editing: anti-slop editing, author voice, structured drafting, evidence-grounded claims, independent review, and genre skills for posts, reports, technical docs, career documents, project reports with diagrams, and publication-ready results visualization.",
   "author": {
     "name": "d41sys"
   },
   "homepage": "https://github.com/d41sys/oh-my-writing",
   "repository": "https://github.com/d41sys/oh-my-writing",
-  "license": "MIT",
+  "license": "MIT AND CC-BY-SA-4.0",
   "keywords": [
     "agent-skills",
     "writing",
