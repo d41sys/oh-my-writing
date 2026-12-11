@@ -72,11 +72,13 @@ PERCENT_RE = re.compile(
     _FLAGS,
 )
 
-_SCALE = r"(?:\s?(?:thousand|million|billion|trillion|k|m|bn))?"
+_PREFIX_SCALE = r"(?:\s?(?:thousand|million|billion|trillion|k|m|bn)\b)?"
+_SUFFIX_SCALE = r"(?:\s?(?:thousand|million|billion|trillion|k|m|bn))?"
+_AMOUNT = r"\d(?:[\d,]*\d)?(?:\.\d+)?"
 CURRENCY_RE = re.compile(
-    r"[$€£¥₹]\s?\d"
-    r"|\b(?:USD|EUR|GBP|JPY|CAD|AUD|CHF)\s?\d"
-    r"|\b\d[\d,.]*" + _SCALE + r"\s?(?:USD|EUR|GBP|JPY|CAD|AUD|CHF|dollars?|euros?|pounds?|yen|bucks)\b",
+    r"[$€£¥₹]\s?" + _AMOUNT + _PREFIX_SCALE
+    + r"|\b(?:USD|EUR|GBP|JPY|CAD|AUD|CHF)\s?" + _AMOUNT + _PREFIX_SCALE
+    + r"|\b\d[\d,.]*" + _SUFFIX_SCALE + r"\s?(?:USD|EUR|GBP|JPY|CAD|AUD|CHF|dollars?|euros?|pounds?|yen|bucks)\b",
     _FLAGS,
 )
 
@@ -164,14 +166,26 @@ FIRST_PERSON_NEG_RE = re.compile(
     _FLAGS,
 )
 
-_NAME = r"[A-Z][A-Za-z'’\-]+"
+_NON_AUTHOR_TOKENS = (
+    r"Jan|January|Feb|February|Mar|March|Apr|April|May|Jun|June|Jul|July|"
+    r"Aug|August|Sep|Sept|September|Oct|October|Nov|November|Dec|December|"
+    r"Spring|Summer|Autumn|Fall|Winter|"
+    r"FY|CY|Q[1-4]|H[12]|"
+    r"Since|In|From|Before|After|Until|Between|Around|Circa|During|By|As|About|"
+    r"Through|Over|Early|Late|Mid|Updated|Revised|Effective|Projected|Estimated"
+)
+_PARTICLE = r"(?:(?:van|von|de|del|della|der|den|di|da|du|la|le|dos|das|ten|ter|te)\s+){0,2}"
+_SURNAME = r"(?!(?i:" + _NON_AUTHOR_TOKENS + r")\b)[A-Z][A-Za-z'’\-]+"
+_AUTHOR = _PARTICLE + _SURNAME
+AUTHOR_YEAR_CITATION_RE = re.compile(
+    r"\(" + _AUTHOR + r"(?:\s+et\s+al\.?|\s+(?:and|&)\s+" + _AUTHOR + r")?,?\s+(?:19|20)\d{2}[a-z]?(?:[,;:][^)]*)?\)"
+    r"|\[" + _AUTHOR + r"(?:\s+et\s+al\.?|\s+(?:and|&)\s+" + _AUTHOR + r")?,?\s+(?:19|20)\d{2}[a-z]?\]"
+)
 CITATION_RE = re.compile(
     r"\[\d+(?:\s*[-–,]\s*\d+)*\]"
     r"|\[@[^\]\s][^\]]*\]"
     r"|\\cite[a-z]*\*?(?:\[[^\]]*\])*\{[^}]*\}"
     r"|\[\^[^\]]+\]"
-    r"|\(" + _NAME + r"(?:\s+et\s+al\.?|\s+(?:and|&)\s+" + _NAME + r")?,?\s+(?:19|20)\d{2}[a-z]?(?:[,;:][^)]*)?\)"
-    r"|\[" + _NAME + r"(?:\s+et\s+al\.?|\s+(?:and|&)\s+" + _NAME + r")?,?\s+(?:19|20)\d{2}[a-z]?\]"
     r"|\]\((?:https?://|doi:|#|\./|\.\./)[^)\s]*\)"
     r"|https?://\S+"
     r"|\bdoi:\s?\S+|\b10\.\d{4,9}/\S+"
@@ -183,8 +197,37 @@ PENDING_RE = re.compile(
     re.IGNORECASE,
 )
 
-INLINE_CODE_RE = re.compile(r"`[^`]*`")
+_BACKTICK_RUN_RE = re.compile(r"`+")
 URL_RE = re.compile(r"https?://\S+")
+
+
+def _strip_inline_code(text: str) -> str:
+    if "`" not in text:
+        return text
+    runs = [(m.start(), m.end()) for m in _BACKTICK_RUN_RE.finditer(text)]
+    out: list[str] = []
+    pos = 0
+    i = 0
+    while i < len(runs):
+        start, end = runs[i]
+        width = end - start
+        close_idx = None
+        for j in range(i + 1, len(runs)):
+            if runs[j][1] - runs[j][0] == width:
+                close_idx = j
+                break
+        if close_idx is None:
+            out.append(text[pos:end])
+            pos = end
+            i += 1
+        else:
+            out.append(text[pos:start])
+            out.append(" ")
+            pos = runs[close_idx][1]
+            i = close_idx + 1
+    out.append(text[pos:])
+    return "".join(out)
+
 
 ABBREVIATIONS = {
     "e.g", "i.e", "al", "fig", "figs", "vs", "cf", "dr", "mr", "mrs", "ms", "prof", "no", "nos",
@@ -193,10 +236,88 @@ ABBREVIATIONS = {
 SENT_BREAK_RE = re.compile(r"([.!?]+[\"'”’)\]]*)\s+(?=[\"“‘(\[]?[A-Z0-9])")
 LIST_MARKER_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?")
 HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s")
-FENCE_RE = re.compile(r"^\s*(```|~~~)")
+FENCE_OPEN_RE = re.compile(r"^([ \t]*)(`{3,}|~{3,})(.*)$")
+FENCE_CLOSE_RE = re.compile(r"^([ \t]*)(`{3,}|~{3,})[ \t]*$")
 TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)*\|?\s*$")
 RULE_RE = re.compile(r"^\s*(?:-{3,}|\*{3,}|_{3,})\s*$")
-HTML_COMMENT_RE = re.compile(r"<!--.*?-->")
+_YAML_KEY_RE = re.compile(r"^(?:[A-Za-z_][A-Za-z0-9_. -]*|\"[^\"\n]+\"|'[^'\n]+')\s*:(?:\s|$)")
+
+
+def _indent(prefix: str) -> int:
+    return len(prefix.expandtabs(4))
+
+
+def _match_fence_open(line: str, list_base: int) -> tuple[str, int, int] | None:
+    m = FENCE_OPEN_RE.match(line)
+    if not m:
+        return None
+    indent = _indent(m.group(1))
+    if indent > 3 and not (list_base and list_base <= indent <= list_base + 3):
+        return None
+    seq, info = m.group(2), m.group(3)
+    if seq[0] == "`" and "`" in info:
+        return None
+    return seq[0], len(seq), indent
+
+
+def _is_fence_close(line: str, fence: tuple[str, int, int]) -> bool:
+    m = FENCE_CLOSE_RE.match(line)
+    if not m or _indent(m.group(1)) > fence[2] + 3:
+        return False
+    seq = m.group(2)
+    return seq[0] == fence[0] and len(seq) >= fence[1]
+
+
+def _is_yaml_frontmatter(body_lines: list[str]) -> bool:
+    saw_key = False
+    for line in body_lines:
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if _YAML_KEY_RE.match(line):
+            saw_key = True
+            continue
+        if saw_key and (line[0] in (" ", "\t") or line.startswith("- ") or line == "-"):
+            continue
+        return False
+    return saw_key
+
+
+def _find_closing_backticks(text: str, start: int, width: int) -> int | None:
+    for m in _BACKTICK_RUN_RE.finditer(text, start):
+        if m.end() - m.start() == width:
+            return m.end()
+    return None
+
+
+def _strip_html_comments(line: str, in_comment: bool) -> tuple[str, bool]:
+    out: list[str] = []
+    pos = 0
+    while pos < len(line):
+        if in_comment:
+            end = line.find("-->", pos)
+            if end == -1:
+                return "".join(out), True
+            pos = end + 3
+            in_comment = False
+        else:
+            start = line.find("<!--", pos)
+            if start == -1:
+                out.append(line[pos:])
+                break
+            tick = line.find("`", pos, start)
+            if tick != -1:
+                run_end = tick + 1
+                while run_end < len(line) and line[run_end] == "`":
+                    run_end += 1
+                close_end = _find_closing_backticks(line, run_end, run_end - tick)
+                end = close_end if close_end is not None else run_end
+                out.append(line[pos:end])
+                pos = end
+                continue
+            out.append(line[pos:start])
+            pos = start + 4
+            in_comment = True
+    return "".join(out), in_comment
 
 
 def _blocks(text: str) -> list[tuple[str, int]]:
@@ -205,15 +326,19 @@ def _blocks(text: str) -> list[tuple[str, int]]:
     Skips front matter, fenced code, headings, rules, table separators and
     HTML comments; list items and table rows are separate units.
     """
+    text = text.removeprefix("\ufeff")
     lines = text.splitlines()
     units: list[tuple[list[tuple[str, int]], bool]] = []
     current: list[tuple[str, int]] = []
-    in_fence: str | None = None
+    in_fence: tuple[str, int, int] | None = None
+    in_comment = False
+    list_base = 0
     i = 0
     if lines and lines[0].strip() == "---":
         for j in range(1, len(lines)):
             if lines[j].strip() in ("---", "..."):
-                i = j + 1
+                if _is_yaml_frontmatter(lines[1:j]):
+                    i = j + 1
                 break
 
     def flush() -> None:
@@ -225,20 +350,25 @@ def _blocks(text: str) -> list[tuple[str, int]]:
     for idx in range(i, len(lines)):
         raw = lines[idx]
         lineno = idx + 1
-        fence = FENCE_RE.match(raw)
-        if in_fence:
-            if fence and fence.group(1) == in_fence:
+        if in_fence is not None:
+            if _is_fence_close(raw, in_fence):
                 in_fence = None
             continue
-        if fence:
-            flush()
-            in_fence = fence.group(1)
-            continue
-        raw = HTML_COMMENT_RE.sub("", raw)
+        if in_comment:
+            raw, in_comment = _strip_html_comments(raw, in_comment)
+        else:
+            fence = _match_fence_open(raw, list_base)
+            if fence is not None:
+                flush()
+                in_fence = fence
+                continue
+            raw, in_comment = _strip_html_comments(raw, in_comment)
         stripped = raw.strip()
         if not stripped:
             flush()
             continue
+        if list_base and _indent(raw[: len(raw) - len(raw.lstrip())]) < list_base:
+            list_base = 0
         if HEADING_RE.match(raw) or RULE_RE.match(raw) or TABLE_SEP_RE.match(raw):
             flush()
             continue
@@ -248,9 +378,11 @@ def _blocks(text: str) -> list[tuple[str, int]]:
             units.append(([(cells, lineno)], True))
             continue
         body = re.sub(r"^\s*>+\s?", "", raw)
-        if LIST_MARKER_RE.match(body):
+        marker = LIST_MARKER_RE.match(body)
+        if marker:
             flush()
-            body = LIST_MARKER_RE.sub("", body)
+            list_base = _indent(marker.group(0)) if body == raw else 0
+            body = body[marker.end():]
         current.append((body.strip(), lineno))
     flush()
 
@@ -315,11 +447,12 @@ def _blank(pattern: re.Pattern[str], text: str) -> str:
 
 def analyse(sentence: str) -> dict:
     """Return the signals and citation status for one sentence."""
-    no_code = INLINE_CODE_RE.sub(" ", sentence)
+    no_code = _strip_inline_code(sentence)
     pending = bool(PENDING_RE.search(no_code))
-    cited = bool(CITATION_RE.search(PENDING_RE.sub(" ", no_code)))
+    no_pending = PENDING_RE.sub(" ", no_code)
+    cited = bool(CITATION_RE.search(no_pending) or AUTHOR_YEAR_CITATION_RE.search(no_pending))
 
-    work = PENDING_RE.sub(" ", no_code)
+    work = _blank(AUTHOR_YEAR_CITATION_RE, no_pending)
     work = _blank(CITATION_RE, work)
     work = _blank(URL_RE, work)
     work = _blank(REF_LABEL_RE, work)
@@ -402,10 +535,7 @@ def render_markdown(ledger: dict) -> str:
 def _read_input(path: str | None) -> tuple[str, str]:
     if path is None or path == "-":
         return sys.stdin.read(), "<stdin>"
-    p = Path(path)
-    if not p.is_file():
-        raise FileNotFoundError(path)
-    return p.read_text(encoding="utf-8"), str(path)
+    return Path(path).read_text(encoding="utf-8"), str(path)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -425,11 +555,14 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         text, name = _read_input(args.file)
-    except FileNotFoundError as exc:
-        print(f"[FLAG] file not found: {exc}", file=sys.stderr)
+    except FileNotFoundError:
+        print(f"[FLAG] file not found: {args.file}", file=sys.stderr)
         return 2
     except UnicodeDecodeError:
         print("[FLAG] input is not valid UTF-8 text", file=sys.stderr)
+        return 2
+    except OSError as exc:
+        print(f"[FLAG] cannot read input: {exc}", file=sys.stderr)
         return 2
 
     ledger = build_ledger(text)

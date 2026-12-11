@@ -1,6 +1,7 @@
 """Consumer-visible tests for skills/evidence-grounded-writing/scripts/claim_ledger.py."""
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -320,3 +321,257 @@ def test_script_never_modifies_input(tmp_path):
 
 def test_output_is_deterministic():
     assert run(str(FIXTURE), "--json").stdout == run(str(FIXTURE), "--json").stdout
+
+
+# --- issue #19 regressions ---------------------------------------------------
+
+@pytest.mark.parametrize(
+    "phrase",
+    [
+        "(since 2020)",
+        "(in 2024)",
+        "(March 2024)",
+        "(MARCH 2024)",
+        "(Since 2020)",
+        "(Spring 2024)",
+        "(SPRING 2024)",
+        "(FY 2024)",
+        "(Q3 2024)",
+        "(H1 2025)",
+        "(Updated 2025)",
+        "[around 2022]",
+        "(de 2024)",
+    ],
+)
+def test_non_author_year_phrases_are_not_citations(tmp_path, phrase):
+    sentence = f"Revenue grew 40% {phrase}."
+    path = tmp_path / "doc.md"
+    path.write_text(sentence + "\n", encoding="utf-8")
+    data = json.loads(run(str(path), "--json").stdout)
+    claim = by_sentence(data)[sentence]
+    assert claim["citation_present"] is False
+    assert "percent" in claim["reasons"]
+    assert "date" in claim["reasons"]
+    assert run(str(path), "--strict").returncode == 1
+
+
+def test_parenthetical_year_is_still_flagged_as_date(tmp_path):
+    sentence = "The office moved (in 2024)."
+    data = ledger(tmp_path, sentence + "\n")
+    assert data["flagged"] == 1
+    claim = by_sentence(data)[sentence]
+    assert claim["citation_present"] is False
+    assert claim["reasons"] == ["date"]
+
+
+@pytest.mark.parametrize(
+    "marker",
+    [
+        "(Smith, 2020)",
+        "(Smith 2020)",
+        "(Smith & Jones, 2021)",
+        "(van der Berg et al., 2024)",
+        "(de Vries, 2020)",
+        "(von Neumann 1945)",
+        "(Inman, 2023)",
+        "(Martin, 2022)",
+        "[1]",
+        "[1, 2]",
+        "[@key]",
+        "doi:10.1000/x",
+        "arXiv:2401.00001",
+        "[link](https://example.org/doc)",
+    ],
+)
+def test_real_citations_still_pass_strict(tmp_path, marker):
+    sentence = f"Revenue grew 40% {marker}."
+    path = tmp_path / "cited.md"
+    path.write_text(sentence + "\n", encoding="utf-8")
+    data = json.loads(run(str(path), "--json").stdout)
+    assert by_sentence(data)[sentence]["citation_present"] is True
+    assert run(str(path), "--strict").returncode == 0
+
+
+@pytest.mark.parametrize(
+    "sentence,expected_reasons",
+    [
+        ("The contract costs $500.", ["currency"]),
+        ("The license costs $12024.", ["currency"]),
+        ("The license costs USD 12024.", ["currency"]),
+        ("Funding reached €1,250,000.50.", ["currency"]),
+        ("The budget hit £2.5 billion.", ["currency"]),
+        ("The grant reached $10m.", ["currency"]),
+        ("The package costs 10kUSD.", ["currency"]),
+        ("Budget was 5mUSD.", ["currency"]),
+        ("It costs $10 more.", ["currency", "comparative"]),
+        ("It costs $10 more than before.", ["currency", "comparative"]),
+    ],
+)
+def test_multi_digit_prefix_currency_not_split(tmp_path, sentence, expected_reasons):
+    path = tmp_path / "doc.md"
+    path.write_text(sentence + "\n", encoding="utf-8")
+    data = json.loads(run(str(path), "--json").stdout)
+    claims = by_sentence(data)
+    assert claims[sentence]["reasons"] == expected_reasons
+    assert run(str(path), "--strict").returncode == 1
+
+
+def test_single_line_triple_backtick_span_is_not_a_fence(tmp_path):
+    text = "```inline``` Regular 50% sentence.\n\nLater revenue rose 20%.\n"
+    claims = by_sentence(ledger(tmp_path, text))
+    assert claims["```inline``` Regular 50% sentence."]["reasons"] == ["percent"]
+    assert claims["Later revenue rose 20%."]["reasons"] == ["percent"]
+
+
+def test_four_backtick_fence_ignores_inner_three_backticks_and_info_closers(tmp_path):
+    text = (
+        "````markdown\n"
+        "```python\n"
+        "speedup = 90%\n"
+        "```\n"
+        "````still-open\n"
+        "Users always win.\n"
+        "````\n"
+        "Revenue grew 50%.\n"
+    )
+    data = ledger(tmp_path, text)
+    assert [c["sentence"] for c in data["claims"]] == ["Revenue grew 50%."]
+    assert data["claims"][0]["line"] == 8
+
+
+def test_four_space_indented_backticks_do_not_open_fence(tmp_path):
+    text = "    ```\n\nRevenue grew 50%.\n"
+    data = ledger(tmp_path, text)
+    assert [c["sentence"] for c in data["claims"]] == ["Revenue grew 50%."]
+
+
+def test_fence_indented_under_a_list_item_is_skipped(tmp_path):
+    text = (
+        "1. Install the tool:\n\n"
+        "    ```python\n"
+        "    import x\n\n"
+        "    speedup = 50  # 50% faster than v1\n"
+        "    ```\n\n"
+        "2. Revenue grew 50%.\n"
+    )
+    data = ledger(tmp_path, text)
+    assert [(c["line"], c["sentence"]) for c in data["claims"]] == [(9, "Revenue grew 50%.")]
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "Use ``x = 100%`` in the config.",
+        "Use ``a `b` 100%`` in the config.",
+        "Use ```value = 50%``` in the config.",
+        "Unmatched `` then `99%` and clean prose.",
+    ],
+)
+def test_multi_backtick_inline_code_spans_are_stripped(tmp_path, sentence):
+    assert ledger(tmp_path, sentence + "\n")["claims"] == []
+
+
+def test_unmatched_backticks_do_not_hide_claims(tmp_path):
+    sentence = "Unmatched `` backticks leave 50% visible."
+    claims = by_sentence(ledger(tmp_path, sentence + "\n"))
+    assert claims[sentence]["reasons"] == ["percent"]
+
+
+def test_multiline_html_comment_is_skipped_with_accurate_line_numbers(tmp_path):
+    text = "<!--\nDraft note: 90% faster.\n-->\nClean sentence.\nRevenue grew 50%.\n"
+    data = ledger(tmp_path, text)
+    assert [c["sentence"] for c in data["claims"]] == ["Revenue grew 50%."]
+    assert data["claims"][0]["line"] == 5
+
+
+def test_html_comment_and_fence_interactions(tmp_path):
+    text = (
+        "<!--\n"
+        "```python\n"
+        "-->\n"
+        "```html\n"
+        "<!--\n"
+        "```\n"
+        "Revenue grew 50%.\n"
+    )
+    data = ledger(tmp_path, text)
+    assert [c["sentence"] for c in data["claims"]] == ["Revenue grew 50%."]
+    assert data["claims"][0]["line"] == 7
+
+
+@pytest.mark.parametrize(
+    "text,expected_line,expected_reason",
+    [
+        ("HTML comments start with `<!--` in Markdown.\n\nRevenue grew 50% in 2024.\n", 3, "percent"),
+        ("## Ignoring `<!--` comments\n\nRevenue grew 50% in 2024.\n", 3, "percent"),
+        ("Comments open with `<!--`.\n\nRevenue grew 50% in 2024.\n\nThey close with `-->`.\n", 3, "percent"),
+        ("Use `<!--` to comment out 50% of `-->` tags.\n", 1, "percent"),
+        ("Use ``<!--`` in Markdown.\n\nRevenue grew 50% in 2024.\n", 3, "percent"),
+        ("| `<!--` | opens |\n\nRevenue grew 50% in 2024.\n", 3, "percent"),
+    ],
+)
+def test_inline_code_comment_delimiters_do_not_hide_claims(tmp_path, text, expected_line, expected_reason):
+    path = tmp_path / "doc.md"
+    path.write_text(text, encoding="utf-8")
+    proc = run(str(path), "--json")
+    assert proc.returncode == 0, proc.stderr
+    data = json.loads(proc.stdout)
+    assert len(data["claims"]) == 1, data
+    assert data["claims"][0]["line"] == expected_line
+    assert expected_reason in data["claims"][0]["reasons"]
+    assert run(str(path), "--strict").returncode == 1
+
+
+def test_unmatched_backtick_before_real_html_comment_still_strips_comment(tmp_path):
+    path = tmp_path / "doc.md"
+    path.write_text("Unmatched ` before <!-- hidden 90% --> visible 50%.\n", encoding="utf-8")
+    data = json.loads(run(str(path), "--json").stdout)
+    assert len(data["claims"]) == 1, data
+    assert "90%" not in data["claims"][0]["sentence"]
+    assert data["claims"][0]["reasons"] == ["percent"]
+    assert run(str(path), "--strict").returncode == 1
+
+
+def test_utf8_bom_frontmatter_file_and_stdin(tmp_path):
+    text = "\ufeff---\ntitle: 2025 report\n---\nClean sentence.\nRevenue grew 50%.\n"
+    data = ledger(tmp_path, text)
+    assert [c["sentence"] for c in data["claims"]] == ["Revenue grew 50%."]
+    assert data["claims"][0]["line"] == 5
+
+    proc = run("-", "--json", stdin="\ufeff---\ntitle: 2025 report\n---\nClean sentence.\n")
+    assert proc.returncode == 0, proc.stderr
+    stdin_data = json.loads(proc.stdout)
+    assert stdin_data["claims"] == []
+    assert stdin_data["sentences_total"] == 1
+
+
+def test_prose_between_horizontal_rules_is_not_eaten_as_frontmatter(tmp_path):
+    text = "---\nRevenue grew 40% in 2024.\n---\nClean sentence.\n"
+    data = ledger(tmp_path, text)
+    assert [c["sentence"] for c in data["claims"]] == ["Revenue grew 40% in 2024."]
+    assert data["claims"][0]["line"] == 2
+
+
+def test_frontmatter_keys_with_spaces_are_skipped(tmp_path):
+    text = "---\ntitle: Quarterly note\nLast updated: 2024-01-02\n---\nRevenue grew 40%.\n"
+    data = ledger(tmp_path, text)
+    assert [(c["line"], c["sentence"]) for c in data["claims"]] == [(5, "Revenue grew 40%.")]
+
+
+def test_directory_and_unreadable_file_exit_2_cleanly(tmp_path):
+    proc_dir = run(str(tmp_path))
+    assert proc_dir.returncode == 2
+    assert proc_dir.stderr.startswith("[FLAG]")
+    assert "Traceback" not in proc_dir.stderr
+
+    if hasattr(os, "geteuid") and os.geteuid() != 0:
+        locked = tmp_path / "locked.md"
+        locked.write_text("Revenue grew 40%.\n", encoding="utf-8")
+        locked.chmod(0o000)
+        try:
+            proc_perm = run(str(locked))
+            assert proc_perm.returncode == 2
+            assert proc_perm.stderr.startswith("[FLAG]")
+            assert "Traceback" not in proc_perm.stderr
+        finally:
+            locked.chmod(0o644)
