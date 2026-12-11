@@ -18,7 +18,7 @@ The default look for result figures. `scripts/plotstyle.py` applies it with `app
 
 - Computer Modern **Sans** for words (axis titles, panel titles, legend, text tick labels). With a complete LaTeX install (latex, dvipng, cm-super fonts) the script sets text through LaTeX (`text.usetex`) in its sans family, and line-chart tick numbers come out in Computer Modern maths digits. Otherwise, including a partial install such as BasicTeX, it falls back to a sans font with Computer Modern maths.
 - Axis and panel titles bold; tick labels and legend entries regular. Under LaTeX, bold needs `\textbf{...}` because the font-weight setting is ignored; `bold()` in the script handles both modes.
-- Math in labels uses `$...$`, for example `Encryption ratio ($\rho$)`. Under LaTeX, `%`, `&`, `#`, `_` and the euro sign are escaped outside `$...$` only, so subscripts survive; the euro uses the eurosym package when installed.
+- Math in labels uses `$...$`, for example `Encryption ratio ($\rho$)`. Under LaTeX, `%`, `&`, `#`, `_`, `^`, `~`, `\`, `{`, `}`, a lone `$` (as in `Cost ($)`) and the euro sign are escaped outside matched `$...$` spans only, so subscripts and maths commands survive; the euro uses the eurosym package when installed.
 - One family and a short size ladder (ticks, then labels, then titles) per document. Words in figures sit at or near the body-text size of the paper, not far below it: several venues ask for exactly that (see `venue-specs.md`).
 - **Smallest size.** Take the venue's number when there is one (it ranges from 5 pt at the low end of Nature's band to 9 pt in AAAI and JMLR figures). With no venue rule, tick labels at least 7 pt at final printed width and legend text no smaller than the ticks.
 - No title inside the figure: the caption is the title (stated in ICML's instructions, the norm elsewhere). Panel titles such as `(a) IID` are fine. For a single-panel figure leave the spec's `title` out.
@@ -40,17 +40,16 @@ The default look for result figures. `scripts/plotstyle.py` applies it with `app
 
 ## Colour
 
-**Script palette.** Soft "deep" palette: blue, orange, green, red, purple, then brown, pink, grey, olive, cyan. The hex values are in `plotstyle.DEEP`.
+**Script palette.** Okabe-Ito by default (`plotstyle.OKABE_ITO`): blue `#0072b2`, vermillion `#d55e00`, bluish green `#009e73`, reddish purple `#cc79a7`, sky blue `#56b4e9`, orange `#e69f00`, black, grey. The older soft "deep" set is still in `plotstyle.DEEP`; pick it with `palette="deep"` (spec `"palette": "deep"`), or pass a list of hex colours.
 
-- Baselines take the palette in order, skipping orange: blue, green, red, purple...
-- The highlighted method (usually the proposed one) is plain orange `#ffa500` with diamond markers and a dashed line, drawn on top.
-- Stacked parts take the palette in order, orange included.
-- Bubbles use tab10 at 70% opacity on white, which gives the light pastel look.
+- Baselines take the palette in order, skipping its second entry: blue, bluish green, reddish purple, sky blue...
+- The highlighted method (usually the proposed one) is vermillion `#d55e00` (about 3.9:1 against white) with diamond markers and a dashed line, drawn on top.
+- Stacked parts take the palette in order, second entry included.
+- Bubbles take the palette in order, one colour per row (wrapping past its length), at 70% opacity on white.
 - Confusion matrices use the sequential `PuRd` map.
-- `series_styles(names, highlight)` returns the mapping. Build it once per document from the full method list and pass the same list to every figure.
-- `series_styles` (used by the line and grouped-bar helpers) reads `plotstyle.DEEP` at call time and skips its second entry; stacked bars use every entry. To use a colour-blind-safe set, assign a list whose second entry is a spare before calling them.
+- `series_styles(names, highlight, palette="okabe-ito")` returns the mapping. Build it once per document from the full method list and pass the same list and palette to every figure. A custom list loses any entry equal to the highlight colour instead of its second entry.
 
-**Known limits of that palette.** Orange `#ffa500` has about 2:1 contrast against white and a CIE lightness near 75, lighter than every baseline colour, so on a greyscale print the highlighted line is the faintest; its diamond markers and dashes carry it. Several other entries (orange, pink, olive, cyan) are under the 3:1 that web accessibility rules ask for graphical objects. Green and red sit close in lightness. If the paper is printed in greyscale, or the venue stresses colour-blind readers, swap the palette (below) and keep markers.
+**Known limits of that palette.** Sky blue and orange (the fourth and fifth baseline colours) sit near 2.3:1 against white, under the 3:1 that web accessibility rules ask for graphical objects; the first three baselines and the highlight clear it. Vermillion, bluish green, grey and reddish purple are close in lightness, so on a greyscale print the highlight is told apart by its diamonds and dashes, not its shade. The deep set is weaker: its green and red sit close in lightness and several entries are under 3:1. If the paper is printed in greyscale, keep the markers and line styles, or switch to the Tol high-contrast set (below).
 
 **Colour-blind-safe sets (use when the author has no palette).**
 
@@ -82,8 +81,8 @@ Keep the order fixed per document. Do not interpolate a qualitative set to get m
 ## Redundant encodings
 
 - Never let colour be the only cue. Several venues state this outright (ICML, ACL, CVPR, NeurIPS, ICLR ask that figures read in black-and-white or for colour-blind readers).
-- Lines: each baseline has its own marker (square, circle, triangle...) and alternates solid and dashed; the highlighted method has dashed diamonds. Dashes alone separate poorly, so markers and direct labels carry the load. Thin markers on dense curves with `markevery`.
-- Bars: plain fills with white edges; pass `hatch=True` (spec `"hatch": true`) when the figure may be printed in greyscale. The highlighted method gets diagonal hatching.
+- Lines: each baseline has its own marker (square, circle, triangle...) and steps through solid, dash-dot, dotted and dashed, so the first three baselines never share the highlight's dashes; the highlighted method has dashed diamonds. Dashes alone separate poorly, so markers and direct labels carry the load. Thin markers on dense curves with `markevery`.
+- Bars: plain fills with white edges; pass `hatch=True` (spec `"hatch": true`) on grouped or stacked bars when the figure may be printed in greyscale. The highlighted method gets diagonal hatching.
 - Beyond about eight series, label lines directly at their ends and drop the legend.
 - Scatter: marker shape plus colour.
 
@@ -97,16 +96,16 @@ Keep the order fixed per document. Do not interpolate a qualitative set to get m
 
 ## Chart details
 
-- **Lines:** light grid (alpha 0.3), x-limits set to the data, legend inside the plot where it covers no data. A share such as accuracy stops at 1.0 instead of padding past it. Missing values leave a gap.
-- **Bars:** zero baseline, white edges, dashed horizontal grid only. Stacked bars keep the legend in stack order. Grouped bars draw a zero line when values go negative. Value labels in one panel share one number of decimals (none for whole numbers or values from 100 up). Value axes from 1,000 up use thousands separators, matching the labels.
-- **Confusion matrices:** `PuRd`, the value in every cell (counts with thousands separators, shares or rates with two decimals), predicted on x and true on y. Shading is by share of the true class so a small class with errors shows beside a large one; use count shading only when classes are of similar size.
-- **Bubble matrices:** one colour per row, area proportional to count, dash-dot grid, and a size key showing what each bubble size means.
+- **Lines:** light grid (alpha 0.3), numeric x-limits set to the data (text x values stay in the given order), legend inside the plot where it covers no data. A share such as accuracy stops at 1.0 instead of padding past it. Missing values leave a gap. Per-series `yerr` (or `band`) shades an interval around each mean line in the line's colour.
+- **Bars:** zero baseline, white edges (black when hatched), dashed horizontal grid only. Stacked bars keep the legend in stack order and refuse negative parts, which cannot stack. Grouped bars draw capped error bars from `yerr`, a zero line when values go negative, and one legend whose columns wrap to the figure width. Value labels in one panel share one number of decimals (none for whole numbers or values from 100 up). Value axes from 1,000 up use thousands separators, matching the labels.
+- **Confusion matrices:** `PuRd`, the value in every cell (counts with thousands separators, shares or rates with two decimals), predicted on x and true on y, row labels horizontal. Shading is by share of the true class so a small class with errors shows beside a large one; use count shading only when classes are of similar size.
+- **Bubble matrices:** one colour per row, area proportional to count, dash-dot grid, and a size key showing what each bubble size means (with decimals when counts are below 1).
 - **Frame:** black axes; no top-right removal tricks unless the template does it.
 - **Gridlines** stay light and sparse; they help value lookup. Remove ink that carries no data (frames around legends, heavy grids, shadows, 3D) but keep ticks and labels legible.
 
 ## Export
 
-- `save(fig, "figures/name")` writes `name.pdf` (vector, for LaTeX `\includegraphics`) and `name.png` (300 dpi, for review and slides), with a tight bounding box.
+- `save(fig, "figures/name")` writes `name.pdf` (vector, for LaTeX `\includegraphics`) and `name.png` (300 dpi, or the `dpi` argument), with a tight bounding box. A dotted stem such as `figures/fig1.2` keeps its dots (`fig1.2.pdf`).
 - Keep the script or spec next to the figure so it can be rebuilt when results change.
 - **Fonts in the PDF.** Matplotlib's PDF backend writes Type 3 fonts by default; `apply_style` sets `pdf.fonttype` and `ps.fonttype` to 42, so the script's PDFs carry embedded TrueType fonts, or embedded Type 1 when LaTeX text is on. AAAI rejects Type 3 fonts even in figures; NeurIPS asks authors to fix them; Nature asks for embedded TrueType; ICML did not check Type 3 in 2026 or 2027 and ACL requires every font embedded. A figure drawn outside the script needs the same two settings. Either way, run `pdffonts figure.pdf` and confirm every font reads "yes" under "emb" and none is Type 3.
 - **Vector first.** Line, bar and matrix plots stay vector. A scatter with tens of thousands of points can be rasterised on its layer (`rasterized=True`) so the file stays small while text and axes stay vector.
