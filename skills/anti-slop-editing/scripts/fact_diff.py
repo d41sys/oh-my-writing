@@ -85,16 +85,63 @@ DATE_RE = re.compile(
     rf"(?:,?\s+(?P<my>\d{{4}}))?(?![\w.]\d)")
 
 
+MONTH_DAYS = (0, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
+
+
+def _valid_day(mo: int, day: str | None, year: str | int | None = None) -> bool:
+    if not (day and 1 <= mo <= 12):
+        return False
+    d = int(day)
+    if not (1 <= d <= MONTH_DAYS[mo]):
+        return False
+    if mo == 2 and d == 29 and year is not None:
+        y = int(year)
+        return y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)
+    return True
+
+
 def _date_items(m: re.Match) -> list[str]:
     """'date:2026-04-06' for a full date, 'date:--04-06' when the text gives no year; a day range
-    ("13–31 July") gives both ends."""
+    ("13–31 July") gives both ends. Invalid calendar days (0, 30 February, 32, non-leap 29 Feb) are ignored."""
     if m.group("iy"):
         y, mo, days = m.group("iy"), int(m.group("im")), [m.group("id")]
     elif m.group("dm"):
         y, mo, days = m.group("dy"), MONTHS[m.group("dm").rstrip(".")], [m.group("dd"), m.group("dd2")]
     else:
         y, mo, days = m.group("my"), MONTHS[m.group("mm").rstrip(".")], [m.group("md"), m.group("md2")]
-    return [f"date:{y}-{mo:02d}-{int(d):02d}" if y else f"date:--{mo:02d}-{int(d):02d}" for d in days if d]
+    return [f"date:{y}-{mo:02d}-{int(d):02d}" if y else f"date:--{mo:02d}-{int(d):02d}"
+            for d in days if _valid_day(mo, d, y)]
+
+
+def _date_mask_spans(m: re.Match) -> list[tuple[int, int]]:
+    """Spans of a DATE_RE match consumed by valid dates, leaving invalid day tokens (such as '0' in
+    '0 to 10 October') unmasked so DIGIT_RE reads them as plain numbers."""
+    if m.group("iy"):
+        return [(m.start(), m.end())] if _valid_day(int(m.group("im")), m.group("id"), m.group("iy")) else []
+    y = m.group("dy") if m.group("dm") else m.group("my")
+    mo = MONTHS[m.group("dm").rstrip(".")] if m.group("dm") else MONTHS[m.group("mm").rstrip(".")]
+    day_groups = ("dd", "dd2") if m.group("dm") else ("md", "md2")
+    if not any(_valid_day(mo, m.group(g), y) for g in day_groups):
+        return []
+    invalid = [m.span(g) for g in day_groups if m.group(g) and not _valid_day(mo, m.group(g), y)]
+    if not invalid:
+        return [(m.start(), m.end())]
+    out, cur = [], m.start()
+    for a, b in sorted(invalid):
+        if cur < a:
+            out.append((cur, a))
+        cur = b
+    if cur < m.end():
+        out.append((cur, m.end()))
+    return out
+
+
+def _is_mul_x(text: str, m: re.Match) -> bool:
+    """True when DIGIT_RE captured a space-separated 'x' between two numbers ('640 x 1.5', '640 x £1.50'),
+    which is a multiplication sign rather than a multiplier unit ('640x')."""
+    u = m.group("unit")
+    return bool(u and u.lower() == "x" and text[m.end("num"): m.start("unit")].isspace()
+                and re.match(r"\s+[$\u20ac\u00a3\u00a5]?\d", text[m.end():]))
 
 
 def _match_dates(lost: list, added: list, before_items: dict, after_items: dict) -> tuple[list, list]:
@@ -197,6 +244,7 @@ class Extraction:
     def __init__(self, text: str):
         self.text = text
         self.items: dict[str, dict[str, list]] = {c: {} for c in CATEGORIES}
+        self.num_positions: dict[str, list[int]] = {}
         self.mid_tokens: set[str] = set()
         self._start_singles: list[tuple[str, int]] = []
         self._extract()
@@ -204,6 +252,8 @@ class Extraction:
     def add(self, cat: str, item: str, pos: int) -> None:
         slot = self.items[cat].setdefault(item, [0, pos])
         slot[0] += 1
+        if cat == "numbers":
+            self.num_positions.setdefault(item, []).append(pos)
 
     def _extract(self) -> None:
         text = self.text
@@ -245,6 +295,7 @@ class Extraction:
         work = mask(work, [(m.start(), m.end()) for rx in (LOCATOR_RE, THREAD_COUNTER_RE) for m in rx.finditer(work)])
 
         facts = LIST_MARKER_RE.sub(lambda m: " " * len(m.group(0)), work)
+        self.facts = facts
         spans = []
         for rx in (STRAIGHT_QUOTE_RE, CURLY_QUOTE_RE):
             for m in rx.finditer(work):
@@ -262,15 +313,18 @@ class Extraction:
     def _numbers(self, work: str) -> None:
         spans = []
         for m in DATE_RE.finditer(work):
-            for item in _date_items(m):
+            date_items = _date_items(m)
+            if not date_items:
+                continue
+            for item in date_items:
                 self.add("numbers", item, m.start())
-            spans.append((m.start(), m.end()))
+            spans.extend(_date_mask_spans(m))
         work = mask(work, spans)
         for m in DIGIT_RE.finditer(work):
             num = m.group("num")
             if re.fullmatch(r"\d{1,3}(?:,\d{3})+", num):
                 num = num.replace(",", "")
-            unit = (m.group("unit") or "").lower()
+            unit = "" if _is_mul_x(work, m) else (m.group("unit") or "").lower()
             canon = UNIT_CANON.get(unit, "")
             cur = CURRENCY.get(m.group("cur") or "", "")
             canon = canon or cur
@@ -400,8 +454,8 @@ def compare(before: Extraction, after: Extraction, ignore: set[str]) -> dict:
         if cat == "numbers":
             lost, added = _pair_units(lost, added)
             lost, added = _match_dates(lost, added, b, a)
-            added = _drop_unit_echoes(added, b)
-            added, derived = _split_derived(added, b)
+            added = _drop_unit_echoes(added, b, before.facts)
+            added, derived = _split_derived(added, b, after.text, after.num_positions)
         cats[cat] = {"before_count": sum(v[0] for v in b.values()), "after_count": sum(v[0] for v in a.values()),
                      "lost": lost, "added": added}
         if derived:
@@ -410,6 +464,19 @@ def compare(before: Extraction, after: Extraction, ignore: set[str]) -> dict:
 
 
 STRICT_UNITS = {"%", "pp", "bps", "x", "×"}
+SCALE_UNITS = {"k", "thousand", "million", "billion", "trillion", "bn"}
+NON_ECHO_UNITS = STRICT_UNITS | SCALE_UNITS
+CURRENCY_WORDS = {
+    "usd": "usd", "dollar": "usd", "dollars": "usd",
+    "eur": "eur", "euro": "eur", "euros": "eur",
+    "gbp": "gbp", "pound": "gbp", "pounds": "gbp",
+    "jpy": "jpy", "chf": "chf", "cad": "cad", "aud": "aud",
+}
+UPPER_HEADER_UNITS = {
+    "kb", "mb", "gb", "tb", "pb", "kib", "mib", "gib", "gb/s", "mb/s", "kb/s",
+    "hz", "khz", "mhz", "ghz", "w", "kw", "mw", "v", "\u00b0c", "\u00b0f",
+}
+PAREN_UNIT_RE = re.compile(r"\(\s*([A-Za-z\u00b5\u00b0][A-Za-z\u00b5\u00b0/]*)\s*\)")
 
 
 def _num_value(item: str) -> tuple[str, str]:
@@ -424,8 +491,8 @@ def _num_value(item: str) -> tuple[str, str]:
 
 def _pair_units(lost: list, added: list) -> tuple[list, list]:
     """A bare figure restated with an implied unit (512.0 -> '512 seconds') or a different zero tail
-    (512.0 -> 512) is the same figure: drop the pair. Different units (5 ms vs 5 s) and percent or multiplier
-    units (12 -> 12%) stay flagged."""
+    (512.0 -> 512) is the same figure: drop the pair. Different units (5 ms vs 5 s), percent/multiplier
+    units (12 -> 12%), and scale multipliers (5 -> 5 million) stay flagged."""
     lost, added = list(lost), list(added)
     for a in list(added):
         a_num, a_unit = _num_value(a["item"])
@@ -433,7 +500,7 @@ def _pair_units(lost: list, added: list) -> tuple[list, list]:
             l_num, l_unit = _num_value(l["item"])
             if l_num != a_num or (l_unit and a_unit and l_unit != a_unit):
                 continue
-            if l_unit != a_unit and (l_unit or a_unit) in STRICT_UNITS:
+            if l_unit != a_unit and (l_unit or a_unit) in NON_ECHO_UNITS:
                 continue
             lost.remove(l)
             added.remove(a)
@@ -441,15 +508,105 @@ def _pair_units(lost: list, added: list) -> tuple[list, list]:
     return lost, added
 
 
-def _drop_unit_echoes(added: list, before_items: dict) -> list:
-    """A bare figure whose value the source states with a unit ("180 ms" -> "the 180-to-45-ms drop", "25 minutes
-    instead of 90") is that figure again, not a new one. Percent and multiplier units stay strict."""
-    with_unit = set()
+def _header_unit(raw: str, *, allow_short_upper: bool = False) -> str | None:
+    tok = raw.lower()
+    if tok == "us" or raw == "Ms":
+        return None
+    canon = UNIT_CANON.get(tok)
+    if not canon or canon in NON_ECHO_UNITS:
+        return None
+    if raw.isupper() and (tok not in UPPER_HEADER_UNITS or (not allow_short_upper and len(raw) < 2)):
+        return None
+    return canon
+
+
+def _header_cells(text: str) -> list[str]:
+    """Cells of Markdown table headers and delimited CSV/TSV header lines."""
+    lines = text.splitlines()
+    cells: list[str] = []
+    for i, line in enumerate(lines):
+        if i + 1 >= len(lines):
+            continue
+        nxt = lines[i + 1]
+        if "|" in line and TABLE_RULE_RE.match(nxt):
+            cells.extend(c.strip() for c in line.strip().strip("|").split("|") if c.strip())
+            continue
+        stripped = line.rstrip()
+        if not stripped or stripped.endswith((".", "?", "!", ",")):
+            continue
+        for delim in (" ; ", "\t", ","):
+            count = line.count(delim)
+            if count >= 1 and nxt.count(delim) == count and re.search(r"\d", nxt):
+                parts = [c.strip() for c in line.split(delim)]
+                if all(len(c.split()) <= 8 for c in parts):
+                    cells.extend(c for c in parts if c)
+                break
+        else:
+            if re.fullmatch(r"[ \t]*[A-Za-z][A-Za-z0-9_]*_[A-Za-z]+[ \t]*", line) and re.search(r"\d", nxt):
+                cells.append(line.strip())
+    return cells
+
+
+def _source_units(before_text: str, before_items: dict) -> set[str]:
+    """Canonical non-strict, non-scale units present in the masked source: on extracted numbers, as explicit
+    currency symbols/codes, explicitly parenthesized units like '(ms)' or '(GB)', or CSV/table header units."""
+    units: set[str] = set()
+    for item in before_items:
+        _, u = _num_value(item)
+        if u and u not in NON_ECHO_UNITS:
+            units.add(u)
+    if re.search(r"\$(?![A-Za-z_{(])", before_text):
+        units.add("usd")
+    for sym, canon in CURRENCY.items():
+        if sym != "$" and sym in before_text:
+            units.add(canon)
+    for m in re.finditer(r"(?<![A-Za-z'\u2019/])([A-Za-z]{3,})(?![A-Za-z])", before_text):
+        canon = CURRENCY_WORDS.get(m.group(1).lower())
+        if canon:
+            units.add(canon)
+    for m in PAREN_UNIT_RE.finditer(before_text):
+        canon = _header_unit(m.group(1), allow_short_upper=True)
+        if canon:
+            units.add(canon)
+    for cell in _header_cells(before_text):
+        m = re.search(r"_([A-Za-z]+)$", cell)
+        if m:
+            canon = _header_unit(m.group(1))
+            if canon:
+                units.add(canon)
+        words = cell.split()
+        if words:
+            last = words[-1]
+            if len(last) >= 2 and last.lower() not in {"second", "minute"}:
+                canon = _header_unit(last)
+                if canon:
+                    units.add(canon)
+    return units
+
+
+def _drop_unit_echoes(added: list, before_items: dict, before_text: str = "") -> list:
+    """Drop non-strict, non-scale unit echoes in either direction:
+    - A bare figure whose value the source states with a unit ("180 ms" -> "the 180-to-45-ms drop").
+    - A unitized figure whose bare value appears in the source AND whose unit appears in the masked source
+      (CSV column "Approved GBP" with cell "14000" -> prose "14,000 GBP").
+    Percent, multiplier and scale units stay strict, and units absent from the source stay flagged."""
+    with_unit, bare = set(), set()
     for item in before_items:
         num, unit = _num_value(item)
-        if unit and unit not in STRICT_UNITS:
+        if unit and unit not in NON_ECHO_UNITS:
             with_unit.add(num)
-    return [a for a in added if not (_num_value(a["item"])[1] == "" and _num_value(a["item"])[0] in with_unit)]
+        elif not unit:
+            bare.add(num)
+    src_units = _source_units(before_text, before_items) if before_text else set()
+    out = []
+    for a in added:
+        num, unit = _num_value(a["item"])
+        if unit == "" and num in with_unit:
+            continue
+        if unit and unit not in NON_ECHO_UNITS and num in bare and unit in src_units:
+            continue
+        out.append(a)
+    return out
 
 
 DERIVED_MIN = 100
@@ -515,31 +672,76 @@ def _chained(value: float, unit: str, derived: dict[str, set[float]]) -> str | N
     return None
 
 
+LOCAL_WIDTH = 80
+
+
 def _context_figures(context: str) -> list[tuple[float, str]]:
+    date_spans = [span for m in DATE_RE.finditer(context) for span in _date_mask_spans(m)]
+    work = mask(context, date_spans) if date_spans else context
     out = []
-    for m in DIGIT_RE.finditer(context):
+    for m in DIGIT_RE.finditer(work):
         num = m.group("num").replace(",", "") if re.fullmatch(r"\d{1,3}(?:,\d{3})+", m.group("num")) else m.group("num")
         value = _as_float(num)
         if value is not None:
-            unit = UNIT_CANON.get((m.group("unit") or "").lower(), "") or CURRENCY.get(m.group("cur") or "", "")
+            raw_unit = "" if _is_mul_x(work, m) else (m.group("unit") or "").lower()
+            unit = UNIT_CANON.get(raw_unit, "") or CURRENCY.get(m.group("cur") or "", "")
             out.append((value, unit))
     return out
 
 
 def _local(value: float, unit: str, context: str, pool: dict[str, set[float]]) -> str | None:
-    """A gap or total of any size whose two operands are source figures written beside it ("310 ms, 10 ms over the
-    300 ms limit"): the reader sees the arithmetic, so it is a calculation, not a new figure."""
-    near = sorted({v for v, u in _context_figures(context) if u == unit and v in pool.get(unit, set()) and v != value})
-    for i, x in enumerate(near):
-        for y in near[i + 1:]:
-            if _exact(y - x, value):
-                return f"{y:g} - {x:g} (operands beside it)"
-            if _exact(x + y, value):
-                return f"{x:g} + {y:g} (operands beside it)"
+    """A gap, total, product or quotient of any size whose two operands are source figures written beside it
+    ("310 ms, 10 ms over the 300 ms limit"; "640 accounts * 1.5 hours = 960 hours"): the reader sees the
+    arithmetic, so it is a calculation, not a new figure."""
+    operands: list[tuple[float, str]] = []
+    seen: set[tuple[float, str]] = set()
+    bare_pool = pool.get("", set())
+    unit_pool = pool.get(unit, set()) if unit else set()
+    for v, u in _context_figures(context):
+        if u in STRICT_UNITS or v == value:
+            continue
+        eff: str | None = None
+        if u == unit and v in pool.get(unit, set()):
+            eff = unit
+        elif u == "" and v in bare_pool:
+            eff = ""
+        elif u == "" and unit and v in unit_pool:
+            eff = unit
+        elif u == unit and unit and v in bare_pool:
+            eff = ""
+        elif not unit and u and v in pool.get(u, set()):
+            eff = u
+        if eff is not None and (v, eff) not in seen:
+            seen.add((v, eff))
+            operands.append((v, eff))
+
+    operands.sort()
+    for i, (x, ux) in enumerate(operands):
+        for y, uy in operands[i + 1:]:
+            if (x > 0 and y > 0
+                    and ((ux == unit and uy == unit)
+                         or (unit and {ux, uy} == {unit, ""} and not _is_year(x, ux) and not _is_year(y, uy)))):
+                if _exact(x + y, value):
+                    return f"{x:g} + {y:g} (operands beside it)"
+                if x != y and _exact(abs(y - x), value):
+                    hi, lo = (y, x) if y > x else (x, y)
+                    return f"{hi:g} - {lo:g} (operands beside it)"
+            if (x not in (0, 1) and y not in (0, 1)
+                    and not _is_year(x, ux) and not _is_year(y, uy)
+                    and ((not unit and ux == "" and uy == "") or (unit and {ux, uy} == {unit, ""}))):
+                if _exact(x * y, value):
+                    return f"{x:g} × {y:g} (operands beside it)"
+            for a, ua, b, ub in ((x, ux, y, uy), (y, uy, x, ux)):
+                if a == 0 or b in (0, 1) or a == b or _is_year(a, ua) or _is_year(b, ub):
+                    continue
+                if (ua == unit and ub == "") or (not unit and ua and ua == ub):
+                    if _exact(a / b, value):
+                        return f"{a:g} / {b:g} (operands beside it)"
     return None
 
 
-def _split_derived(added: list, before_items: dict) -> tuple[list, list]:
+def _split_derived(added: list, before_items: dict, after_text: str = "",
+                   after_positions: dict[str, list[int]] | None = None) -> tuple[list, list]:
     """New figures that follow exactly from two source figures by one sum, difference or rate-times-count, that
     combine two such figures, or whose two source operands are written right beside them, are calculations, not
     inventions: report them apart so the writer checks the arithmetic instead of hunting for a source. Otherwise
@@ -558,7 +760,15 @@ def _split_derived(added: list, before_items: dict) -> tuple[list, list]:
         value = _as_float(num)
         hit = None
         if value is not None and unit not in STRICT_UNITS:
-            hit = _derivation(value, unit, pool) or _local(value, unit, a.get("context", ""), pool)
+            hit = _derivation(value, unit, pool)
+            if not hit:
+                positions = (after_positions or {}).get(a["item"], [])
+                windows = ([context(after_text, pos, LOCAL_WIDTH) for pos in positions]
+                           if after_text and positions else [a.get("context", "")])
+                for window in windows:
+                    hit = _local(value, unit, window, pool)
+                    if hit:
+                        break
         if hit:
             derived.append({**a, "from": hit})
             found.setdefault(unit, set()).add(value)
