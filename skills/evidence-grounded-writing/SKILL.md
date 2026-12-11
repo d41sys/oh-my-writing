@@ -4,7 +4,7 @@ description: Use when a text's facts, numbers, comparisons or citations must be 
 license: MIT
 compatibility: Optional helper script needs Python 3.10+ standard library; the skill works without it.
 metadata:
-  version: "1.18.0"
+  version: "1.18.1"
   skill-author: d41sys
 ---
 
