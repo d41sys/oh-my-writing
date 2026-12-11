@@ -32,6 +32,7 @@ npx github:d41sys/oh-my-writing doctor                    # versions, hosts, bro
 npx github:d41sys/oh-my-writing list                      # which host sees which skill
 npx github:d41sys/oh-my-writing uninstall                 # removes only the links/copies it made
 npx github:d41sys/oh-my-writing uninstall --restore       # same, then moves folders that --force backed up back
+npx github:d41sys/oh-my-writing uninstall --hosts claude  # removes them from one host, keeps the rest and the store
 ```
 
 `uninstall` tracks its own entries in `~/.oh-my-writing/manifest.json`. A folder you put in place of one of its links is left alone.
