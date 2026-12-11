@@ -846,6 +846,49 @@ def test_bold_runin_headings_flagged_in_letters_only(tmp_path):
     assert "bold-runin-heading" not in patterns(scan_json(write(tmp_path, "report.md", headed_report), "--profile", "professional"))
 
 
+def test_bold_runin_headings_count_colon_and_underscore_forms_once_per_letter(tmp_path):
+    letter = write(
+        tmp_path,
+        "letter.md",
+        "Dear Ms. Varga,\n\n"
+        "Introductory sentence without a label.\n\n"
+        "**Audit work.** I reviewed the authentication service and fixed two token bugs.\n\n"
+        "**Next steps:** Send the updated schedule before Friday.\n\n"
+        "__Open questions__: The staging database still needs a backup plan.\n\n"
+        "Kind regards,\nAna\n",
+    )
+    hits = [f for f in scan_json(letter, "--profile", "professional")["findings"] if f["pattern"] == "bold-runin-heading"]
+    assert len(hits) == 1, hits
+    assert hits[0]["family"] == "format" and hits[0]["strength"] == "weak"
+    assert hits[0]["line"] == 5
+    assert "3 paragraphs" in hits[0]["consider"]
+
+
+def test_bold_runin_headings_ignore_single_label_and_protected_or_list_regions(tmp_path):
+    def letter(body):
+        return "Dear Ms. Varga,\n\n" + body + "\nKind regards,\nAna\n"
+
+    single = write(tmp_path, "one.md", letter("**Summary.** Only one paragraph opens with a bold label.\n\nAnother plain paragraph.\n"))
+    assert "bold-runin-heading" not in patterns(scan_json(single, "--profile", "professional"))
+
+    protected = write(
+        tmp_path,
+        "prot.md",
+        letter("```md\n**Code A.** Inside a fence.\n\n**Code B:** Also inside a fence.\n```\n\n"
+               "> **Quote A.** Inside a blockquote.\n>\n> **Quote B:** Still quoted.\n\n"
+               "- **Item A.** Bullet one.\n- **Item B:** Bullet two.\n"),
+    )
+    assert "bold-runin-heading" not in patterns(scan_json(protected, "--profile", "professional"))
+
+
+def test_zero_hit_human_output_prompts_structural_reading():
+    proc = run(SCAN, str(FIX / "clean.md"))
+    assert proc.returncode == 0
+    assert "[OK] no " in proc.stdout
+    assert "structure" in proc.stdout.lower()
+    proc.stdout.encode("ascii")
+
+
 def test_invalid_calendar_days_are_not_dates_and_zero_stays_a_plain_number(tmp_path):
     before = write(tmp_path, "b.md", "Spent to 10 October: 0.\n")
     after = write(tmp_path, "a.md", "Patient communications spent 0 to 10 October.\n")
