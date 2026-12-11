@@ -335,3 +335,33 @@ def test_committed_config_has_the_absolute_rule_and_gates_invented_facts_and_che
     assert CONFIG["absolute"]["leaked_marker_run_rate_max"] == 0
     assert CONFIG["metrics"]["invented_facts"]["tolerance"] >= 0 and CONFIG["metrics"]["check_pass_rate"]["tolerance"] >= 0
     assert "hard" not in CONFIG
+
+
+def test_freeze_exits_2_on_empty_or_missing_condition_runs(tmp_path, capsys):
+    import subprocess
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    assert gate.main(["freeze", str(empty), "--out", str(tmp_path / "out.json")]) == 2
+    assert "no 'skill' runs" in capsys.readouterr().err
+    baseline_only = tmp_path / "baseline-only"
+    make_run(baseline_only, GOOD, condition="baseline")
+    assert gate.main(["freeze", str(baseline_only), "--out", str(tmp_path / "out.json")]) == 2
+    assert "no 'skill' runs" in capsys.readouterr().err
+    with pytest.raises(SystemExit) as exc:
+        gate.freeze(empty)
+    assert exc.value.code == 2 and "no 'skill' runs" in capsys.readouterr().err
+    proc = subprocess.run([sys.executable, "-B", str(EVALS / "gate.py"), "freeze", str(empty)],
+                          capture_output=True, text=True)
+    assert proc.returncode == 2 and "no 'skill' runs" in proc.stderr
+
+
+def test_weak_creates_nested_out_parent_directories(tmp_path):
+    run_dir, other_dir = tmp_path / "ref-run", tmp_path / "other-run"
+    make_run(run_dir, GOOD)
+    make_run(other_dir, GOOD)
+    reference = tmp_path / "reference.json"
+    assert gate.main(["freeze", str(run_dir), "--out", str(reference)]) == 0
+    nested_out = tmp_path / "nested" / "sub" / "weak_spots.json"
+    assert gate.main(["weak", str(other_dir), "--against", str(reference), "--out", str(nested_out)]) == 0
+    weak = json.loads(nested_out.read_text(encoding="utf-8"))
+    assert weak["reference_run"] == "ref-run" and weak["other_run"] == "other-run" and weak["spots"] == []

@@ -73,3 +73,34 @@ def test_main_writes_the_page_and_fails_without_pairs(run_dir, tmp_path, capsys)
     empty = tmp_path / "empty"
     (empty / "runs").mkdir(parents=True)
     assert review_pairs.main([str(empty), "--out", str(tmp_path / "y.html")]) == 1
+
+
+def test_collect_pairs_skips_errored_runs_with_clear_reason(run_dir):
+    r1_skill = run_dir / "runs" / "project-report__sample__codex__skill__r1" / "meta.json"
+    meta1 = json.loads(r1_skill.read_text())
+    meta1["error"] = "model fallback: gpt-4o"
+    r1_skill.write_text(json.dumps(meta1))
+    for cond, err in (("skill", "isolation: leaked file"), ("baseline", "timeout")):
+        p = run_dir / "runs" / f"project-report__sample__codex__{cond}__r2" / "meta.json"
+        m = json.loads(p.read_text())
+        m["error"] = err
+        p.write_text(json.dumps(m))
+    pairs, skipped = review_pairs.collect_pairs(run_dir, seed=7)
+    assert pairs == []
+    assert any("r1" in s and "skill: model fallback: gpt-4o" in s for s in skipped)
+    assert any("r2" in s and "baseline: timeout" in s and "skill: isolation: leaked file" in s for s in skipped)
+    assert any("r3" in s and "needs an output from both conditions" in s for s in skipped)
+
+
+def test_inline_local_neutralizes_closing_style_tags_and_blocks_traversal(tmp_path):
+    ws = tmp_path / "ws"
+    out_dir = ws / "out"
+    out_dir.mkdir(parents=True)
+    (out_dir / "style.css").write_text(
+        "body { content: '</style><img src=x>'; } /* </STYLE> */ /* </StYlE > */", encoding="utf-8")
+    (tmp_path / "secret.css").write_text("body { color: red; }", encoding="utf-8")
+    markup = '<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../../secret.css">'
+    inlined = review_pairs.inline_local(markup, out_dir, ws)
+    assert len(re.findall(r"</style", inlined, re.I)) == 1
+    assert inlined.startswith("<style>") and "<\\/style>" in inlined and "<\\/STYLE>" in inlined and "<\\/StYlE >" in inlined
+    assert "color: red" not in inlined and "../../secret.css" in inlined
