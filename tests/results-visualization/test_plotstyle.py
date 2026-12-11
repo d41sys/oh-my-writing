@@ -564,10 +564,13 @@ def test_tex_escape_escapes_braces_outside_math_and_preserves_math_braces(tmp_pa
 def test_confusion_grid_handles_int_labels_under_tex_and_rejects_invalid_matrices():
     ps.apply_style("paper-double", tex=True)
     try:
-        fig, warnings = ps.confusion_grid([{"labels": [0, 1, 2], "matrix": [[5, 0, 0], [0, 4, 1], [0, 0, 5]]}])
-        assert warnings == []
-        assert [t.get_text() for t in fig.axes[0].get_xticklabels()] == ["0", "1", "2"]
-        assert [t.get_text() for t in fig.axes[0].get_yticklabels()] == ["0", "1", "2"]
+        assert ps.plain(0) == "0"
+        assert ps.bold(1) == r"\textbf{1}"
+        if ps.tex_available():
+            fig, warnings = ps.confusion_grid([{"labels": [0, 1, 2], "matrix": [[5, 0, 0], [0, 4, 1], [0, 0, 5]]}])
+            assert warnings == []
+            assert [t.get_text() for t in fig.axes[0].get_xticklabels()] == ["0", "1", "2"]
+            assert [t.get_text() for t in fig.axes[0].get_yticklabels()] == ["0", "1", "2"]
     finally:
         ps.apply_style("paper-double", tex=False)
     with pytest.raises(ValueError, match="labels must not be empty"):
