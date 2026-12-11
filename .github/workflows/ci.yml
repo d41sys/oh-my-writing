@@ -20,7 +20,7 @@ jobs:
           python-version: "3.12"
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: "22"
       - name: pdftotext for PDF fixtures
         run: sudo apt-get install -y -qq poppler-utils
       - name: Agent Skills spec
@@ -36,4 +36,11 @@ jobs:
             uv run --with pytest --with pyyaml --with numpy --with matplotlib python -m pytest "$t" -q -p no:cacheprovider
           done
       - name: Benchmark cases
-        run: python3 evals/grade.py --validate
+        run: |
+          python3 evals/grade.py --validate
+          python3 evals/grade.py --controls
+      - name: Site build
+        run: |
+          npm --prefix site ci
+          npm --prefix site run build
+          npm --prefix site test --if-present
