@@ -14,7 +14,7 @@ code { font-family: var(--font-code); font-size: .88em; overflow-wrap: anywhere;
 a:hover { color: var(--color-accent); }
 h1, h2, h3, .brand { font-variation-settings: 'wdth' 75; }
 .skip { position: absolute; z-index: var(--z-dropdown); background: var(--color-paper); padding: var(--space-sm); transform: translateY(-150%); }
-.skip:focus-visible { transform: none; }
+.skip:focus, .skip:focus-visible { transform: none; }
 .mast { display: flex; align-items: center; gap: var(--space-lg); min-height: var(--space-2xl); }
 .mast a, footer a { display: inline-flex; align-items: center; min-height: 48px; }
 .mast a:not(.brand) { font-size: var(--text-md); }
@@ -24,7 +24,7 @@ h1, h2, h3, .brand { font-variation-settings: 'wdth' 75; }
 .intro .lead { margin-block: var(--space-lg) var(--space-xl); max-width: 44ch; }
 .install { display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); }
 .install code { font-size: var(--text-sm); user-select: all; }
-.install button { min-height: 48px; border: 0; padding: var(--space-sm) var(--space-md); background: var(--color-ink); color: var(--color-paper); cursor: pointer; font-size: var(--text-md); transition: transform var(--dur-micro) var(--ease-out); }
+.install button { min-height: 48px; border: 1px solid transparent; padding: var(--space-sm) var(--space-md); background: var(--color-ink); color: var(--color-paper); cursor: pointer; font-size: var(--text-md); transition: transform var(--dur-micro) var(--ease-out); }
 .install button:hover { background: var(--color-accent); color: var(--color-accent-ink); }
 .install button:active { transform: translateY(1px); }
 .install button:not([hidden]) + [role=status] { flex-basis: 100%; min-height: 1.5em; font-size: var(--text-sm); }
