@@ -19,7 +19,7 @@ from pathlib import Path
 
 CODE_MIN = 20
 MAX_BYTES = 1_500_000
-FENCE = re.compile(r"^```.*?^```", re.S | re.M)
+_OPEN_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 
 COMMENT_STYLE = {
     **{s: "hash" for s in (".py", ".sh", ".bash", ".zsh", ".rb", ".ps1", ".toml", ".mplstyle", ".cfg", ".ini", ".setting")},
@@ -221,25 +221,111 @@ def tex_prose(text: str) -> str:
     return "\n".join(out)
 
 
-def md_fences(text: str) -> list[tuple[int, str]]:
+@dataclass
+class FencedBlock:
+    start_line: int
+    end_line: int
+    lang: str
+    body: list[str]
+
+
+def _match_opening_fence(line: str) -> tuple[str, int, str] | None:
+    m = _OPEN_FENCE.match(line)
+    if not m:
+        return None
+    marker, info = m.group(1), m.group(2)
+    char = marker[0]
+    if char == "`" and "`" in info:
+        return None
+    parts = info.strip().split(None, 1)
+    lang = parts[0].lower() if parts else ""
+    return char, len(marker), lang
+
+
+def _is_closing_fence(line: str, char: str, length: int) -> bool:
+    indent = len(line) - len(line.lstrip(" "))
+    if indent > 3:
+        return False
+    rest = line[indent:]
+    n = 0
+    while n < len(rest) and rest[n] == char:
+        n += 1
+    if n < length:
+        return False
+    return all(c in " \t" for c in rest[n:])
+
+
+def scan_fences(text: str) -> tuple[str, list[FencedBlock]]:
+    """Scan CommonMark §4.5 fenced code blocks.
+
+    Returns (prose_with_fences_blanked, blocks). Every fenced line (opening, body, closing) is replaced with an empty
+    line so 1-based line numbers in the blanked text match the original file.
+    """
+    lines = text.replace("\r\n", "\n").split("\n")
+    prose: list[str] = []
+    blocks: list[FencedBlock] = []
+    fence_char = ""
+    fence_len = 0
+    fence_lang = ""
+    fence_start = 0
+    body: list[str] = []
+
+    for lineno, line in enumerate(lines, 1):
+        if fence_char:
+            prose.append("")
+            if _is_closing_fence(line, fence_char, fence_len):
+                blocks.append(FencedBlock(fence_start, lineno, fence_lang, body))
+                fence_char = ""
+                fence_len = 0
+                fence_lang = ""
+                fence_start = 0
+                body = []
+            else:
+                body.append(line)
+            continue
+
+        opened = _match_opening_fence(line)
+        if opened is not None:
+            fence_char, fence_len, fence_lang = opened
+            fence_start = lineno
+            body = []
+            prose.append("")
+        else:
+            prose.append(line)
+
+    if fence_char:
+        blocks.append(FencedBlock(fence_start, len(lines), fence_lang, body))
+
+    return "\n".join(prose), blocks
+
+
+def blank_fences(text: str) -> str:
+    """Replace CommonMark §4.5 fenced code blocks with blank lines, preserving 1-based line numbers."""
+    return scan_fences(text)[0]
+
+
+def _fences_to_code(blocks: list[FencedBlock]) -> list[tuple[int, str]]:
     lines: dict[int, str] = {}
-    for m in FENCE.finditer(text):
-        block = m.group().split("\n")
-        start = text.count("\n", 0, m.start()) + 1
-        lang = re.sub(r"^`+", "", block[0]).strip().split(" ")[0].lower()
-        body = "\n".join(block[1:-1])
-        _, code = split_comments(body, FENCE_STYLE.get(lang, "none"))
+    for block in blocks:
+        if not block.body:
+            continue
+        _, code = split_comments("\n".join(block.body), FENCE_STYLE.get(block.lang, "none"))
         for k, ln in code.items():
-            lines[start + k] = ln
+            lines[block.start_line + k] = ln
     return _pairs(lines)
+
+
+def md_fences(text: str) -> list[tuple[int, str]]:
+    _, blocks = scan_fences(text)
+    return _fences_to_code(blocks)
 
 
 def extract_text(text: str, suffix: str) -> Extract:
     suffix = suffix.lower()
     kind = KIND_ALIAS.get(suffix.lstrip("."), suffix.lstrip("."))
     if suffix in (".md", ".markdown", ".txt", ".rst"):
-        blank = FENCE.sub(lambda m: "\n" * m.group().count("\n"), text)
-        return Extract(kind, blank, md_fences(text) if suffix in (".md", ".markdown") else [], "md-fence")
+        blank, blocks = scan_fences(text)
+        return Extract(kind, blank, _fences_to_code(blocks) if suffix in (".md", ".markdown") else [], "md-fence")
     if suffix == ".py":
         return py_extract(text)
     if suffix in (".yaml", ".yml"):
