@@ -1,6 +1,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 EVALS = Path(__file__).resolve().parents[2] / "evals"
 sys.path.insert(0, str(EVALS))
 
@@ -139,3 +141,127 @@ def test_verbatim_pass_finds_longest_run_with_lines(tmp_path):
     n = len(shared.split())
     assert sum(cov[0]) == n
     assert runs[0].length == n and runs[0].src_line == (2, 2) and runs[0].our_start == 5
+
+
+def test_build_doc_handles_nested_and_tilde_fences_preserving_line_numbers(tmp_path):
+    f = tmp_path / "SKILL.md"
+    f.write_text(
+        "Keep every figure the author gave, with its unit.\n"
+        "````markdown\n"
+        "```python\n"
+        "leaked code token one two three four five six\n"
+        "```\n"
+        "still inside outer four backtick fence one two three\n"
+        "````\n"
+        "~~~bash\n"
+        "leaked tilde fence command one two three four five\n"
+        "~~~\n"
+        "Name the source of a claim beside the claim.\n",
+        encoding="utf-8",
+    )
+    d = ss.build_doc(f, "SKILL.md")
+    texts = [s.text for s in d.sents]
+    assert len(texts) == 2
+    assert texts[0].startswith("Keep every figure")
+    assert texts[1].startswith("Name the source")
+    assert d.sents[0].line == 1 and d.sents[1].line == 11
+
+
+def test_study_guards_zero_sentence_and_zero_word_skills(tmp_path):
+    short_only = tmp_path / "short.md"
+    short_only.write_text("One two.\nThree four.\n", encoding="utf-8")
+    empty_doc = tmp_path / "empty.md"
+    empty_doc.write_text("```\ncode only here\n```\n", encoding="utf-8")
+    src = tmp_path / "src.md"
+    src.write_text("Keep every figure the author gave, with its unit and its period.\n", encoding="utf-8")
+
+    ours = {
+        "short-skill": [ss.build_doc(short_only, "short.md", "short-skill")],
+        "empty-skill": [ss.build_doc(empty_doc, "empty.md", "empty-skill")],
+    }
+    corpora = [ss.Corpus("src", docs=[ss.build_doc(src, "src.md")])]
+    study = ss.Study(ours, corpora, ["src"], ss.TfidfBackend(), threshold=0.6)
+    for sk in ("short-skill", "empty-skill"):
+        assert study.S["src"][sk] == (0.0, 0.0, 0.0)
+        assert study.band_share("src", sk, 0.4) == 0.0
+        assert study.any_same_idea(sk, 0.4) == (0.0, 0.0)
+        assert study.any_verbatim(sk) == 0.0
+        assert study.by_kind(sk)["md"][2] == 0.0
+
+
+def test_tfidf_backend_scores_small_corpora_and_keeps_large_corpus_df_cap():
+    backend = ss.TfidfBackend()
+    exact = "Keep every figure the author gave, with its unit and its period."
+    paraphrase = "Keep every figure the author gave, with its unit and its date."
+    unrelated = "Configure database pooling timeouts before launching worker threads."
+    sources = {
+        "src": [
+            exact,
+            "Verify citations against original manuscripts before submission.",
+            "Measure latency across representative production payloads.",
+            "Archive deprecated endpoints after migrating every consumer.",
+            "Document rollback procedures alongside deployment checklists.",
+        ]
+    }
+    best, arg = backend.match([exact, paraphrase, unrelated], sources)["src"]
+    assert float(best[0]) == pytest.approx(1.0, abs=1e-5) and int(arg[0]) == 0
+    assert float(best[1]) > 0.7 and int(arg[1]) == 0
+    assert float(best[2]) < 0.2
+
+    near_100_src = [f"commonword alpha{i} beta{i} gamma{i} delta{i} epsilon{i}" for i in range(10)] + [
+        f"unique{i} filler{i} token{i} sample{i} phrase{i} entry{i}" for i in range(88)
+    ]
+    near_100_best, _ = backend.match(["commonword zed1 zed2 zed3 zed4 zed5"], {"near": near_100_src})["near"]
+    assert float(near_100_best[0]) == 0.0
+
+    large_src = [f"commonword alpha{i} beta{i} gamma{i} delta{i} epsilon{i}" for i in range(10)] + [
+        f"unique{i} filler{i} token{i} sample{i} phrase{i} entry{i}" for i in range(90)
+    ]
+    large_best, _ = backend.match(["commonword zed1 zed2 zed3 zed4 zed5"], {"big": large_src})["big"]
+    assert float(large_best[0]) == 0.0
+
+
+def test_build_doc_preserves_rst_text_after_three_tilde_heading_underline(tmp_path):
+    f = tmp_path / "guide.rst"
+    f.write_text("FAQ\n~~~\nBody sentence here.\n", encoding="utf-8")
+    d = ss.build_doc(f, "guide.rst")
+    assert d is not None
+    assert d.words == ["faq", "body", "sentence", "here"]
+
+
+def test_run_report_guards_zero_sentence_and_zero_word_skills(tmp_path, monkeypatch):
+    import types
+
+    normal = tmp_path / "normal.md"
+    normal.write_text("Keep every figure the author gave, with its unit and its period.\n"
+                      "```python\nresult_value = compute_total(items, tax_rate)\n```\n", encoding="utf-8")
+    short_only = tmp_path / "short.md"
+    short_only.write_text("One two.\nThree four.\n", encoding="utf-8")
+    empty_doc = tmp_path / "empty.md"
+    empty_doc.write_text("```\ncode only here\n```\n", encoding="utf-8")
+    src_file = tmp_path / "src.md"
+    src_file.write_text("Keep every figure the author gave, with its unit and its period.\n"
+                        "```python\nother_value = compute_other(items, tax_rate)\n```\n", encoding="utf-8")
+    ctrl_file = tmp_path / "ctrl.md"
+    ctrl_file.write_text("Configure database pooling timeouts before launching worker threads.\n", encoding="utf-8")
+
+    n_doc, n_code, _ = ss.load_file(normal, "normal.md", "normal-skill", True, keep_text=True)
+    src_doc, src_code, _ = ss.load_file(src_file, "src.md", "", True)
+    s_doc = ss.build_doc(short_only, "short.md", "short-skill")
+    e_doc = ss.build_doc(empty_doc, "empty.md", "empty-skill")
+    ours = {"normal-skill": [n_doc], "short-skill": [s_doc], "empty-skill": [e_doc]}
+    ours_code = {"normal-skill": [n_code], "short-skill": [], "empty-skill": []}
+    src_corpus = ss.Corpus("src", docs=[src_doc], code=[src_code])
+    ctrl_corpus = ss.Corpus("control", docs=[ss.build_doc(ctrl_file, "ctrl.md")])
+
+    monkeypatch.setattr(ss, "SOURCES", [ss.Source("src", tmp_path)])
+    monkeypatch.setattr(ss, "load_ours", lambda: ours)
+    monkeypatch.setattr(ss, "load_ours_all", lambda: (ours, ours_code))
+    monkeypatch.setattr(ss, "load_corpus", lambda s: ctrl_corpus if s.name == "control" else src_corpus)
+    monkeypatch.setattr(ss.sr, "inventory", lambda *a, **kw: [])
+
+    args = types.SimpleNamespace(cache=str(tmp_path / "cache.npz"), semantic="tfidf", threshold=None)
+    report, docs = ss.run_report(args)
+    assert "| short-skill | 4 | 0.0% (src) | 0.0% | 0.0% (src) | 0.0% (src) | 0.0% |" in report
+    assert "| empty-skill | 0 | 0.0% (src) | 0.0% | 0.0% (src) | 0.0% (src) | 0.0% |" in report
+    assert "| empty-skill |" in docs

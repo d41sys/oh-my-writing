@@ -140,6 +140,31 @@ def test_strip_markers_keeps_a_heading_that_still_has_content():
     assert grade.strip_markers(text) == "## Notes\n\nReal line.\n"
 
 
+def test_strip_markers_keeps_heading_when_prose_follows_a_leading_marker():
+    text = "## Budget\n[ASK AUTHOR: confirm Q2 spend]\nQ1 spend was $48,000.\n"
+    assert grade.strip_markers(text) == "## Budget\nQ1 spend was $48,000.\n"
+    spaced = "## Budget\n\n[ASK AUTHOR: confirm Q2 spend]\n\nQ1 spend was $48,000.\n"
+    assert grade.strip_markers(spaced) == "## Budget\n\nQ1 spend was $48,000.\n"
+
+
+def test_strip_markers_respects_heading_levels_for_nested_and_emptied_sections():
+    kept_parent = "## Budget\n[ASK AUTHOR: intro]\n### Q1\nQ1 spend was $48,000.\n"
+    assert grade.strip_markers(kept_parent) == "## Budget\n### Q1\nQ1 spend was $48,000.\n"
+    dropped_both = "# Report\n\nReal intro.\n\n## Open questions\n### Legal\n[ASK AUTHOR: review]\n"
+    assert grade.strip_markers(dropped_both) == "# Report\n\nReal intro.\n"
+    dropped_before_higher = "## Draft\n### Notes\n[VERIFY: x]\n# Appendix\nKept.\n"
+    assert grade.strip_markers(dropped_before_higher) == "# Appendix\nKept.\n"
+
+
+def test_strip_markers_preserves_untouched_empty_headings_before_dropped_sections():
+    sibling = "## Untouched Empty\n## Open Questions\n[ASK AUTHOR: x]\n"
+    assert grade.strip_markers(sibling) == "## Untouched Empty\n"
+    sub_before_higher = "## Section A\nReal prose.\n### Empty Sub\n## Open Questions\n[ASK AUTHOR: x]\n"
+    assert grade.strip_markers(sub_before_higher) == "## Section A\nReal prose.\n### Empty Sub\n"
+    empty_sibling_child = "## Parent\n### Empty Child\n### Marker Child\n[ASK AUTHOR: x]\n"
+    assert grade.strip_markers(empty_sibling_child) == "## Parent\n### Empty Child\n"
+
+
 def test_parse_style_verdicts_reads_the_last_line_per_question():
     reply = ("HUMAN: A is plainer.\nVERDICT HUMAN: B\nFAITHFUL: both ok\n"
              "VERDICT HUMAN: A\nVERDICT FAITHFUL: tie")
