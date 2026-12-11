@@ -127,6 +127,8 @@ A missing item is a reporting gap; it becomes a flaw only when the text depends 
 | Gain smaller than run-to-run spread | Difference below the seed standard deviation | "No clear difference between methods" |
 | No significance test or interval for a small gain | BLEU or accuracy gain of a few tenths | Paired test or bootstrap with the right unit; in one survey of 769 MT papers, differences were mostly claimed without a test or a human check (measured) |
 | Test choice mismatched to the metric | t-test on a non-normal metric, test on pooled items | Choose a test that fits the metric and sampling (NLP guidance); report power where the gain is small |
+| Folds or reruns treated as independent | A standard t-test over cross-validation folds, or over reruns scored on one fixed test set | Folds share training data and reruns share test items, so the naive test is too confident; use a corrected resampled test, a paired test on the shared items, or report the spread without a p-value |
+| Spread missing with no reason given | One run per method, nothing said about reruns | State the run count and why there were no reruns (for example, a compute limit); keep the claim to that single run |
 | Seeds as independent samples of the world | Claims about "the method" from one dataset's seeds | The interval covers seed variation on this data only |
 | Performance reported without a tuning budget | Conclusion flips as the budget grows | Report validation score against the number of tuning trials or compute (measured) |
 

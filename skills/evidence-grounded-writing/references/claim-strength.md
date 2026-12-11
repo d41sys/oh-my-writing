@@ -47,7 +47,7 @@ Hedges versus levels:
 
 A hedge is right when the uncertainty is real and about the effect itself (an interval that spans zero, a preclinical result). It is wrong when it hides that the author does not know what the evidence covers. Stacked hedges collapse to one ("may possibly be able to reduce" becomes "may reduce"); never collapse to none when the evidence is that weak.
 
-Guarantee words ("always", "never", "all", "guarantees", "proven") ask for a proof or exhaustive check. A benchmark, however large, is a systematic claim. If no proof exists, downgrade the wording and keep the number.
+Guarantee words ("always", "never", "all", "guarantees", "proven") ask for a proof or exhaustive check. A benchmark, however large, is a systematic claim. If no proof exists, downgrade the wording and keep the number. A proof covers only its own assumptions: name them next to the guarantee, and check that the experiments run under them; where they do not hold, the guarantee does not carry over to the measured setting.
 
 ## 2. Claim types and the verbs that fit
 
