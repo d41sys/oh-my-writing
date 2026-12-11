@@ -17,6 +17,7 @@ Every helper returns (figure, warnings); warnings are things a reader could misr
 from __future__ import annotations
 
 import argparse
+from collections.abc import Sequence
 import csv
 import json
 import shutil
@@ -40,12 +41,15 @@ PRESETS = {
 }
 MARKERS = ["s", "o", "^", "v", "P", "X", "<", ">"]
 LINESTYLES = ["-", "--", "-.", ":"]
+OKABE_ITO = ["#0072b2", "#d55e00", "#009e73", "#cc79a7", "#56b4e9", "#e69f00", "#000000", "#7f7f7f"]
 DEEP = ["#4c72b0", "#dd8452", "#55a868", "#c44e52", "#8172b3", "#937860", "#da8bc3", "#8c8c8c", "#ccb974", "#64b5cd"]
-HIGHLIGHT_COLOR = "#ffa500"
+PALETTES = {"okabe-ito": OKABE_ITO, "deep": DEEP}
+HIGHLIGHT_COLOR = "#d55e00"
 BUBBLE_ALPHA = 0.7
 HIGHLIGHT_MARKER = "D"
 CONFUSION_CMAP = "PuRd"
-ZOOM_SHARE = 0.02
+ZOOM_SHARE = 0.20
+KNOWN_SUFFIXES = {".pdf", ".png", ".svg", ".eps"}
 
 _STATE = {"preset": "paper-double", "tex": False}
 
@@ -59,7 +63,7 @@ def tex_available() -> bool:
 
 def apply_style(preset: str = "paper-double", tex: bool | None = None) -> dict:
     """Computer Modern Sans words, bold labels and titles, light grid, black frame. LaTeX text when usable (or forced)."""
-    if preset not in PRESETS:
+    if not isinstance(preset, str) or preset not in PRESETS:
         raise ValueError(f"unknown preset {preset!r}; choose from {', '.join(PRESETS)}")
     p = PRESETS[preset]
     use_tex = tex_available() if tex is None else tex
@@ -108,16 +112,59 @@ def _has_tex_package(name: str) -> bool:
     return bool(found.stdout.strip())
 
 
-TEX_ESCAPES = {"%": r"\%", "&": r"\&", "#": r"\#", "_": r"\_", "°": r"\textdegree{}"}
+TEX_ESCAPES = {
+    "\\": r"\textbackslash{}",
+    "%": r"\%",
+    "&": r"\&",
+    "#": r"\#",
+    "_": r"\_",
+    "^": r"\textasciicircum{}",
+    "~": r"\textasciitilde{}",
+    "°": r"\textdegree{}",
+}
+
+
+def _find_math_end(text: str, start: int) -> int | None:
+    nxt = start + 1
+    if nxt >= len(text) or text[nxt].isspace() or text[nxt] in ")]}.;:,/":
+        return None
+    j = nxt
+    while j < len(text):
+        if text[j] == "\\" and j + 1 < len(text) and text[j + 1] == "$":
+            j += 2
+            continue
+        if text[j] == "$":
+            body = text[nxt:j]
+            if body and not body[-1].isspace() and body[-1] not in "([{/":
+                if not (j + 1 < len(text) and text[j + 1].isdigit()):
+                    return j
+            return None
+        j += 1
+    return None
 
 
 def _tex_escape(text: str) -> str:
-    """Escape LaTeX specials outside $...$ only, so math such as $\\rho_1$ keeps its subscript."""
-    parts = text.split("$")
+    """Escape LaTeX specials outside matched $...$ math spans, preserving \\$ and escaping literal $."""
     escapes = dict(TEX_ESCAPES, **{"€": _STATE.get("euro", r"\texteuro{}")})
-    for k in range(0, len(parts), 2):
-        parts[k] = "".join(escapes.get(ch, ch) for ch in parts[k])
-    return "$".join(parts)
+    out: list[str] = []
+    i, n = 0, len(text)
+    while i < n:
+        if text[i:i + 2] == r"\$":
+            out.append(r"\$")
+            i += 2
+            continue
+        if text[i] == "$":
+            end = _find_math_end(text, i)
+            if end is not None:
+                out.append(text[i:end + 1])
+                i = end + 1
+            else:
+                out.append(r"\$")
+                i += 1
+            continue
+        out.append(escapes.get(text[i], text[i]))
+        i += 1
+    return "".join(out)
 
 
 def bold(text: str) -> str:
@@ -170,17 +217,36 @@ def figsize(panels: int = 1, aspect: float = 0.42) -> tuple[float, float]:
     return w, max(w * aspect, 1.6) if panels > 1 else max(w * aspect * 1.2, 1.6)
 
 
-def series_styles(names: list[str], highlight: str | None = None) -> dict[str, dict]:
+def _resolve_palette(palette: str | Sequence[str] = "okabe-ito") -> list[str]:
+    if isinstance(palette, str):
+        if palette not in PALETTES:
+            raise ValueError(f"unknown palette {palette!r}; choose from {', '.join(PALETTES)}")
+        return list(PALETTES[palette])
+    if not isinstance(palette, (Sequence, np.ndarray)) or isinstance(palette, (bytes, bytearray)):
+        raise ValueError(f"palette must be a palette name or sequence of color strings, got {type(palette).__name__}")
+    colors = list(palette)
+    if not colors or not all(isinstance(c, str) and c for c in colors):
+        raise ValueError("palette must contain at least one color string")
+    return colors
+
+
+def series_styles(names: list[str], highlight: str | None = None,
+                  palette: str | Sequence[str] = "okabe-ito") -> dict[str, dict]:
     """One fixed look per method, so a method looks the same in every panel and every figure of a paper.
-    The highlighted method (usually the proposed one) gets orange diamonds and is drawn on top."""
-    palette = [c for k, c in enumerate(DEEP) if k != 1]
+    The highlighted method (usually the proposed one) gets vermillion diamonds and is drawn on top."""
+    colors = _resolve_palette(palette)
+    if isinstance(palette, str):
+        base_colors = [c for idx, c in enumerate(colors) if idx != 1]
+    else:
+        base_colors = [c for c in colors if c.lower() != HIGHLIGHT_COLOR.lower()] or colors
+    baseline_linestyles = [ls for ls in LINESTYLES if ls != "--"] + ["--"]
     styles, k = {}, 0
     for name in names:
         if name == highlight:
             styles[name] = {"color": HIGHLIGHT_COLOR, "marker": HIGHLIGHT_MARKER, "linestyle": "--", "zorder": 5}
             continue
-        styles[name] = {"color": palette[k % len(palette)], "marker": MARKERS[k % len(MARKERS)],
-                        "linestyle": LINESTYLES[k % 2], "zorder": 3}
+        styles[name] = {"color": base_colors[k % len(base_colors)], "marker": MARKERS[k % len(MARKERS)],
+                        "linestyle": baseline_linestyles[k % len(baseline_linestyles)], "zorder": 3}
         k += 1
     return styles
 
@@ -189,7 +255,7 @@ def zoom_warning(values, ylim, where: str) -> str | None:
     """A y-axis cut to a sliver of its scale makes a small gap look large; the caption must say so."""
     lo, hi = ylim
     top = max(abs(hi), abs(lo), 1e-12)
-    if lo > 0 and (hi - lo) / top < ZOOM_SHARE:
+    if lo > 0 and (hi - lo) / top < ZOOM_SHARE - 1e-12:
         spread = max(values) - min(values)
         return (f"{where}: y-axis spans {lo:g} to {hi:g} ({(hi - lo) / top:.1%} of its top value); the largest gap "
                 f"shown is {spread:.4g}. State the range in the caption or add a full-scale inset.")
@@ -202,17 +268,59 @@ def _letter(i: int, title: str | None) -> str:
     return title if title.lstrip().startswith("(") else f"({chr(97 + i)}) {title}"
 
 
-def method_lines(panels: list[dict], highlight: str | None = None, legend: str = "best"):
+def _panel_yerr(panel: dict, where: str) -> dict:
+    if "yerr" in panel and "band" in panel:
+        raise ValueError(f"{where}: specify either 'yerr' or 'band', not both")
+    raw = panel.get("yerr") if "yerr" in panel else panel.get("band")
+    if raw is None:
+        return {}
+    if not isinstance(raw, dict):
+        raise ValueError(f"{where}: yerr must be a mapping from series name to values")
+    return raw
+
+
+def _parse_yerr(raw, n: int, where: str) -> np.ndarray:
+    if not isinstance(raw, (list, tuple, np.ndarray)) or (isinstance(raw, np.ndarray) and raw.ndim == 0):
+        raise ValueError(f"{where}: yerr must be a sequence of numbers, got {type(raw).__name__}")
+    if len(raw) == 2 and all(isinstance(row, (list, tuple, np.ndarray)) for row in raw):
+        lo, hi = _values(raw[0]), _values(raw[1])
+        if lo.ndim != 1 or hi.ndim != 1 or len(lo) != n or len(hi) != n:
+            raise ValueError(f"{where}: asymmetric yerr rows ({len(lo)}, {len(hi)}) do not match {n} points")
+        err = np.vstack([lo, hi])
+    else:
+        err = _values(raw)
+        if err.ndim != 1 or len(err) != n:
+            raise ValueError(f"{where}: {err.size if err.ndim == 1 else err.shape} yerr values for {n} points")
+    finite = err[~np.isnan(err)]
+    if finite.size and (finite < 0).any():
+        raise ValueError(f"{where}: yerr values must be non-negative")
+    return err
+
+
+def _is_numeric_sequence(seq) -> bool:
+    return len(seq) > 0 and all(isinstance(v, (int, float, np.number)) and not isinstance(v, bool) for v in seq)
+
+
+def method_lines(panels: list[dict], highlight: str | None = None, legend: str = "best",
+                 palette: str | Sequence[str] = "okabe-ito"):
     """Side-by-side line panels comparing methods over a shared x (rounds, clients, ratio...).
-    Each panel: {"title", "x", "series": {name: values}, "xlabel", "ylabel", optional "ylim", "xlim"}."""
+    Each panel: {"title", "x", "series": {name: values}, "xlabel", "ylabel", optional "yerr"/"band", "ylim", "xlim"}."""
+    if not panels:
+        raise ValueError("panels must not be empty")
     names = list(dict.fromkeys(n for p in panels for n in p["series"]))
     if highlight and highlight in names:
         names = [n for n in names if n != highlight] + [highlight]
-    styles = series_styles(names, highlight)
+    styles = series_styles(names, highlight, palette=palette)
     fig, axes = plt.subplots(1, len(panels), figsize=figsize(len(panels)), squeeze=False)
     warnings = []
     for i, (ax, panel) in enumerate(zip(axes[0], panels)):
         x = panel["x"]
+        numeric_x = _is_numeric_sequence(x)
+        plot_x = x if numeric_x else [plain(str(v)) for v in x]
+        yerr_map = _panel_yerr(panel, f"panel {i + 1}")
+        unknown_err = [k for k in yerr_map if k not in panel["series"]]
+        if unknown_err:
+            raise ValueError(f"panel {i + 1}: yerr names unknown series {unknown_err}")
         values = []
         for name in names:
             if name not in panel["series"]:
@@ -224,12 +332,20 @@ def method_lines(panels: list[dict], highlight: str | None = None, legend: str =
             if gap:
                 warnings.append(gap)
             values += [float(v) for v in y if not np.isnan(v)]
-            ax.plot(x, y, label=plain(name), **styles[name])
+            ax.plot(plot_x, y, label=plain(name), **styles[name])
+            if name in yerr_map:
+                err = _parse_yerr(yerr_map[name], len(x), f"panel {i + 1}, {name}")
+                lo_band, hi_band = (y - err[0], y + err[1]) if err.ndim == 2 else (y - err, y + err)
+                ax.fill_between(plot_x, lo_band, hi_band, color=styles[name]["color"], alpha=0.18,
+                                linewidth=0, zorder=styles[name]["zorder"] - 1)
         ax.set_xlabel(bold(panel.get("xlabel", "")))
         ax.set_ylabel(bold(panel.get("ylabel", "")))
         if panel.get("title"):
             ax.set_title(bold(_letter(i, panel["title"]) if len(panels) > 1 else panel["title"]), pad=8)
-        ax.set_xlim(*(panel.get("xlim") or (min(x), max(x))))
+        if panel.get("xlim"):
+            ax.set_xlim(*panel["xlim"])
+        elif numeric_x and min(x) != max(x):
+            ax.set_xlim(min(x), max(x))
         if panel.get("ylim"):
             ax.set_ylim(*panel["ylim"])
         elif values and 0 <= min(values) and max(values) <= 1 < ax.get_ylim()[1]:
@@ -244,10 +360,14 @@ def method_lines(panels: list[dict], highlight: str | None = None, legend: str =
     return fig, warnings
 
 
-def stacked_bars(panels: list[dict], legend: str = "best"):
+def stacked_bars(panels: list[dict], legend: str = "best", hatch: bool = False,
+                 palette: str | Sequence[str] = "okabe-ito"):
     """Bars per category; a panel with several parts stacks them (a cost or time breakdown).
     Each panel: {"title", "categories", "parts": {name: values}, "xlabel", "ylabel"}."""
-    palette = DEEP
+    if not panels:
+        raise ValueError("panels must not be empty")
+    colors = _resolve_palette(palette)
+    stack_hatches = ["///", *HATCHES]
     fig, axes = plt.subplots(1, len(panels), figsize=figsize(len(panels)), squeeze=False)
     warnings = []
     for i, (ax, panel) in enumerate(zip(axes[0], panels)):
@@ -262,9 +382,10 @@ def stacked_bars(panels: list[dict], legend: str = "best"):
             if len(vals) != len(cats):
                 raise ValueError(f"panel {i + 1}, {name}: {len(vals)} values for {len(cats)} categories")
             if (vals < 0).any():
-                warnings.append(f"panel {i + 1}, {name}: negative values cannot stack; use grouped bars")
-            ax.bar(x, vals, width=0.6, bottom=bottom, label=plain(name), color=palette[k % len(palette)],
-                   edgecolor="white",
+                raise ValueError(f"panel {i + 1}, {name}: negative values cannot stack; use grouped bars")
+            ax.bar(x, vals, width=0.6, bottom=bottom, label=plain(name), color=colors[k % len(colors)],
+                   hatch=stack_hatches[k % len(stack_hatches)] if hatch else None,
+                   edgecolor="black" if hatch else "white",
                    linewidth=0.6)
             bottom += vals
         ax.set_xticks(x, [plain(c) for c in cats])
@@ -287,14 +408,16 @@ HATCHES = ["..", "xx", "\\\\", "++", "oo", "--"]
 
 
 def grouped_bars(panels: list[dict], highlight: str | None = None, value_labels: bool = False,
-                 hatch: bool = False):
+                 hatch: bool = False, palette: str | Sequence[str] = "okabe-ito"):
     """Methods side by side within each category (window, dataset, setting), one panel per metric.
-    Each panel: {"title", "categories" (or "x"), "series": {method: values}, "xlabel", "ylabel"}.
-    A method keeps its colour in every panel; the highlighted method is orange. hatch=True adds a pattern per
+    Each panel: {"title", "categories" (or "x"), "series": {method: values}, "xlabel", "ylabel", optional "yerr"/"band"}.
+    A method keeps its colour in every panel; the highlighted method is vermillion. hatch=True adds a pattern per
     method (diagonal for the highlighted one) for figures that may be printed in greyscale.
     One legend serves the whole figure."""
+    if not panels:
+        raise ValueError("panels must not be empty")
     names = list(dict.fromkeys(n for p in panels for n in p["series"]))
-    styles = series_styles(names, highlight)
+    styles = series_styles(names, highlight, palette=palette)
     patterns, k = {}, 0
     for name in names:
         if not hatch:
@@ -309,6 +432,10 @@ def grouped_bars(panels: list[dict], highlight: str | None = None, value_labels:
         cats = [str(c) for c in panel.get("categories", panel.get("x", []))]
         present = [n for n in names if n in panel["series"]]
         series = {n: _values(panel["series"][n]) for n in present}
+        yerr_map = _panel_yerr(panel, f"panel {i + 1}")
+        unknown_err = [n for n in yerr_map if n not in panel["series"]]
+        if unknown_err:
+            raise ValueError(f"panel {i + 1}: yerr names unknown series {unknown_err}")
         finite = [float(v) for y in series.values() for v in y if not np.isnan(v)]
         decimals = _label_decimals(finite)
         width = 0.8 / max(len(present), 1)
@@ -320,10 +447,13 @@ def grouped_bars(panels: list[dict], highlight: str | None = None, value_labels:
             gap = _gap_warning(f"panel {i + 1}", name, vals)
             if gap:
                 warnings.append(gap)
+            err = _parse_yerr(yerr_map[name], len(cats), f"panel {i + 1}, {name}") if name in yerr_map else None
+            bar_kwargs = {"yerr": err, "capsize": 3,
+                          "error_kw": {"elinewidth": 0.9, "ecolor": "black", "capthick": 0.9}} if err is not None else {}
             bars = ax.bar(x + (j - (len(present) - 1) / 2) * width, vals, width=width, label=plain(name),
                           color=styles[name]["color"], hatch=patterns[name],
                           edgecolor="black" if hatch else "white", linewidth=0.6,
-                          zorder=3)
+                          zorder=3, **bar_kwargs)
             if value_labels:
                 ax.bar_label(bars, labels=["" if np.isnan(v) else f"{v:,.{decimals}f}" for v in vals],
                              padding=2, rotation=90 if len(present) > 2 else 0,
@@ -338,9 +468,9 @@ def grouped_bars(panels: list[dict], highlight: str | None = None, value_labels:
         ax.grid(True, axis="y", linestyle="--", linewidth=0.5)
         ax.grid(False, axis="x")
         ax.set_axisbelow(True)
-        if any(v < 0 for v in finite):
+        if any(v < 0 for v in finite) or ax.get_ylim()[0] < 0:
             ax.axhline(0, color="black", linewidth=0.8, zorder=4)
-        elif ax.get_ylim()[0] != 0:
+        elif ax.get_ylim()[0] > 0:
             warnings.append(f"panel {i + 1}: bars must start at zero")
         if panel.get("title"):
             ax.set_title(bold(_letter(i, panel["title"]) if len(panels) > 1 else panel["title"]), pad=8)
@@ -348,9 +478,29 @@ def grouped_bars(panels: list[dict], highlight: str | None = None, value_labels:
     for ax in axes[0]:
         for handle, label in zip(*ax.get_legend_handles_labels()):
             handles.setdefault(label, handle)
-    fig.legend(list(handles.values()), list(handles), loc="upper center", ncol=len(handles), frameon=False,
-               bbox_to_anchor=(0.5, 1.0))
-    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    if handles:
+        max_cols = max(1, int(fig.get_figwidth() // 1.4))
+        ncol = min(len(handles), max_cols)
+        leg = fig.legend(list(handles.values()), list(handles), loc="upper center", ncol=ncol, frameon=False,
+                         bbox_to_anchor=(0.5, 1.0))
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+        while ncol > 1 and leg.get_window_extent(renderer).width > fig.bbox.width:
+            leg.remove()
+            ncol -= 1
+            leg = fig.legend(list(handles.values()), list(handles), loc="upper center", ncol=ncol, frameon=False,
+                             bbox_to_anchor=(0.5, 1.0))
+            fig.canvas.draw()
+            renderer = fig.canvas.get_renderer()
+        leg_h_in = leg.get_window_extent(renderer).height / fig.dpi
+        gap_in = 0.06
+        extra_h = max(0.0, leg_h_in + gap_in - 0.10 * fig.get_figheight())
+        if extra_h > 0:
+            fig.set_size_inches(fig.get_figwidth(), fig.get_figheight() + extra_h)
+        top_rect = max(0.35, 1.0 - (leg_h_in + gap_in) / fig.get_figheight())
+        fig.tight_layout(rect=(0, 0, 1, top_rect))
+    else:
+        fig.tight_layout()
     return fig, warnings
 
 
@@ -359,7 +509,9 @@ def confusion_grid(matrices: list[dict], color_by: str = "row-share"):
     color_by "row-share" shades each cell by its share of the true class, so a 9-sample class is as visible as a
     90,000-sample one; "count" shades by raw count (the majority class then dominates the colour).
     Each item: {"title", "labels", "matrix"}."""
-    if color_by not in {"row-share", "count"}:
+    if not matrices:
+        raise ValueError("matrices must not be empty")
+    if not isinstance(color_by, str) or color_by not in {"row-share", "count"}:
         raise ValueError("color_by is 'row-share' or 'count'")
     n = len(matrices)
     w = PRESETS[_STATE["preset"]]["width"]
@@ -382,7 +534,7 @@ def confusion_grid(matrices: list[dict], color_by: str = "row-share"):
                 ax.text(c, r, cell.replace(",", "{,}") if _STATE["tex"] else cell,
                         ha="center", va="center", fontsize=size, color="white" if shade[r, c] > cut else "black")
         ax.set_xticks(range(len(labels)), [plain(l) for l in labels], fontsize=size)
-        ax.set_yticks(range(len(labels)), [plain(l) for l in labels], fontsize=size, rotation=90, va="center")
+        ax.set_yticks(range(len(labels)), [plain(l) for l in labels], fontsize=size, rotation=0, va="center")
         ax.set_xlabel(bold("Predicted label"))
         ax.set_ylabel(bold("True label"))
         ax.grid(False)
@@ -394,29 +546,39 @@ def confusion_grid(matrices: list[dict], color_by: str = "row-share"):
             bar.set_label(plain("share of true class"), fontsize=size)
         if (rows == 0).any():
             warnings.append(f"matrix {i + 1}: a class has no true samples; its row is blank, not perfect")
-        if color_by == "count" and rows.max() > 50 * max(rows[rows > 0].min(), 1):
+        pos_rows = rows[rows > 0]
+        if color_by == "count" and pos_rows.size and rows.max() > 50 * max(pos_rows.min(), 1):
             warnings.append(f"matrix {i + 1}: class sizes differ more than 50x; colour by count hides errors in "
                             "small classes (use row-share)")
     fig.tight_layout()
     return fig, warnings
 
 
-def bubble_matrix(rows: list[str], cols: list, counts, xlabel: str, ylabel: str, scale: float | None = None):
+def _format_key(v: float) -> str:
+    if v >= 10 or float(v).is_integer():
+        return f"{v:,.0f}"
+    return f"{v:,.3g}"
+
+
+def bubble_matrix(rows: list[str], cols: list, counts, xlabel: str, ylabel: str, scale: float | None = None,
+                  palette: str | Sequence[str] = "okabe-ito"):
     """Count per (row, column) as bubble area, e.g. samples per class on each client. A size key is always drawn,
     because area alone cannot be read as a number."""
+    if len(rows) == 0 or len(cols) == 0:
+        raise ValueError("rows and cols must not be empty")
     counts = np.asarray(counts, dtype=float)
     if counts.shape != (len(rows), len(cols)):
         raise ValueError(f"counts shape {counts.shape} does not match {len(rows)} rows x {len(cols)} columns")
-    cmap = plt.get_cmap("tab10")
-    top = counts.max() or 1
+    colors = _resolve_palette(palette)
+    top = float(counts.max()) or 1.0
     scale = scale or 1500.0 / top
     w = PRESETS[_STATE["preset"]]["width"]
     fig, ax = plt.subplots(figsize=(w, max(w * 0.45, 2.0)))
     for j, name in enumerate(rows):
-        ax.scatter(range(len(cols)), [j] * len(cols), s=counts[j] * scale, color=cmap(j), alpha=BUBBLE_ALPHA,
-                   edgecolors="black", linewidths=0.5)
+        ax.scatter(range(len(cols)), [j] * len(cols), s=counts[j] * scale, color=colors[j % len(colors)],
+                   alpha=BUBBLE_ALPHA, edgecolors="black", linewidths=0.5)
     ax.set_xticks(range(len(cols)), [plain(str(c)) for c in cols])
-    ax.set_yticks(range(len(rows)), [plain(r) for r in rows])
+    ax.set_yticks(range(len(rows)), [plain(str(r)) for r in rows])
     ax.set_xlim(-0.6, len(cols) - 0.4)
     ax.set_ylim(-0.6, len(rows) - 0.4)
     ax.grid(True, linestyle="-.", alpha=0.5, linewidth=0.7)
@@ -428,7 +590,7 @@ def bubble_matrix(rows: list[str], cols: list, counts, xlabel: str, ylabel: str,
     diameter_pt = float(np.sqrt(max(keys) * scale))
     legend_pt = FontProperties(size=plt.rcParams["legend.fontsize"]).get_size_in_points()
     spacing = max(1.4, 0.75 * diameter_pt / legend_pt)
-    ax.legend(handles, [plain(f"{v:,.0f}") for v in keys], title=plain("count"), loc="upper left",
+    ax.legend(handles, [plain(_format_key(v)) for v in keys], title=plain("count"), loc="upper left",
               bbox_to_anchor=(1.01, 1.0), labelspacing=spacing, borderpad=0.9, handletextpad=1.5,
               frameon=False)
     fig.tight_layout()
@@ -444,17 +606,27 @@ def _nice_keys(top: float) -> list[float]:
     return [k for k in (first / 10, first / 2, first) if k > 0]
 
 
-def save(fig, base: str | Path, formats=("pdf", "png")) -> list[Path]:
+def _validate_dpi(dpi) -> int | float:
+    if isinstance(dpi, bool) or not isinstance(dpi, (int, float, np.number)) or not np.isfinite(dpi) or dpi <= 0:
+        raise ValueError(f"dpi must be a positive number, got {dpi!r}")
+    return dpi
+
+
+def save(fig, base: str | Path, formats=("pdf", "png"), dpi: int = 300) -> list[Path]:
     """Vector PDF for the paper, 300-dpi PNG for review and slides."""
-    base = Path(base)
-    base.parent.mkdir(parents=True, exist_ok=True)
-    out = []
-    for fmt in formats:
-        path = base.with_suffix("." + fmt)
-        fig.savefig(path)
-        out.append(path)
-    plt.close(fig)
-    return out
+    try:
+        dpi = _validate_dpi(dpi)
+        base = Path(base)
+        stem = base.with_suffix("") if base.suffix.lower() in KNOWN_SUFFIXES else base
+        stem.parent.mkdir(parents=True, exist_ok=True)
+        out = []
+        for fmt in formats:
+            path = Path(f"{stem}.{fmt}")
+            fig.savefig(path, dpi=dpi)
+            out.append(path)
+        return out
+    finally:
+        plt.close(fig)
 
 
 MISSING_CELLS = {"", "na", "n/a", "nan", "null", "none"}
@@ -489,20 +661,41 @@ def _csv_columns(path: Path) -> dict[str, list]:
     return out
 
 
+def _require_numeric_column(cols: dict[str, list], col: str, csv_name: str) -> list:
+    if col not in cols:
+        raise ValueError(f"{csv_name}: no column {col!r}; columns are {list(cols)}")
+    text = [v for v in cols[col] if isinstance(v, str)]
+    if text:
+        raise ValueError(f"{csv_name}: column {col!r} is not numeric (for example {text[0]!r})")
+    return cols[col]
+
+
 def _resolve_panel(panel: dict, root: Path) -> dict:
     """A panel may name a CSV instead of inline numbers: {"csv": "file.csv", "x": "col", "series": ["c1", "c2"]}."""
     if "csv" not in panel:
         return panel
-    cols = _csv_columns(root / panel["csv"])
+    csv_name = panel["csv"]
+    cols = _csv_columns(root / csv_name)
     missing = [c for c in [panel["x"], *panel["series"]] if c not in cols]
     if missing:
-        raise ValueError(f"{panel['csv']}: no column {missing}; columns are {list(cols)}")
-    for c in panel["series"]:
-        text = [v for v in cols[c] if isinstance(v, str)]
-        if text:
-            raise ValueError(f"{panel['csv']}: column {c!r} is not numeric (for example {text[0]!r})")
-    return {**{k: v for k, v in panel.items() if k not in {"csv", "x", "series"}},
-            "x": cols[panel["x"]], "series": {c: cols[c] for c in panel["series"]}}
+        raise ValueError(f"{csv_name}: no column {missing}; columns are {list(cols)}")
+    series = {c: _require_numeric_column(cols, c, csv_name) for c in panel["series"]}
+    yerr_spec = _panel_yerr(panel, csv_name)
+    if yerr_spec:
+        yerr = {
+            name: _require_numeric_column(cols, src, csv_name) if isinstance(src, str) else src
+            for name, src in yerr_spec.items()
+        }
+    else:
+        yerr = {
+            c: _require_numeric_column(cols, f"{c}_err", csv_name)
+            for c in panel["series"] if f"{c}_err" in cols
+        }
+    resolved = {**{k: v for k, v in panel.items() if k not in {"csv", "x", "series", "yerr", "band"}},
+                "x": cols[panel["x"]], "series": series}
+    if yerr:
+        resolved["yerr"] = yerr
+    return resolved
 
 
 def _stack_panel(panel: dict, root: Path) -> dict:
@@ -510,26 +703,34 @@ def _stack_panel(panel: dict, root: Path) -> dict:
     if "csv" not in panel:
         return panel
     p = _resolve_panel(panel, root)
-    return {**{k: v for k, v in p.items() if k not in {"x", "series"}}, "categories": p["x"], "parts": p["series"]}
+    return {**{k: v for k, v in p.items() if k not in {"x", "series", "yerr"}},
+            "categories": p["x"], "parts": p["series"]}
 
 
 def render(spec: dict, out: str | Path, root: Path | None = None) -> tuple[list[Path], list[str]]:
     root = root or Path(".")
     kind = spec["type"]
+    palette = spec.get("palette", "okabe-ito")
+    if "palette" in spec:
+        _resolve_palette(palette)
+    dpi = _validate_dpi(spec.get("dpi", 300))
     if kind == "lines":
-        fig, warnings = method_lines([_resolve_panel(p, root) for p in spec["panels"]], spec.get("highlight"))
+        fig, warnings = method_lines([_resolve_panel(p, root) for p in spec["panels"]], spec.get("highlight"),
+                                     palette=palette)
     elif kind == "stacked_bars":
-        fig, warnings = stacked_bars([_stack_panel(p, root) for p in spec["panels"]])
+        fig, warnings = stacked_bars([_stack_panel(p, root) for p in spec["panels"]],
+                                     hatch=spec.get("hatch", False), palette=palette)
     elif kind == "grouped_bars":
         fig, warnings = grouped_bars([_resolve_panel(p, root) for p in spec["panels"]], spec.get("highlight"),
-                                     spec.get("value_labels", False), spec.get("hatch", False))
+                                     spec.get("value_labels", False), spec.get("hatch", False), palette=palette)
     elif kind == "confusion":
         fig, warnings = confusion_grid(spec["matrices"], spec.get("color_by", "row-share"))
     elif kind == "bubbles":
-        fig, warnings = bubble_matrix(spec["rows"], spec["cols"], spec["counts"], spec["xlabel"], spec["ylabel"])
+        fig, warnings = bubble_matrix(spec["rows"], spec["cols"], spec["counts"], spec["xlabel"], spec["ylabel"],
+                                      palette=palette)
     else:
         raise ValueError(f"unknown type {kind!r}: lines, grouped_bars, stacked_bars, confusion or bubbles")
-    return save(fig, out), warnings
+    return save(fig, out, dpi=dpi), warnings
 
 
 def main(argv=None) -> int:
@@ -538,19 +739,22 @@ def main(argv=None) -> int:
     r = sub.add_parser("render", help="render a JSON chart spec to PDF and PNG")
     r.add_argument("spec")
     r.add_argument("--out", required=True, help="output path without extension")
-    r.add_argument("--preset", default="paper-double", choices=sorted(PRESETS))
+    r.add_argument("--preset", default=None, choices=sorted(PRESETS))
     r.add_argument("--no-tex", action="store_true", help="skip LaTeX text even when it is installed")
     r.add_argument("--strict", action="store_true", help="exit 1 when there are checks to fix or state")
     args = ap.parse_args(argv)
     spec_path = Path(args.spec)
     try:
         spec = json.loads(spec_path.read_text(encoding="utf-8"))
-        apply_style(spec.get("preset", args.preset), tex=False if args.no_tex else None)
+        if not isinstance(spec, dict):
+            raise ValueError("spec must be a JSON object")
+        preset = args.preset if args.preset is not None else spec.get("preset", "paper-double")
+        apply_style(preset, tex=False if args.no_tex else None)
         paths, warnings = render(spec, args.out, spec_path.parent)
     except KeyError as exc:
         print(f"error: the spec has no {exc} field", file=sys.stderr)
         return 2
-    except ValueError as exc:
+    except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     for p in paths:

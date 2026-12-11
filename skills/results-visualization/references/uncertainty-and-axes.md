@@ -2,7 +2,7 @@ Load when: a figure shows an average over runs or samples, a distribution, or an
 
 # Uncertainty, distributions and axes
 
-`plotstyle.py` draws no error bars, bands, box or strip plots and has no log or broken-axis option. Everything here is applied in matplotlib on the axes of a returned figure, or in a script of its own, and the caption states it. The script's own checks cover three things from this file: bars not starting at zero, a line axis that starts above zero and spans under 2% of its top value, and missing values drawn as gaps.
+`plotstyle.py` draws bands on lines and capped error bars on grouped bars from a `yerr` field; it draws no box or strip plots and has no log or broken-axis option. Everything else here is applied in matplotlib on the axes of a returned figure, or in a script of its own, and the caption states it. The script's own checks cover three things from this file: bars not starting at zero, a line axis that starts above zero and spans under 20% of its top value, and missing values drawn as gaps.
 
 ## Contents
 
@@ -86,7 +86,7 @@ Group-size thresholds in this table are judgement, not published cut-offs.
 | Rule | Detail |
 |---|---|
 | Zero baseline for bars and areas | Length is the code, so the baseline must be 0. Five experiments (2021) found truncated bars inflate perceived difference; an explanatory warning reduced the effect without removing it, and the effect persisted a day later and for PhD students in quantitative fields. A 2020 study across chart types found the effect survives designs that mark the truncation explicitly. |
-| Points and lines may use a narrower range | Position is the code, so a non-zero range is allowed. Choose it from the comparison, show enough context, and state the range in the caption. The script warns when a line axis starts above zero and spans under 2% of its top value. |
+| Points and lines may use a narrower range | Position is the code, so a non-zero range is allowed. Choose it from the comparison, show enough context, and state the range in the caption. The script warns when a line axis starts above zero and spans under 20% of its top value. |
 | Do not zoom to show a small gain | Plot the change against a baseline with a zero line, or the relative gain, instead of truncating. |
 | Axes do not stretch past the data | Empty range squeezes the data; stop at the data (and at 1.0 for a share). |
 | Log scale for ratios and wide spans | Equal steps are equal ratios, so use it for ratios and for data spanning more than about two orders of magnitude. Ticks at powers of ten, the base stated when it is not 10, the 1 as natural midpoint for ratios. Zero and negatives cannot appear: say how they were handled. |

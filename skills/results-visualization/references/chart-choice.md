@@ -22,13 +22,13 @@ Start from the sentence the figure must support, with its numbers. Then take the
 
 | Chart | Helper | Spec `type` | Not covered by the helper |
 |---|---|---|---|
-| Lines, one panel per setting, numeric x | `method_lines` | `lines` | error bars, bands, log axes, scatter-only series |
-| Grouped bars, one panel per metric | `grouped_bars` | `grouped_bars` | error bars, horizontal bars, dots |
+| Lines, one panel per setting, numeric x | `method_lines` | `lines` | log axes, scatter-only series |
+| Grouped bars, one panel per metric | `grouped_bars` | `grouped_bars` | horizontal bars, dots |
 | Stacked bars | `stacked_bars` | `stacked_bars` | error bars, percent-normalised stacks |
 | Confusion matrices side by side | `confusion_grid` | `confusion` | general heatmaps, other colour maps, diverging scales |
 | Bubble matrix with size key | `bubble_matrix` | `bubbles` | any other bubble use |
 
-Not drawn at all: scatter and Pareto plots, box, violin and strip plots, ROC and precision-recall curves, reliability diagrams, critical-difference diagrams, slope and paired plots, performance profiles, ranked dot plots, annotated heatmaps. A Python caller can add bands, error bars or a log axis to the axes of the returned figure before `save`; the spec cannot.
+Not drawn at all: scatter and Pareto plots, box, violin and strip plots, ROC and precision-recall curves, reliability diagrams, critical-difference diagrams, slope and paired plots, performance profiles, ranked dot plots, annotated heatmaps. Bands on lines and capped error bars on grouped bars come from `yerr` (see `spec-format.md`). A Python caller can add a log axis or other marks to the axes of the returned figure before `save`; the spec cannot.
 
 ## Question to chart
 

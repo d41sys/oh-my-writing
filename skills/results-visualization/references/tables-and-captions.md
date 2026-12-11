@@ -58,7 +58,7 @@ Rules:
 
 - The caption is the figure's title; no title inside the figure (ICML says so explicitly; Nature and PLOS put titles and legends in the text, not the artwork).
 - Place and case per venue: below figures; sentence case for NeurIPS and ICLR; "Figure 1: ..." form for ACL; 9 pt at ICML and CVPR, 10 pt at ACL and AAAI, so measure it against the style file.
-- Refer to colours together with a second cue ("orange dashed diamonds", not "orange"), because colour may be lost in print. Nature advises a coloured swatch with black text over coloured text in legends.
+- Refer to colours together with a second cue ("vermillion dashed diamonds", not "vermillion"), because colour may be lost in print. Nature advises a coloured swatch with black text over coloured text in legends.
 - State facts, not apologies. What data you do not have goes in the hand-over, not the caption. No new claims in the caption that the text does not support, and none the figure cannot show.
 - Do not open with "This figure shows"; the figure number already says that.
 - Alt text, where asked for (ICML's accessibility page), is separate: concise, plain language, naming what the figure shows and why it matters, not a copy of the caption.
