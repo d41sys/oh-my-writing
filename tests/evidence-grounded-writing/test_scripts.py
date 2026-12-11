@@ -552,6 +552,12 @@ def test_prose_between_horizontal_rules_is_not_eaten_as_frontmatter(tmp_path):
     assert data["claims"][0]["line"] == 2
 
 
+def test_frontmatter_keys_with_spaces_are_skipped(tmp_path):
+    text = "---\ntitle: Quarterly note\nLast updated: 2024-01-02\n---\nRevenue grew 40%.\n"
+    data = ledger(tmp_path, text)
+    assert [(c["line"], c["sentence"]) for c in data["claims"]] == [(5, "Revenue grew 40%.")]
+
+
 def test_directory_and_unreadable_file_exit_2_cleanly(tmp_path):
     proc_dir = run(str(tmp_path))
     assert proc_dir.returncode == 2

@@ -240,7 +240,7 @@ FENCE_OPEN_RE = re.compile(r"^([ \t]*)(`{3,}|~{3,})(.*)$")
 FENCE_CLOSE_RE = re.compile(r"^([ \t]*)(`{3,}|~{3,})[ \t]*$")
 TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)*\|?\s*$")
 RULE_RE = re.compile(r"^\s*(?:-{3,}|\*{3,}|_{3,})\s*$")
-_YAML_KEY_RE = re.compile(r"^(?:[A-Za-z_][A-Za-z0-9_.-]*|\"[^\"\n]+\"|'[^'\n]+')\s*:(?:\s|$)")
+_YAML_KEY_RE = re.compile(r"^(?:[A-Za-z_][A-Za-z0-9_. -]*|\"[^\"\n]+\"|'[^'\n]+')\s*:(?:\s|$)")
 
 
 def _indent(prefix: str) -> int:
