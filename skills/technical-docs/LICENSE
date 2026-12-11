@@ -1,0 +1,28 @@
+Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA 4.0)
+
+Copyright (c) 2026 d41sys
+
+This skill (skills/technical-docs/) is licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International Public License (CC-BY-SA 4.0).
+
+License summary: https://creativecommons.org/licenses/by-sa/4.0/
+Full legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Attribution and Modifications (Section 3(a)(1) & Section 3(b)(2)):
+- Adapted from Diátaxis by Daniele Procida and contributors:
+  https://diataxis.fr/
+  https://github.com/evildmp/diataxis-documentation-framework
+- Original material is licensed under CC-BY-SA 4.0
+  (https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+- Modifications: rewritten in our own words as an Agent Skill covering the
+  four documentation types (tutorial, how-to guide, reference, explanation)
+  and extended with guidance for READMEs, pull requests, commit messages,
+  changelogs, ADRs, migration guides, and code walkthroughs.
+- Adapter's License: this adapted material is shared under CC-BY-SA 4.0
+  (https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+- Attribution does not imply endorsement by the Diátaxis authors.
+
+Disclaimer of Warranties (Section 5):
+This material is offered as-is and as-available without warranties of any kind,
+to the extent permitted by applicable law. See Section 5 of the CC-BY-SA 4.0
+legal code for full terms.
