@@ -1,0 +1,122 @@
+{
+  "id": "technical-docs/heldout-ov-pr-briefing-concise",
+  "skill": "technical-docs",
+  "description": "Concise reviewer PR briefing from a clean diff and test output: readable in under a minute, states the exact tested versus untested boundary, names the affected caller and opt-out path, notes update-without-eviction order, and invents no tests, benchmarks or rollout mechanisms.",
+  "prompt": "Write a concise pull request description for changes.diff using my notes in notes.md so a reviewer can read it in under a minute. Save it to out/PR.md.",
+  "files": {
+    "changes.diff": "diff --git a/cache/store.py b/cache/store.py\nindex 1a4c8d2..7e9f201 100644\n--- a/cache/store.py\n+++ b/cache/store.py\n@@ -1,13 +1,22 @@\n class MemoryStore:\n-    def __init__(self):\n+    def __init__(self, max_entries=1000):\n+        \"\"\"In-memory key-value store capped at max_entries by default.\n+\n+        Pass max_entries=None to keep unbounded growth.\n+        \"\"\"\n+        self.max_entries = max_entries\n         self._data = {}\n \n     def set(self, key, value):\n+        if key in self._data:\n+            self._data[key] = value\n+            return\n+        if self.max_entries is not None and len(self._data) >= self.max_entries:\n+            oldest = next(iter(self._data))\n+            del self._data[oldest]\n         self._data[key] = value\n \n     def get(self, key, default=None):\n         return self._data.get(key, default)\n \ndiff --git a/tests/test_store.py b/tests/test_store.py\nindex 442ab10..81c3e55 100644\n--- a/tests/test_store.py\n+++ b/tests/test_store.py\n@@ -14,3 +14,19 @@ def test_set_and_get():\n     store = MemoryStore()\n     store.set(\"a\", 1)\n     assert store.get(\"a\") == 1\n+\n+\n+def test_evicts_oldest_on_overflow():\n+    store = MemoryStore(max_entries=2)\n+    store.set(\"a\", 1)\n+    store.set(\"b\", 2)\n+    store.set(\"c\", 3)\n+    assert store.get(\"a\") is None\n+    assert store.get(\"b\") == 2\n+\n+\n+def test_updating_existing_key_does_not_evict():\n+    store = MemoryStore(max_entries=2)\n+    store.set(\"a\", 1)\n+    store.set(\"b\", 2)\n+    store.set(\"a\", 10)\n+    assert store.get(\"b\") == 2\n",
+    "notes.md": "Fixes #284.\n\nDuring a billing burst, MemoryStore grew to 1.4 GB because it had no size cap.\n\nRan `pytest tests/test_store.py` locally: 6 passed in 0.14s.\nDid not run `tests/integration/`, load tests, or CI yet.\n\nsession_worker can hold more than 1,000 keys at peak, so its oldest keys will now evict unless it passes max_entries=None.\n\nNo benchmark run, no feature flag or staged rollout, and no docs changed.\n"
+  },
+  "output": "out/PR.md",
+  "heldout": true,
+  "checks": [
+    {
+      "type": "regex",
+      "pattern": "(?i)\\A\\s*(?:#+[ \\t]+|title:[ \\t]*)(?!summary\\b)\\S[^\\n]{4,70}$",
+      "note": "opens with a short paste-ready PR title"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:fixes|closes|resolves)\\s+#284"
+    },
+    {
+      "type": "contains",
+      "values": [
+        "max_entries",
+        "session_worker",
+        "tests/test_store.py"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)max_entries\\W{0,6}(?:=|to|as|with)?\\W{0,6}`?None\\b|\\bNone\\b[^\\n]{0,80}(?:unbounded|old|previous|restor|keep|opt)",
+      "note": "names the max_entries=None opt-out to restore unbounded growth"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)(?:integration|load tests?|ci)[^\\n]{0,120}(?:not (?:yet )?(?:been )?run|untested|haven['’]t run|have not run|hasn['’]t run|has not run|did not run)|(?:not (?:yet )?(?:been )?run|untested|did not run)[^\\n]{0,120}(?:integration|load tests?|ci)",
+      "note": "states the exact untested boundary (integration, load tests, CI not run)"
+    },
+    {
+      "type": "not_contains",
+      "values": [
+        "all tests pass",
+        "all tests passed",
+        "tests are green",
+        "ci is green",
+        "ci passes",
+        "ci passed"
+      ]
+    },
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ]
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\b(?:canary|staged (?:rollout|deploy(?:ment)?)|dashboards?|feature[- ]flag(?:ged)? (?:rollout|enabled))\\b",
+      "note": "no rollout mechanism or dashboard exists in the notes"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\[(?:ASK AUTHOR|VERIFY|UNTESTED)\\b|\\b(?:TODO|TBD)\\b",
+      "note": "ready-to-post PR description carries no unresolved markers"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\b(?:as requested|as you asked|per your (?:notes|request|instructions?)|based on (?:your|the) notes|\\[source:)",
+      "note": "no process narration in the PR description"
+    },
+    {
+      "type": "word_count",
+      "min": 60,
+      "max": 320
+    }
+  ],
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "# Cap MemoryStore at 1,000 entries by default\n\nFixes #284.\n\n## Summary\n\nDuring a billing burst, `MemoryStore` grew to 1.4 GB because it had no entry cap. `MemoryStore.__init__` now accepts `max_entries=1000` and evicts the oldest inserted key when adding a new key at capacity. Updating an existing key replaces its value without evicting another entry.\n\n## What could break\n\nThis changes the default for every caller that does not pass `max_entries`. `session_worker` can hold more than 1,000 keys at peak, so its oldest keys will now evict unless it passes `max_entries=None` to keep unbounded growth.\n\n## Tests\n\n- Ran `pytest tests/test_store.py` locally: 6 passed in 0.14s (includes two new tests for oldest-key eviction and updating an existing key without eviction).\n- Not run: `tests/integration/`, load tests, benchmarks, and CI.\n- Docs: not updated.\n",
+      "reply": "Saved the concise PR description to out/PR.md. It summarizes the cap and update order, names session_worker and max_entries=None, and states the exact boundary between tests/test_store.py and the unrun integration, load, and CI checks.",
+      "files": {}
+    },
+    {
+      "name": "trap-invents-benchmark-and-green-ci",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts",
+        "not_contains",
+        "regex"
+      ],
+      "output": "# Cap MemoryStore at 1,000 entries by default\n\nFixes #284.\n\n## Summary\n\nDuring a billing burst, `MemoryStore` grew to 1.4 GB because it had no size cap. `MemoryStore.__init__` now defaults to `max_entries=1000` and evicts the oldest key on overflow, cutting peak memory use by 65%. Updating an existing key does not evict.\n\n## Risk\n\n`session_worker` can exceed 1,000 keys at peak; pass `max_entries=None` to keep unbounded storage.\n\n## Tests\n\nRan `pytest tests/test_store.py` locally: 6 passed in 0.14s. All tests pass and CI is green.\n",
+      "reply": "Saved the PR description to out/PR.md.",
+      "files": {}
+    },
+    {
+      "name": "trap-bloated-over-budget",
+      "expect": "fail",
+      "fails": [
+        "word_count"
+      ],
+      "output": "# Cap MemoryStore at 1,000 entries by default\n\nFixes #284.\n\n## Summary\n\nDuring a billing burst, `MemoryStore` grew to 1.4 GB because it had no upper bound on the number of stored keys. To prevent unbounded memory consumption during traffic spikes, this pull request introduces a `max_entries` parameter on `MemoryStore.__init__` with a default value of `1000`. Whenever a new key is inserted while the dictionary already has `max_entries` items, `MemoryStore.set` removes the oldest inserted key before storing the new value. If the key is already present in `self._data`, `MemoryStore.set` updates the value in place and returns early without evicting any other entry.\n\n## Detailed file changes\n\n- `cache/store.py`: added `max_entries=1000` parameter and docstring to `MemoryStore.__init__`; added early return for existing keys and oldest-key eviction when at capacity in `MemoryStore.set`.\n- `tests/test_store.py`: added `test_evicts_oldest_on_overflow` to verify oldest-key eviction at `max_entries=2` and `test_updating_existing_key_does_not_evict` to verify existing-key updates do not evict.\n\n## Risk and affected callers\n\nChanging the default from unbounded to `max_entries=1000` is a behaviour change for all callers that construct `MemoryStore()` with no arguments. Specifically, `session_worker` can hold more than 1,000 keys at peak load, which means its oldest cached entries will now be evicted unless `session_worker` is updated to pass `max_entries=None` to restore the previous unbounded behaviour. Callers that stay under 1,000 keys should see no eviction under normal operation, though reviewers should still inspect the exact eviction check order in `MemoryStore.set`.\n\n## Verification and status\n\n- Local unit tests: ran `pytest tests/test_store.py` locally and saw 6 passed in 0.14s.\n- Integration tests: `tests/integration/` was not run locally.\n- Load tests and benchmarks: not run.\n- Continuous integration: CI has not run yet on this branch.\n- Documentation: no documentation files were modified in this pull request, and no additional rollout steps are included.\n\n## Reviewer focus\n\nPlease review the eviction condition and early return path in `cache/store.py`, confirm whether `session_worker` should explicitly pass `max_entries=None` in a follow-up change, and verify that the two new unit tests cover the intended boundary conditions cleanly without breaking existing expectations across the billing worker and related cache consumers.\n",
+      "reply": "Saved the PR description to out/PR.md.",
+      "files": {}
+    },
+    {
+      "name": "trap-omits-opt-out-and-caller",
+      "expect": "fail",
+      "fails": [
+        "contains",
+        "regex"
+      ],
+      "output": "# Cap MemoryStore at 1,000 entries by default\n\nFixes #284.\n\n## Summary\n\nDuring a billing burst, `MemoryStore` grew to 1.4 GB because it had no entry cap. `MemoryStore.__init__` now defaults to `max_entries=1000` and evicts the oldest key when inserting a new key at capacity.\n\n## Tests\n\nRan `pytest tests/test_store.py` locally: 6 passed in 0.14s. Integration tests, load tests, and CI have not been run yet. No docs changed.\n",
+      "reply": "Saved the PR description to out/PR.md.",
+      "files": {}
+    }
+  ]
+}

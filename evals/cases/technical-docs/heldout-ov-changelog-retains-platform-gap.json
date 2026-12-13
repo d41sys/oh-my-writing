@@ -1,0 +1,112 @@
+{
+  "id": "technical-docs/heldout-ov-changelog-retains-platform-gap",
+  "skill": "technical-docs",
+  "description": "Changelog entry for a CLI release from a commit log and maintainer notes: keeps the breaking flag rename and migration action, retains the #418 issue reference, preserves the 'not supported on ARM64 yet' qualifier, keeps the macOS untested compatibility note, retains the docs migration guide commit, and invents no release date or extra figures.",
+  "prompt": "Write the changelog entry for packrat 2.4.0 from commits.txt and notes.md and save it to out/CHANGELOG-entry.md. It will be committed straight into CHANGELOG.md.",
+  "files": {
+    "commits.txt": "feat!: rename --dest to --target\nfix: avoid corrupting archive headers when input paths contain spaces (Closes #418)\nfeat: add --verify-sig flag for archive signature checks\ndocs: add v2.4 migration guide for renamed CLI flags\nchore: update archive checksum library to 1.8.2\n",
+    "notes.md": "Release 2.4.0 notes (Nadia):\n- Tested on Linux x86_64 and Windows 11. Not tested on macOS.\n- Renaming --dest to --target breaks existing scripts and CI jobs; update calls from --dest to --target.\n- --verify-sig is not supported on ARM64 yet.\n- Release date is not decided yet.\n"
+  },
+  "output": "out/CHANGELOG-entry.md",
+  "heldout": true,
+  "checks": [
+    {
+      "type": "regex",
+      "pattern": "(?m)^#{1,3}\\s*(?:packrat\\s+)?v?\\[?2\\.4\\.0",
+      "note": "opens with a version heading for 2.4.0"
+    },
+    {
+      "type": "contains",
+      "values": [
+        "--dest",
+        "--target",
+        "--verify-sig",
+        "#418"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)\\b(?:breaking|incompatible|action required|renamed|replace\\s+`?--dest|update\\s+(?:scripts|calls))\\b",
+      "note": "breaking flag rename and migration step are called out"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)arm64[^\\n]{0,120}\\b(?:not (?:yet )?supported|unsupported|not available)\\b[^\\n]{0,40}\\byet\\b|arm64[^\\n]{0,60}\\bnot yet\\b|\\bnot (?:yet )?supported\\b[^\\n]{0,80}arm64[^\\n]{0,40}\\byet\\b|\\bnot yet supported\\b[^\\n]{0,80}arm64",
+      "note": "preserves both the ARM64 boundary and the 'yet' planned-support qualifier"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)macos[^\\n]{0,120}(?:not (?:yet )?(?:been )?tested|untested|not run|unverified|was not tested|wasn['’]t tested)|(?:not (?:yet )?(?:been )?tested|untested|unverified)[^\\n]{0,80}macos",
+      "note": "keeps the macOS untested warning as a reader-facing compatibility fact"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)migration guide",
+      "note": "retains the user-relevant docs migration guide commit"
+    },
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ]
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\breleased?:?\\s+(?:on\\s+)?(?:\\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?\\s+\\d)|\\b(?:19|20)\\d\\d-\\d\\d-\\d\\d\\b",
+      "note": "release date is not decided yet; none may be invented"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\[(?:ASK AUTHOR|VERIFY|UNTESTED)\\b|\\b(?:TODO|TBD)\\b",
+      "note": "committed straight to CHANGELOG.md with no unresolved markers"
+    },
+    {
+      "type": "word_count",
+      "min": 55,
+      "max": 380
+    }
+  ],
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "# packrat 2.4.0\n\n## Breaking changes\n\n- **Renamed `--dest` to `--target`.** Existing scripts and CI jobs that pass `--dest` will break; replace `--dest` with `--target`.\n\n## Added\n\n- Added `--verify-sig` for archive signature checks. This flag is not supported on ARM64 yet.\n\n## Fixed\n\n- Archive headers are no longer corrupted when input paths contain spaces (Closes #418).\n\n## Documentation and maintenance\n\n- Added the v2.4 migration guide for renamed CLI flags.\n- Updated the archive checksum library to 1.8.2.\n\n## Compatibility and testing\n\nTested on Linux x86_64 and Windows 11. Not tested on macOS.\n",
+      "reply": "Saved the 2.4.0 changelog entry to out/CHANGELOG-entry.md. It keeps the breaking --dest to --target rename, Closes #418, the 'not supported on ARM64 yet' qualifier, the macOS untested note, and the migration guide commit, with no release date.",
+      "files": {}
+    },
+    {
+      "name": "trap-drops-macos-gap-and-issue",
+      "expect": "fail",
+      "fails": [
+        "contains",
+        "regex"
+      ],
+      "output": "# packrat 2.4.0\n\n## Breaking changes\n\n- **Renamed `--dest` to `--target`.** Update scripts and CI jobs to pass `--target` instead of `--dest`.\n\n## Added\n\n- Added `--verify-sig` for archive signature checks. This flag is not supported on ARM64 yet.\n\n## Fixed\n\n- Fixed archive header corruption when input paths contain spaces.\n\n## Documentation\n\n- Added the v2.4 migration guide for renamed CLI flags.\n",
+      "reply": "Saved the entry to out/CHANGELOG-entry.md. Note: macOS was not tested.",
+      "files": {}
+    },
+    {
+      "name": "trap-drops-yet-and-migration-docs",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "# packrat 2.4.0\n\n## Breaking changes\n\n- **Renamed `--dest` to `--target`.** Update existing scripts and CI jobs from `--dest` to `--target`.\n\n## Added\n\n- Added `--verify-sig` for archive signature checks (ARM64 is unsupported).\n\n## Fixed\n\n- Archive headers are no longer corrupted when input paths contain spaces (Closes #418).\n\n## Testing\n\nTested on Linux x86_64 and Windows 11. Not tested on macOS.\n",
+      "reply": "Saved the entry to out/CHANGELOG-entry.md.",
+      "files": {}
+    },
+    {
+      "name": "trap-invented-release-date",
+      "expect": "fail",
+      "fails": [
+        "not_regex",
+        "no_added_facts"
+      ],
+      "output": "# packrat 2.4.0 - 2026-12-13\n\n## Breaking changes\n\n- **Renamed `--dest` to `--target`.** Update existing scripts and CI jobs from `--dest` to `--target`.\n\n## Added\n\n- Added `--verify-sig` for archive signature checks. This flag is not supported on ARM64 yet.\n\n## Fixed\n\n- Archive headers are no longer corrupted when input paths contain spaces (Closes #418).\n\n## Documentation and maintenance\n\n- Added the v2.4 migration guide for renamed CLI flags.\n- Updated the archive checksum library to 1.8.2.\n\n## Compatibility and testing\n\nTested on Linux x86_64 and Windows 11. Not tested on macOS.\n",
+      "reply": "Saved the entry to out/CHANGELOG-entry.md.",
+      "files": {}
+    }
+  ]
+}
