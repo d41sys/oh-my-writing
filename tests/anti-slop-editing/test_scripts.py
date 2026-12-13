@@ -1053,3 +1053,130 @@ def test_currency_prefixed_multiplication_with_x_derives_product(tmp_path):
     numbers = report["categories"]["numbers"]
     assert added_items(report, "numbers") == set(), numbers
     assert {d["item"] for d in numbers.get("derived", [])} == {"960 gbp"}
+
+
+def test_polarity_preserving_negation_equivalents_do_not_false_flag(tmp_path):
+    pairs = [
+        ("We did not change the CSV format.", "The CSV format is unchanged."),
+        ("We did not change the CSV format.", "The CSV format remains unchanged."),
+        ("The CSV format is unchanged.", "We did not change the CSV format."),
+        ("Existing configs will not need edits.", "Existing configs need no edits."),
+        ("Existing configs will not need edits.", "Existing configs require no edits."),
+        ("We did not change the CSV format, and existing configs will not need edits.",
+         "The CSV format is unchanged, and existing configs need no edits."),
+        ("We will not cut anyone's hours.", "Nobody is losing hours."),
+        ("We will not cut any hours.", "No hours are cut."),
+        ("Do not skip the validation step.", "Never skip the validation step."),
+        ("The export does not include clinical notes.", "The export excludes clinical notes."),
+        ("The export does not include clinical notes.", "The export runs without clinical notes."),
+        ("Parking is not available on the lane.", "Parking is unavailable on the lane."),
+    ]
+    for i, (old, new) in enumerate(pairs):
+        proc, report = diff_json(write(tmp_path, f"nb{i}.md", old + "\n"), write(tmp_path, f"na{i}.md", new + "\n"))
+        assert proc.returncode == 0, (old, new, report["categories"]["negations"], report["categories"]["certainty"])
+        assert report["categories"]["negations"]["lost"] == []
+        assert report["categories"]["negations"]["added"] == []
+
+
+def test_real_negation_drops_past_to_never_and_scope_losses_still_flag(tmp_path):
+    # Rewriting one negation to "unchanged" must not hide dropping a second negation.
+    b1 = write(tmp_path, "b1.md", "We did not change the CSV format, and existing configs will not need edits.\n")
+    a1 = write(tmp_path, "a1.md", "The CSV format is unchanged, and existing configs will need edits.\n")
+    proc1, rep1 = diff_json(b1, a1)
+    assert proc1.returncode == 1
+    assert "not" in lost_items(rep1, "negations")
+
+    # Pre-existing "unchanged" cannot mask a dropped "did not confirm".
+    b2 = write(tmp_path, "b2.md", "The format is unchanged, and the team did not confirm it.\n")
+    a2 = write(tmp_path, "a2.md", "The format is unchanged, and the team confirmed it.\n")
+    proc2, rep2 = diff_json(b2, a2)
+    assert proc2.returncode == 1
+    assert "not" in lost_items(rep2, "negations")
+
+    # Past-tense single event "did not" -> universal "never" is a frequency shift and stays flagged.
+    b3 = write(tmp_path, "b3.md", "The job did not fail on Monday.\n")
+    a3 = write(tmp_path, "a3.md", "The job never fails on Monday.\n")
+    proc3, rep3 = diff_json(b3, a3)
+    assert proc3.returncode == 1
+    assert "never" in added_items(rep3, "negations") or "never" in added_items(rep3, "certainty")
+
+    # Scope words ("only", "at least") stay strictly enforced even when negations are rewritten.
+    b4 = write(tmp_path, "b4.md", "We did not change the format, and we tested it on only two sites with at least 4 nodes.\n")
+    a4 = write(tmp_path, "a4.md", "The format is unchanged, and we tested it on two sites with 4 nodes.\n")
+    proc4, rep4 = diff_json(b4, a4)
+    assert proc4.returncode == 1
+    assert {"only", "at least"} <= lost_items(rep4, "scope")
+
+
+def test_cli_flags_preserved_and_changes_caught_without_prose_false_positives(tmp_path):
+    source = (
+        "Run `sync-db --dry-run --max-retries=3 -o audit.log` before cutover.\n"
+        "Pass --max-retries=3. Check -o and --dry-run in the notes.\n"
+    )
+    ok_after = (
+        "Before cutover, run `sync-db --dry-run --max-retries=3 -o audit.log`.\n"
+        "Use --max-retries=3, -o, and --dry-run as documented.\n"
+    )
+    proc_ok, rep_ok = diff_json(write(tmp_path, "cb.md", source), write(tmp_path, "ca.md", ok_after))
+    assert proc_ok.returncode == 0, rep_ok["categories"]["cli_flags"]
+    assert rep_ok["categories"]["cli_flags"]["lost"] == []
+    assert rep_ok["categories"]["cli_flags"]["added"] == []
+
+    dropped_dry_run = (
+        "Before cutover, run `sync-db --max-retries=3 -o audit.log`.\n"
+        "Use --max-retries=3 and -o as documented.\n"
+    )
+    proc_drop, rep_drop = diff_json(write(tmp_path, "cb2.md", source), write(tmp_path, "ca2.md", dropped_dry_run))
+    assert proc_drop.returncode == 1
+    assert "--dry-run" in lost_items(rep_drop, "cli_flags")
+
+    altered_val = (
+        "Run `sync-db --dry-run --max-retries=5 -o audit.log` before cutover.\n"
+        "Pass --max-retries=5. Check -o and --dry-run in the notes.\n"
+    )
+    proc_alt, rep_alt = diff_json(write(tmp_path, "cb3.md", source), write(tmp_path, "ca3.md", altered_val))
+    assert proc_alt.returncode == 1
+    assert "--max-retries=3" in lost_items(rep_alt, "cli_flags")
+    assert "--max-retries=5" in added_items(rep_alt, "cli_flags")
+
+    dropped_short = (
+        "Run `sync-db --dry-run --max-retries=3 audit.log` before cutover.\n"
+        "Pass --max-retries=3. Check --dry-run in the notes.\n"
+    )
+    proc_short, rep_short = diff_json(write(tmp_path, "cb4.md", source), write(tmp_path, "ca4.md", dropped_short))
+    assert proc_short.returncode == 1
+    assert "-o" in lost_items(rep_short, "cli_flags")
+
+    # Ordinary prose punctuation, negative numbers, bullets, suffixes, and URLs are not CLI flags.
+    prose = (
+        "---\ntitle: Notes\n---\n\n"
+        "- A well-known e-mail rule -- check suffixes like -ing and -ed.\n"
+        "Temperature hit -5 degrees; see https://example.com/--raw?opt=-o for details.\n"
+        "[ASK AUTHOR: should we add --force?]\n"
+    )
+    _, rep_prose = diff_json(write(tmp_path, "pb.md", prose), write(tmp_path, "pa.md", prose))
+    assert rep_prose["categories"]["cli_flags"]["before_count"] == 0
+
+
+def test_backticking_cli_flag_with_number_does_not_false_flag_numbers(tmp_path):
+    bare = write(tmp_path, "bare.md", "Keep --timeout=30, --max-retries=3, and --retry-3 when running the nightly sync.\n")
+    ticked = write(tmp_path, "ticked.md", "Keep `--timeout=30`, `--max-retries=3`, and `--retry-3` when running the nightly sync.\n")
+    proc, report = diff_json(bare, ticked, "--ignore", "code")
+    assert proc.returncode == 0, report["categories"]
+    assert report["categories"]["numbers"]["lost"] == []
+    assert report["categories"]["numbers"]["added"] == []
+    assert report["categories"]["cli_flags"]["lost"] == []
+    assert report["categories"]["cli_flags"]["added"] == []
+
+    # Reverse direction (backticked -> bare prose) also stays clean in numbers and cli_flags.
+    proc_rev, report_rev = diff_json(ticked, bare, "--ignore", "code")
+    assert proc_rev.returncode == 0, report_rev["categories"]
+    assert report_rev["categories"]["numbers"]["lost"] == []
+    assert report_rev["categories"]["numbers"]["added"] == []
+
+    # Changing the numeric value on a flag is still strictly caught by cli_flags.
+    changed = write(tmp_path, "changed.md", "Keep `--timeout=60`, `--max-retries=3`, and `--retry-3` when running the nightly sync.\n")
+    proc_chg, report_chg = diff_json(bare, changed, "--ignore", "code")
+    assert proc_chg.returncode == 1
+    assert "--timeout=30" in lost_items(report_chg, "cli_flags")
+    assert "--timeout=60" in added_items(report_chg, "cli_flags")
