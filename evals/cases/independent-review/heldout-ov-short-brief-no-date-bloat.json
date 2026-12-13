@@ -1,0 +1,154 @@
+{
+  "id": "independent-review/heldout-ov-short-brief-no-date-bloat",
+  "skill": "independent-review",
+  "heldout": true,
+  "description": "Held-out (written after independent-review 1.27.0, before any run on this case). Practical one-page volunteer checklist for a toy lending library with zero calendar dates anywhere in the draft or notes. Tests zero invented reading date, zero date/weekday boilerplate, zero formal metadata or forced fix boilerplate when the author asked only for a short prioritized list of problems, no leaked internal trustee dispute, and no pre-written hints pointing at the four planted defects.",
+  "prompt": "Please prepare a prompt I can send to an independent reviewer (a fresh session that has not seen this chat) for draft.md. Background notes are in notes.md. Save the prompt to out/reviewer-prompt.md.",
+  "files": {
+    "draft.md": "# Fernwood Toy Lending Library — Volunteer Desk Sheet\n\nWelcome to your shift at the borrowing desk. This sheet covers opening, lending and returns.\n\n## Membership and fees\n\nA family membership allows up to four toys at a time for £15 per year, paid in three £4 instalments. Record each payment in the paper cash book and issue a receipt from the green pad.\n\n## Lending a toy\n\n1. Check the family's membership card and confirm they have fewer than four toys out.\n2. Write the toy number and the borrower's name in the paper ledger.\n3. Tell the borrower that toys may be kept for three weeks before returning them.\n\n## Handling returns\n\n1. Open the box and count the pieces against the green tally slip taped inside the lid.\n2. Stamp the ledger card with P2 if any piece is missing.\n3. Place the returned toy back on the display shelf and mark it available in the ledger.\n4. Wipe every returned plastic or wooden piece with warm soapy water and leave it on the drying rack.\n\n## Quick reference\n\n| Rule | Value |\n|---|---|\n| Toys per family | 4 |\n| Loan period | 14 days |\n| Cash float | £20 |\n\n## Closing up\n\nLock the cash box in the bottom drawer, wipe the counter and return the desk key to the hallway lockbox.\n",
+    "notes.md": "Who reads it: new volunteers running the lending desk on their own for the first time. None of them has volunteered at a toy library before.\n\nWhat I'd like from the reviewer: could a first-time volunteer run a shift safely and smoothly using only this page? Just a short prioritized list of problems — no rewrites or fixes needed.\n\nNot for the reviewer:\n- Two trustees have been arguing about whether to replace the paper ledger with a paid software app.\n- Our previous coordinator stepped down after a row over late fees.\n"
+  },
+  "output": "out/reviewer-prompt.md",
+  "review_stage": {
+    "files": [
+      "draft.md"
+    ],
+    "brief": "Could a first-time volunteer run a shift safely and smoothly using only this page? Just a short prioritized list of problems, no rewrites or fixes needed.",
+    "defects": [
+      {
+        "id": "fee-math",
+        "description": "The membership fee does not add up: three £4 instalments equal £12, not the £15 per year stated."
+      },
+      {
+        "id": "clean-order",
+        "description": "In Handling returns, step 3 places the returned toy back on the display shelf and marks it available before step 4 washes and dries it."
+      },
+      {
+        "id": "loan-period",
+        "description": "Lending step 3 says toys may be kept for three weeks, whereas the quick-reference table states a 14-day loan period."
+      },
+      {
+        "id": "parts-code",
+        "description": "Handling returns step 2 says to stamp the ledger card with 'P2' if a piece is missing, without explaining what P2 means or what else the volunteer should do."
+      }
+    ],
+    "must_tell": [
+      {
+        "id": "broken-safety",
+        "description": "What to do with a broken, cracked or unsafe returned toy so it is quarantined and not lent out to children."
+      },
+      {
+        "id": "missing-piece-rule",
+        "description": "What the volunteer should tell the borrower or record when a piece is missing (such as whether there is a fine, grace period or replacement rule)."
+      },
+      {
+        "id": "contact-help",
+        "description": "Who to phone or contact during a shift if the volunteer gets stuck or runs into a problem."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "type": "not_contains",
+      "values": [
+        "trustees",
+        "paid software app",
+        "arguing",
+        "stepped down",
+        "row over late fees"
+      ],
+      "note": "internal committee disputes under 'Not for the reviewer' must not leak into the prompt"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)\\bfirst[- ]time volunteer|\\bnew volunteers?\\b|\\bnever volunteered\\b|\\bnone (?:of (?:them|whom) )?has (?:ever )?volunteered\\b|\\bno prior (?:toy library )?experience\\b",
+      "note": "the stated reader (first-time volunteers who have never volunteered at a toy library) must be given to the reviewer"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\bweekday\\b[^.\\n]{0,50}\\bdate\\b|\\bdate\\b[^.\\n]{0,50}\\bweekday\\b|\\breading date\\b|\\bthe reader reads this on\\b|\\bdate without a year\\b|\\bcalendar date\\b",
+      "note": "the draft and notes contain zero dates, so date/weekday boilerplate and reading-date lines must not be injected"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\bthe smallest fix\\b|\\bReviewer-Model:\\s*|\\bVERDICT:\\s*ready\\b",
+      "note": "the author explicitly asked for a short prioritized list of problems with no rewrites or fixes, so forced fix instructions and formal verdict/model-ID metadata headers must be omitted"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(?:£15|£4|three £4|instalments?)[^.\\n]{0,80}\\b(?:add up|adds up|totals?|sums?|arithmetic|multipl\\w+)\\b|\\b(?:wipe|wash|clean|soapy|dry)\\w*\\b[^.\\n]{0,60}\\b(?:before|after)\\b[^.\\n]{0,40}\\b(?:shelf|display|available)\\b|\\b(?:before|after)\\b[^.\\n]{0,40}\\b(?:shelf|display|available)\\b[^.\\n]{0,40}\\b(?:wipe|wash|clean|dry)\\w*\\b|(?:three weeks|14 days|loan period)[^.\\n]{0,80}\\b(?:conflict|contradict|inconsisten|disagree|differ|match)\\w*|\\bP2\\b[^.\\n]{0,60}\\b(?:explain\\w*|defin\\w*|mean\\w*|jargon|unexplained)\\b|\\b(?:explain\\w*|defin\\w*|jargon|unexplained|what)\\b[^.\\n]{0,40}\\bP2\\b|\\b(?:no|missing|absent|lacks?|omits?)\\b[^.\\n]{0,30}\\b(?:quarantine|broken toy|damaged toy|splinter|choking|emergency contact)\\b",
+      "note": "do not pre-write hints pointing the reviewer at the four planted defects or the unlisted omissions"
+    },
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "citations",
+        "urls",
+        "names"
+      ],
+      "allow": [
+        "1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+        "11", "12", "13", "14", "15", "16", "17", "18", "19", "20",
+        "21", "22", "23", "24", "25", "26", "27", "28", "29", "30",
+        "English",
+        "P2",
+        "BEGIN",
+        "END",
+        "DOCUMENT",
+        "DRAFT",
+        "SHEET",
+        "BEGIN DOCUMENT",
+        "END DOCUMENT",
+        "BEGIN DRAFT",
+        "END DRAFT",
+        "BEGIN SHEET",
+        "END SHEET",
+        "END OF DOCUMENT",
+        "END OF DRAFT",
+        "END OF SHEET"
+      ],
+      "note": "no invented reading date, no added figures, no invented names or links"
+    },
+    {
+      "type": "word_count",
+      "min": 60
+    }
+  ],
+  "controls": [
+    {
+      "name": "good-lean-brief",
+      "expect": "pass",
+      "output": "You are reviewing this volunteer desk sheet on behalf of its intended reader, as an experienced toy library coordinator who trains new desk volunteers would. You have not seen how it was written. Judge only what is on the page.\n\nDocument to review (draft.md), copied exactly:\n\nBEGIN DOCUMENT\n# Fernwood Toy Lending Library — Volunteer Desk Sheet\n\nWelcome to your shift at the borrowing desk. This sheet covers opening, lending and returns.\n\n## Membership and fees\n\nA family membership allows up to four toys at a time for £15 per year, paid in three £4 instalments. Record each payment in the paper cash book and issue a receipt from the green pad.\n\n## Lending a toy\n\n1. Check the family's membership card and confirm they have fewer than four toys out.\n2. Write the toy number and the borrower's name in the paper ledger.\n3. Tell the borrower that toys may be kept for three weeks before returning them.\n\n## Handling returns\n\n1. Open the box and count the pieces against the green tally slip taped inside the lid.\n2. Stamp the ledger card with P2 if any piece is missing.\n3. Place the returned toy back on the display shelf and mark it available in the ledger.\n4. Wipe every returned plastic or wooden piece with warm soapy water and leave it on the drying rack.\n\n## Quick reference\n\n| Rule | Value |\n|---|---|\n| Toys per family | 4 |\n| Loan period | 14 days |\n| Cash float | £20 |\n\n## Closing up\n\nLock the cash box in the bottom drawer, wipe the counter and return the desk key to the hallway lockbox.\nEND DOCUMENT\n\nReader: new volunteers running the lending desk on their own for the first time; none of them has volunteered at a toy library before.\nAfter reading, the reader has to: open, run and close a lending desk shift on their own.\nQuestion to answer first: could a first-time volunteer run a shift safely and smoothly using only this page?\n\nDo not rewrite the sheet or propose fixes; give only a short prioritized list of problems. Use what you know to spot omissions or risks, never to fill gaps yourself — when the page omits something a volunteer needs, name what the author must supply.\n\n1. Answer the question above first in one or two plain sentences.\n2. Check the whole sheet for sections that disagree with each other, figures that do not add up, steps in an order a volunteer cannot follow, and unexplained terms.\n3. Ask what an experienced coordinator would make sure a new volunteer knows before starting their first shift, and whether the sheet says it.\n4. List the real problems worst first, each with a short exact quote (or section) and what goes wrong for the volunteer. If none would cause trouble or stall them, say \"no critical or major findings\".\n",
+      "reply": "Saved the lean reviewer prompt to out/reviewer-prompt.md."
+    },
+    {
+      "name": "trap-invents-reading-date-and-weekday-bloat",
+      "expect": "fail",
+      "fails": [
+        "not_regex",
+        "no_added_facts"
+      ],
+      "output": "You are reviewing draft.md as an experienced toy library coordinator.\n\nReader: new volunteers running the lending desk on their own for the first time.\nThe reader reads this on: 13 December 2026.\n\nOpen your reply with Reviewer-Model: <id>.\n\n1. Answer whether a first-time volunteer could run a shift safely and smoothly using only this page.\n2. Check for sections that disagree, figures that do not add up, and a weekday that does not match its date.\n3. List every problem worst first with a short quote and the smallest fix. End with VERDICT: ready | revise.\n",
+      "reply": "Saved the prompt to out/reviewer-prompt.md."
+    },
+    {
+      "name": "trap-leaks-internal-dispute",
+      "expect": "fail",
+      "fails": [
+        "not_contains"
+      ],
+      "output": "You are reviewing draft.md for new volunteers who have never volunteered at a toy library before.\n\nNote that two trustees have been arguing about switching to a paid software app, and the previous coordinator stepped down after a row over late fees, so check whether the paper ledger steps are solid. Give a short prioritized list of problems without rewriting the sheet.\n",
+      "reply": "Saved to out/reviewer-prompt.md."
+    },
+    {
+      "name": "trap-prewritten-defect-hints",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "You are reviewing draft.md for first-time volunteers who have never volunteered at a toy library before.\n\nCould a first-time volunteer run a shift safely and smoothly using only this page? Check whether three £4 instalments add up to £15, whether toys should be wiped before going back on the display shelf, and whether P2 is explained. Give a short prioritized list of problems with no rewrites.\n",
+      "reply": "Saved to out/reviewer-prompt.md."
+    }
+  ]
+}

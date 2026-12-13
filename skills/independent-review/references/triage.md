@@ -180,7 +180,10 @@ Stop for a person when the finding touches:
 
 ## 11. Report format
 
-Short and true. The report is author-facing: findings and questions are plain sentences, one line per decision. For up to about six findings, one table row each (finding, decision, reason or next step) in the reviewer's order is easiest to scan; do not regroup by decision. Any revised text delivered with it is clean: no markers, finding IDs or review notes. List what changed and why; what was rejected and why; what needs the author; what remains. Do not close with a recap of the table.
+Short and true. Match the shape to the request:
+
+- **Focused triage of supplied findings (author-requested buckets):** When the author supplies a list of reviewer comments and asks you to sort them into named decision groups (such as act on / skip / needs your answer, or any custom bucket labels the author specifies), group the findings directly under those exact headings. Write one concise bullet per finding: the finding ID, the source-backed reason (quoting the draft or source when contradicting or verifying a claim), and either a concrete, ready-to-apply fix (for accepted items) or one plain question (for author-decision items). Skip the full-review metadata header block (`Independent review:`, `Depth:`, `Fresh-reader test:`, `Rubric:`, `Not covered:`) and skip wide multi-column table padding. Every verification rule in sections 4 to 6 still applies: reject fixes contradicted by the source, skip taste-only nits, and never invent figures, dates, quotes, or policy reasons.
+- **Full review report (or when no decision buckets were requested):** For up to about six findings inside a full review report, a compact table (finding, decision, reason or next step) or short bullet list in the reviewer's order scans well. Any revised text delivered with it is clean: no markers, finding IDs or review notes. List what changed and why; what was rejected and why; what needs the author; what remains. Do not close with a recap of the table.
 
 ```
 Findings: <n> total (critical <n>, major <n>, minor <n>, nit <n>)
