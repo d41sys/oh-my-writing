@@ -234,6 +234,44 @@ What else the run showed:
   - Run `v-house-rule2` (step 3 now says to keep a quote's words or report it without quotation marks, and to keep code byte-identical because `a; b` and `a && b` differ): skill 1 of 3 pass, no skills 0 of 3. The skill loaded in 2 runs, and both called `slop_scan.py --ban semicolon --ban em-dash`. One passed; the other still split the command. The run without the skill misquoted nothing but split the command. No skills misquoted Dana 3 of 3. Judge: skill 2-1; the one no-skills win cites removing the command's semicolon too. Keeping code byte-identical under a house rule is a policy the judge does not share; it stays because a rewritten command can behave differently.
 - **One check was corrected after the run.** In `edit-punchline-keeps-every-except` the stranded-auxiliary check also flagged ordinary ellipsis inside a longer sentence ("came up cleanly, but the replica didn't."). Narrowed to a short clause standing alone, the case passes 3 of 3 with skills, 3 of 3 with the placebo and 1 of 3 without skills, and the totals become 77%, 32% and 39%. The pre-registered answers above use the numbers as run (`report-as-run.md` in the results folder).
 
+## Pre-registered A/B runs and cross-model log (13 December 2026)
+
+Every run below was pre-registered before execution (`evals/prereg/v-ov-*.md`), run with `omp` (3 repeats per `(case, condition)`, 0 unrecovered host errors), gated by `evals/gate.py check --reference-condition variant-pre`, and judged blindly in both presentation orders (ties and order-inconsistent picks excluded from W-L splits and reported beside them). Revisions that missed any pre-registered rule were strictly reverted even when they improved pass rates or partial judge splits.
+
+### Shipped upgrades (draft PRs open against `main`)
+
+| Skill / Slice | Draft PR | Model | Cases (new held-out) | Check pass (new vs pre vs base) | `gate.py` | Blind judge vs pre (held-out) | Blind judge vs base (pre vs base) |
+|---|---|---|---|---|---|---|---|
+| `technical-docs` `1.13.1 -> 1.14.0` (`v-ov-techdocs-114`) | #32 | `claude-sonnet-5-5` | 7 (3 `heldout-ov-*`) | **66.7%** vs 42.9% vs 38.1% (+23.8 pts) | PASS (`check_pass_rate`, `length_deviation` better; `invented_facts` -50%) | **11-4** (**4-2** ho) | **9-9** (pre 3-10, **+7 swing**) |
+| `report-writing` `1.23.0 -> 1.24.0` (`v-ov-report-124`) | #33 | `claude-sonnet-5-5` | 8 (3 `heldout-ov-*`) | **29.2%** vs 20.8% vs 8.3% (+8.4 pts) | PASS (`check_pass_rate` +0.049 better) | **8-4** (**5-1** ho) | **13-3** (pre 13-5, +2 swing; **6-1** ho) |
+| `independent-review` `1.26.0 -> 1.27.0` (`v-ov-review-127-r2`) | #34 | `claude-sonnet-5-5` | 11 (3 `heldout-ov-*`) | **84.8%** vs 72.7% vs 78.8% (+12.1 pts; 9/9 ho) | PASS (`invented_facts` -50%; 0 reading-date leaks) | **21-5** (**18-0** prompts, **5-1** ho) | **11-10 WIN** (pre 5-16, **+12 swing**; triage 6-4) |
+| `results-visualization` 6-case suite (`v-ov-results-viz`) | #31 | `claude-sonnet-5-5` | 6 (2 held-out; 0 skill edits) | 83.3% (15/18) vs 83.3% calibrated (100% loaded) | N/A (new suite baseline) | N/A | 5-6 (3 tie, 4 inc; 2-0 grouped-bars, 2-0 IEEE) |
+| `results-visualization` `1.7.0 -> 1.8.0` (`v-ov-results-viz-180-r3`) | #36 | `claude-sonnet-5-5` | 8 (2 `heldout-ov2-*`) | **66.7%** vs 45.8% vs 54.2% (+20.8 pts; **5/6** ho2) | PASS (`check_pass_rate`, `case_passed` better; **0** leaked markers vs 0.095 pre) | **14-3** (**3-1** ho2, **4-1** lines) | **8-6 WIN** (pre 9-9, +2 swing) |
+| Local CI & controls speedup (`tests/_meta`, `evals/grade.py`) | #35 | deterministic | all 98 cases, 460 controls | `tests/_meta` 12.66s -> 0.43s (29x); `--controls` 19.26s -> 2.11s (9.1x) | 1,172 passed, 0 failed | N/A | N/A |
+
+Notes on shipped upgrades:
+- `independent-review` `1.27.0` ran twice: r1 (`v-ov-review-127`) dropped unconditional `{{READING_DATE}}` boilerplate and gained +10 vs baseline (`9-13` from `5-19`), but stopped pasting short drafts verbatim; r2 (`v-ov-review-127-r2`) restored explicit verbatim paste between `BEGIN DOCUMENT`/`END DOCUMENT` plus compact `##`-bucketed triage and flipped `independent-review` to an overall `11-10` win over no skills (`21-5` vs `1.26.0`).
+- `results-visualization` had 0 benchmark cases previously; PR #31 adds 4 core + 2 held-out cases with 25 passing/failing controls and exposed a visual-hierarchy defect in `scripts/plotstyle.py` (`series_styles` drew the highlighted method dashed while baseline 0 was solid). PR #36 (`1.8.0`) fixed solid/bold highlight, shared multi-panel top legends, `"NA"` in-plot gap markers, and strict reader-facing `caption.md` marker isolation across three pre-registered iterations (r1 failed `gate.py` on 2 leaked caption markers despite 9-4 vs pre; r2 fixed leaks to 0 and won 14-7 vs pre / 12-6 vs base but dropped 3 `heldout2-ieee` reply-marker checks; r3 restored reply-side `[ASK AUTHOR]` tags and passed all 4 rules with 66.7% vs 45.8% pass, 14-3 vs pre, and 8-6 vs base).
+
+### Reverted and inconclusive experiments (kept on record)
+
+| Skill / Experiment | Run | Model | Check pass (new vs pre vs base) | `gate.py` | Blind judge | Why reverted / not shipped |
+|---|---|---|---|---|---|---|
+| `anti-slop-editing` `1.27.0` r1 (`v-ov-antislop-127`) | `v-ov-antislop-127` | `gpt-6-sol` | 78% vs 72% (9/9 ho vs 5/9) | PASS | **19-10** vs pre (+16 vs base 23-15, +12 vs humanizer 15-17) | Regressed `lost_required_facts` (5 vs 0) from deleting unsourced poll figures & over-editing literal corrections; fixed for r2. |
+| `anti-slop-editing` `1.27.0` r2 (`v-ov-antislop-127-r2`) | `v-ov-antislop-127-r2` | `claude-sonnet-5-5` | 73.0% vs 68.3% (`lost_required_facts` 8 vs 11) | PASS | **9-19** vs pre (5-3 ho; -14 vs base, -8 vs humanizer) | Paragraph-splitting rules spiked `one_sentence_paragraph_share` (+0.115) and lowered `sentence_length_cv` (-0.030) on Sonnet. Reverted. |
+| `anti-slop-editing` `1.27.0` lean (`v-ov-antislop-lean-sonnet`) | `v-ov-antislop-lean-sonnet` | `claude-sonnet-5-5` | **71.7%** vs 56.7% vs 48.3% (humanizer 51.7%; +33.3 pts ho) | PASS (`slop` -81%, 1-sent-para fixed) | 17-18 vs pre (+9 swing, **7-3** ho); **22-9** vs base; **19-15** vs humanizer (**8-4** ho) | Missed pre-reg zero-net-regression rule on `skill:variant-pre` by 1 pair (17-18). Reverted. |
+| `reader` 5-dim example matching R1 (`v-ov-reader-fit-flow`) | `v-ov-reader-fit-flow` | `gpt-6-sol` | 58.8% vs 70.6% vs 47.1% (9/9 ho) | PASS | vs pre: **FIT 35-3** (7-0 ho), **FLOW 39-2** (8-0 ho), **FAITHFUL 8-34** (0-8 ho); vs base: **FIT 26-11**, **FLOW 30-10**, FAITHFUL 18-20 | Over-pruned headline numbers, asks, and quantitative confounders to mimic sparser examples. Fixed for R2. |
+| `reader` 5-dim example matching R2 (`v-ov-reader-fit-flow-r2`) | `v-ov-reader-fit-flow-r2` | `gpt-6-sol` | 68.6% vs 70.6% vs 56.9% (9/9 ho) | PASS | vs pre: FIT 19-20 (2-2 ho), FLOW 19-18 (3-2 ho), **FAITHFUL 17-12** (2-1 ho); vs base: FIT 15-24, FLOW 18-26, **FAITHFUL 27-10** (6-0 ho) | Tightening the faithfulness floor restored `faithful` and pass rate but eliminated R1's `fit`/`flow` gains, proving a genuine Pareto trade-off on detail density across 306 runs. Reverted. |
+| `evidence-grounded-writing` `1.19.0` (`v-ov-evidence-119`, `-sol`) | Sonnet & `gpt-6-sol` | both | Sonnet: 70.8% vs 62.5% (17% load); Sol: 87.5% vs 91.7% vs 75.0% (100% load) | PASS (0 invented, 0 slop) | Sol: 8-7 vs pre (2-2 ho), 6-9 vs base (pre also 6-9) | Failed held-out pass non-regression (8/9 vs 9/9) and baseline guardrail (6-9) on `gpt-6-sol`. Reverted. |
+| `post-writing` `1.18.0` (`v-ov-post-118`, `-sol`) | Sonnet & `gpt-6-sol` | both | Sonnet: 54.2% vs 33.3% (33% load); Sol: 75.0% vs 62.5% vs 54.2% (100% load) | PASS (`0` invented, `length_deviation` better) | Sonnet: **14-5** vs pre (**7-1** ho), **13-4** vs base; Sol: **10-4** vs pre (4-2 ho, 3-0 launch-story), 5-8 vs base (11 inc) | Beat `1.17.0` on both models, but missed pre-reg baseline parity and 85% absolute pass floor on `gpt-6-sol`. Reverted. |
+| `career-documents` `1.10.0` (`v-ov-career-110`) | `v-ov-career-110` | `claude-sonnet-5-5` | 54.2% vs 45.8% vs 20.8% | PASS | 7-13 vs pre (4-5 ho); **13-7** vs base (pre 13-8) | `1.9.0` (`main`) already beat baseline 13-8; `1.10.0` dropped skill load (75% vs 96%) and lost `skill:variant-pre`. Reverted. |
+| `author-voice` `1.9.0` (`v-ov-voice-190`) | `v-ov-voice-190` | `claude-sonnet-5-5` | **95.8%** vs 83.3% vs 62.5% (**9/9** vs 5/9 ho) | PASS (0 invented, `slop` -51%) | 8-7 vs pre overall (2-4 ho, 3 inc); **11-9** vs base (**6-3** ho) | Passed Rules 2-4 and won overall 8-7, but missed Rule 1b (`heldout-ov-*` 2-4 vs pre) due to bolder-voice over-improvisation. Reverted. |
+
+Cross-model findings from the 13 December runs:
+- **Skill load rate varies sharply across models:** `evidence-grounded-writing` loaded in 100% of runs on `gpt-6-sol` vs 17% on `claude-sonnet-5-5`; `post-writing` loaded in 100% on `gpt-6-sol` vs 33% on `claude-sonnet-5-5`. Single-model routing numbers do not transfer automatically.
+- **Prose-cadence rules are model-sensitive:** Paragraph-splitting guidance improved `anti-slop-editing` on `gpt-6-sol` (`19-10`) while pushing `claude-sonnet-5-5` into one-sentence fragments (`9-19`, `one_sentence_paragraph_share +0.115`). Removing paragraph-splitting eliminated the choppiness regression on Sonnet immediately (`+9` swing to `17-18`).
+- **Detail density on `reader/*` is a real Pareto frontier:** Across 306 controlled runs (`v-ov-reader-fit-flow` R1 vs R2), matching sparse references lifted `fit` (`35-3`) and `flow` (`39-2`) at the cost of `faithful` (`8-34`), whereas enforcing strict figure retention restored `faithful` (`17-12` vs pre, `27-10` vs base) and returned `fit`/`flow` to baseline parity.
+
 ## Limits
 
 - **The checks and the skills were written by the same team.** Some checks were corrected after reading outputs. Each fix was justified in the check's note and applied to every condition. The fixes still lean toward the outputs we read most, which were ours. Treat the judge columns as the less biased signal.
@@ -248,14 +286,14 @@ All test suites pass:
 
 | Suite | Tests | What it covers |
 |---|---|---|
-| `tests/_meta` | 101 | Every skill follows the shared contract: frontmatter, version, 500-line limit, `eval.md`, `agents/openai.yaml`, links, no source names, no benchmark scenarios in skill text, no case-prompt wording in descriptions |
-| `tests/anti-slop-editing` | 107 | `slop_scan.py` and `fact_diff.py`: numbers, dates, negations, names, derived figures, house-rule punctuation bans |
-| `tests/author-voice` | 30 | `voice_stats.py` |
-| `tests/evidence-grounded-writing` | 77 | `claim_ledger.py` |
-| `tests/project-report` | 32 | `inventory.py`, `build_report.py` |
-| `tests/evals` | 452 | Grader, statistics gate, run harness, review stage, duplication and similarity tools |
-| `tests/installer` | 20 | The npx installer, run in a temporary HOME |
-| `tests/results-visualization` | 32 | `plotstyle.py` |
+| `tests/_meta` | 219 | Every skill follows the shared contract: frontmatter, version, 500-line limit, `eval.md`, `agents/openai.yaml`, links, no source names, no benchmark scenarios in skill text, no case-prompt wording in descriptions |
+| `tests/anti-slop-editing` | 119 | `slop_scan.py` and `fact_diff.py`: numbers, dates, negations, names, derived figures, house-rule punctuation bans |
+| `tests/author-voice` | 37 | `voice_stats.py` |
+| `tests/evidence-grounded-writing` | 141 | `claim_ledger.py` |
+| `tests/project-report` | 54 | `inventory.py`, `build_report.py` |
+| `tests/evals` | 488 | Grader, statistics gate, run harness, review stage, duplication and similarity tools |
+| `tests/installer` | 30 | The npx installer, run in a temporary HOME |
+| `tests/results-visualization` | 78 | `plotstyle.py` |
 
 ## Reproduce
 
