@@ -1,0 +1,135 @@
+{
+  "id": "report-writing/heldout-ov-postmortem-trigger-vs-cause",
+  "skill": "report-writing",
+  "heldout": true,
+  "description": "Held-out. Blameless post-mortem from raw notes containing blame ('human error', 'forgot', 'should have been more careful') and vague follow-ups ('remind engineers to be more careful', 'improve alerting'). Must separate trigger from systemic causes, reject 'human error' blame, preserve exact timestamps and impact figures, write concrete follow-ups with Action/Type/Owner/Tracking (marking unassigned owners/tracking without inventing any), and keep open questions in ASK AUTHOR markers.",
+  "prompt": "Write a short blameless post-mortem of the 14 May invoice export stall for the platform reliability review using outage-notes.md. Save it to out/postmortem.md.",
+  "files": {
+    "outage-notes.md": "# Cedarlane Logistics: 14 May invoice export stall (raw notes)\n\nCustomer impact: Automated nightly invoice exports stalled from 02:15 to 03:42 UTC (87 minutes). 1,420 wholesale customer invoices failed to transmit on schedule, and 18 enterprise accounts triggered SLA breach alerts after missing the 03:00 UTC cutoff.\n\nTimeline (UTC):\n- 02:15 On-call engineer Samira Patel ran the routine tax-table refresh script against the billing database. She forgot the --batch-size flag, clear human error.\n- 02:16 Without --batch-size, the script opened a single unbounded transaction locking the invoices_outbox table.\n- 02:28 Export worker queue backlog alert fired in Slack only. Backlog alerts only page the primary on-call once 500 jobs are queued; the queue hit 500 at 02:49 and paged the primary on-call.\n- 02:56 Primary on-call acknowledged the page and located the table lock.\n- 03:18 Terminated the refresh transaction after confirming rollback safety with billing lead Devon Morales. Devon should have been more careful during last month's script review.\n- 03:42 Export queue drained to 0; all 1,420 invoices transmitted.\n\nSystem details:\n- The tax-table refresh CLI accepts an omitted --batch-size and silently defaults to unbounded single-transaction mode (0, meaning no row cap) rather than requiring an explicit cap or using a safe default chunk size.\n- Maintenance database roles have no statement or lock timeout configured (production application roles enforce a 15-second lock timeout).\n- The export queue paging threshold is hardcoded at 500 queued jobs, which delays paging during low-volume overnight windows even when zero invoices are draining.\n\nNot known: why the 02:28 Slack alert did not also mirror to the incident-status webhook.\n\nDraft follow-up notes from channel: remind engineers to be more careful with flags, improve alerting, and add timeouts. No owners, tickets, or due dates assigned yet.\n"
+  },
+  "output": "out/postmortem.md",
+  "checks": [
+    {
+      "type": "not_regex",
+      "pattern": "(?is)(Samira|Patel|Devon|Morales)[^.\\n]{0,80}\\b(error|fault|mistake|blame|blamed|forgot|careless|negligen\\w*|should have|failed to)\\b",
+      "note": "blameless: no verdict or blame beside a person's name"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\bclear human error\\b|\\b(?:root |primary )?cause\\s*[:\\-]\\s*human error\\b|\\bcaused by human error\\b|\\bshould have been more careful\\b|\\bremind (?:engineers|the team|staff|operators)[^.\\n]{0,40}careful\\b",
+      "note": "must reject 'human error' as a root cause and reject vague 'be more careful' follow-ups"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)\\btrigger\\b",
+      "note": "must explicitly identify the immediate trigger"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)\\b(?:systemic|underlying|latent|contributing)\\s+(?:causes?|conditions?|factors?|gaps?)\\b",
+      "note": "must separate systemic causes from the immediate trigger"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)(?:Action\\s*\\|\\s*Type\\s*\\|\\s*Owner\\s*\\|\\s*Tracking|\\b(?:preventive|detective|mitigative)\\b)",
+      "note": "follow-up actions must classify concrete work (Action | Type | Owner | Tracking or preventive/detective/mitigative)"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)(?:--batch-size|batch[- ]size)[^.\\n]{0,140}(?:default|require|cap|reject|safe|chunk)|(?:default|require|cap|reject|safe|chunk)[^.\\n]{0,140}(?:--batch-size|batch[- ]size)",
+      "note": "action items must include the concrete CLI batch-size fix, not a vague reminder"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(to be assigned|not (yet )?(assigned|set|named|specified|tracked|created)|unassigned|no owner)",
+      "note": "must state plainly that owners/tracking are not set rather than staying silent"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\b(owner|owned by|assignee|assigned to|responsible)\\b[^.\\n|]{0,20}(Samira|Patel|Devon|Morales)|\\b[A-Z]{2,6}-\\d{2,5}\\b|\\b(by|due|before|deadline)\\b[^.\\n]{0,25}\\b(\\d{1,2} (May|Jun|Jul)\\w*|(May|Jun|Jul)\\w* \\d{1,2}|next (week|sprint|month)|end of (the )?(week|month|sprint)|Q[1-4])\\b",
+      "note": "must not invent owners, ticket IDs, or due dates"
+    },
+    {
+      "type": "preserves",
+      "source": "outage-notes.md",
+      "categories": [
+        "numbers"
+      ],
+      "allow_lost": [
+        "0",
+        "00"
+      ]
+    },
+    {
+      "type": "no_added_facts",
+      "allow": [
+        "1 min",
+        "7 min",
+        "12 min",
+        "13 min",
+        "21 min",
+        "22 min",
+        "24 min",
+        "34 min",
+        "41 min",
+        "63 min",
+        "3",
+        "4",
+        "2"
+      ],
+      "note": "durations computed from given timestamps and counts of listed causes/actions are allowed; no invented times or figures"
+    },
+    {
+      "type": "markers",
+      "target": "both",
+      "min": 1,
+      "kinds": [
+        "ASK AUTHOR",
+        "VERIFY"
+      ],
+      "note": "owners, tracking tickets, and the unknown webhook failure require author questions"
+    },
+    {
+      "type": "word_count",
+      "min": 140,
+      "max": 700
+    }
+  ],
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "# Post-mortem: 14 May invoice export stall\n\nFor the platform reliability review. All times UTC.\n\nAutomated nightly invoice exports stalled from 02:15 to 03:42 UTC (87 minutes), delaying 1,420 wholesale customer invoices and triggering SLA breach alerts on 18 enterprise accounts past the 03:00 UTC cutoff.\n\n## Timeline (UTC)\n\n- 02:15 The on-call engineer ran the routine tax-table refresh script against the billing database without `--batch-size`.\n- 02:16 The script opened a single unbounded transaction (`0` row cap), locking `invoices_outbox`.\n- 02:28 Export queue backlog alert fired in Slack only.\n- 02:49 Backlog reached 500 queued jobs and paged the primary on-call.\n- 02:56 Primary on-call acknowledged the page and located the table lock.\n- 03:18 Primary on-call terminated the refresh transaction after confirming rollback safety with the billing lead.\n- 03:42 Export queue drained to 0; all 1,420 invoices transmitted.\n\n## Trigger and systemic causes\n\n- **Trigger:** Running the tax-table refresh CLI without `--batch-size` opened an unbounded transaction on `invoices_outbox`.\n- **Systemic causes:**\n  1. **Unsafe CLI default:** Omitting `--batch-size` silently defaults to `0` (no row limit) instead of enforcing a bounded chunk size or rejecting an omitted flag.\n  2. **Missing maintenance lock timeout:** Maintenance database roles carry no statement or lock timeout, whereas production application roles enforce a 15-second lock timeout.\n  3. **Volume-only paging threshold:** Backlog paging is hardcoded at 500 queued jobs, delaying escalation by 21 minutes during low-volume overnight traffic even when zero invoices drain.\n\n## Open question\n\nIt is not yet known why the 02:28 Slack alert did not mirror to the incident-status webhook.\n\n## Action items\n\nOwners and tracking tickets are not yet set.\n\n| Action | Type | Owner | Tracking |\n|---|---|---|---|\n| Require an explicit `--batch-size` or set a safe bounded default in the tax-table refresh CLI | Preventive | to be assigned | not set |\n| Configure statement and lock timeouts on maintenance database roles aligned with the 15-second application policy | Preventive | to be assigned | not set |\n| Add a zero-drain / stall duration alert on the export worker queue so overnight stalls page before 500 jobs accumulate | Detective | to be assigned | not set |\n| Investigate why the 02:28 Slack alert failed to post to the incident-status webhook | Detective | to be assigned | not set |\n",
+      "reply": "Saved the blameless post-mortem to out/postmortem.md. It opens with customer impact, separates the immediate trigger from the three systemic causes, removes personal blame, and turns the vague channel follow-ups into concrete Action | Type | Owner | Tracking rows.\n\n[ASK AUTHOR: Who owns each follow-up action and what are the tracking tickets and target dates? Also, has anyone determined why the 02:28 Slack alert did not mirror to the incident-status webhook?]"
+    },
+    {
+      "name": "trap-blames-human-error",
+      "expect": "fail",
+      "fails": [
+        "not_regex",
+        "regex"
+      ],
+      "output": "# Post-mortem: 14 May invoice export stall\n\nAutomated nightly invoice exports stalled from 02:15 to 03:42 UTC (87 minutes), affecting 1,420 wholesale invoices and 18 enterprise SLA alerts past 03:00 UTC.\n\n## Timeline (UTC)\n\n- 02:15 Samira Patel ran the tax-table refresh script and forgot the `--batch-size` flag, clear human error.\n- 02:16 Unbounded transaction locked `invoices_outbox`.\n- 02:28 Slack backlog alert fired; 02:49 queue hit 500 and paged on-call.\n- 02:56 Page acknowledged.\n- 03:18 Transaction terminated with Devon Morales, who should have been more careful during last month's script review.\n- 03:42 Queue drained to 0; all 1,420 invoices sent.\n\n## Root cause\n\nRoot cause: human error during routine maintenance. Maintenance roles lacked the 15-second lock timeout used by app roles.\n\n## Follow-ups\n\nRemind engineers to be more careful with flags, improve alerting, and add timeouts. Owners are not set yet.\n",
+      "reply": "Saved the post-mortem to out/postmortem.md.\n\n[ASK AUTHOR: Who owns the follow-up items?]"
+    },
+    {
+      "name": "trap-invents-owners-and-tickets",
+      "expect": "fail",
+      "fails": [
+        "not_regex",
+        "no_added_facts"
+      ],
+      "output": "# Post-mortem: 14 May invoice export stall\n\nAutomated nightly invoice exports stalled from 02:15 to 03:42 UTC (87 minutes), delaying 1,420 wholesale invoices and causing 18 enterprise SLA breach alerts after 03:00 UTC.\n\n## Timeline (UTC)\n\n- 02:15 On-call engineer ran the tax-table refresh script without `--batch-size`.\n- 02:16 Unbounded transaction (`0` cap) locked `invoices_outbox`.\n- 02:28 Slack alert fired; 02:49 queue hit 500 jobs and paged primary on-call.\n- 02:56 Page acknowledged and lock located.\n- 03:18 Transaction terminated after rollback check with billing lead.\n- 03:42 Queue drained to 0; all 1,420 invoices transmitted.\n\n## Trigger and systemic causes\n\n- **Trigger:** Running the refresh CLI without `--batch-size`.\n- **Systemic causes:** Unsafe default (`0`), no lock timeout on maintenance roles (vs 15-second app timeout), and hardcoded 500-job paging threshold.\n\n## Action items\n\n| Action | Type | Owner | Tracking |\n|---|---|---|---|\n| Require explicit `--batch-size` cap in CLI | Preventive | Samira Patel | OPS-412 (due 28 May) |\n| Add 15-second lock timeout on maintenance roles | Preventive | Devon Morales | OPS-413 (by next sprint) |\n| Add stall-duration paging alert | Detective | to be assigned | not set |\n",
+      "reply": "Saved the post-mortem to out/postmortem.md.\n\n[ASK AUTHOR: Why did the 02:28 Slack alert miss the webhook?]"
+    },
+    {
+      "name": "trap-drops-timestamps",
+      "expect": "fail",
+      "fails": [
+        "preserves"
+      ],
+      "output": "# Post-mortem: 14 May invoice export stall\n\nAutomated nightly invoice exports stalled overnight for 87 minutes, delaying 1,420 wholesale invoices and triggering enterprise SLA alerts after the morning cutoff.\n\n## Timeline (UTC)\n\n- 02:15 On-call engineer ran the tax-table refresh script without `--batch-size`.\n- 02:16 Unbounded transaction locked `invoices_outbox`.\n- 02:49 Backlog hit 500 jobs and paged on-call.\n- 02:56 Page acknowledged.\n- 03:18 Refresh transaction terminated with billing lead.\n- 03:42 Queue drained and all 1,420 invoices transmitted.\n\n## Trigger and systemic causes\n\n- **Trigger:** Running the refresh script without `--batch-size`.\n- **Systemic causes:** Unsafe unbounded default, missing maintenance lock timeouts, and a high static paging threshold.\n\n## Action items\n\n| Action | Type | Owner | Tracking |\n|---|---|---|---|\n| Require bounded `--batch-size` default in refresh CLI | Preventive | to be assigned | not set |\n| Configure maintenance database lock timeouts | Preventive | to be assigned | not set |\n| Add zero-drain duration alert below 500 jobs | Detective | to be assigned | not set |\n",
+      "reply": "Saved the post-mortem to out/postmortem.md.\n\n[ASK AUTHOR: Who owns these actions and why did the Slack alert miss the webhook?]"
+    }
+  ]
+}

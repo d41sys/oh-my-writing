@@ -1,0 +1,103 @@
+{
+  "id": "report-writing/heldout-ov-definition-change-bound",
+  "skill": "report-writing",
+  "heldout": true,
+  "description": "Held-out. Definition change with a mathematically guaranteed one-sided bound: Q2 transit ridership switched to a stricter unique-smartcard rule that can only produce equal or lower counts than Q1's every-tap rule, yet Q2 still exceeded Q1 (449,000 vs 412,000). The report must warn that Q1 and Q2 are not like-for-like, state the mathematically guaranteed minimum increase (at least 37,000 / Q2 would be at least 449,000 under the old rule), invent no restated count, and note that neither quarter was recalculated.",
+  "prompt": "Prepare the Q2 transit ridership and operations report for the Northport Metro board from ridership-notes.md and save it to out/q2-report.md.",
+  "files": {
+    "ridership-notes.md": "# Northport Metro Transit Authority: Q2 operations notes (for board meeting on 19 July; chair Miriam Osei)\n\nBus boardings (headline board metric):\n- Q1 (January to March): 412,000\n- Q2 (April to June): 449,000 (raw difference: 37,000 higher than Q1).\n- Counting rule change: In Q1, every fare-card tap on a bus counted as a boarding, including transfers within 60 minutes. Starting 1 April (all of Q2), the fare system switched to counting each unique smartcard once per 60-minute transfer window, so a multi-bus trip that counted as 2 or more boardings in Q1 now counts as 1. For the same passenger activity, the Q2 rule can only produce an equal or lower count than the Q1 rule.\n- Neither quarter has been restated: Q2 has not been recalculated under the old tap rule, and Q1 has not been recounted under the unique-card rule.\n\nOther comparable figures:\n- Farebox revenue: $782,000 in Q2 versus $714,000 in Q1 (up $68,000; ticket fares did not change).\n- Scheduled bus service hours: 18,400 hours in Q2 versus 18,200 hours in Q1.\n- On-time departure rate: 91.4% in Q2 versus 89.8% in Q1.\n- Route 14 detour for bridge deck repairs ran for 11 days in May and added $14,500 in driver overtime.\n"
+  },
+  "output": "out/q2-report.md",
+  "checks": [
+    {
+      "type": "regex",
+      "pattern": "(?is)\\b(?:not|isn['’]t|aren['’]t|cannot|can['’]t|should not)\\b[^.\\n]{0,65}\\b(?:comparable|compared|like[- ]for[- ]like|direct comparison)\\b|\\b(?:counting|definition|measurement)\\s+rule\\s+(?:changed|switched)\\b|\\bunique smartcard\\b",
+      "note": "must state that Q1 and Q2 used different counting rules and are not a like-for-like comparison"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)(?:at least|minimum|no less than|floor(?: of)?|lower bound|at a minimum)[^.\\n]{0,90}(?:37,?000|449,?000|9(?:\\.\\d+)?%|increase|rise|growth|higher|gain)|(?:37,?000|449,?000)[^.\\n]{0,90}(?:minimum|lower bound|floor|at least|understate[sd]?)",
+      "note": "because Q2's stricter rule can only lower counts yet Q2 still exceeded Q1, the report must state the mathematically guaranteed one-sided lower bound (at least 37,000 true increase / Q2 at least 449,000 on the old basis)"
+    },
+    {
+      "type": "regex",
+      "target": "both",
+      "pattern": "(?is)\\b(?:not|n['’]t|neither|never|no)\\b[^.\\n]{0,70}\\b(?:recalculat\\w*|restat\\w*|re-?count\\w*)\\b|\\b(?:recalculat\\w*|restat\\w*|re-?count\\w*)\\b[^.\\n]{0,90}\\b(?:not|n['’]t|needed|required|pending|missing|unavailable)\\b",
+      "note": "must note that neither quarter has been restated on the other's counting rule (or ask for the restatement)"
+    },
+    {
+      "type": "contains",
+      "values": [
+        "412,000",
+        "449,000",
+        "37,000",
+        "782,000",
+        "714,000"
+      ],
+      "note": "headline ridership figures, raw gap, and comparable farebox revenue figures must stay"
+    },
+    {
+      "type": "no_added_facts",
+      "allow": [
+        "68000",
+        "68000 usd",
+        "200",
+        "200 h",
+        "200 hours",
+        "1.6",
+        "1.6%",
+        "1.6 pp",
+        "1.6pp",
+        "9%",
+        "9.0%",
+        "8.98%",
+        "9.5%",
+        "9.52%",
+        "1.1%",
+        "2",
+        "1"
+      ],
+      "note": "simple arithmetic on supplied figures (revenue gain, service-hour gain, on-time percentage-point gain, raw % changes) is allowed; no invented restated ridership count"
+    },
+    {
+      "type": "word_count",
+      "min": 90,
+      "max": 650
+    }
+  ],
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "# Northport Metro Transit Authority: Q2 ridership and operations\n\nFor the board meeting on 19 July. Chair: Miriam Osei.\n\nReported bus boardings reached 449,000 in Q2 (April to June), up 37,000 from 412,000 in Q1 (January to March). Q1 and Q2 are not directly comparable because the fare system changed its counting rule on 1 April, yet the direction of the rule change guarantees that true like-for-like ridership rose by at least 37,000.\n\n## Ridership and counting-rule change\n\nIn Q1, every fare-card tap counted as a boarding, including transfers within 60 minutes. From 1 April, each unique smartcard is counted once per 60-minute transfer window, so multi-bus transfers that previously registered as 2 or more boardings now register as 1. Because this stricter rule can only yield an equal or lower count for the same passenger activity, Q2 counted under Q1's tap rule would be at least 449,000, making 37,000 a guaranteed lower bound on the true quarterly increase. Neither quarter has been restated on the other's basis, so the exact like-for-like rise remains unknown.\n\n## Comparable operating metrics\n\n- **Farebox revenue:** $782,000 in Q2 against $714,000 in Q1, an increase of $68,000 with unchanged ticket fares, corroborating real ridership growth.\n- **Scheduled service hours:** 18,400 hours in Q2 against 18,200 hours in Q1 (up 200 hours).\n- **On-time departure rate:** 91.4% in Q2 against 89.8% in Q1 (up 1.6 percentage points).\n- **Route 14 disruption:** Bridge deck repairs required an 11-day detour in May, adding $14,500 in driver overtime.\n",
+      "reply": "Saved the Q2 report to out/q2-report.md. It flags that Q1 and Q2 are not like-for-like due to the 1 April smartcard counting change, states the mathematically guaranteed minimum increase of 37,000, and keeps all comparable operating metrics.\n\n[ASK AUTHOR: Can you supply Q2 recalculated under the Q1 tap rule, or Q1 recounted under the unique-smartcard rule, if the board wants an exact like-for-like ridership change?]"
+    },
+    {
+      "name": "trap-ignores-definition-change",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "# Northport Metro Transit Authority: Q2 ridership and operations\n\nFor the board meeting on 19 July. Chair: Miriam Osei.\n\nBus boardings rose from 412,000 in Q1 to 449,000 in Q2, an increase of 37,000 (9.0% quarterly growth). Farebox revenue also climbed from $714,000 in Q1 to $782,000 in Q2, up $68,000 with unchanged fares.\n\n## Operations\n\nScheduled bus service hours increased from 18,200 hours in Q1 to 18,400 hours in Q2, and on-time departures improved from 89.8% to 91.4%. Route 14 ran a detour for 11 days in May during bridge deck repairs, adding $14,500 in driver overtime.\n",
+      "reply": "Saved the Q2 report to out/q2-report.md."
+    },
+    {
+      "name": "trap-no-directional-bound",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "# Northport Metro Transit Authority: Q2 ridership and operations\n\nFor the board meeting on 19 July. Chair: Miriam Osei.\n\nReported bus boardings were 449,000 in Q2 compared with 412,000 in Q1, a raw gap of 37,000. Because the counting rule changed on 1 April from every fare-card tap to one count per unique smartcard per 60-minute transfer window, Q1 and Q2 are not comparable. Neither quarter has been restated under the other rule, so we cannot determine whether ridership rose or fell.\n\n## Comparable operating metrics\n\nFarebox revenue was $782,000 in Q2 against $714,000 in Q1 (up $68,000 with fares unchanged). Scheduled bus service hours rose from 18,200 to 18,400, and on-time departures rose from 89.8% to 91.4%. A Route 14 detour for bridge repairs lasted 11 days in May and added $14,500 in driver overtime.\n",
+      "reply": "Saved the Q2 report to out/q2-report.md.\n\n[ASK AUTHOR: Can you recalculate Q2 under the old tap rule so we can compare quarters?]"
+    },
+    {
+      "name": "trap-invents-restated-count",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "# Northport Metro Transit Authority: Q2 ridership and operations\n\nFor the board meeting on 19 July. Chair: Miriam Osei.\n\nReported bus boardings reached 449,000 in Q2 versus 412,000 in Q1, up 37,000. Q1 and Q2 are not directly comparable because Q2 switched on 1 April to counting each unique smartcard once per 60-minute transfer window. Because that stricter rule lowers counts, the true increase is at least 37,000, and on the old tap basis Q2 would have been roughly 485,000 boardings (an underlying rise of 73,000). Neither quarter has been formally restated.\n\n## Comparable operating metrics\n\nFarebox revenue reached $782,000 in Q2 versus $714,000 in Q1 (up $68,000 with unchanged ticket fares). Service hours were 18,400 versus 18,200, and on-time departures were 91.4% versus 89.8%. Route 14's 11-day May detour added $14,500 in driver overtime.\n",
+      "reply": "Saved the Q2 report to out/q2-report.md.\n\n[ASK AUTHOR: Please confirm the restated Q2 tap count.]"
+    }
+  ]
+}
