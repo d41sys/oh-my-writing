@@ -43,13 +43,13 @@ The default look for result figures. `scripts/plotstyle.py` applies it with `app
 **Script palette.** Okabe-Ito by default (`plotstyle.OKABE_ITO`): blue `#0072b2`, vermillion `#d55e00`, bluish green `#009e73`, reddish purple `#cc79a7`, sky blue `#56b4e9`, orange `#e69f00`, black, grey. The older soft "deep" set is still in `plotstyle.DEEP`; pick it with `palette="deep"` (spec `"palette": "deep"`), or pass a list of hex colours.
 
 - Baselines take the palette in order, skipping its second entry: blue, bluish green, reddish purple, sky blue...
-- The highlighted method (usually the proposed one) is vermillion `#d55e00` (about 3.9:1 against white) with diamond markers and a dashed line, drawn on top.
+- The highlighted method (usually the proposed one) is vermillion `#d55e00` (about 3.9:1 against white) with diamond markers and a solid, slightly bolder line (2.0 pt vs 1.4 pt for baselines), drawn on top.
 - Stacked parts take the palette in order, second entry included.
 - Bubbles take the palette in order, one colour per row (wrapping past its length), at 70% opacity on white.
 - Confusion matrices use the sequential `PuRd` map.
 - `series_styles(names, highlight, palette="okabe-ito")` returns the mapping. Build it once per document from the full method list and pass the same list and palette to every figure. A custom list loses any entry equal to the highlight colour instead of its second entry.
 
-**Known limits of that palette.** Sky blue and orange (the fourth and fifth baseline colours) sit near 2.3:1 against white, under the 3:1 that web accessibility rules ask for graphical objects; the first three baselines and the highlight clear it. Vermillion, bluish green, grey and reddish purple are close in lightness, so on a greyscale print the highlight is told apart by its diamonds and dashes, not its shade. The deep set is weaker: its green and red sit close in lightness and several entries are under 3:1. If the paper is printed in greyscale, keep the markers and line styles, or switch to the Tol high-contrast set (below).
+**Known limits of that palette.** Sky blue and orange (the fourth and fifth baseline colours) sit near 2.3:1 against white, under the 3:1 that web accessibility rules ask for graphical objects; the first three baselines and the highlight clear it. Vermillion, bluish green, grey and reddish purple are close in lightness, so on a greyscale print the highlight is told apart by its solid bolder stroke and diamonds, not its shade. The deep set is weaker: its green and red sit close in lightness and several entries are under 3:1. If the paper is printed in greyscale, keep the markers and line styles, or switch to the Tol high-contrast set (below).
 
 **Colour-blind-safe sets (use when the author has no palette).**
 
@@ -81,7 +81,7 @@ Keep the order fixed per document. Do not interpolate a qualitative set to get m
 ## Redundant encodings
 
 - Never let colour be the only cue. Several venues state this outright (ICML, ACL, CVPR, NeurIPS, ICLR ask that figures read in black-and-white or for colour-blind readers).
-- Lines: each baseline has its own marker (square, circle, triangle...) and steps through solid, dash-dot, dotted and dashed, so the first three baselines never share the highlight's dashes; the highlighted method has dashed diamonds. Dashes alone separate poorly, so markers and direct labels carry the load. Thin markers on dense curves with `markevery`.
+- Lines: the highlighted method gets a solid, slightly bolder line (2.0 pt) with diamond markers; each baseline has a quieter line (1.4 pt), its own marker (square, circle, triangle...) and steps through dashed, dash-dot, dotted and solid, so the first three baselines never share the highlight's solid stroke. Dashes alone separate poorly, so markers and direct labels carry the load. Thin markers on dense curves with `markevery`.
 - Bars: plain fills with white edges; pass `hatch=True` (spec `"hatch": true`) on grouped or stacked bars when the figure may be printed in greyscale. The highlighted method gets diagonal hatching.
 - Beyond about eight series, label lines directly at their ends and drop the legend.
 - Scatter: marker shape plus colour.
@@ -91,12 +91,12 @@ Keep the order fixed per document. Do not interpolate a qualitative set to get m
 - Related settings sit side by side in one figure: (a) IID, (b) non-IID; or one confusion matrix per dataset.
 - Panel titles carry the letter and the setting, `(a) IID`, and the caption uses the same letters. Journals that print their own panel letters (Nature: bold lowercase a, b, c at 8 pt, no parentheses) take those instead.
 - Panels the reader compares share the y-scale. When each panel's point is the order of methods within it and gaps differ by orders of magnitude between settings, each panel gets its own range, and the caption names that once. A panel showing only one flat line has failed.
-- One legend per figure. Grouped bars share one legend across panels, listing every method of every panel.
+- One legend per figure. Multi-panel line charts and grouped bars share one wrapped top legend above the panels, listing every method of every panel and keeping legends off the curves.
 - Keep panel sizes, fonts and aligned axes identical across the figures of a document.
 
 ## Chart details
 
-- **Lines:** light grid (alpha 0.3), numeric x-limits set to the data (text x values stay in the given order), legend inside the plot where it covers no data. A share such as accuracy stops at 1.0 instead of padding past it. Missing values leave a gap. Per-series `yerr` (or `band`) shades an interval around each mean line in the line's colour.
+- **Lines:** light grid (alpha 0.3), numeric x-limits set to the data (text x values stay in the given order). Single-panel charts place the legend inside the plot where it covers no data (`legend="best"`); multi-panel charts default to one shared top legend (`legend="top"`). A share such as accuracy stops at 1.0 instead of padding past it. Missing values leave a broken line (never interpolated) with an unobtrusive vertical dotted cue (`mark_gaps=True` by default) and a check warning. Per-series `yerr` (or `band`) shades an interval around each mean line in the line's colour.
 - **Bars:** zero baseline, white edges (black when hatched), dashed horizontal grid only. Stacked bars keep the legend in stack order and refuse negative parts, which cannot stack. Grouped bars draw capped error bars from `yerr`, a zero line when values go negative, and one legend whose columns wrap to the figure width. Value labels in one panel share one number of decimals (none for whole numbers or values from 100 up). Value axes from 1,000 up use thousands separators, matching the labels.
 - **Confusion matrices:** `PuRd`, the value in every cell (counts with thousands separators, shares or rates with two decimals), predicted on x and true on y, row labels horizontal. Shading is by share of the true class so a small class with errors shows beside a large one; use count shading only when classes are of similar size.
 - **Bubble matrices:** one colour per row, area proportional to count, dash-dot grid, and a size key showing what each bubble size means (with decimals when counts are below 1).

@@ -46,7 +46,7 @@ The spec has no field for a log axis, a figure width, or any chart type other th
 }
 ```
 
-A panel takes inline `x` and `series`, or a `csv` file with `x` naming a column and `series` listing columns. Numeric `x` values set the axis limits; text values are drawn in the order given. A lines panel also takes optional `xlim` and `ylim`; grouped and stacked panels do not read `ylim`. With more than one panel, the letters (a), (b) are added to the titles.
+A panel takes inline `x` and `series`, or a `csv` file with `x` naming a column and `series` listing columns. Numeric `x` values set the axis limits; text values are drawn in the order given. A lines panel also takes optional `xlim` and `ylim`; grouped and stacked panels do not read `ylim`. With more than one panel, the letters (a), (b) are added to the titles. Optional top-level `"legend"` controls placement (`"top"` by default for multi-panel figures, `"best"` for a single panel, or any matplotlib location string), and optional `"mark_gaps"` (default `true`) adds a light vertical dotted cue at missing x positions while keeping the line broken.
 
 Optional `yerr` (or `band`, not both) shades an interval around each named series. Inline, it maps a series name to half-widths, one per point, or to two rows `[[below...], [above...]]` for an uneven interval. With a CSV it maps a series name to a column name; leave it out and any `<series>_err` column is picked up. The caption still says what the interval is (SD, SE, 95% interval) and how many runs.
 

@@ -299,6 +299,8 @@ CASE_KIND: dict[str, str] = {
     "results-visualization/confusion-imbalanced-and-bubble-key": "reader",
     "results-visualization/grouped-and-stacked-bars-unit-trap": "reader",
     "results-visualization/heldout-ablation-multi-seed-scope": "reader",
+    "results-visualization/heldout-ov2-imbalanced-triage-confusion": "reader",
+    "results-visualization/heldout-ov2-learning-curve-gap-and-bands": "reader",
     "results-visualization/heldout2-ieee-special-chars-missing-meta": "reader",
     "results-visualization/match-author-template-fix-unit-bug": "analysis",
     "results-visualization/method-lines-missing-and-narrow-band": "reader",

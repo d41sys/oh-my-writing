@@ -276,20 +276,22 @@ def _resolve_palette(palette: str | Sequence[str] = "okabe-ito") -> list[str]:
 def series_styles(names: list[str], highlight: str | None = None,
                   palette: str | Sequence[str] = "okabe-ito") -> dict[str, dict]:
     """One fixed look per method, so a method looks the same in every panel and every figure of a paper.
-    The highlighted method (usually the proposed one) gets vermillion diamonds and is drawn on top."""
+    The highlighted method (usually the proposed one) gets a solid, slightly bolder vermillion line with diamonds,
+    drawn on top; baselines stay quieter with non-solid styles first."""
     colors = _resolve_palette(palette)
     if isinstance(palette, str):
         base_colors = [c for idx, c in enumerate(colors) if idx != 1]
     else:
         base_colors = [c for c in colors if c.lower() != HIGHLIGHT_COLOR.lower()] or colors
-    baseline_linestyles = [ls for ls in LINESTYLES if ls != "--"] + ["--"]
+    baseline_linestyles = [ls for ls in LINESTYLES if ls != "-"] + ["-"]
     styles, k = {}, 0
     for name in names:
         if name == highlight:
-            styles[name] = {"color": HIGHLIGHT_COLOR, "marker": HIGHLIGHT_MARKER, "linestyle": "--", "zorder": 5}
+            styles[name] = {"color": HIGHLIGHT_COLOR, "marker": HIGHLIGHT_MARKER, "linestyle": "-",
+                            "linewidth": 2.0, "zorder": 5}
             continue
         styles[name] = {"color": base_colors[k % len(base_colors)], "marker": MARKERS[k % len(MARKERS)],
-                        "linestyle": baseline_linestyles[k % len(baseline_linestyles)], "zorder": 3}
+                        "linestyle": baseline_linestyles[k % len(baseline_linestyles)], "linewidth": 1.4, "zorder": 3}
         k += 1
     return styles
 
@@ -347,11 +349,54 @@ def _is_numeric_sequence(seq) -> bool:
     return len(seq) > 0 and all(isinstance(v, (int, float, np.number)) and not isinstance(v, bool) for v in seq)
 
 
-def method_lines(panels: list[dict], highlight: str | None = None, legend: str = "best",
-                 palette: str | Sequence[str] = "okabe-ito"):
+def _place_top_legend(fig, axes_row, order: Sequence[str] | None = None) -> None:
+    """One shared legend above the panels, wrapped to the figure width and clearing panel titles."""
+    handles = {}
+    for ax in axes_row:
+        for handle, label in zip(*ax.get_legend_handles_labels()):
+            handles.setdefault(label, handle)
+    if not handles:
+        fig.tight_layout()
+        return
+    if order is not None:
+        ordered = {label: handles[label] for label in order if label in handles}
+        for label, handle in handles.items():
+            ordered.setdefault(label, handle)
+        handles = ordered
+    max_cols = max(1, int(fig.get_figwidth() // 1.4))
+    ncol = min(len(handles), max_cols)
+    leg = fig.legend(list(handles.values()), list(handles), loc="upper center", ncol=ncol, frameon=False,
+                     bbox_to_anchor=(0.5, 1.0))
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    while ncol > 1 and leg.get_window_extent(renderer).width > fig.bbox.width:
+        leg.remove()
+        ncol -= 1
+        leg = fig.legend(list(handles.values()), list(handles), loc="upper center", ncol=ncol, frameon=False,
+                         bbox_to_anchor=(0.5, 1.0))
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+    leg_h_in = leg.get_window_extent(renderer).height / fig.dpi
+    gap_in = 0.06
+    extra_h = max(0.0, leg_h_in + gap_in - 0.10 * fig.get_figheight())
+    if extra_h > 0:
+        fig.set_size_inches(fig.get_figwidth(), fig.get_figheight() + extra_h)
+    top_rect = max(0.35, 1.0 - (leg_h_in + gap_in) / fig.get_figheight())
+    fig.tight_layout(rect=(0, 0, 1, top_rect))
+
+
+def method_lines(panels: list[dict], highlight: str | None = None, legend: str | None = None,
+                 palette: str | Sequence[str] = "okabe-ito", mark_gaps: bool = True):
     """Side-by-side line panels comparing methods over a shared x (rounds, clients, ratio...).
-    Each panel: {"title", "x", "series": {name: values}, "xlabel", "ylabel", optional "yerr"/"band", "ylim", "xlim"}."""
+    Each panel: {"title", "x", "series": {name: values}, "xlabel", "ylabel", optional "yerr"/"band", "ylim", "xlim"}.
+    Multi-panel figures default to one shared top legend ("top"); single-panel figures default to "best".
+    When mark_gaps is True, missing values keep the line broken and add a light vertical dotted cue."""
     _require_panels(panels)
+    if legend is not None and (not isinstance(legend, str) or not legend):
+        raise ValueError(f"legend must be a non-empty string or None, got {legend!r}")
+    if not isinstance(mark_gaps, bool):
+        raise ValueError(f"mark_gaps must be a boolean, got {type(mark_gaps).__name__}")
+    effective_legend = ("top" if len(panels) > 1 else "best") if legend is None else legend
     for i, p in enumerate(panels):
         _require_dict(p["series"], f"panel {i + 1} series")
     names = list(dict.fromkeys(n for p in panels for n in p["series"]))
@@ -371,6 +416,8 @@ def method_lines(panels: list[dict], highlight: str | None = None, legend: str =
         if unknown_err:
             raise ValueError(f"panel {i + 1}: yerr names unknown series {unknown_err}")
         values = []
+        data_lines = []
+        gap_positions: dict[int, list[str]] = {}
         for name in names:
             if name not in panel["series"]:
                 continue
@@ -382,8 +429,11 @@ def method_lines(panels: list[dict], highlight: str | None = None, legend: str =
             gap = _gap_warning(f"panel {i + 1}", name, y)
             if gap:
                 warnings.append(gap)
+                for idx in np.flatnonzero(np.isnan(y)):
+                    gap_positions.setdefault(int(idx), []).append(styles[name]["color"])
             values += [float(v) for v in y if not np.isnan(v)]
-            ax.plot(plot_x, y, label=plain(name), **styles[name])
+            (line,) = ax.plot(plot_x, y, label=plain(name), **styles[name])
+            data_lines.append(line)
             if name in yerr_map:
                 err = _parse_yerr(yerr_map[name], len(x), f"panel {i + 1}, {name}")
                 lo_band, hi_band = (y - err[0], y + err[1]) if err.ndim == 2 else (y - err, y + err)
@@ -403,14 +453,24 @@ def method_lines(panels: list[dict], highlight: str | None = None, legend: str =
             ax.set_ylim(*_parse_bounds(panel["ylim"], "ylim", f"panel {i + 1}"))
         elif values and 0 <= min(values) and max(values) <= 1 < ax.get_ylim()[1]:
             ax.set_ylim(top=1.0)
-            for line in ax.get_lines():
+            for line in data_lines:
                 line.set_clip_on(False)
-        if ax.get_legend_handles_labels()[0]:
-            ax.legend(loc=legend)
+        if mark_gaps and gap_positions:
+            for idx, colors_at_idx in sorted(gap_positions.items()):
+                if numeric_x and not np.isfinite(x[idx]):
+                    continue
+                cue_color = colors_at_idx[0] if len(colors_at_idx) == 1 else "#666666"
+                ax.axvline(plot_x[idx], color=cue_color, linestyle=":", linewidth=0.9,
+                           alpha=0.65, zorder=1, label="_nolegend_")
+        if effective_legend != "top" and ax.get_legend_handles_labels()[0]:
+            ax.legend(loc=effective_legend)
         w = zoom_warning(values, ax.get_ylim(), f"panel {i + 1}") if values else None
         if w:
             warnings.append(w)
-    fig.tight_layout()
+    if effective_legend == "top":
+        _place_top_legend(fig, axes[0], order=[plain(n) for n in names])
+    else:
+        fig.tight_layout()
     return fig, warnings
 
 
@@ -536,33 +596,7 @@ def grouped_bars(panels: list[dict], highlight: str | None = None, value_labels:
             warnings.append(f"panel {i + 1}: bars must start at zero")
         if panel.get("title"):
             ax.set_title(bold(_letter(i, panel["title"]) if len(panels) > 1 else panel["title"]), pad=8)
-    handles = {}
-    for ax in axes[0]:
-        for handle, label in zip(*ax.get_legend_handles_labels()):
-            handles.setdefault(label, handle)
-    if handles:
-        max_cols = max(1, int(fig.get_figwidth() // 1.4))
-        ncol = min(len(handles), max_cols)
-        leg = fig.legend(list(handles.values()), list(handles), loc="upper center", ncol=ncol, frameon=False,
-                         bbox_to_anchor=(0.5, 1.0))
-        fig.canvas.draw()
-        renderer = fig.canvas.get_renderer()
-        while ncol > 1 and leg.get_window_extent(renderer).width > fig.bbox.width:
-            leg.remove()
-            ncol -= 1
-            leg = fig.legend(list(handles.values()), list(handles), loc="upper center", ncol=ncol, frameon=False,
-                             bbox_to_anchor=(0.5, 1.0))
-            fig.canvas.draw()
-            renderer = fig.canvas.get_renderer()
-        leg_h_in = leg.get_window_extent(renderer).height / fig.dpi
-        gap_in = 0.06
-        extra_h = max(0.0, leg_h_in + gap_in - 0.10 * fig.get_figheight())
-        if extra_h > 0:
-            fig.set_size_inches(fig.get_figwidth(), fig.get_figheight() + extra_h)
-        top_rect = max(0.35, 1.0 - (leg_h_in + gap_in) / fig.get_figheight())
-        fig.tight_layout(rect=(0, 0, 1, top_rect))
-    else:
-        fig.tight_layout()
+    _place_top_legend(fig, axes[0])
     return fig, warnings
 
 
@@ -801,7 +835,8 @@ def render(spec: dict, out: str | Path, root: Path | None = None) -> tuple[list[
     if kind == "lines":
         panels = _require_panels(spec["panels"])
         fig, warnings = method_lines([_resolve_panel(p, root) for p in panels], spec.get("highlight"),
-                                     palette=palette)
+                                     legend=spec.get("legend"), palette=palette,
+                                     mark_gaps=spec.get("mark_gaps", True))
     elif kind == "stacked_bars":
         panels = _require_panels(spec["panels"])
         fig, warnings = stacked_bars([_stack_panel(p, root) for p in panels],
