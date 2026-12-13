@@ -66,6 +66,25 @@ def test_baseline_workspace_has_no_skills(case):
         shutil.rmtree(ws)
 
 
+def test_make_workspace_init_git_flag(case):
+    import shutil
+    ws_git = run.make_workspace(case, "claude", "baseline", init_git=True)
+    ws_nogit = run.make_workspace(case, "claude", "baseline", init_git=False)
+    try:
+        assert (ws_git / ".git").is_dir()
+        assert not (ws_nogit / ".git").exists()
+        files_of = lambda root: {
+            p.relative_to(root).as_posix(): p.read_bytes()
+            for p in root.rglob("*")
+            if p.is_file() and ".git" not in p.relative_to(root).parts
+        }
+        assert files_of(ws_nogit) == files_of(ws_git)
+        assert (ws_nogit / "out").is_dir()
+    finally:
+        shutil.rmtree(ws_git)
+        shutil.rmtree(ws_nogit)
+
+
 def test_slug_gets_a_rep_suffix_only_when_repeating(case):
     assert run.slug_of(case, "codex", "skill", 1, 1) == "project-report__sample__codex__skill"
     assert run.slug_of(case, "codex", "skill", 2, 3) == "project-report__sample__codex__skill__r2"
