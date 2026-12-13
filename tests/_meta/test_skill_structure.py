@@ -3,6 +3,7 @@
 Run: uv run --with pytest --with pyyaml python -m pytest tests/_meta -q
 """
 
+import functools
 import json
 import re
 from pathlib import Path
@@ -231,23 +232,36 @@ def _words(text: str) -> list[str]:
     return re.findall(r"[a-z0-9']+", text.lower())
 
 
-@pytest.mark.parametrize("skill", SKILL_DIRS, ids=lambda p: p.name)
-def test_skill_holds_no_benchmark_scenario(skill):
-    """A name or a seven-word run from a benchmark case inside a skill lets the skill pass that case by recall, not by
-    the behavior it teaches: examples in skills use invented scenarios."""
+@functools.lru_cache(maxsize=1)
+def _benchmark_scenario_index() -> tuple[frozenset[tuple[str, ...]], frozenset[str]]:
     case_texts = _case_texts()
-    grams = set()
+    grams: set[tuple[str, ...]] = set()
     for text in case_texts:
         w = _words(text)
         grams |= {tuple(w[i:i + 7]) for i in range(len(w) - 6)}
     names = set(re.findall(r"\b[A-Z][a-z]+(?:[A-Z][a-z]+)?\b", "\n".join(case_texts))) - ORDINARY_CAPITALIZED
     vocabulary = {w for s in SKILL_DIRS for text in _skill_texts(s).values() for w in _words(text)}
+    checkable_names = frozenset(n for n in names if len(n) >= 4 and n.lower() not in vocabulary)
+    return frozenset(grams), checkable_names
+
+
+@functools.lru_cache(maxsize=1)
+def _benchmark_prompt_grams() -> frozenset[tuple[str, ...]]:
+    prompts = [json.loads(p.read_text(encoding="utf-8"))["prompt"] for p in CASES.rglob("*.json")]
+    return frozenset(tuple(w[i:i + 5]) for text in prompts for w in [_words(text)] for i in range(len(w) - 4))
+
+
+@pytest.mark.parametrize("skill", SKILL_DIRS, ids=lambda p: p.name)
+def test_skill_holds_no_benchmark_scenario(skill):
+    """A name or a seven-word run from a benchmark case inside a skill lets the skill pass that case by recall, not by
+    the behavior it teaches: examples in skills use invented scenarios."""
+    grams, checkable_names = _benchmark_scenario_index()
     found = []
     for rel, text in _skill_texts(skill).items():
         w = _words(text) if not rel.endswith(".py") else []
         found += [f"{rel}: '{' '.join(w[i:i + 7])}'" for i in range(len(w) - 6) if tuple(w[i:i + 7]) in grams]
-        found += [f"{rel}: name {n}" for n in names
-                  if len(n) >= 4 and n.lower() not in vocabulary and re.search(rf"\b{n}\b", text)]
+        tokens = set(re.findall(r"\w+", text))
+        found += [f"{rel}: name {n}" for n in sorted(tokens & checkable_names)]
     assert not found, "benchmark material inside the skill:\n" + "\n".join(sorted(set(found))[:20])
 
 
@@ -255,8 +269,7 @@ def test_skill_holds_no_benchmark_scenario(skill):
 def test_description_does_not_quote_a_benchmark_prompt(skill):
     """The description decides whether a skill loads. A five-word run from a case prompt inside it makes the skill
     load because it recalls the test, so routing results on that case measure nothing."""
-    prompts = [json.loads(p.read_text(encoding="utf-8"))["prompt"] for p in CASES.rglob("*.json")]
-    grams = {tuple(w[i:i + 5]) for text in prompts for w in [_words(text)] for i in range(len(w) - 4)}
+    grams = _benchmark_prompt_grams()
     front = yaml.safe_load((skill / "SKILL.md").read_text(encoding="utf-8").split("---")[1])
     words = _words(front["description"])
     shared = {" ".join(words[i:i + 5]) for i in range(len(words) - 4) if tuple(words[i:i + 5]) in grams}
