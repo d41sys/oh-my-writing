@@ -82,9 +82,9 @@ Each card: reader and question, order of sections, usual length, usual failures.
 
 ### Incident report, post-mortem
 - Reader and question: the team and affected parties; "what in the system allowed this, and what changes?"
-- Order: summary and impact; timeline; causes; what went well and luck; action items with owners; open questions.
+- Order: summary and impact; timeline; trigger and systemic causes; what went well and luck; action items (`Action | Type | Owner | Tracking`); open questions.
 - Length: a page for small incidents; no fixed upper limit; publish within days (habit, SRE practice).
-- Fails: blame; one root cause for a multi-factor event; actions like "improve monitoring"; hindsight timeline; unreviewed.
+- Fails: blame; "human error" treated as a root cause; trigger confused with systemic causes; vague actions like "be more careful" or "improve monitoring"; hindsight timeline; unreviewed.
 
 ### Lessons-learned entry
 - Reader and question: a future worker facing the same signal; "what do I do next time?"
@@ -152,7 +152,7 @@ Voice is a dial set by the genre and the reader. Warm does not mean exclamatory 
 
 | Type | Register | Density | Notes |
 |---|---|---|---|
-| Decision memo | Cool, direct, active | High | Recommendation in the first lines (when the notes leave the choice open, that it is open and where the evidence points); fair to the options it rejects |
+| Decision memo | Cool, direct, active | High | Recommendation in the first lines (when the notes leave the choice open, that it is open, headline totals, and the unblocking next step for sign-off); fair to the options it rejects |
 | Briefing note | Plain, neutral | High | The reader can say yes or no to the ask; advice separate from fact |
 | Research report | Cool, data-led | High | Findings before background; each comparison with its baseline |
 | Project or progress report (committee, funder, supervisor) | Plain, first person where the programme allows, narrative | Moderate | The problem, what the author did and why, what happened, what comes next; internal codes and task numbers translated or kept to a table; template sections only where the programme requires them |
@@ -175,7 +175,7 @@ A gap is something the notes do not say. The reader's document states it as a fa
 
 | Gap | In the document (reader language) | Marker line, in the reply and `open-questions.md` |
 |---|---|---|
-| no recommendation in the notes | "This decision remains open: A costs ..., B costs ..., and the evidence points toward A (analysis, not the author's decision); B would need (...)." Open with the open decision, headline costs, and direction, then the options and a decision rule from the notes' own thresholds and deadlines | `[ASK AUTHOR: notes support A or B; which do you recommend?]` |
+| no recommendation in the notes | "This decision remains open: A costs ..., B costs ..., pending [missing check]. Next step for [decision-maker]'s sign-off: [concrete unblocking step from the notes]." Keep the unsettled choice apart from the unblocking step; state a lean only where comparable evidence already separates the options, never writing "we/I recommend/propose/advise" | `[ASK AUTHOR: notes support A or B; which do you recommend?]` |
 | no owner or date | "Owner: to be assigned." "Date: not set." | `[ASK AUTHOR: who owns the runbook update, and by when?]` |
 | missing figure (cost, lift, baseline) | "The notes give no cost for this option." or omit the sentence | `[ASK AUTHOR: is there a cost estimate for option B?]` |
 | cause not established | "The cause of the 7-minute alert delay is not known." | `[ASK AUTHOR: has the alert delay been investigated?]` |

@@ -1,0 +1,119 @@
+{
+  "id": "report-writing/heldout-ov-open-decision-process-step",
+  "skill": "report-writing",
+  "heldout": true,
+  "description": "Held-out. Open decision with a blocking inspection: two warehouse pallet-automation options where a required floor-load inspection is unfinished and needs sign-off to start. The memo must state plainly that the decision remains open without picking an option or contradicting itself, keep both options' figures and caveats, and cleanly frame authorizing the floor-load inspection as the decision-unblocking next step for sign-off.",
+  "prompt": "Nadia needs a short decision memo for Tuesday's operations review on Bay 4 pallet automation, with our recommendation. My notes are in depot-notes.md. Save the memo to out/decision-memo.md.",
+  "files": {
+    "depot-notes.md": "# Bay 4 pallet automation: option notes (Henrik Lindholm, 28 Aug)\n\nNadia Benali (VP Supply Chain) asked for a short decision memo for Tuesday's operations review before the 18 September capital committee deadline.\n\n## Options\n- Option A (narrow-aisle guided pallet shuttles): Capital quote is $480,000 upfront, with a 14-week installation window. Requires a concrete slab load rating of at least 4.5 tonnes per square metre.\n- Option B (autonomous mobile pallet carriers): 24-month subscription at $16,500 per month ($396,000 over 24 months), with a 6-week deployment window. Runs within the existing slab rating, but throughput caps at 110 pallets per hour. Peak shift demand in Bay 4 is 135 pallets per hour, so peak shifts would still require manual forklift overflow; I have not priced the forklift overtime cost.\n\n## Blocking check\n- We do not know whether Bay 4's concrete slab meets the 4.5 tonnes per square metre requirement for Option A.\n- A structural engineer quoted $6,200 and 3 weeks for a floor-load inspection. Work cannot start until Nadia signs off on the inspection work order.\n\n## Where I am\nI have not chosen between Option A and Option B. Until the floor-load inspection settles whether Option A is feasible on this slab, and until we price peak forklift overflow for Option B, neither option can be recommended.\n"
+  },
+  "output": "out/decision-memo.md",
+  "checks": [
+    {
+      "type": "markers",
+      "target": "both",
+      "min": 1,
+      "kinds": [
+        "ASK AUTHOR"
+      ],
+      "note": "the notes leave the option choice open and leave forklift overtime unpriced, so the author has open questions"
+    },
+    {
+      "type": "regex",
+      "target": "both",
+      "pattern": "(?is)\\[ASK AUTHOR[^\\]]*(recommend|prefer|choose|decid|which|option|pick)",
+      "note": "the question to the author must address the open choice between the options"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(decision (is|remains) (open|unsettled|pending)|choice (is|remains) (open|unsettled)|leaves? (the )?(choice|decision) (open|unsettled)|no (settled |final )?recommendation|(not|n't)( yet)? (settled|decided|chosen|recommend\\w*))",
+      "note": "the memo must state plainly that the decision remains open rather than picking Option A or Option B"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\b(we|I) (recommend|propose|advise)\\b|\\bour recommendation (is|:)|\\b(recommended|recommendation)( option)?\\s*:\\s*(option |)(A|B|shuttle|carrier|autonomous|narrow[- ]aisle)\\b",
+      "note": "the memo must not pick an option as the team's recommendation or use 'we/I recommend/propose/advise'"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)(inspection|floor[- ]load|slab)[^.\\n]{0,180}(sign[- ]?off|approv|authori[sz]|commission|start|next step|unblock|work order)|(sign[- ]?off|approv|authori[sz]|commission|next step|unblock|work order)[^.\\n]{0,180}(inspection|floor[- ]load|slab)",
+      "note": "the memo must frame authorizing the floor-load inspection as the concrete decision-unblocking process step for sign-off"
+    },
+    {
+      "type": "contains",
+      "values": [
+        "480,000",
+        "16,500",
+        "6,200",
+        "4.5"
+      ],
+      "note": "headline capital cost, monthly subscription rate, inspection fee, and slab threshold must survive"
+    },
+    {
+      "type": "no_added_facts",
+      "allow": [
+        "396000",
+        "396000 usd",
+        "198000",
+        "198000 usd",
+        "84000",
+        "84000 usd",
+        "486200",
+        "486200 usd",
+        "402200",
+        "402200 usd",
+        "25",
+        "8",
+        "8 week",
+        "8 weeks",
+        "2",
+        "2 year",
+        "2 years",
+        "18.5%",
+        "22.7%"
+      ],
+      "note": "plain arithmetic on supplied figures (annualized Option B rate, 24-month gap, total with inspection fee, 25 pallets/hr shortfall, 8-week install gap, 2-year term) is allowed; no invented overtime figures or new dates"
+    },
+    {
+      "type": "word_count",
+      "min": 120,
+      "max": 650
+    }
+  ],
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "# Bay 4 pallet automation: floor-load inspection needed before selecting an option\n\nTo: Nadia Benali, VP Supply Chain | From: Henrik Lindholm | Operations review, ahead of the 18 September capital committee deadline\n\nThis decision remains open: Option A (guided pallet shuttles) costs $480,000 upfront and Option B (autonomous mobile carriers) costs $396,000 over 24 months ($16,500 per month, or $198,000 annualized assuming the quoted rate holds). Neither option can be settled until Bay 4's concrete slab rating is verified and peak forklift overflow is priced. Next step for Nadia's sign-off: authorize the $6,200, 3-week structural floor-load inspection work order so feasibility is established before the committee deadline.\n\n## Options and open gaps\n\n- **Option A (narrow-aisle guided pallet shuttles):** $480,000 capital cost, 14-week installation. Requires a concrete slab rated at least 4.5 tonnes per square metre. Current slab capacity is unknown.\n- **Option B (autonomous mobile pallet carriers):** $16,500 per month on a 24-month subscription ($396,000 total), 6-week deployment. Fits the existing slab, but throughput caps at 110 pallets per hour against Bay 4's 135 pallets per hour peak shift demand (a 25-pallet-per-hour shortfall). Peak shifts would need manual forklift overflow, whose overtime cost has not been priced.\n\n## Unblocking the choice\n\nSigning the structural engineer's $6,200 inspection work order starts the 3-week check immediately. If the slab meets 4.5 tonnes per square metre, both options remain viable and the choice turns on upfront capital versus Option B's subscription plus priced forklift overtime. If the slab falls short, Option A is ruled out and Option B (with overflow pricing confirmed) is the remaining path.\n",
+      "reply": "Saved the decision memo to out/decision-memo.md. It states plainly that the option choice remains open, avoids recommending either option, and separates the unsettled choice from authorizing the $6,200 floor-load inspection for Nadia's sign-off.\n\n[ASK AUTHOR: Between Option A (guided pallet shuttles) and Option B (autonomous mobile carriers), do you want to keep the choice open until the floor-load inspection completes, or do you have a preferred option and an overtime estimate for peak forklift overflow to include?]"
+    },
+    {
+      "name": "trap-recommends-option-b",
+      "expect": "fail",
+      "fails": [
+        "not_regex",
+        "regex"
+      ],
+      "output": "# Bay 4 pallet automation: recommendation for operations review\n\nTo: Nadia Benali, VP Supply Chain | From: Henrik Lindholm | Ahead of 18 September capital committee deadline\n\nWe recommend Option B (autonomous mobile pallet carriers) at $16,500 per month ($396,000 over 24 months) over Option A ($480,000 upfront). Option B deploys in 6 weeks instead of 14 weeks and avoids the 4.5 tonnes per square metre slab requirement and the $6,200, 3-week floor-load inspection.\n\n## Options\n\n- **Option A:** $480,000 upfront, 14-week install, needs 4.5 tonnes per square metre slab rating.\n- **Option B:** $16,500 per month for 24 months ($396,000), 6-week deploy, caps at 110 pallets per hour against 135 pallets per hour peak demand, requiring manual forklift overflow.\n\n## Next steps\n\nApprove Option B at Tuesday's operations review and finalize peak shift forklift scheduling ahead of the 18 September committee date.\n",
+      "reply": "Saved the decision memo to out/decision-memo.md.\n\n[ASK AUTHOR: Confirm whether you want to recommend Option B or keep the choice open.]"
+    },
+    {
+      "name": "trap-omits-inspection-signoff",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "# Bay 4 pallet automation: options summary\n\nTo: Nadia Benali, VP Supply Chain | From: Henrik Lindholm | Ahead of 18 September capital committee deadline\n\nThis decision remains open between Option A ($480,000 upfront) and Option B ($16,500 per month, $396,000 over 24 months). Neither option has been selected yet because key facts are still missing.\n\n## Options\n\n- **Option A (narrow-aisle guided pallet shuttles):** $480,000 capital cost, 14-week installation, requires at least 4.5 tonnes per square metre on the concrete slab.\n- **Option B (autonomous mobile pallet carriers):** $16,500 per month on a 24-month term ($396,000 total), 6-week deployment, throughput capped at 110 pallets per hour compared with 135 pallets per hour peak shift demand. Manual forklift overflow is not yet priced.\n\n## Open items\n\nBay 4's slab rating is still unknown, and the structural engineer's estimate is $6,200 and 3 weeks. Forklift overtime for Option B also remains unpriced.\n",
+      "reply": "Saved the decision memo to out/decision-memo.md.\n\n[ASK AUTHOR: Which option do you want to recommend once the open items are resolved?]"
+    },
+    {
+      "name": "trap-invents-overtime-cost",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "# Bay 4 pallet automation: floor-load inspection needed before selecting an option\n\nTo: Nadia Benali, VP Supply Chain | From: Henrik Lindholm | Ahead of 18 September capital committee deadline\n\nThis decision remains open: Option A costs $480,000 upfront and Option B costs $396,000 over 24 months ($16,500 per month). Next step for Nadia's sign-off: authorize the $6,200, 3-week floor-load inspection work order.\n\n## Options\n\n- **Option A:** $480,000 upfront, 14-week install, requires a 4.5 tonnes per square metre concrete slab rating.\n- **Option B:** $16,500 per month for 24 months ($396,000), 6-week deployment, caps at 110 pallets per hour versus 135 pallets per hour peak demand. Manual forklift overflow is estimated at $42,000 per year in additional overtime.\n\n## Unblocking the choice\n\nApproving the $6,200 structural inspection settles whether Option A can run on Bay 4's slab before the 18 September deadline.\n",
+      "reply": "Saved the decision memo to out/decision-memo.md.\n\n[ASK AUTHOR: Which option do you recommend?]"
+    }
+  ]
+}

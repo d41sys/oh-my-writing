@@ -19,7 +19,7 @@ Cards for these types are in [report types](report-types.md). Comparison method 
 
 **Spine:**
 
-1. Recommendation (one to three sentences; when the notes leave the choice open, that it is open and where the evidence points), confidence and its reason, decision needed and by when.
+1. Recommendation (one to three sentences; when the notes leave the choice open, state that the decision remains open, give headline totals, and keep the unsettled choice apart from any concrete decision-unblocking process step marked for sign-off), confidence and its reason, decision needed and by when. Make the title and first sentence build on each other rather than echoing the same clause verbatim.
 2. Why now and what is at stake (short; the reader usually knows the context).
 3. Options considered, each with what it costs and gives up. Include doing nothing or the current arrangement only when the notes describe it; see the do-nothing rules in the comparisons file.
 4. Evidence behind the recommendation, ordered by what the reader will challenge first.
@@ -33,7 +33,7 @@ Cards for these types are in [report types](report-types.md). Comparison method 
 
 **Option table.** A grid of options against criteria is a good aid, but it supports the prose; it does not replace the argument for why one option wins.
 
-**Short memo (under about 500 words):** skip the full multi-section template. Open in two or three lines with the decision (or open choice), headline totals and gaps, main reason, and concrete next action in plain sentences; follow with options and risks as short paragraphs under at most two or three plain headings. No separate summary, no labelled "Confidence:" or "Decision requested:" lines, no announced "my confidence is moderate", and no context or caveat repeated across the opening, body, and close.
+**Short memo (under about 500 words):** skip the full multi-section template. Make the title or subject and the opening sentence carry complementary work rather than repeating the same clause verbatim. Open in two or three lines with the decision (or that the decision remains open, with the concrete unblocking step marked for sign-off), headline totals and gaps, main reason, and concrete next action in plain sentences; follow with options and risks as short paragraphs under at most two or three plain headings. No separate summary, no labelled "Confidence:" or "Decision requested:" lines, no announced "my confidence is moderate", and no context or caveat repeated across the opening, body, and close.
 
 **Traps:** a recommendation buried after the background; options listed without what each costs; a "balanced" memo that never takes a position; a risk section that lists risks without the effect on the recommendation; weights hidden in a score.
 
@@ -67,7 +67,7 @@ Cards for these types are in [report types](report-types.md). Comparison method 
 
 **Shape:**
 
-1. The finding or recommendation in one to three sentences. When the notes leave the choice open, say so here and give the evidence's direction instead of a recommendation.
+1. The finding or recommendation in one to three sentences. When the notes leave the choice open, say that the decision remains open and separate the unsettled choice from any concrete unblocking next step for sign-off, rather than inventing a recommendation or contradicting "no recommendation" with a veiled preference.
 2. Three to five supporting points, each with its key number and baseline.
 3. Confidence and the main caveat.
 4. The decision or next step, with date.
