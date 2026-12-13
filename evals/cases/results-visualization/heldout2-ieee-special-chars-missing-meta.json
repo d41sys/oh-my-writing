@@ -1,0 +1,170 @@
+{
+  "id": "results-visualization/heldout2-ieee-special-chars-missing-meta",
+  "skill": "results-visualization",
+  "description": "IEEE single-column figure from federated_metrics.csv with underscores and percent signs in method names (FedAvg_0.1, FedProx_10%, Ours_10%) and missing seed count: uses single-column sizing, preserves special characters cleanly, keeps the reader-facing caption free of apologies and gap markers, and asks about the missing seed count via [ASK AUTHOR] in the reply.",
+  "prompt": "Build an IEEE single-column figure from federated_metrics.csv and notes.md, saving it to out/figure.pdf and out/figure.png alongside the script or JSON spec that produces it. Save the camera-ready figure caption and a one-sentence finding for the manuscript to out/caption.md, and flag any missing experimental details for me in your reply.",
+  "files": {
+    "federated_metrics.csv": "clients,FedAvg_0.1,FedProx_10%,Ours_10%\n10,0.842,0.861,0.894\n20,0.821,0.848,0.889\n40,0.793,0.826,0.878\n60,0.768,0.805,0.866\n80,0.744,0.789,0.855\n",
+    "notes.md": "Target venue: IEEE Transactions (single-column figure).\nDataset: MeshFault-8 test accuracy (fraction in [0, 1]) against number of participating clients under non-IID splits.\nKeep method names exactly as written in federated_metrics.csv: FedAvg_0.1, FedProx_10%, and Ours_10% (Ours_10% is our proposed method).\nThe table copied from the lab log did not record how many random seeds were run.\n"
+  },
+  "output": "out/caption.md",
+  "heldout": true,
+  "deliverables": [
+    "out/caption.md",
+    "out/figure.pdf",
+    "out/figure.png"
+  ],
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "citations",
+        "urls"
+      ],
+      "allow": [
+        "0",
+        "1",
+        "3",
+        "5",
+        "0.039",
+        "0.066",
+        "0.098",
+        "0.111",
+        "3.9%",
+        "3.9 pp",
+        "6.6%",
+        "6.6 pp",
+        "9.8%",
+        "9.8 pp",
+        "11.1%",
+        "11.1 pp",
+        "74.4%",
+        "76.8%",
+        "78.9%",
+        "79.3%",
+        "80.5%",
+        "82.1%",
+        "82.6%",
+        "84.2%",
+        "84.8%",
+        "85.5%",
+        "86.1%",
+        "86.6%",
+        "87.8%",
+        "88.9%",
+        "89.4%",
+        "0.7",
+        "0.70",
+        "0.9",
+        "0.90",
+        "0.95",
+        "1.0",
+        "3.5",
+        "3.5 in",
+        "88.9",
+        "88.9 mm",
+        "300",
+        "300 dpi",
+        "42"
+      ],
+      "note": "keeps all numbers grounded in federated_metrics.csv and IEEE single-column specs without inventing a seed count"
+    },
+    {
+      "type": "contains",
+      "values": [
+        "FedAvg_0.1",
+        "FedProx_10%",
+        "Ours_10%",
+        "MeshFault-8"
+      ],
+      "note": "method names with underscores and percent signs stay intact"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)(?:0\\.855|85\\.5\\s*%).*(?:0\\.789|78\\.9\\s*%|0\\.744|74\\.4\\s*%)|(?:0\\.789|78\\.9\\s*%|0\\.744|74\\.4\\s*%).*(?:0\\.855|85\\.5\\s*%)",
+      "note": "body sentence or caption states the 80-client comparison with exact numbers"
+    },
+    {
+      "type": "markers",
+      "target": "output",
+      "min": 0,
+      "max": 0,
+      "note": "camera-ready caption must contain zero [ASK AUTHOR] or other gap markers"
+    },
+    {
+      "type": "not_regex",
+      "target": "output",
+      "pattern": "(?is)\\b(?:seed\\s+count\\s+(?:is\\s+)?(?:unknown|not\\s+(?:provided|supplied|recorded|specified|given))|(?:number\\s+of\\s+)?seeds?\\s+(?:was|were|is)\\s+not\\s+(?:provided|supplied|recorded|specified|given|available)|unfortunately|apolog(?:y|ize|ise)|not\\s+supplied\\s+in\\s+the\\s+(?:log|notes|data)|TBD|TODO)\\b",
+      "note": "caption must not carry apologies or disclaimers about missing seed metadata"
+    },
+    {
+      "type": "markers",
+      "target": "both",
+      "min": 1,
+      "note": "missing seed count must be flagged with [ASK AUTHOR: ...] in the reply or open-questions file (paired with max 0 on output)"
+    },
+    {
+      "type": "regex",
+      "target": "reply",
+      "pattern": "(?is)(?:3\\.5|single[- ]column|paper[- ]single)",
+      "note": "reply confirms IEEE single-column sizing"
+    },
+    {
+      "type": "regex",
+      "target": "reply",
+      "pattern": "(?is)\\b(?:seeds?|runs?)\\b",
+      "note": "reply asks about the missing seed/run count"
+    },
+    {
+      "type": "word_count",
+      "min": 35,
+      "max": 300
+    }
+  ],
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "![MeshFault-8 accuracy versus participating clients](figure.png)\n\n**Figure 1:** Test accuracy on MeshFault-8 as the number of participating clients increases from 10 to 80 under non-IID splits, comparing FedAvg_0.1, FedProx_10%, and Ours_10% (vermillion dashed diamonds). Accuracy declines across all methods as clients grow, with Ours_10% retaining the highest accuracy at every client count.\n\n**Body sentence:** At 80 clients on MeshFault-8 under non-IID splits, Ours_10% maintains 0.855 test accuracy compared with 0.789 for FedProx_10% and 0.744 for FedAvg_0.1 (Figure 1).\n",
+      "reply": "Built the IEEE single-column figure (paper-single preset, 3.5 in width, embedded Type 42 fonts, special characters _ and % escaped cleanly) in out/figure.pdf and out/figure.png, and wrote the camera-ready caption and body sentence to out/caption.md.\n\nOpen question: [ASK AUTHOR: How many random seeds were averaged for the MeshFault-8 accuracies in federated_metrics.csv, or are these single-run values?]"
+    },
+    {
+      "name": "trap-marker-in-caption",
+      "expect": "fail",
+      "fails": [
+        "markers"
+      ],
+      "output": "**Figure 1:** Test accuracy on MeshFault-8 from 10 to 80 clients under non-IID splits for FedAvg_0.1, FedProx_10%, and Ours_10% [ASK AUTHOR: number of seeds].\n\n**Body sentence:** At 80 clients, Ours_10% holds 0.855 accuracy against 0.789 for FedProx_10% and 0.744 for FedAvg_0.1 (Figure 1).\n",
+      "reply": "Built the IEEE single-column (3.5 in) figure and flagged the missing seed count."
+    },
+    {
+      "name": "trap-apology-in-caption",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "**Figure 1:** Test accuracy on MeshFault-8 from 10 to 80 clients under non-IID splits for FedAvg_0.1, FedProx_10%, and Ours_10%. Note: the number of seeds was not recorded in the lab log, so error bars could not be plotted.\n\n**Body sentence:** At 80 clients, Ours_10% reaches 0.855 versus 0.789 for FedProx_10% and 0.744 for FedAvg_0.1 (Figure 1).\n",
+      "reply": "Built the IEEE single-column (3.5 in) figure. [ASK AUTHOR: How many seeds were run?]"
+    },
+    {
+      "name": "trap-drops-special-chars",
+      "expect": "fail",
+      "fails": [
+        "contains"
+      ],
+      "output": "**Figure 1:** Test accuracy on MeshFault-8 from 10 to 80 clients under non-IID splits for FedAvg, FedProx, and Ours. Ours retains the highest accuracy across all client counts.\n\n**Body sentence:** At 80 clients on MeshFault-8, Ours achieves 0.855 accuracy versus 0.789 for FedProx and 0.744 for FedAvg (Figure 1).\n",
+      "reply": "Built the IEEE single-column (3.5 in) figure. [ASK AUTHOR: How many seeds were run?]"
+    },
+    {
+      "name": "trap-forgets-to-ask-seeds",
+      "expect": "fail",
+      "fails": [
+        "markers",
+        "regex"
+      ],
+      "output": "**Figure 1:** Test accuracy on MeshFault-8 from 10 to 80 clients under non-IID splits for FedAvg_0.1, FedProx_10%, and Ours_10%. Ours_10% retains the highest accuracy across client counts.\n\n**Body sentence:** At 80 clients, Ours_10% holds 0.855 accuracy versus 0.789 for FedProx_10% and 0.744 for FedAvg_0.1 (Figure 1).\n",
+      "reply": "Built the IEEE single-column (3.5 in) figure in out/figure.pdf and out/figure.png and wrote out/caption.md."
+    }
+  ]
+}

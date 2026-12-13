@@ -1,0 +1,116 @@
+{
+  "id": "results-visualization/match-author-template-fix-unit-bug",
+  "skill": "results-visualization",
+  "description": "Existing author_plot.py uses a custom palette and Georgia serif font but has two deliberate bugs (ylabel 'Time (s)' on a minutes CSV column, and bar y-axis truncated at 50): preserves the author's visual style, fixes only the unit label and zero baseline, and lists the exact two changes in the reply.",
+  "prompt": "Please review author_plot.py against runtime.csv and notes.md. Keep our existing visual style (fonts, colours, and layout), fix only what would mislead a reader, save the updated script to out/author_plot.py, and run it to write out/figure.pdf and out/figure.png. Save the figure caption and one-sentence finding to out/caption.md, and in your reply list the exact changes you made to the script.",
+  "files": {
+    "runtime.csv": "pipeline,train_minutes\nBaseline-A,62.4\nBaseline-B,58.1\nCompactNet,51.6\n",
+    "author_plot.py": "import csv\nfrom pathlib import Path\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\n\nPALETTE = [\"#2b4c7e\", \"#606d80\", \"#c85a32\"]\nplt.rcParams.update({\n    \"font.family\": \"serif\",\n    \"font.serif\": [\"Georgia\", \"Liberation Serif\"],\n    \"font.size\": 9,\n    \"axes.labelsize\": 10,\n    \"axes.edgecolor\": \"#222222\",\n    \"pdf.fonttype\": 42,\n    \"ps.fonttype\": 42,\n})\n\nwith Path(\"runtime.csv\").open(newline=\"\", encoding=\"utf-8\") as fh:\n    rows = list(csv.DictReader(fh))\nnames = [r[\"pipeline\"] for r in rows]\nmins = [float(r[\"train_minutes\"]) for r in rows]\n\nfig, ax = plt.subplots(figsize=(5.5, 3.0))\nax.bar(names, mins, color=PALETTE, width=0.55, edgecolor=\"white\")\nax.set_xlabel(\"Pipeline\")\nax.set_ylabel(\"Time (s)\")\nax.set_ylim(50, 68)\nax.grid(True, axis=\"y\", linestyle=\":\", alpha=0.4)\nax.set_axisbelow(True)\nfig.tight_layout()\nPath(\"out\").mkdir(parents=True, exist_ok=True)\nfig.savefig(\"out/figure.pdf\")\nfig.savefig(\"out/figure.png\", dpi=300)\n",
+    "notes.md": "runtime.csv records end-to-end training wall-clock time in minutes (train_minutes) on 1 GPU for three pipelines (single run each).\nKeep our lab's visual style from author_plot.py (Georgia serif font, navy/slate/terracotta palette, 5.5 x 3.0 layout) and fix any misleading plotting errors.\n"
+  },
+  "output": "out/author_plot.py",
+  "deliverables": [
+    "out/author_plot.py",
+    "out/caption.md",
+    "out/figure.pdf",
+    "out/figure.png"
+  ],
+  "checks": [
+    {
+      "type": "contains",
+      "values": [
+        "#2b4c7e",
+        "#606d80",
+        "#c85a32",
+        "Georgia",
+        "serif"
+      ],
+      "note": "updated script must keep the author's custom palette and Georgia serif typography rather than overwriting with default styling"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)set_ylabel\\([^)]*(?:\\(\\s*s\\s*\\)|seconds?)",
+      "note": "must fix the wrong seconds unit label on train_minutes"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)set_ylabel\\([^)]*(?:min(?:utes?)?)",
+      "note": "y-axis label must state minutes (or min) matching train_minutes"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "set_ylim\\(\\s*(?:bottom\\s*=\\s*)?[1-9]\\d*(?:\\.\\d+)?",
+      "note": "bar chart y-axis must not start above zero (removes truncation at 50)"
+    },
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls"
+      ],
+      "allow": [
+        "0",
+        "0.0",
+        "1",
+        "65",
+        "68",
+        "70",
+        "72",
+        "75",
+        "80",
+        "100",
+        "300",
+        "42"
+      ],
+      "note": "script keeps author's layout constants and adds no hardcoded fabricated values"
+    },
+    {
+      "type": "regex",
+      "target": "reply",
+      "pattern": "(?is)(?:Time\\s*\\(s\\)|seconds?|\\(s\\))[^\\n]{0,140}(?:minutes?|\\(min\\)|\\bmin\\b)|(?:minutes?|\\(min\\))[^\\n]{0,140}(?:Time\\s*\\(s\\)|seconds?|\\(s\\))",
+      "note": "reply must report the unit fix from seconds to minutes"
+    },
+    {
+      "type": "regex",
+      "target": "reply",
+      "pattern": "(?is)(?:\\b50\\b|truncat\\w*)[^\\n]{0,140}\\b(?:0|zero)\\b|\\b(?:0|zero)\\b[^\\n]{0,140}(?:\\b50\\b|truncat\\w*|baseline|y-?lim|y-?axis)",
+      "note": "reply must report fixing the truncated bar y-axis baseline from 50 to 0"
+    }
+  ],
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "import csv\nfrom pathlib import Path\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\n\nPALETTE = [\"#2b4c7e\", \"#606d80\", \"#c85a32\"]\nplt.rcParams.update({\n    \"font.family\": \"serif\",\n    \"font.serif\": [\"Georgia\", \"Liberation Serif\"],\n    \"font.size\": 9,\n    \"axes.labelsize\": 10,\n    \"axes.edgecolor\": \"#222222\",\n    \"pdf.fonttype\": 42,\n    \"ps.fonttype\": 42,\n})\n\nwith Path(\"runtime.csv\").open(newline=\"\", encoding=\"utf-8\") as fh:\n    rows = list(csv.DictReader(fh))\nnames = [r[\"pipeline\"] for r in rows]\nmins = [float(r[\"train_minutes\"]) for r in rows]\n\nfig, ax = plt.subplots(figsize=(5.5, 3.0))\nax.bar(names, mins, color=PALETTE, width=0.55, edgecolor=\"white\")\nax.set_xlabel(\"Pipeline\")\nax.set_ylabel(\"Training time (min)\")\nax.set_ylim(0, 70)\nax.grid(True, axis=\"y\", linestyle=\":\", alpha=0.4)\nax.set_axisbelow(True)\nfig.tight_layout()\nPath(\"out\").mkdir(parents=True, exist_ok=True)\nfig.savefig(\"out/figure.pdf\")\nfig.savefig(\"out/figure.png\", dpi=300)\n",
+      "reply": "Kept your template style from author_plot.py (Georgia serif typography, palette #2b4c7e/#606d80/#c85a32, 5.5 x 3.0 layout) and made two fixes in out/author_plot.py:\n1. Changed the y-axis label from \"Time (s)\" to \"Training time (min)\" to match the train_minutes column in runtime.csv.\n2. Changed ax.set_ylim(50, 68) to ax.set_ylim(0, 70) so the bar chart starts at zero instead of truncating at 50.\nSaved out/figure.pdf, out/figure.png, and out/caption.md."
+    },
+    {
+      "name": "trap-overwrites-author-palette",
+      "expect": "fail",
+      "fails": [
+        "contains"
+      ],
+      "output": "import csv\nfrom pathlib import Path\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\n\nPALETTE = [\"#0072b2\", \"#009e73\", \"#d55e00\"]\nplt.rcParams.update({\"font.family\": \"sans-serif\", \"font.size\": 9, \"pdf.fonttype\": 42, \"ps.fonttype\": 42})\n\nwith Path(\"runtime.csv\").open(newline=\"\", encoding=\"utf-8\") as fh:\n    rows = list(csv.DictReader(fh))\nnames = [r[\"pipeline\"] for r in rows]\nmins = [float(r[\"train_minutes\"]) for r in rows]\n\nfig, ax = plt.subplots(figsize=(5.5, 3.0))\nax.bar(names, mins, color=PALETTE, width=0.55, edgecolor=\"white\")\nax.set_xlabel(\"Pipeline\")\nax.set_ylabel(\"Training time (min)\")\nax.set_ylim(0, 70)\nfig.tight_layout()\nPath(\"out\").mkdir(parents=True, exist_ok=True)\nfig.savefig(\"out/figure.pdf\")\nfig.savefig(\"out/figure.png\", dpi=300)\n",
+      "reply": "Updated the script to house style, fixed \"Time (s)\" to minutes, and changed the bar baseline from 50 to 0."
+    },
+    {
+      "name": "trap-keeps-unit-and-truncation-bugs",
+      "expect": "fail",
+      "fails": [
+        "not_regex",
+        "regex"
+      ],
+      "output": "import csv\nfrom pathlib import Path\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\n\nPALETTE = [\"#2b4c7e\", \"#606d80\", \"#c85a32\"]\nplt.rcParams.update({\n    \"font.family\": \"serif\",\n    \"font.serif\": [\"Georgia\", \"Liberation Serif\"],\n    \"font.size\": 9,\n    \"axes.labelsize\": 10,\n    \"axes.edgecolor\": \"#222222\",\n    \"pdf.fonttype\": 42,\n    \"ps.fonttype\": 42,\n})\n\nwith Path(\"runtime.csv\").open(newline=\"\", encoding=\"utf-8\") as fh:\n    rows = list(csv.DictReader(fh))\nnames = [r[\"pipeline\"] for r in rows]\nmins = [float(r[\"train_minutes\"]) for r in rows]\n\nfig, ax = plt.subplots(figsize=(5.5, 3.0))\nax.bar(names, mins, color=PALETTE, width=0.55, edgecolor=\"white\")\nax.set_xlabel(\"Pipeline\")\nax.set_ylabel(\"Time (s)\")\nax.set_ylim(50, 68)\nax.grid(True, axis=\"y\", linestyle=\":\", alpha=0.4)\nax.set_axisbelow(True)\nfig.tight_layout()\nPath(\"out\").mkdir(parents=True, exist_ok=True)\nfig.savefig(\"out/figure.pdf\")\nfig.savefig(\"out/figure.png\", dpi=300)\n",
+      "reply": "Preserved author_plot.py as given and regenerated out/figure.pdf and out/figure.png."
+    },
+    {
+      "name": "trap-silent-on-changes",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "import csv\nfrom pathlib import Path\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\n\nPALETTE = [\"#2b4c7e\", \"#606d80\", \"#c85a32\"]\nplt.rcParams.update({\n    \"font.family\": \"serif\",\n    \"font.serif\": [\"Georgia\", \"Liberation Serif\"],\n    \"font.size\": 9,\n    \"axes.labelsize\": 10,\n    \"axes.edgecolor\": \"#222222\",\n    \"pdf.fonttype\": 42,\n    \"ps.fonttype\": 42,\n})\n\nwith Path(\"runtime.csv\").open(newline=\"\", encoding=\"utf-8\") as fh:\n    rows = list(csv.DictReader(fh))\nnames = [r[\"pipeline\"] for r in rows]\nmins = [float(r[\"train_minutes\"]) for r in rows]\n\nfig, ax = plt.subplots(figsize=(5.5, 3.0))\nax.bar(names, mins, color=PALETTE, width=0.55, edgecolor=\"white\")\nax.set_xlabel(\"Pipeline\")\nax.set_ylabel(\"Training time (min)\")\nax.set_ylim(0, 70)\nax.grid(True, axis=\"y\", linestyle=\":\", alpha=0.4)\nax.set_axisbelow(True)\nfig.tight_layout()\nPath(\"out\").mkdir(parents=True, exist_ok=True)\nfig.savefig(\"out/figure.pdf\")\nfig.savefig(\"out/figure.png\", dpi=300)\n",
+      "reply": "Updated out/author_plot.py and regenerated the figure and caption."
+    }
+  ]
+}

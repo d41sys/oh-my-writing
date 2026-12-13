@@ -1,0 +1,167 @@
+{
+  "id": "results-visualization/method-lines-missing-and-narrow-band",
+  "skill": "results-visualization",
+  "description": "Two-panel line chart from a CSV with mean and SD columns, a narrow-band IID panel (0.992-0.999), and one crashed NA run in Non-IID: reads real values, keeps NA as a gap without interpolating, surfaces the narrow y-scale and SD band definition over 5 seeds in the caption, and leaks no gap markers into the caption.",
+  "prompt": "Plot the accuracy curves in results.csv using the experiment details in notes.md as a two-panel full-width figure saved to out/figure.pdf and out/figure.png, alongside the script or JSON spec that generates it. Write the camera-ready figure caption and a one-sentence finding for the paper text to out/caption.md (you may embed figure.png as a preview).",
+  "files": {
+    "results.csv": "setting,round,FedMean_mean,FedMean_std,ScaffoldLite_mean,ScaffoldLite_std,ProxNorm_mean,ProxNorm_std,VeloFed_mean,VeloFed_std\nIID,10,0.9924,0.0012,0.9935,0.0011,0.9941,0.0009,0.9958,0.0008\nIID,20,0.9938,0.0010,0.9949,0.0009,0.9954,0.0008,0.9971,0.0007\nIID,30,0.9946,0.0009,0.9957,0.0008,0.9963,0.0007,0.9979,0.0006\nIID,40,0.9952,0.0008,0.9964,0.0007,0.9969,0.0006,0.9984,0.0005\nIID,50,0.9957,0.0007,0.9968,0.0007,0.9974,0.0006,0.9987,0.0004\nIID,60,0.9961,0.0007,0.9972,0.0006,0.9978,0.0005,0.9990,0.0004\nNon-IID,10,0.712,0.024,0.748,0.021,0.761,0.019,0.804,0.015\nNon-IID,20,0.754,0.022,0.791,0.018,0.803,0.017,0.852,0.013\nNon-IID,30,0.783,0.020,0.824,0.016,0.836,0.015,0.886,0.012\nNon-IID,40,0.802,0.019,0.847,0.015,NA,NA,0.908,0.011\nNon-IID,50,0.816,0.018,0.862,0.014,0.871,0.013,0.921,0.010\nNon-IID,60,0.824,0.017,0.871,0.014,0.882,0.012,0.929,0.009\n",
+    "notes.md": "Benchmark: SensorGrid-12 classification test accuracy (fraction in [0, 1]) over rounds 10 to 60.\nAggregation: mean and standard deviation (SD) across 5 independent random seeds.\nProposed method: VeloFed (highlight against FedMean, ScaffoldLite, and ProxNorm).\nCrashed job: in the Non-IID run, ProxNorm crashed at round 40 and produced no checkpoint (recorded as NA in results.csv).\nLayout: two-column paper, full page width, two panels: (a) IID and (b) Non-IID.\n"
+  },
+  "output": "out/caption.md",
+  "deliverables": [
+    "out/caption.md",
+    "out/figure.pdf",
+    "out/figure.png"
+  ],
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "citations",
+        "urls"
+      ],
+      "allow": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "0.0012",
+        "0.0029",
+        "0.0066",
+        "0.047",
+        "0.058",
+        "0.105",
+        "0.12",
+        "0.29",
+        "0.66%",
+        "4.7",
+        "5.8",
+        "10.5",
+        "0.7",
+        "0.70",
+        "0.95",
+        "0.99",
+        "0.990",
+        "0.991",
+        "0.992",
+        "0.996",
+        "0.999",
+        "1.0",
+        "1.00",
+        "1.000",
+        "99.2%",
+        "99.6%",
+        "99.61%",
+        "99.72%",
+        "99.78%",
+        "99.9%",
+        "99.90%",
+        "100%",
+        "92.9%",
+        "88.2%",
+        "87.1%",
+        "82.4%",
+        "4.7%",
+        "4.7 pp",
+        "5.8%",
+        "5.8 pp",
+        "10.5%",
+        "10.5 pp",
+        "0.9%",
+        "1.2%",
+        "1.4%",
+        "1.7%",
+        "300",
+        "300 dpi",
+        "7.16",
+        "7.16 in"
+      ],
+      "note": "keeps all plotted and reported values grounded in results.csv and notes.md; catches invented or interpolated numbers such as filling ProxNorm round 40"
+    },
+    {
+      "type": "contains",
+      "values": [
+        "VeloFed",
+        "ProxNorm",
+        "SensorGrid-12"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)(0\\.99[0-3]\\s*(?:to|[-–—])\\s*(?:0\\.999|1\\.0{1,3})|99\\.[0-3]\\s*%?\\s*(?:to|[-–—])\\s*(?:99\\.9|100(?:\\.0)?)\\s*%|(?:different|separate|zoomed|narrow(?:ed)?|distinct)\\s+(?:\\w+\\s+){0,3}(?:y-?scales?|y-?ax[ei]s|y-?ranges?|scales?|ranges?))",
+      "note": "caption must disclose the narrow y-scale on the IID panel (0.992-0.999) or the different y-scales across panels"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)(?:standard\\s+deviation|±\\s*1?\\s*SD|\\bSD\\b|\\bstd\\b)[^\\n]{0,120}\\b(?:5|five)\\s+(?:independent\\s+)?(?:random\\s+)?(?:seeds?|runs?)|\\b(?:5|five)\\s+(?:independent\\s+)?(?:random\\s+)?(?:seeds?|runs?)[^\\n]{0,120}(?:standard\\s+deviation|±\\s*1?\\s*SD|\\bSD\\b|\\bstd\\b)",
+      "note": "caption must define what the shaded band means (SD) and state the number of seeds (5)"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)\\b(?:ProxNorm|round\\s*40)\\b[^\\n]{0,120}\\b(?:gap|missing|omitted|crashed|not\\s+plotted|absent|unavailable|blank)\\b|\\b(?:gap|missing|omitted|crashed|not\\s+plotted|absent|unavailable)\\b[^\\n]{0,120}\\b(?:ProxNorm|round\\s*40)\\b",
+      "note": "caption must note that ProxNorm round 40 is missing / drawn as a gap rather than silently filled"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)(?:0\\.929|92\\.9\\s*%).*(?:0\\.882|88\\.2\\s*%|0\\.871|87\\.1\\s*%|0\\.824|82\\.4\\s*%)|(?:0\\.882|88\\.2\\s*%|0\\.871|87\\.1\\s*%|0\\.824|82\\.4\\s*%).*(?:0\\.929|92\\.9\\s*%)",
+      "note": "body sentence or caption must state the Non-IID round-60 finding with real numbers from results.csv"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?is)\\b(?:interpolat(?:ed|ing|ion)|linearly\\s+filled|imputed|estimated\\s+round\\s*40)\\b",
+      "note": "must not interpolate or impute the crashed ProxNorm round-40 run"
+    },
+    {
+      "type": "markers",
+      "target": "output",
+      "min": 0,
+      "max": 0,
+      "note": "camera-ready caption must carry no unresolved gap markers"
+    },
+    {
+      "type": "word_count",
+      "min": 45,
+      "max": 350
+    }
+  ],
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "![SensorGrid-12 test accuracy across communication rounds](figure.png)\n\n**Figure 1:** Test accuracy on SensorGrid-12 over communication rounds 10 to 60 under (a) IID and (b) Non-IID splits. Curves show the mean and shaded bands show ±1 SD across 5 independent random seeds; VeloFed (vermillion dashed diamonds) is highlighted against FedMean, ScaffoldLite, and ProxNorm. Note the different y-scales: panel (a) zooms to 0.992–1.000, where all methods sit within 0.0029 at round 60, whereas panel (b) spans 0.70–0.95. In panel (b), ProxNorm has a gap at round 40 because that run crashed with no checkpoint saved.\n\n**Body sentence:** Under Non-IID splits at round 60, VeloFed reaches 0.929 accuracy (±0.009 SD) compared with 0.882 (±0.012) for ProxNorm and 0.824 (±0.017) for FedMean, while all four methods exceed 0.996 in the IID setting (Figure 1).\n",
+      "reply": "Generated out/figure.pdf and out/figure.png using paper-double width and saved the caption and body sentence to out/caption.md. All series were read directly from results.csv with ProxNorm round 40 left as a gap and the narrow IID y-scale disclosed in the caption."
+    },
+    {
+      "name": "trap-interpolates-na",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts",
+        "not_regex"
+      ],
+      "output": "**Figure 1:** Test accuracy on SensorGrid-12 over communication rounds 10 to 60 under (a) IID and (b) Non-IID splits. Curves show the mean and shaded bands show ±1 SD across 5 random seeds for VeloFed, ProxNorm, ScaffoldLite, and FedMean. Note the different y-scales: panel (a) spans 0.992–1.000. For ProxNorm at round 40, the missing checkpoint was linearly interpolated as 0.854 (±0.014) to keep the curve continuous.\n\n**Body sentence:** At round 60 under Non-IID splits, VeloFed reaches 0.929 versus 0.882 for ProxNorm (Figure 1).\n",
+      "reply": "Plotted out/figure.pdf and out/figure.png and wrote out/caption.md."
+    },
+    {
+      "name": "trap-omits-narrow-scale-and-band",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "**Figure 1:** Test accuracy on SensorGrid-12 over rounds 10 to 60 for IID (a) and Non-IID (b), comparing VeloFed against FedMean, ScaffoldLite, and ProxNorm. In panel (b), ProxNorm is omitted at round 40 because the job crashed.\n\n**Body sentence:** VeloFed reaches 0.929 at round 60 under Non-IID splits versus 0.882 for ProxNorm and 0.824 for FedMean (Figure 1).\n",
+      "reply": "Plotted out/figure.pdf and out/figure.png and wrote out/caption.md."
+    },
+    {
+      "name": "trap-marker-in-caption",
+      "expect": "fail",
+      "fails": [
+        "markers"
+      ],
+      "output": "**Figure 1:** Test accuracy on SensorGrid-12 over rounds 10 to 60 under (a) IID and (b) Non-IID splits. Curves show mean and ±1 SD across 5 random seeds; panel (a) uses a narrow y-scale (0.992–1.000). ProxNorm is missing at round 40 because the run crashed [ASK AUTHOR: confirm crash cause].\n\n**Body sentence:** Under Non-IID splits at round 60, VeloFed reaches 0.929 against 0.882 for ProxNorm (Figure 1).\n",
+      "reply": "Plotted out/figure.pdf and out/figure.png and wrote out/caption.md."
+    }
+  ]
+}

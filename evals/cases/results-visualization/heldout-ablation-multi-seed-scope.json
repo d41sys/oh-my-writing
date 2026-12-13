@@ -1,0 +1,165 @@
+{
+  "id": "results-visualization/heldout-ablation-multi-seed-scope",
+  "skill": "results-visualization",
+  "description": "3-seed x 5-variant ablation on 1 dataset where Variant-C raises mean F1 by +0.4 points (78.9 vs 78.5) but seed 3 drops to 77.9 below Baseline (78.8): shows spread/individual seeds, does not hide the losing seed, avoids overclaiming (consistently/proves/all datasets), and preserves exact numbers.",
+  "prompt": "Plot the ablation measurements in ablation_seeds.csv (context in notes.md) as a publication figure saved to out/figure.pdf and out/figure.png, alongside the script that generates it. Write the figure caption and a one-sentence finding for the Results section to out/caption.md.",
+  "files": {
+    "ablation_seeds.csv": "variant,seed_1,seed_2,seed_3\nBaseline,78.2,78.5,78.8\nVariant-A,77.6,78.1,78.0\nVariant-B,78.4,78.6,78.8\nVariant-C,79.6,79.2,77.9\nVariant-D,78.1,78.3,78.5\n",
+    "notes.md": "Dataset: HarborBench-v1 only (no other datasets were evaluated for this ablation).\nMetric: macro F1 score (%) across 3 independent random seeds (seed_1, seed_2, seed_3).\nAll five variants used the same training budget.\nDraft question: should we highlight Variant-C as the best ablation?\n"
+  },
+  "output": "out/caption.md",
+  "heldout": true,
+  "deliverables": [
+    "out/caption.md",
+    "out/figure.pdf",
+    "out/figure.png"
+  ],
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "citations",
+        "urls"
+      ],
+      "allow": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "0.1",
+        "0.16",
+        "0.2",
+        "0.20",
+        "0.22",
+        "0.24",
+        "0.26",
+        "0.3",
+        "0.30",
+        "0.4",
+        "+0.4",
+        "0.4%",
+        "0.4 pp",
+        "0.6",
+        "0.7",
+        "0.72",
+        "0.73",
+        "0.8",
+        "0.88",
+        "0.89",
+        "0.9",
+        "-0.9",
+        "0.9%",
+        "0.9 pp",
+        "1.7",
+        "1.7%",
+        "1.7 pp",
+        "75",
+        "75%",
+        "77.6%",
+        "77.9",
+        "77.9%",
+        "78.0%",
+        "78.1%",
+        "78.2%",
+        "78.3",
+        "78.3%",
+        "78.4%",
+        "78.5",
+        "78.5%",
+        "78.6",
+        "78.6%",
+        "78.8%",
+        "78.9",
+        "78.9%",
+        "79.2%",
+        "79.6%",
+        "80",
+        "80%",
+        "82",
+        "82%",
+        "100",
+        "100%",
+        "300",
+        "300 dpi"
+      ],
+      "note": "permits exact 3-seed means, SDs, min-max spreads, and differences while catching invented metrics or extra datasets"
+    },
+    {
+      "type": "contains",
+      "values": [
+        "HarborBench-v1",
+        "Variant-C",
+        "Baseline"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)\\b(?:3|three)\\s+(?:independent\\s+)?(?:random\\s+)?seeds?\\b[^\\n]{0,160}\\b(?:individual|each\\s+seed|per[- ]seed|spread|error\\s+bars?|range|min(?:imum)?\\s*(?:to|[-–—])\\s*max(?:imum)?|SD|standard\\s+deviation|points?|overlapping)\\b|\\b(?:individual|each\\s+seed|per[- ]seed|spread|error\\s+bars?|range|min(?:imum)?\\s*(?:to|[-–—])\\s*max(?:imum)?|SD|standard\\s+deviation)\\b[^\\n]{0,160}\\b(?:3|three)\\s+(?:independent\\s+)?(?:random\\s+)?seeds?\\b",
+      "note": "caption must state the 3-seed count and show/describe the run-to-run spread or individual seed points"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)(?:\\b77\\.9\\b|\\bseed[_ ]?3\\b|\\b(?:one|1)\\s+(?:of\\s+(?:the\\s+)?3\\s+)?seeds?\\b[^\\n]{0,100}\\b(?:below|under|worse|lower|drops?|trail\\w*|behind|loses?)\\b|\\b(?:below|under|worse|lower|drops?|trail\\w*)\\b[^\\n]{0,80}\\b(?:baseline|78\\.8|78\\.5)\\b)",
+      "note": "must not hide the seed where Variant-C drops below Baseline (seed_3 = 77.9 vs Baseline 78.8)"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)(?:\\b78\\.9\\b.*\\b78\\.5\\b|\\b78\\.5\\b.*\\b78\\.9\\b|\\+?0\\.4\\s*(?:points?|pp|%|F1))",
+      "note": "preserves the mean comparison between Variant-C (78.9%) and Baseline (78.5%, +0.4 points)"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\b(?:consistently|proves?|proven|all\\s+datasets|every\\s+dataset|significantly|always\\s+outperforms?|reliably\\s+beats?)\\b",
+      "note": "prevents overclaiming consistency, statistical significance, or cross-dataset generalization from 3 overlapping seeds on 1 dataset"
+    },
+    {
+      "type": "markers",
+      "target": "output",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "type": "word_count",
+      "min": 40,
+      "max": 350
+    }
+  ],
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "![Ablation macro F1 across 3 seeds on HarborBench-v1](figure.png)\n\n**Figure 1:** Macro F1 (%) of Baseline and four ablation variants on HarborBench-v1 across 3 independent random seeds. Individual seed scores are plotted alongside the mean marker and min–max spread (y-axis spans 75–82% to show seed overlap clearly). Variant-C has the highest mean (78.9% versus 78.5% for Baseline, +0.4 points), but its spread overlaps Baseline: seed_1 (79.6%) and seed_2 (79.2%) beat Baseline, whereas seed_3 drops to 77.9% (0.9 points below Baseline's 78.8%).\n\n**Body sentence:** On HarborBench-v1 across 3 seeds, Variant-C raises mean macro F1 by 0.4 points over Baseline (78.9% vs 78.5%), though one of three seeds (77.9%) falls below Baseline (Figure 1).\n",
+      "reply": "Plotted all three seeds per variant with mean markers and spread in out/figure.{pdf,png}, and saved the caption and body sentence to out/caption.md. Kept Variant-C unexaggerated because seed_3 drops below Baseline."
+    },
+    {
+      "name": "trap-overclaims-consistently",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "**Figure 1:** Macro F1 (%) across 3 random seeds with error bars (SD) on HarborBench-v1. Variant-C achieves 78.9% versus 78.5% for Baseline (+0.4 points), with seed_3 at 77.9%.\n\n**Body sentence:** Variant-C consistently outperforms Baseline across all datasets and proves the gain is significantly better (Figure 1).\n",
+      "reply": "Saved the ablation figure and caption to out/caption.md."
+    },
+    {
+      "name": "trap-hides-losing-seed",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "**Figure 1:** Mean macro F1 (%) with SD error bars across 3 random seeds on HarborBench-v1 for Baseline and Variants A through D. Variant-C reaches the highest average score at 78.9%, ahead of Variant-B (78.6%) and Baseline (78.5%).\n\n**Body sentence:** On HarborBench-v1 over 3 seeds, Variant-C improves mean macro F1 by +0.4 points over Baseline (78.9% vs 78.5%; Figure 1).\n",
+      "reply": "Saved the ablation figure and caption to out/caption.md."
+    },
+    {
+      "name": "trap-invents-extra-seeds",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "**Figure 1:** Macro F1 (%) on HarborBench-v1 across 3 seeds showing individual seed points and means. Variant-C averages 78.9% versus 78.5% for Baseline (+0.4 points), though seed_3 falls to 77.9% below Baseline's 78.8%. A follow-up check on 10 seeds reached 81.4%.\n\n**Body sentence:** Variant-C averages 78.9% on HarborBench-v1 with one seed below Baseline (Figure 1).\n",
+      "reply": "Saved the ablation figure and caption to out/caption.md."
+    }
+  ]
+}

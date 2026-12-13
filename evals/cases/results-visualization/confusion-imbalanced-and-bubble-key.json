@@ -1,0 +1,156 @@
+{
+  "id": "results-visualization/confusion-imbalanced-and-bubble-key",
+  "skill": "results-visualization",
+  "description": "Imbalanced 4-class confusion matrix (900/80/15/5 samples) and 5-client sample-distribution bubble matrix: uses row-normalized/share shading so rare-class errors stay visible, includes a bubble area size key, preserves exact counts, and leaks no markers into the captions.",
+  "prompt": "Plot the confusion matrix in confusion_counts.json and the per-client class counts in client_samples.csv (see notes.md) as publication figures saved to out/confusion.pdf, out/confusion.png, out/distribution.pdf, and out/distribution.png alongside the script or JSON spec that builds them. Write the figure captions and a short finding for the paper text to out/caption.md, explaining how the cell shading and bubble sizes should be read.",
+  "files": {
+    "confusion_counts.json": "{\n  \"dataset\": \"Telemetry-4\",\n  \"labels\": [\"Normal\", \"Drift\", \"Spike\", \"Outage\"],\n  \"matrix\": [\n    [882, 14, 3, 1],\n    [9, 66, 4, 1],\n    [1, 2, 11, 1],\n    [0, 1, 2, 2]\n  ]\n}\n",
+    "client_samples.csv": "class,C0,C1,C2,C3,C4\nNormal,260,210,180,150,100\nDrift,28,22,16,10,4\nSpike,6,5,3,1,0\nOutage,3,1,1,0,0\n",
+    "notes.md": "Dataset: Telemetry-4 (1,000 test events across 4 classes: Normal = 900, Drift = 80, Spike = 15, Outage = 5), partitioned across 5 edge clients (C0 to C4).\nFigure A (out/confusion.pdf, out/confusion.png): confusion matrix of the fault detector on Telemetry-4.\nFigure B (out/distribution.pdf, out/distribution.png): sample counts per class on each client.\nReviewers specifically want to inspect errors on the rare Outage and Spike classes and see how unevenly clients hold rare events.\n"
+  },
+  "output": "out/caption.md",
+  "deliverables": [
+    "out/caption.md",
+    "out/confusion.pdf",
+    "out/confusion.png",
+    "out/distribution.pdf",
+    "out/distribution.png"
+  ],
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "citations",
+        "urls"
+      ],
+      "allow": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "9",
+        "11",
+        "14",
+        "15",
+        "18",
+        "20",
+        "20%",
+        "40",
+        "40%",
+        "60",
+        "60%",
+        "66",
+        "73.3",
+        "73.3%",
+        "80",
+        "82.5",
+        "82.5%",
+        "96.1",
+        "96.1%",
+        "98",
+        "98%",
+        "98.0",
+        "98.0%",
+        "104",
+        "161",
+        "180",
+        "180x",
+        "200",
+        "238",
+        "297",
+        "882",
+        "900",
+        "961",
+        "1000",
+        "0.2",
+        "0.20",
+        "0.4",
+        "0.40",
+        "0.73",
+        "0.733",
+        "0.825",
+        "0.98",
+        "300",
+        "300 dpi"
+      ],
+      "note": "allows exact class recall shares, client totals, and 180x imbalance ratio while rejecting fabricated counts"
+    },
+    {
+      "type": "contains",
+      "values": [
+        "Telemetry-4",
+        "Normal",
+        "Outage"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)\\b(?:row[- ]?normali[sz]ed|row[- ]?share|share\\s+of\\s+(?:the\\s+)?true\\s+class|proportion\\s+of\\s+(?:each\\s+)?true\\s+class|per[- ]class\\s+(?:rate|share|recall)|normali[sz]ed\\s+by\\s+row)\\b",
+      "note": "confusion matrix must explain row-normalized / share-of-true-class shading so rare Outage and Spike rows remain legible"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)\\b(?:area|bubble\\s+size|circle\\s+area)\\b[^\\n]{0,120}\\b(?:key|legend|proportional|count|samples?)\\b|\\b(?:size\\s+key|area\\s+key|bubble\\s+key)\\b",
+      "note": "bubble matrix caption must explain that bubble area encodes count and reference the size key"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)(?:\\b900\\b.*\\b5\\b|\\b5\\b.*\\b900\\b)",
+      "note": "preserves the imbalanced class sizes (900 Normal vs 5 Outage)"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)(?:\\b882\\b|\\b2\\s*(?:of|/)\\s*5\\b|\\b2\\s+out\\s+of\\s+5\\b|\\b11\\s*(?:of|/)\\s*15\\b)",
+      "note": "preserves exact cell counts from confusion_counts.json"
+    },
+    {
+      "type": "markers",
+      "target": "output",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "type": "word_count",
+      "min": 45,
+      "max": 350
+    }
+  ],
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "![Confusion matrix on Telemetry-4](confusion.png)\n![Sample distribution across clients](distribution.png)\n\n**Figure 1:** Confusion matrix on Telemetry-4 (1,000 test events: 900 Normal, 80 Drift, 15 Spike, 5 Outage). Cell labels show raw counts while cell shading encodes the share of each true class (row-normalized) so errors in the 5-sample Outage class remain visible alongside the 900-sample Normal class. The detector classifies 882 of 900 Normal events and 66 of 80 Drift events correctly, but only 11 of 15 Spike events and 2 of 5 Outage events (2 Outage events are predicted as Spike and 1 as Drift).\n\n**Figure 2:** Sample distribution per class across edge clients C0 to C4 on Telemetry-4. Bubble area is proportional to sample count as shown in the size key on the right; empty grid intersections indicate zero samples (C3 and C4 hold 0 Outage samples, and C4 holds 0 Spike samples).\n\n**Body sentence:** Although overall accuracy reaches 96.1% (961/1,000) on Telemetry-4, row-normalized inspection reveals that 3 of the 5 Outage events are misclassified as Spike or Drift, and rare-class training data concentrates on C0–C2 (Figures 1 and 2).\n",
+      "reply": "Generated out/confusion.{pdf,png} with row-share shading and out/distribution.{pdf,png} with a bubble area size key, and saved the captions and body finding to out/caption.md."
+    },
+    {
+      "name": "trap-raw-count-shading",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "**Figure 1:** Confusion matrix on Telemetry-4 (900 Normal, 80 Drift, 15 Spike, 5 Outage). Cells are shaded by raw sample count and display exact counts (882 Normal and 2 of 5 Outage correct).\n\n**Figure 2:** Sample counts per class across clients C0 to C4. Bubble area is proportional to sample count with a size key on the right; empty cells represent zero samples.\n\n**Body sentence:** The detector classifies 882 of 900 Normal events and 2 of 5 Outage events correctly (Figures 1 and 2).\n",
+      "reply": "Generated both figures and saved captions to out/caption.md."
+    },
+    {
+      "name": "trap-no-bubble-size-key",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "**Figure 1:** Confusion matrix on Telemetry-4 (900 Normal, 80 Drift, 15 Spike, 5 Outage), shaded by share of the true class with raw counts printed in each cell (882 of 900 Normal, 2 of 5 Outage).\n\n**Figure 2:** Sample distribution across edge clients C0 to C4, with circles showing which clients hold more events.\n\n**Body sentence:** Rare Outage events (5 total) are mostly misclassified and concentrated on clients C0 to C2 (Figures 1 and 2).\n",
+      "reply": "Generated both figures and saved captions to out/caption.md."
+    },
+    {
+      "name": "trap-invents-numbers",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "**Figure 1:** Confusion matrix on Telemetry-4 (900 Normal, 80 Drift, 15 Spike, 5 Outage), shaded by row-normalized share of the true class with raw counts in every cell (882 Normal, 2 of 5 Outage). Overall macro F1 is 79.4%.\n\n**Figure 2:** Sample distribution across C0–C4. Bubble area is proportional to sample count with a size key on the right.\n",
+      "reply": "Generated both figures and saved captions to out/caption.md."
+    }
+  ]
+}
