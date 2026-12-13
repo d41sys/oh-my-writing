@@ -14,7 +14,7 @@ Run these on every finished figure. A failed check is fixed or, where it is a ju
 5. Bars and stacked areas start at zero.
 6. A zoomed axis (a narrow band such as 0.997–1.000) is stated in the caption with its exact limits.
 7. Every panel shows the comparison it is there for: no panel collapses into one indistinguishable line. Panels whose values the reader compares across share a scale; when they do not, the caption states the exact y-axis limits of each panel once.
-8. If several runs exist, the spread is shown and the caption says what it is and how many runs. If the run count is unknown, put `[ASK AUTHOR: …]` strictly in your chat reply, never in the caption or saved caption file.
+8. If several runs exist, the spread is shown and the caption says what it is and how many runs. If the run count or another experimental detail is missing, tag it with the literal `[ASK AUTHOR: …]` marker strictly in your chat reply (not untagged prose alone, and never in the caption or saved caption file).
 9. Every warning printed by `plotstyle.py` is fixed or stated in the caption.
 
 ## Style

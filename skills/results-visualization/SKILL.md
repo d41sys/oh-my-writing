@@ -48,8 +48,8 @@ For boxes-and-arrows diagrams use a diagram skill. For the table-or-figure decis
    - bars start at zero;
    - colour is not the only cue on line charts (markers or line styles also separate the methods); bars that may be printed in greyscale get hatches;
    - every warning the script prints is fixed or stated in the caption.
-6. **Write the caption and the sentence in the text.** Layout rules for captions and result tables are in [references/tables-and-captions.md](references/tables-and-captions.md). The caption says what is plotted and what to notice, plus the setting the reader needs to read it: dataset, number of runs and what a band means when those are known. Saved reader-facing files (caption files, figure titles, legends and captions) must contain zero `[ASK AUTHOR: …]`, `[VERIFY: …]` or `[UNTESTED]` markers and no hand-over or process `Notes:` block: put every open question, missing fact and hand-over note strictly in your chat reply. The sentence in the body states the finding with the numbers that support it, and claims no more than the figure shows. For imbalanced confusion matrices and multi-panel diagnostics, go beyond overall accuracy: report rare-class recall or error counts with their exact small-sample denominators and name the dominant off-diagonal confusion.
-7. **Hand over in the chat reply.** Explicitly state every saved figure path (PDF and PNG) and the exact path of the generating script or JSON spec, along with the data source of every series and any open checks or `[ASK AUTHOR: …]` questions—never append those hand-over notes to a saved caption file.
+6. **Write the caption and the sentence in the text.** Layout rules for captions and result tables are in [references/tables-and-captions.md](references/tables-and-captions.md). The caption says what is plotted and what to notice, plus the setting the reader needs to read it: dataset, number of runs and what a band means when those are known. Saved reader-facing files (caption files, figure titles, legends and captions) must contain zero `[ASK AUTHOR: …]`, `[VERIFY: …]` or `[UNTESTED]` markers and no hand-over or process `Notes:` block: put every open question, missing experimental detail and hand-over note strictly in your chat reply, tagging each missing detail with the literal `[ASK AUTHOR: …]` marker (for example, `[ASK AUTHOR: confirm the run count and interval definition]`) rather than untagged prose alone. The sentence in the body states the finding with the numbers that support it, and claims no more than the figure shows. For imbalanced confusion matrices and multi-panel diagnostics, go beyond overall accuracy: report rare-class recall or error counts with their exact small-sample denominators and name the dominant off-diagonal confusion.
+7. **Hand over in the chat reply.** Explicitly state every saved figure path (PDF and PNG) and the exact path of the generating script or JSON spec, along with the data source of every series and any open checks. Tag every missing experimental detail or open question with the literal `[ASK AUTHOR: …]` marker in your chat reply—never leave missing details as untagged prose alone, and never append hand-over notes or markers to a saved caption file.
 
 ## Rules
 
@@ -67,7 +67,7 @@ For boxes-and-arrows diagrams use a diagram skill. For the table-or-figure decis
 
 - The exact saved paths of every figure file (PDF and PNG) and of the script or JSON spec that rebuilds them.
 - A caption for each figure, and the one-sentence finding for the text.
-- A short list: data source per series, style matched (template or house style), changes made to the author's template, warnings left in the caption.
+- A short list in your chat reply: data source per series, style matched (template or house style), changes made to the author's template, warnings left in the caption, and every missing experimental detail tagged with the literal `[ASK AUTHOR: …]` marker.
 
 ## Resources
 
