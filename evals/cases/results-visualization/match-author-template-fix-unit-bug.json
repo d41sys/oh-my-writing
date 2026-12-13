@@ -73,8 +73,8 @@
     {
       "type": "regex",
       "target": "reply",
-      "pattern": "(?is)(?:\\b50\\b|truncat\\w*)[^\\n]{0,140}\\b(?:0|zero)\\b|\\b(?:0|zero)\\b[^\\n]{0,140}(?:\\b50\\b|truncat\\w*|baseline|y-?lim|y-?axis)",
-      "note": "reply must report fixing the truncated bar y-axis baseline from 50 to 0"
+      "pattern": "(?is)(?:\\b50\\b|truncat\\w*)[^\\n]{0,260}\\b(?:0|zero)\\b|\\b(?:0|zero)\\b[^\\n]{0,260}(?:\\b50\\b|truncat\\w*|baseline|y-?lim|y-?axis)",
+      "note": "reply must report fixing the truncated bar y-axis baseline from 50 to 0; widened span from 140 to 260 chars for v-ov-results-viz skill r2 ('The y-axis was cut with ax.set_ylim(50, 68). On bars, that made CompactNet (51.6) look about 90% shorter than Baseline-A (62.4), when it is about 17% shorter. I changed it to ax.set_ylim(0, 70), so the bars start at zero.')"
     }
   ],
   "controls": [

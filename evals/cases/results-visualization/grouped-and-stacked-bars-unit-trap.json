@@ -25,6 +25,9 @@
       ],
       "allow": [
         "0",
+        "0 ms",
+        "0%",
+        "0 %",
         "1",
         "2",
         "3",
@@ -40,6 +43,18 @@
         "248",
         "270",
         "330",
+        "100/120",
+        "120/150",
+        "170/204",
+        "204/248",
+        "220/270",
+        "270/330",
+        "4.2/5.8",
+        "5.8/7.5",
+        "6.9/9.1",
+        "9.1/11.2",
+        "8.4/11.6",
+        "11.6/14.3",
         "100 ms",
         "120 ms",
         "150 ms",
@@ -102,13 +117,24 @@
         "6.8 pp",
         "7.5",
         "39.5%",
+        "40",
+        "40%",
+        "41%",
         "41.2%",
+        "47.6%",
+        "48",
+        "48%",
+        "50%",
+        "50.0%",
         "54.5%",
+        "55",
+        "55%",
         "55.6%",
+        "56%",
         "300",
         "300 dpi"
       ],
-      "note": "permits exact per-method latency sums (100, 120, 150, 170, 204, 220, 248, 270, 330 ms) and derived gaps while rejecting invented numbers"
+      "note": "permits exact per-method latency sums, slash lists, axis zero labels (0 ms, 0%), and exact relative reductions (e.g. v-ov-results-viz skill/baseline r1-r3 reported '0 ms', '0%', '100/120/150 ms', '55-56% below PlainAgg', '40-41% below MaskAgg', '48-50%' / '47.6%'-'50.0%' error cut) while rejecting invented measurements such as 95 ms"
     },
     {
       "type": "contains",
@@ -125,18 +151,18 @@
     },
     {
       "type": "not_regex",
-      "pattern": "(?i)(?:\\b(?:100|120|150|170|204|220|248|270|330|52|64|79|115|142|176)\\s*(?:s\\b|sec(?:onds?)?\\b)|\\b(?:time|latency)\\s*\\(\\s*s\\s*\\)|\\blatency\\s+in\\s+seconds\\b)",
-      "note": "catches falling for the stale 'Time (s)' unit trap"
+      "pattern": "(?i)(?:\\b(?:100|120|150|170|204|220|248|270|330|52|64|79|115|142|176)\\s*(?:s\\b|sec(?:onds?)?\\b)|(?<![\"'‘“])\\b(?:time|latency)\\s*\\(\\s*s\\s*\\)(?![\"'’”])|\\blatency\\s+in\\s+seconds\\b)",
+      "note": "catches falling for the stale 'Time (s)' unit trap; narrowed so correction notes quoting the rejected label (v-ov-results-viz baseline r2 and skill r1/r2: 'The earlier slide\\'s \"Time (s)\" label was wrong and is not used') are not penalized"
     },
     {
       "type": "regex",
-      "pattern": "(?is)\\b(?:zero[- ]based|start(?:s|ing)?\\s+at\\s+(?:0|zero)|baseline\\s+(?:at|of)\\s+(?:0|zero)|from\\s+(?:0|zero))\\b",
-      "note": "confirms bar axes start at zero"
+      "pattern": "(?is)\\b(?:zero[- ]based|start(?:s|ing)?\\s+at\\s+[*_`]*\\b(?:0|zero)|baseline\\s+(?:at|of)\\s+[*_`]*\\b(?:0|zero)|from\\s+[*_`]*\\b(?:0|zero))\\b",
+      "note": "confirms bar axes start at zero; broadened for markdown bold in v-ov-results-viz baseline r1 ('The y-axis starts at **0 ms**')"
     },
     {
       "type": "regex",
-      "pattern": "(?is)(?:100|120|150)\\s*ms.*(?:4\\.2|5\\.8|7\\.5)\\s*%?|(?:4\\.2|5\\.8|7\\.5)\\s*%?.*(?:100|120|150)\\s*ms",
-      "note": "preserves exact QuorumAgg latency totals and error rates from latency_cost.csv"
+      "pattern": "(?is)(?:\\b(?:100|120|150)\\b[^\\n]{0,30}\\bms\\b).*(?:4\\.2|5\\.8|7\\.5)\\s*%?|(?:4\\.2|5\\.8|7\\.5)\\s*%?.*(?:\\b(?:100|120|150)\\b[^\\n]{0,30}\\bms\\b)",
+      "note": "preserves exact QuorumAgg latency totals and error rates from latency_cost.csv; broadened for comparison-pair notation in v-ov-results-viz skill r1/r2 ('100 vs 220 ms on GridTrace')"
     },
     {
       "type": "markers",
