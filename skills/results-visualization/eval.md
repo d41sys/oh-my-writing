@@ -6,15 +6,15 @@ Run these on every finished figure. A failed check is fixed or, where it is a ju
 
 1. Every plotted value can be traced to a named source file, table or log, and the hand-over lists that source per series.
 2. Spot-check at least three values per figure against the source, including the largest and the smallest; all match.
-3. No value is invented, interpolated or smoothed without saying so. Missing runs stay broken lines with an obvious visual gap cue and are stated in the caption (or `[ASK AUTHOR: …]` in the hand-over when the cause is unknown).
+3. No value is invented, interpolated or smoothed without saying so. Missing runs stay broken lines with an obvious visual gap cue and are stated in the caption (or `[ASK AUTHOR: …]` in your chat reply when the cause is unknown).
 4. Units in axis labels match the data as stored (minutes stay minutes; MB is not labelled GB).
 
 ## Honesty
 
 5. Bars and stacked areas start at zero.
-6. A zoomed axis (a narrow band such as 0.997–1.000) is stated in the caption with its range.
-7. Every panel shows the comparison it is there for: no panel collapses into one indistinguishable line. Panels whose values the reader compares across share a scale; when they do not, the caption names the different scales once.
-8. If several runs exist, the spread is shown and the caption says what it is and how many runs. If the run count is unknown, it is an `[ASK AUTHOR: …]` in the hand-over, not a caption sentence.
+6. A zoomed axis (a narrow band such as 0.997–1.000) is stated in the caption with its exact limits.
+7. Every panel shows the comparison it is there for: no panel collapses into one indistinguishable line. Panels whose values the reader compares across share a scale; when they do not, the caption states the exact y-axis limits of each panel once.
+8. If several runs exist, the spread is shown and the caption says what it is and how many runs. If the run count is unknown, put `[ASK AUTHOR: …]` strictly in your chat reply, never in the caption or saved caption file.
 9. Every warning printed by `plotstyle.py` is fixed or stated in the caption.
 
 ## Style
@@ -28,7 +28,7 @@ Run these on every finished figure. A failed check is fixed or, where it is a ju
 
 ## Words
 
-16. The caption says what is plotted, the setting the reader needs (dataset, runs, what bands mean, when known), and what to notice. It carries no sentences about what the figure cannot show or what data was not supplied.
+16. The caption says what is plotted, the setting the reader needs (dataset, runs, what bands mean, when known), and what to notice. Saved reader-facing files (caption files, titles, legends, captions) contain zero `[ASK AUTHOR: …]`, `[VERIFY: …]` or `[UNTESTED]` markers, no apologies for missing data, and no appended hand-over `Notes:` block.
 17. The body sentence states the finding with supporting numbers and claims nothing the figure does not show; for imbalanced confusion matrices and multi-panel diagnostics, it goes beyond overall accuracy to report rare-class recall or error counts with exact small-sample denominators and names the dominant off-diagonal confusion.
 
 ## Reproducible

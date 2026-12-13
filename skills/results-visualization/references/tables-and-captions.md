@@ -51,7 +51,7 @@ A caption is read before the body text by many readers, so it must stand alone. 
 1. **What is plotted.** The quantity on each axis with units, the data set or model, and the setting that distinguishes panels: "Test accuracy (%) against number of clients on CIFAR-10, IID (a) and non-IID (b)".
 2. **How to read the encoding** when the legend cannot say it: what a band or error bar is (SD, SE, 95% CI, min to max), the number of runs, what a bubble's area means, what the highlighted method is.
 3. **What to notice.** One sentence with the finding, ideally with a number. NeurIPS' sample caption asks for what the figure shows plus a key take-away; most reviewers read figures before methods.
-4. **Axis and scale notes** the reader needs: a zoomed y-range with its limits, a log axis, panels with different y-scales ("note the different y-scales"), and missing runs left as broken lines with a clear visual gap cue rather than interpolated.
+4. **Axis and scale notes** the reader needs: a zoomed y-range with its exact limits, a log axis, panels with different y-scales stating the exact y-axis range of each panel (not only a generic note that scales differ), and missing runs left as broken lines with a clear visual gap cue rather than interpolated.
 5. **Panel letters** match the letters in the figure.
 
 Rules:
@@ -59,7 +59,7 @@ Rules:
 - The caption is the figure's title; no title inside the figure (ICML says so explicitly; Nature and PLOS put titles and legends in the text, not the artwork).
 - Place and case per venue: below figures; sentence case for NeurIPS and ICLR; "Figure 1: ..." form for ACL; 9 pt at ICML and CVPR, 10 pt at ACL and AAAI, so measure it against the style file.
 - Refer to colours together with a second cue ("solid vermillion diamonds", not "vermillion"), because colour may be lost in print. Nature advises a coloured swatch with black text over coloured text in legends.
-- State facts, not apologies. What data you do not have goes in the hand-over, not the caption. No new claims in the caption that the text does not support, and none the figure cannot show.
+- State facts, not apologies, and keep saved caption files strictly reader-facing: zero `[ASK AUTHOR: …]`, `[VERIFY: …]` or `[UNTESTED]` markers and no hand-over or process `Notes:` block inside the caption file. Put missing metadata, open checks and questions for the author only in your chat reply. No new claims in the caption that the text does not support, and none the figure cannot show.
 - Do not open with "This figure shows"; the figure number already says that.
 - Alt text, where asked for (ICML's accessibility page), is separate: concise, plain language, naming what the figure shows and why it matters, not a copy of the caption.
 

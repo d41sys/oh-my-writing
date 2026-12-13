@@ -456,12 +456,34 @@ def method_lines(panels: list[dict], highlight: str | None = None, legend: str |
             for line in data_lines:
                 line.set_clip_on(False)
         if mark_gaps and gap_positions:
+            gap_size = max(6.0, float(PRESETS[_STATE["preset"]]["tick"]) - 1.5)
             for idx, colors_at_idx in sorted(gap_positions.items()):
                 if numeric_x and not np.isfinite(x[idx]):
                     continue
                 cue_color = colors_at_idx[0] if len(colors_at_idx) == 1 else "#666666"
                 ax.axvline(plot_x[idx], color=cue_color, linestyle=":", linewidth=0.9,
                            alpha=0.65, zorder=1, label="_nolegend_")
+                if idx == 0:
+                    ha, dx = "left", 2
+                elif idx == len(x) - 1:
+                    ha, dx = "right", -2
+                else:
+                    ha, dx = "center", 0
+                ax.annotate(
+                    plain("NA"),
+                    xy=(plot_x[idx], 0.98),
+                    xycoords=("data", "axes fraction"),
+                    xytext=(dx, -2),
+                    textcoords="offset points",
+                    ha=ha,
+                    va="top",
+                    fontsize=gap_size,
+                    color=cue_color,
+                    alpha=0.85,
+                    zorder=2,
+                    clip_on=True,
+                    bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.75, "pad": 1.0},
+                )
         if effective_legend != "top" and ax.get_legend_handles_labels()[0]:
             ax.legend(loc=effective_legend)
         w = zoom_warning(values, ax.get_ylim(), f"panel {i + 1}") if values else None

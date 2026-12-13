@@ -700,10 +700,18 @@ def test_method_lines_mark_gaps_cue_keeps_nan_break_and_supports_toggle(tmp_path
     assert len(gap_lines) == 1
     assert list(gap_lines[0].get_xdata()) == [20, 20]
     assert gap_lines[0].get_linestyle() == ":"
+    gap_texts = [t for t in ax.texts if t.get_text() == "NA"]
+    assert len(gap_texts) == 1
+    fig_marked.canvas.draw()
+    renderer = fig_marked.canvas.get_renderer()
+    na_bb = gap_texts[0].get_window_extent(renderer)
+    ax_bb = ax.get_window_extent(renderer)
+    assert na_bb.y1 <= ax_bb.y1 and na_bb.y0 >= ax_bb.y0
 
     fig_unmarked, warnings_unmarked = ps.method_lines([panel], highlight="Ours", mark_gaps=False)
     assert len(warnings_unmarked) == 1
     assert [l for l in fig_unmarked.axes[0].get_lines() if l.get_label().startswith("_")] == []
+    assert [t for t in fig_unmarked.axes[0].texts if t.get_text() == "NA"] == []
 
     # Categorical x and multi-series shared gap at same position render a single neutral cue
     cat_panel = {"x": ["R1", "R2", "R3"], "series": {"A": [0.4, None, 0.6], "B": [0.5, None, 0.7]}, "ylim": [0, 1]}
