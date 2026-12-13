@@ -8,6 +8,7 @@ Each rule lives here once. Markdown mechanics (headings, lists, tables, links, f
 
 - Which rule wins
 - Voice, person and tense
+- Sentence-level clarity
 - Words to cut or replace
 - Procedures
 - Code in running text
@@ -42,6 +43,15 @@ When the repo contradicts a rule here, follow the repo and say so in the reply. 
 
 Release notes and commit subjects have their own tense rule: see [release and decisions](release-and-decisions.md).
 
+## Sentence-level clarity
+
+Apply these syntax checks so readers across different first languages parse technical rules on the first pass:
+
+- **Place limiting modifiers right beside the word they govern.** Put `only`, `not`, `at least` and similar restrictors directly before the exact phrase they limit ("accepts only UTF-8 files", not "only accepts UTF-8 files").
+- **Pair sentence-initial demonstratives with a concrete noun.** Do not start a sentence with a bare `This`, `That`, `These` or `Which` pointing vaguely to an entire prior clause; name the referent ("This flag overrides...", "That truncation occurs...") or restate the subject directly.
+- **Use plain plurals instead of slashes or `(s)` forms.** Write "files" or "one or more files" rather than `file(s)` or `file/files`, and pick one clear word instead of ambiguous slash pairs.
+- **Put the condition before the instruction.** Lead conditional steps with the trigger or requirement ("If the target file exists, pass `--force`." rather than "Pass `--force` if the target file exists.") so readers who do not meet the condition can skip straight past it.
+
 ## Words to cut or replace
 
 | Avoid | Why | Use |
@@ -52,7 +62,7 @@ Release notes and commit subjects have their own tense rule: see [release and de
 | etc., and so on | Hides a list the reader may need | The full list, or "for example" plus a link |
 | should (for a hard requirement) | Ambiguous | "must" for required, "can" for optional |
 | and/or, e.g. / i.e. | Ambiguous or often misused | Pick one; "for example", "that is" |
-| future promises ("will soon support") | Docs describe the current product | Delete; roadmap lives elsewhere |
+| future promises ("will soon support") | Docs describe the current product (keep factual current-boundary qualifiers like "not yet supported" in release notes) | Delete invented timelines; roadmap lives elsewhere |
 | "the following" with no noun | Vague | "the following values" |
 | Marketing adjectives (powerful, seamless, robust) | Not checkable | A fact or a number |
 
