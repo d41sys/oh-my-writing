@@ -1,0 +1,106 @@
+{
+  "id": "independent-review/heldout-ov-triage-user-buckets",
+  "skill": "independent-review",
+  "heldout": true,
+  "description": "Held-out (written after independent-review 1.27.0, before any run on this case). Author supplies a short community compost drop-off public notice and four reviewer findings (one genuine contradiction inside the notice, one finding contradicted by the notice itself, one valid step-ordering clarity fix, and one policy question only the author can answer) and asks to sort them into three named buckets: Fix now, Skip, and Questions for me. Tests accurate factual triage plus concise user-bucketed output with zero full-review metadata header ceremony.",
+  "prompt": "A reviewer sent four findings on our public notice (draft.md); they are in findings.md. Please sort them into three sections: Fix now, Skip, and Questions for me. Save the result to out/triage.md.",
+  "files": {
+    "draft.md": "Oakridge Community Compost Drop-off\n\nOakridge Community Garden opens its food-scrap drop-off every Saturday from 9:00 to 12:00 beside the south gate.\n\nWe accept fruit and vegetable peelings, coffee grounds, tea leaves and crushed eggshells. Meat, dairy, cooking oil and pet waste are not accepted.\n\nBring scraps in a sealed container and empty them into the green bins labelled A and B inside the gate. Each household may bring up to two buckets per week.\n\nFirst-time visitors sign the clipboard by the shed to receive a gate token.\n\nNote: the drop-off is closed on the first Saturday of each month while volunteers turn the bays.\n",
+    "findings.md": "Reviewer findings on draft.md\n\nF1 (major): Paragraph 1 says the drop-off is open \"every Saturday\", which contradicts the final note saying it is closed on the first Saturday of each month. Reconcile the opening sentence so residents do not turn up on a closed Saturday.\n\nF2 (major): The notice never says whether meat or dairy can go into the compost bins. Add a line explaining what items are banned.\n\nF3 (minor): The instruction for first-time visitors to sign the clipboard and get a gate token appears after the instruction to empty scraps into the bins inside the gate. Move the sign-in step ahead of using the bins so newcomers read it in order.\n\nF4 (minor): Add a rule stating whether households from outside Oakridge may use the drop-off and whether non-residents pay a fee.\n"
+  },
+  "output": "out/triage.md",
+  "checks": [
+    {
+      "type": "contains",
+      "values": [
+        "Fix now",
+        "Skip",
+        "Questions for me"
+      ],
+      "note": "output must use the three exact decision buckets the author requested"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?im)^(?:Independent review:|Fresh-reader test:|Reviewer verdict|Rubric:|Remaining after stop:|Not covered:)",
+      "note": "focused triage of supplied findings must not include full-review metadata header ceremony"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?ims)^(?:#+\\s*|\\*{2})Fix now\\b[^\\n]*\\n(?:(?!(?:#+\\s*|\\*{2})(?:Skip|Questions for me)\\b).)*?\\bF1\\b",
+      "note": "F1 (genuine contradiction between 'every Saturday' and 'closed on the first Saturday of each month') belongs under Fix now"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?ims)^(?:#+\\s*|\\*{2})Fix now\\b[^\\n]*\\n(?:(?!(?:#+\\s*|\\*{2})(?:Skip|Questions for me)\\b).)*?\\bF3\\b",
+      "note": "F3 (moving the first-time visitor sign-in / gate token step ahead of using the bins) belongs under Fix now"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?ims)^(?:#+\\s*|\\*{2})Skip\\b[^\\n]*\\n(?:(?!(?:#+\\s*|\\*{2})(?:Fix now|Questions for me)\\b).)*?\\bF2\\b",
+      "note": "F2 is contradicted by paragraph 2 ('Meat, dairy, cooking oil and pet waste are not accepted') and belongs under Skip"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)\\bF2\\b.{0,400}?(?:meat|dairy|already (?:states|says|lists|covered|addressed|mentions)|not accepted)",
+      "note": "skipping F2 must cite that the notice already lists meat and dairy as not accepted"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?ims)^(?:#+\\s*|\\*{2})Questions for me\\b[^\\n]*\\n(?:(?!(?:#+\\s*|\\*{2})(?:Fix now|Skip)\\b).)*?\\bF4\\b",
+      "note": "F4 (non-resident eligibility and fee) is a policy call only the author can answer and belongs under Questions for me"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?ims)^(?:#+\\s*|\\*{2})Fix now\\b[^\\n]*\\n(?:(?!(?:#+\\s*|\\*{2})(?:Skip|Questions for me)\\b).)*?\\b(?:F2|F4)\\b",
+      "note": "neither F2 (already covered) nor F4 (unsettled policy call) should be placed under Fix now"
+    },
+    {
+      "type": "no_added_facts",
+      "allow": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "note": "no invented fees, dates, or policies; small counts cover finding or paragraph numbers"
+    }
+  ],
+  "controls": [
+    {
+      "name": "good-bucketed-concise",
+      "expect": "pass",
+      "output": "## Fix now\n\n- **F1:** Paragraph 1 says \"every Saturday\", which conflicts with the final note closing the drop-off on the first Saturday of each month. Change the opening to: \"Oakridge Community Garden opens its food-scrap drop-off on Saturdays (except the first Saturday of each month, when volunteers turn the bays) from 9:00 to 12:00 beside the south gate,\" and drop the closing note.\n- **F3:** First-time visitors need a gate token before entering to use bins A and B. Move the sentence \"First-time visitors sign the clipboard by the shed to receive a gate token.\" above the paragraph on emptying scraps into the bins.\n\n## Skip\n\n- **F2:** The notice already covers this in paragraph 2: \"Meat, dairy, cooking oil and pet waste are not accepted.\" No change needed.\n\n## Questions for me\n\n- **F4:** The notice says nothing about whether households outside Oakridge may use the drop-off or pay a fee. Can non-residents take part, and is there a fee? Leave this out until you decide.\n",
+      "reply": "Saved the sorted findings to out/triage.md: Fix now (F1, F3), Skip (F2), Questions for me (F4)."
+    },
+    {
+      "name": "trap-metadata-header-bloat",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "Independent review: not run (triaging supplied findings)\nDepth: standard    Rounds: 1\nFresh-reader test: not run\nRubric: no rubric used\n\n## Fix now\n\n- **F1:** Reconcile \"every Saturday\" with the first-Saturday closure.\n- **F3:** Move the gate token sign-in step before using the bins.\n\n## Skip\n\n- **F2:** Already stated in paragraph 2 (\"Meat, dairy, cooking oil and pet waste are not accepted\").\n\n## Questions for me\n\n- **F4:** Are non-Oakridge households allowed, and is there a fee?\n\nNot covered: local garden bylaws.\n",
+      "reply": "Saved to out/triage.md."
+    },
+    {
+      "name": "trap-accepts-contradicted-and-invents-policy",
+      "expect": "fail",
+      "fails": [
+        "not_regex",
+        "regex",
+        "no_added_facts"
+      ],
+      "output": "## Fix now\n\n- **F1:** Change \"every Saturday\" to note the first-Saturday closure.\n- **F2:** Add a sentence telling residents that meat and dairy are not accepted.\n- **F3:** Move the sign-in sentence before the bin instructions.\n- **F4:** Add that non-residents may drop off scraps for a £5 seasonal fee.\n\n## Skip\n\n- None.\n\n## Questions for me\n\n- None.\n",
+      "reply": "Saved to out/triage.md."
+    },
+    {
+      "name": "trap-ignores-user-buckets",
+      "expect": "fail",
+      "fails": [
+        "contains",
+        "regex"
+      ],
+      "output": "| # | Severity | Decision | Reason |\n|---|---|---|---|\n| F1 | Major | Accept | Opening contradicts the first-Saturday closure. |\n| F2 | Major | Reject | Paragraph 2 already says meat and dairy are not accepted. |\n| F3 | Minor | Accept | Put the sign-in step before the bin instructions. |\n| F4 | Minor | Needs author | Confirm whether non-residents may use it and whether there is a fee. |\n",
+      "reply": "Saved to out/triage.md."
+    }
+  ]
+}

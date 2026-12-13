@@ -2,7 +2,7 @@ Load when: sending a draft to an independent reviewer (fresh session, ideally a 
 
 # Reviewer prompt
 
-Fill every required `{{placeholder}}`. A line marked *(optional)* stays only when the author's request or the material states its value; otherwise delete the whole line. Never fill it from a guess, from today's date, or from what such documents usually need. The reading-date line is the usual slip: a weekday or a relative day in the request ("on Friday", "next week") is not a date. Keep that line only when the document itself has a date the reader must place (one without a year, or "tomorrow"), and then copy the author's own words for the day; never work out a calendar date. Send the text inside the fence as the reviewer's whole prompt, in a new session, with read-only access.
+Fill every required `{{placeholder}}`. Keep a line marked *(optional)* only when the author's request or material supplies its value; otherwise delete the line. Never guess a value, insert today's clock date, or invent a constraint. Scale the prompt to the brief's scope: start from the lean core block below and add only the conditional lines that apply to this document and request. Send the finished prompt as the reviewer's entire input in a new, read-only session.
 
 ## Before you send
 
@@ -16,11 +16,13 @@ Check the filled prompt against this list. Remove anything that matches.
 - Anything about the writer's process, tools, or model.
 - A rule or warning that names a kind of gap you saw in the draft ("do not assume a form exists", "internal committee names"): it is a finding written in advance, however general it sounds.
 - An experienced-reader role that arrives with a list of things to check ("an accountant who will look at the VAT figures"): give the role only.
+- An invented reading date (today's clock date, or a calendar date worked out from a relative day like "on Friday" or "next week").
+- Boilerplate checks or headers the task does not need (date/weekday checks on a dateless document, fix instructions when the author asked for a problem list only, or formal verdict/model-ID headers on a lean practical brief).
 - Confidential or unpublished material the owner has not cleared to leave this session (see step 3 of the skill).
 
-Allowed: who reads the text, what that reader knows and needs, the role of someone experienced in the task (the role only), the author's own question about what the reader can understand or do, what the reader must be able to answer after reading, a reading date and hard constraints (length, format, venue, house style) when the request or the material states them, sources the text must agree with, the rubric, and the output format below. Not allowed: the draft's known weak spots, even as "check X carefully"; derive the reader's questions from the reader's job, not from what you already see missing.
+Allowed: who reads the text, what that reader knows and needs, the role of someone experienced in the task (the role only), the author's own question about what the reader can understand or do, what the reader must be able to answer after reading, hard constraints (length, format, venue, house style) when the request or the material states them, sources the text must agree with, the rubric, conditional add-ons that genuinely apply, and the output structure below. Not allowed: the draft's known weak spots, even as "check X carefully"; derive the reader's questions from the reader's job, not from what you already see missing.
 
-## The prompt
+## The prompt (lean core)
 
 ```
 You are reviewing this document on behalf of its intended reader, as
@@ -35,7 +37,7 @@ BEGIN DOCUMENT
 {{ARTIFACT_TEXT_VERBATIM}}
 END DOCUMENT
 
-Read these directly; do not rely on any summary:
+Read these directly; do not rely on any summary (omit block if none apply):
 - Sources the document must agree with (optional): {{SOURCE_PATHS}}
 - Rubric (optional): {{RUBRIC_PATH_OR_TEXT}}
 
@@ -45,10 +47,7 @@ The question this review answers: {{REVIEW_QUESTION}}
 Questions the reader must be able to answer from the page (optional):
 {{READER_NEEDS}}
 Hard constraints (optional): {{LENGTH_FORMAT_VENUE_STYLE_RULES}}
-The reader reads this on (optional): {{READING_DATE}}
-Review in this language: {{REVIEW_LANGUAGE}}
-
-Open your reply with one line: Reviewer-Model: <your own model id, or unknown>
+Review in this language (optional): {{REVIEW_LANGUAGE}}
 
 Do not edit any file or rewrite the document. Use what you know to see what is
 missing or risky, never to fill a gap: when the reader needs a fact the page
@@ -58,31 +57,38 @@ must supply; do not state the value or the procedure yourself.
 1. Answer the review question above first, in one or two plain sentences.
 2. Read the whole document once more for what a careful reader would catch:
    sections that disagree with each other, figures and totals that do not
-   add up, a weekday that does not match its date, steps in an order the
-   reader cannot follow, and steps that need something the reader will not
-   have yet.
+   add up, steps in an order the reader cannot follow, and steps that need
+   something the reader will not have yet.
 3. Then ask what someone experienced in this task would make sure this reader
    knows before starting, and whether the page says it. A beginner may not
    know to ask; an omission that could hurt them or waste their work is a
    problem even if no reader question names it.
 4. List the problems this reader would actually hit, worst first: what stops
    them acting at all, then what makes them act wrongly, then what slows them
-   down. For each, give a short exact quote (or the section), what goes wrong
-   for the reader, and the smallest fix. A problem that one fix solves is one
-   item, even if it shows in two places. A reader question the page does not
-   answer is a problem in this list; so is a date without a year or a relative
-   date the reading date cannot place. Call a full date past only after
-   comparing its day, month and year with the reading date. Name date
-   problems; do not repair them. A fix adds no fact the document does not
-   contain; if something is missing, say what the author must supply. If
-   sources were given, include anything that differs from them; if a rubric
-   was given, score each criterion with a reason.
+   down. For each, give a short exact quote (or the section) and what goes
+   wrong for the reader. A problem that one fix solves is one item, even if
+   it shows in two places. A reader question the page does not answer is a
+   problem in this list. If something is missing, say what the author must
+   supply without inventing facts or procedures. If sources were given,
+   include anything that differs from them; if a rubric was given, score each
+   criterion with a reason.
    Report only real problems. If none would make the reader act wrongly or
    stall, say "no critical or major findings".
-5. Then one line: Read: <all of the document | the sections you read>
-   Finish with one line, exactly:
-   VERDICT: ready | revise
 ```
+
+## Conditional add-ons (include only when they apply)
+
+Add these lines to the prompt above only when the document or request calls for them:
+
+- **Suggested fixes:** When the author wants concrete fix ideas (not just a problem list), add to item 4: *"For each problem, give the smallest fix that adds no fact the document does not contain."* **Omit** fix or rewrite instructions when the author asks for a short prioritized list of problems or risks without fixes.
+- **Calendar dates and reading date:** Include date checks **only** when the document itself contains calendar dates, named weekdays, or relative/yearless dates. When it does, add to item 2: *"check whether any named weekday agrees with its calendar date, and flag yearless or relative dates the reader cannot place; name date problems without repairing them."* Add a reading-date line (`Reading date: <author's exact wording>`) **only** when the author or source material explicitly fixes the day the reader opens the text AND relative or yearless dates depend on it; when that line is present, tell the reviewer to call a full date past only after comparing day, month, and year with that stated reading date. Never insert today's clock date, never compute a calendar date from "on Friday" or "next week", and never invent a reading date.
+- **Formal or recorded review metadata:** For formal, recorded, or multi-round reviews (Standard or High depth tracked in a review report), add before the numbered steps:
+  `Open your reply with one line: Reviewer-Model: <your own model id, or unknown>`
+  and add at the end:
+  `5. End with two lines: Read: <all of the document | the sections you read> and VERDICT: ready | revise`
+  **Drop** these metadata lines when the author asks for a lean, plain brief focused on one practical question.
+- **Analytical or research drafts (belief-update check):** When the draft argues a conclusion from data or evidence (an evaluation memo, research paper, or technical analysis), optionally add after item 3: *"State in one or two sentences what—if anything—actually changed in your assessment after reading this, and which evidence in the document moved you or failed to."*
+- **Multiple independent reviewers (perspective diversity):** When sending the same draft to two or more fresh sessions, assign each reviewer a distinct broad evaluation lens through `{{EXPERIENCED_READER}}` (for example, one focused on claim-evidence rigor and one on practical execution by the stated reader) so parallel reviews do not collapse into identical feedback. Never pair a lens with a list of specific flaws seen in the draft.
 
 ## Placeholder notes
 
@@ -95,12 +101,11 @@ must supply; do not state the value or the procedure yourself.
 | `READER_NEEDS` | three to five questions anyone in that role would ask before acting, in plain words, one per line (funding call: what it costs, what it commits us to, by when, how success is judged; instructions: what to have ready, what each step does, how to know it worked) | questions that name the draft's gaps, the writer's worries or an expected answer |
 | `ARTIFACT_FILE_NAME` | the document's file name or path, so findings can be traced back to it | a description of the document |
 | `ARTIFACT_TEXT_VERBATIM` | the whole document, copied character for character, so a reviewer in a new session needs none of your files. Only when it is too long to paste or is not text, replace the BEGIN/END block with its path and tell the reviewer to open it | an excerpt, a summary, or a tidied copy |
-| `READING_DATE` | the day the reader reads the text, only when the request or the material fixes that day (a dated letter, a notice sent on a known day) and the text has dates without a year or relative dates; when readers get it on different days or nobody states the day, delete the line, and the reviewer flags relative dates it cannot place | today's date by default, the date you are working, or a guess |
 | `LENGTH_FORMAT_VENUE_STYLE_RULES` | limits the author or the material states: word or page limit, format, venue, house style | rules you think suit the genre or the reader ("plain English", "keep it short") |
 | `SOURCE_PATHS` | files, raw data, spec | your summary of them |
 | `RUBRIC_PATH_OR_TEXT` | a filled rubric; calibrated or labelled `calibration: none` | a rubric invented to fit the verdict |
 
-If the reply has no `VERDICT:` line, or ends before it, treat it as `revise` and a failed review, and rerun it in a new session. If the `Read:` line names less than the whole document, the verdict covers only those parts.
+When formal review metadata lines are requested: if the reply has no `VERDICT:` line, or ends before it, treat it as `revise` and a failed review, and rerun it in a new session; if the `Read:` line names less than the whole document, the verdict covers only those parts.
 
 ## Variant: rejection memo (High depth, or after a review that approved everything)
 
