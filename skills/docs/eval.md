@@ -12,12 +12,13 @@ Answer each check pass or fail. Fix every failure before returning.
 ## Pages
 
 5. Is every flag, default, path, endpoint and version on the pages found in the repository?
-6. Is every command or output that was not run in this session labelled `[UNTESTED]`?
-7. Does each page keep to one type?
-8. Are code blocks, commands and output unchanged by the wording pass?
-9. Are the pages free of secrets, internal hosts and home-directory paths?
-10. Were pages the author did not name left as they were?
+6. For every command, sample or output not run in this session, is unverified output omitted or described plainly in reader language as not run, with its `[UNTESTED]` line recorded in `docs/open-questions.md` and the reply rather than inside the page?
+7. Are reader-facing pages free of `[UNTESTED]`, `[ASK AUTHOR]` and `[VERIFY]` markers and notes to the author (unless the author asked for a draft to edit)?
+8. Does each page keep to one type?
+9. Are code blocks, commands and output unchanged by the wording pass?
+10. Are the pages free of secrets, internal hosts and home-directory paths?
+11. Were pages the author did not name left as they were?
 
 ## Reply
 
-11. Does the reply list the commands run, those still untested, the assumed answers and what was left undocumented?
+12. Does the reply list the commands run, `[UNTESTED]` entries for commands not run, the assumed answers and what was left undocumented, matching `docs/open-questions.md`?
