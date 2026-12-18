@@ -90,7 +90,24 @@ MULTIPLIER_RE = re.compile(
     _FLAGS,
 )
 
-NUMBER_RE = re.compile(r"(?<![\w./])(?<![A-Za-z]-)\d[\d,]*(?:\.\d+)?(?![\w/]|-[A-Za-z])")
+_UNIT_SUFFIX = (
+    r"(?:KiB|MiB|GiB|TiB|PiB|"
+    r"kHz|MHz|GHz|THz|Hz|khz|mhz|ghz|hz|"
+    r"Kbps|Mbps|Gbps|Tbps|KBps|MBps|GBps|kbps|bps|"
+    r"kWh|MWh|GWh|Wh|"
+    r"kB|KB|MB|GB|TB|PB|kb|mb|gb|tb|pb|"
+    r"ms|us|\u03bcs|\u00b5s|ns|secs?|mins?|hrs?|"
+    r"mW|kW|MW|GW|TW|mV|kV|mA|uA|\u03bcA|\u00b5A|"
+    r"nm|um|\u03bcm|\u00b5m|mm|cm|km|ug|\u03bcg|\u00b5g|mg|kg|mL|ml|uL|\u03bcL|\u00b5L|dL|dl|"
+    r"rem|em|px|pt|dpi|ppi|fps|rpm|ppm|ppb|qps|rps|tps|dB|db|"
+    r"lbs?|oz|ft|yd|mi|"
+    r"s|h|B|W|V|A|m|g|L|k|K|M|x|X)"
+)
+NUMBER_RE = re.compile(
+    r"(?<![\w./])(?<![A-Za-z]-)"
+    + _AMOUNT
+    + r"(?:" + _UNIT_SUFFIX + r"(?![\w]|-[A-Za-z])|(?![\w/]|-[A-Za-z]))"
+)
 
 REF_LABEL_RE = re.compile(
     r"\b(?:Figures?|Figs?\.?|Tables?|Sections?|Secs?\.?|Steps?|Eqs?\.?|Equations?|Chapters?|"
@@ -160,9 +177,13 @@ VAGUE_RE = re.compile(
 )
 
 FIRST_PERSON_NEG_RE = re.compile(
-    r"\b(?:I|we)\s+(?:have\s+not|haven['\u2019]t|have\s+never|did\s+not|didn['\u2019]t|never\s+(?:used|built|led|configured|worked|ran)|"
+    r"\b(?:I|we)(?:"
+    r"\s+(?:have\s+not|haven['\u2019]t|have\s+never|did\s+not|didn['\u2019]t|"
+    r"never\s+(?:used|built|led|configured|worked|ran)|"
     r"do\s+not\s+have|don['\u2019]t\s+have|"
-    r"have\s+no\s+(?:experience|background|exposure)|lack\s+(?:experience|background|exposure))\b",
+    r"have\s+no\s+(?:experience|background|exposure)|lack\s+(?:experience|background|exposure))"
+    r"|['\u2019]ve\s+(?:not|never|no\s+(?:experience|background|exposure))"
+    r")\b",
     _FLAGS,
 )
 
@@ -170,16 +191,34 @@ _NON_AUTHOR_TOKENS = (
     r"Jan|January|Feb|February|Mar|March|Apr|April|May|Jun|June|Jul|July|"
     r"Aug|August|Sep|Sept|September|Oct|October|Nov|November|Dec|December|"
     r"Spring|Summer|Autumn|Fall|Winter|"
-    r"FY|CY|Q[1-4]|H[12]|"
+    r"FY|CY|Q[1-4]|H[12]|Year|Years|Month|Quarter|Annual|Fiscal|Calendar|Decade|Century|"
+    r"The|This|That|These|Those|Such|Each|Every|Either|Neither|Any|Some|Many|Most|Much|"
+    r"Few|Several|Various|Multiple|Numerous|Both|All|No|None|Other|Another|Former|Latter|"
+    r"Our|Their|Its|His|Her|My|Your|We|They|It|Who|Which|What|Where|When|While|"
     r"Since|In|From|Before|After|Until|Between|Around|Circa|During|By|As|About|"
-    r"Through|Over|Early|Late|Mid|Updated|Revised|Effective|Projected|Estimated"
+    r"Through|Over|For|On|At|To|Of|With|Without|Into|Under|Within|Across|Against|"
+    r"Among|Beyond|Near|Toward|Towards|Throughout|Following|Pending|Regarding|Concerning|"
+    r"Including|Excluding|Versus|Via|Per|And|Or|Nor|But|Yet|If|Although|Though|Because|"
+    r"Whereas|Unless|Whether|However|Therefore|Thus|Hence|Moreover|Furthermore|Meanwhile|"
+    r"Instead|Otherwise|Still|Even|Only|Just|Also|Then|Now|Here|There|Not|"
+    r"Early|Late|Mid|Updated|Revised|Effective|Projected|Estimated|Published|Released|"
+    r"Founded|Launched|Adopted|Enacted|Amended|Created|Established|Measured|Observed|"
+    r"Recorded|Reported|Current|Previous|Prior|Recent|Latest|Original|Initial|Final|"
+    r"First|Second|Third|Last|Next|Compare|Copyright|"
+    r"Table|Figure|Section|Chapter|Appendix|Report|Version|Release|Edition|Draft|"
+    r"Summary|Review|Study|Paper|Article|Analysis|Data|Dataset|Survey|Benchmark|"
+    r"Revenue|Sales|Total|Average|Baseline|Forecast|Target|Model|Standard|Policy|"
+    r"Census|Index|Budget|Results|Findings|Conference|Workshop|Summit"
 )
 _PARTICLE = r"(?:(?:van|von|de|del|della|der|den|di|da|du|la|le|dos|das|ten|ter|te)\s+){0,2}"
-_SURNAME = r"(?!(?i:" + _NON_AUTHOR_TOKENS + r")\b)[A-Z][A-Za-z'’\-]+"
+_SURNAME = r"(?!(?i:" + _NON_AUTHOR_TOKENS + r")\b)[A-Z\u00c0-\u00d6\u00d8-\u00de][A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff'’\-]+"
 _AUTHOR = _PARTICLE + _SURNAME
+_AUTHOR_GROUP = _AUTHOR + r"(?:\s+et\s+al\.?(?:['’]s)?|\s+(?:and|&)\s+" + _AUTHOR + r")?"
+_YEAR_SPEC = r"(?:19|20)\d{2}[a-z]?(?:[,;:][^)]*)?"
 AUTHOR_YEAR_CITATION_RE = re.compile(
-    r"\(" + _AUTHOR + r"(?:\s+et\s+al\.?|\s+(?:and|&)\s+" + _AUTHOR + r")?,?\s+(?:19|20)\d{2}[a-z]?(?:[,;:][^)]*)?\)"
-    r"|\[" + _AUTHOR + r"(?:\s+et\s+al\.?|\s+(?:and|&)\s+" + _AUTHOR + r")?,?\s+(?:19|20)\d{2}[a-z]?\]"
+    r"\(" + _AUTHOR_GROUP + r",?\s+" + _YEAR_SPEC + r"\)"
+    r"|\[" + _AUTHOR_GROUP + r",?\s+(?:19|20)\d{2}[a-z]?\]"
+    r"|(?<![\w'’\-])" + _AUTHOR_GROUP + r"\s+\(" + _YEAR_SPEC + r"\)"
 )
 CITATION_RE = re.compile(
     r"\[\d+(?:\s*[-–,]\s*\d+)*\]"
