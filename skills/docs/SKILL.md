@@ -1,10 +1,10 @@
 ---
 name: docs
-description: Use when the user's message contains /docs or $docs, or asks by name for the guided docs command, and at no other time. Runs a fixed pipeline for a code repository, which is read the code, interview the author with proposed answers (reader, their task, which pages, what may be run, existing conventions), agree a doc plan, then write each page, test or label every command, and review as a new user. Not for a request made without the command, even for a whole README or guide, and not for one docstring or one page; technical-docs handles those.
+description: Use when the user's message contains /docs or $docs, or asks by name for the guided docs command, and at no other time. Runs a fixed pipeline for a code repository, which is read the code, interview the author with proposed answers (reader, their task, which pages, what may be run, existing conventions), agree a doc plan, then write each page, verify allowed commands and report untested ones, and review as a new user. Not for a request made without the command, even for a whole README or guide, and not for one docstring or one page; technical-docs handles those.
 license: MIT
 compatibility: Needs the other Oh My Writing skills installed beside it. Running commands from the docs needs the project's own toolchain.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   skill-author: d41sys
   kind: command
 ---
@@ -28,7 +28,7 @@ Not for: one docstring, one pull request description or an edit of one page (ask
 | 2. Interview | Propose an answer to each question, ask once | none | wait for answers |
 | 3. Doc plan | The pages, the type of each, one line per section | `technical-docs` | wait for approval |
 | 4. Draft | Each page in the form its type needs | `technical-docs` | |
-| 5. Verify | Run what may be run; label the rest | `evidence-grounded-writing` | |
+| 5. Verify | Run what may be run; report the rest as untested | `evidence-grounded-writing` | |
 | 6. Wording | Match existing docs, remove AI patterns | `author-voice`, `anti-slop-editing` | |
 | 7. Review | A new user following the page | `independent-review` | |
 | 8. Deliver | Files, open questions, what was not run | none | |
@@ -43,7 +43,7 @@ After each step, add one line to `steps.md` beside `brief.md`: the step, done or
 2. **Interview.** Follow the Interview section with the questions in [the interview](references/interview.md).
 3. **Doc plan.** Build `docs-plan.md` with `technical-docs`. One page: the reader and their task; the list of pages, each with its type (tutorial, how-to, reference, explanation, README, changelog, migration guide) and file path; one line per section of each page; what is left undocumented and why; open questions. Show it and wait. Requested changes are made here until the author approves.
 4. **Draft.** Write each page with `technical-docs`, one type per page. Reference pages are built from the code, not from memory of similar tools.
-5. **Verify.** Run only the commands the author allowed at the interview. A command, output or version that was not run in this session is labelled `[UNTESTED]`. Hand the pages to `evidence-grounded-writing` to check every stated default, flag, path and version against the code.
+5. **Verify.** Run only the commands the author allowed at the interview. For any command, sample or output not run in this session, omit unverified output or state plainly in reader language inside the page that it has not been run (for example, "not yet run in this environment"); put the `[UNTESTED]` marker line in `docs/open-questions.md` and the reply, never inside a reader-facing page. Hand the pages to `evidence-grounded-writing` to check every stated default, flag, path and version against the code.
 6. **Wording.** When the project has existing docs, match their terms and tone with `author-voice`. Then run `anti-slop-editing` in edit mode on prose only; code blocks, commands and output stay byte for byte.
 7. **Review.** Give `independent-review` one page at a time and the reader from the interview, with no access to the code. Each place the reviewer could not continue is a finding. One round.
 8. **Deliver.** Report as in Output.
@@ -63,7 +63,8 @@ The questions are in [the interview](references/interview.md). Run them this way
 
 - **The code is the source of truth.** Every flag, default, path, endpoint and version in the docs is found in the repository. Behaviour remembered from similar tools is not documented.
 - **Run only with permission.** No command is executed unless the author allowed it at the interview. Nothing that installs, deletes, publishes or calls a paid or remote service is run without a yes for that command.
-- **Untested is labelled.** `[UNTESTED]` stays on any command or output not run in this session, and the reply lists them.
+- **Untested commands stay honest, not tagged inline.** When a command or sample was not run in this session, omit unverified output or state plainly in reader language that it was not run, and record the `[UNTESTED]` line in `docs/open-questions.md` and the reply.
+- **Pages read as finished.** Reader-facing pages hold no `[UNTESTED]`, `[ASK AUTHOR]` or `[VERIFY]` markers and no notes to the author unless the author asked for a draft to edit. Gaps are stated plainly as facts about the repository or left out; open markers go to `docs/open-questions.md` and the reply.
 - **One page, one type.** A tutorial does not turn into reference; a reference page does not teach.
 - **Existing docs are edited, not replaced.** Pages the author did not name stay as they are, and a page that is rewritten keeps its path unless the plan says otherwise.
 - **No secrets or private paths.** Tokens, internal hosts and home-directory paths seen in the repository do not appear in the docs.
@@ -73,12 +74,12 @@ The questions are in [the interview](references/interview.md). Run them this way
 
 ## Output
 
-Files: the pages at the paths in the approved plan, plus `docs-plan.md`, `brief.md`, `steps.md`, and `open-questions.md` when a question is open.
+Files: the pages at the paths in the approved plan, plus `docs-plan.md`, `brief.md`, `steps.md`, and `docs/open-questions.md` whenever a question is open or a command went untested.
 
 Reply:
 
 1. The pages written, with paths.
-2. Commands that were run, and those still marked `[UNTESTED]`.
+2. Commands that were run, and `[UNTESTED]` entries for commands or samples that were not run (matching `docs/open-questions.md`).
 3. Answers that were assumed, not confirmed.
 4. Open questions, and what was left undocumented.
 5. Steps that were skipped, each with its reason, from `steps.md`.
