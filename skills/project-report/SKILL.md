@@ -4,7 +4,7 @@ description: Turns a folder of project documents (meeting notes, status emails, 
 license: MIT
 compatibility: Helper scripts use Python 3.10+ standard library; optional pdftotext (poppler) for PDF text extraction and optional diagram-design skill for designed SVG diagrams.
 metadata:
-  version: "1.11.0"
+  version: "1.11.1"
   skill-author: d41sys
 ---
 

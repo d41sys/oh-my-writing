@@ -1074,3 +1074,23 @@ def test_svg_style_wrapped_in_cdata_stays_well_formed(tmp_path):
     assert "After the figure." in doc[doc.index("</svg>"):]
     ET.fromstring((tmp_path / "out" / "diagrams" / "cdata.svg").read_text(encoding="utf-8"))
     assert "<script" not in doc.lower()
+
+
+def test_inventory_reads_utf16_bom_plain_files_and_flags_binary_nuls(tmp_path):
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    (docs / "budget.csv").write_bytes("Item,Spend\nHosting,12400\n".encode("utf-16"))
+    (docs / "status.md").write_bytes(b"\xfe\xff" + "# Status\nCut-over planned for 12 May.\n".encode("utf-16-be"))
+    (docs / "raw.txt").write_bytes(b"hello\x00world\x00binary")
+    (docs / "utf32_nul.txt").write_bytes(b"\xff\xfe\x00\x00" + b"A\x00\x00\x00")
+    out = tmp_path / "work"
+    proc = run(INVENTORY, docs, "--out", out)
+    assert proc.returncode == 0, proc.stderr
+    entries = {e["path"]: e for e in json.loads((out / "inventory.json").read_text(encoding="utf-8"))["files"]}
+    assert entries["budget.csv"]["status"] == "ok"
+    assert "Hosting,12400" in (out / entries["budget.csv"]["text_file"]).read_text(encoding="utf-8")
+    assert entries["status.md"]["status"] == "ok"
+    assert "Cut-over planned for 12 May." in (out / entries["status.md"]["text_file"]).read_text(encoding="utf-8")
+    assert entries["raw.txt"]["status"] == "flagged"
+    assert "NUL" in entries["raw.txt"]["notes"]
+    assert entries["utf32_nul.txt"]["status"] == "flagged"
