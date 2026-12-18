@@ -575,3 +575,140 @@ def test_directory_and_unreadable_file_exit_2_cleanly(tmp_path):
             assert "Traceback" not in proc_perm.stderr
         finally:
             locked.chmod(0o644)
+
+
+# --- unspaced units, narrative citations, contracted first-person negatives --
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "Latency dropped to 42ms.",
+        "The server uses 16GB of RAM.",
+        "The model handles 50k requests.",
+        "Peak draw was 120W.",
+        "Latency fell by 3.5x.",
+        "Throughput reached 1,200x baseline.",
+        "Throughput hit 10GB/s on local disk.",
+        "The cache holds 512MiB of state.",
+        "Clock speed reached 3.6GHz.",
+        "The interval is 250us and 50ns.",
+        "The sample weighed 2.5kg and held 500mL.",
+        "Padding is 16px with 1.5rem spacing.",
+        "The motor draws 500mA at 12V.",
+        "Distance is 5km in 30min.",
+        "Dataset holds 1.5M rows and 2B tokens.",
+        "Latency stays in the 20ms-50ms band.",
+    ],
+)
+def test_unspaced_number_unit_measurements_are_flagged(tmp_path, sentence):
+    claims = by_sentence(ledger(tmp_path, sentence + "\n"))
+    assert sentence in claims, f"not flagged: {sentence!r}"
+    assert "number" in claims[sentence]["reasons"]
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "Use sha256 to check the digest.",
+        "The formula for water is h2o.",
+        "Build the binary for x86_64 targets.",
+        "Enable HTTP/2 on the gateway.",
+        "Upgrade from v2 to v3.2 today.",
+        "Schedule a 3-day workshop.",
+        "Connect over 5G with 3D renderers.",
+        "Check the 100ms_avg column in the schema.",
+        "Use 2x4 boards for the frame.",
+    ],
+)
+def test_identifiers_and_hyphenated_tokens_are_not_flagged_as_numbers(tmp_path, sentence):
+    assert ledger(tmp_path, sentence + "\n")["claims"] == []
+
+
+@pytest.mark.parametrize(
+    "sentence,expected_reason",
+    [
+        ("Lee (2022) reported a 40% speedup.", "percent"),
+        ("Smith et al. (2024) found latency dropped to 42ms.", "number"),
+        ("Smith & Jones (2021) showed accuracy rose by 5%.", "percent"),
+        ("Smith and Jones (2021) noted throughput hit 10GB/s.", "number"),
+        ("O'Connor (2023a) noted a 3.5x speedup.", "number"),
+        ("O\u2019Connor (2023a) noted a 3.5x speedup.", "number"),
+        ("van der Berg et al. (2024) measured 16GB peak usage.", "number"),
+        ("Lee's (2022) benchmark reached 50k requests.", "number"),
+        ("Smith et al.'s (2024) method saves 120W.", "number"),
+        ("He (2016) reported 10% lower error.", "percent"),
+        ("Lee (2022, p. 14) reported a 20% gain.", "percent"),
+        ("Lee (2022) and Chen (2023) observed a 15% drop.", "percent"),
+    ],
+)
+def test_narrative_author_year_citations_are_recognized_and_pass_strict(tmp_path, sentence, expected_reason):
+    path = tmp_path / "cited.md"
+    path.write_text(sentence + "\n", encoding="utf-8")
+    data = json.loads(run(str(path), "--json").stdout)
+    claim = by_sentence(data)[sentence]
+    assert claim["citation_present"] is True
+    assert expected_reason in claim["reasons"]
+    assert "date" not in claim["reasons"]
+    assert run(str(path), "--strict").returncode == 0
+
+
+def test_narrative_citation_year_alone_is_not_flagged_as_date(tmp_path):
+    sentence = "Lee (2022) described the protocol."
+    assert ledger(tmp_path, sentence + "\n")["claims"] == []
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "In (2022) revenue grew 40%.",
+        "The (2022) report showed 40% growth.",
+        "Since (2022) latency fell 40%.",
+        "During Spring (2024) costs grew 40%.",
+        "In March (2024) sales rose 40%.",
+        "In FY (2024) revenue grew 40%.",
+        "Report (2022) showed 40% growth.",
+        "Updated (2024) benchmarks rose 40%.",
+        "The office moved (2022) with 40% lower rent.",
+        "Using iPhone (2022) lifted share 40%.",
+    ],
+)
+def test_non_author_narrative_year_phrases_are_not_citations(tmp_path, sentence):
+    path = tmp_path / "uncited.md"
+    path.write_text(sentence + "\n", encoding="utf-8")
+    data = json.loads(run(str(path), "--json").stdout)
+    claim = by_sentence(data)[sentence]
+    assert claim["citation_present"] is False
+    assert "percent" in claim["reasons"]
+    assert "date" in claim["reasons"]
+    assert run(str(path), "--strict").returncode == 1
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "I've never used Terraform in production.",
+        "I\u2019ve never led a security audit.",
+        "I've not configured automated backups.",
+        "I\u2019ve not deployed a production cluster.",
+        "We've never tested the failover path.",
+        "We\u2019ve not audited the staging hosts.",
+        "I've no experience with kernel modules.",
+    ],
+)
+def test_contracted_first_person_negatives_are_flagged(tmp_path, sentence):
+    claims = by_sentence(ledger(tmp_path, sentence + "\n"))
+    assert sentence in claims, f"not flagged: {sentence!r}"
+    assert "first-person-negative" in claims[sentence]["reasons"]
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "I've used Terraform in staging.",
+        "We've noticed a typo in the draft.",
+        "I've nothing else to add.",
+    ],
+)
+def test_contracted_first_person_non_negatives_are_not_flagged(tmp_path, sentence):
+    assert ledger(tmp_path, sentence + "\n")["claims"] == []
