@@ -96,9 +96,12 @@ def decode(data: bytes) -> tuple[str, str]:
 
 def read_plain(path: Path):
     data = path.read_bytes()
-    if b"\x00" in data[:4096]:
+    has_utf16_bom = data.startswith((b"\xff\xfe", b"\xfe\xff")) and not data.startswith(b"\xff\xfe\x00\x00")
+    if not has_utf16_bom and b"\x00" in data[:4096]:
         return "", "flagged", "binary content (NUL bytes); not readable as text"
     text, note = decode(data)
+    if has_utf16_bom and "\x00" in text[:4096]:
+        return "", "flagged", "binary content (NUL bytes); not readable as text"
     if path.suffix.lower() == ".json":
         try:
             json.loads(text)
