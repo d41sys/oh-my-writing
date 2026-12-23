@@ -21,7 +21,7 @@ Answer each check pass or fail. Fix every failure before returning.
 
 ## Preservation
 
-12. Do all claims, scope words, numbers with units, names, dates and conditions in the source still appear in the output, unless a justified finding or a requested change removed them? Look again at every passage you cut as puffery: did it promise a benefit, give a reason, acknowledge bad news or open the theme? If so, is that said plainly somewhere?
+12. Do all claims, scope words, numbers with units, names, dates and conditions in the source still appear in the output, unless a justified finding or a requested change removed them? Did a specific benefit, reason or admission inside the puffery survive as one plain clause beside its fact? And did nothing generic come back in plainer words (a value statement, a slogan, "always happy to help", a closing paragraph that sums up the changes)?
 13. Are negations, certainty levels and hedges the same as in the source, with no hedge deleted that the claim needs and none added?
 14. Are causal links, ordering, ranking and attribution unchanged, including after any merged or split sentences?
 15. Are quotes, citations, code, inline code, URLs, paths, frontmatter and data tables byte-identical, unless the user asked to change them?
