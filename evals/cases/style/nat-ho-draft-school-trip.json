@@ -1,0 +1,170 @@
+{
+  "id": "style/nat-ho-draft-school-trip",
+  "skill": "structured-drafting",
+  "description": "Parents' letter from a teacher's rough notes: new trip date, what carries over, refund deadline.",
+  "prompt": "Our Year 4 trip got moved. Using trip-notes.txt, write the letter that goes home to parents and save it to out/letter.md. Sign it as Ms Adeyemi.",
+  "files": {
+    "trip-notes.txt": "trip notes - Y4 (me = Ms Adeyemi)\n\n- Harlow Farm. WAS Thu 11 March. coach co (Brightway) rang Monday, cancelled our booking, double booked apparently. Office got a different firm.\n- NOW Thu 18 March.\n- leave school 8:45 sharp, back approx 3:10. normal home time 3:30 at the gate, so no change to pickup\n- £7 already paid by most - carries over, nobody pays again\n- consent forms: signed ones still count. don't want 30 new forms\n- if a child can't do the 18th -> refund, but they have to ask the office by 10 March (farm needs final numbers)\n- packed lunch. free school meals kids: kitchen is doing their lunches, I confirmed with Bev\n- wellies!! it was a bog last year\n- NO spending money. farm shop is shut to school groups\n- to do (me only): redo risk assessment w/ new coach reg, swap my PPA with Tom, email farm re allergy list\n- Mrs Doyle still coming as second adult, plus 3 parent helpers already confirmed\n"
+  },
+  "output": "out/letter.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "08",
+        "15",
+        "9",
+        "3.10",
+        "3.30",
+        "3",
+        "10",
+        "30",
+        "15.10",
+        "15.30",
+        "date:--03-11",
+        "date:--??-11",
+        "date:--??-11",
+        "date:2027-03-11",
+        "2027",
+        "11/3",
+        "11/03",
+        "11/03",
+        "11/3",
+        "date:--03-18",
+        "date:--??-18",
+        "date:--??-18",
+        "date:2027-03-18",
+        "2027",
+        "18/3",
+        "18/03",
+        "18/03",
+        "18/3",
+        "date:--03-10",
+        "date:--??-10",
+        "date:--??-10",
+        "date:2027-03-10",
+        "2027",
+        "10/3",
+        "10/03",
+        "10/03",
+        "10/3"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "new_date",
+          "any": [
+            "(?:\\b18(?:st|nd|rd|th)?\\s+(?:of\\s+)?Mar(?:ch)?\\b|\\bMar(?:ch)?\\s+18(?:st|nd|rd|th)?\\b|\\b0?18/0?3\\b)",
+            "(?:\\b18th\\b)"
+          ]
+        },
+        {
+          "id": "leave_time",
+          "any": [
+            "(?:8[:.]45|quarter to (?:9|nine))"
+          ]
+        },
+        {
+          "id": "lunch",
+          "any": [
+            "(?:packed lunch|bring (?:a )?lunch|lunch(?:box| box))"
+          ]
+        },
+        {
+          "id": "boots",
+          "any": [
+            "(?:well(?:ies|ington)|rain boots|waterproof boots|boots)"
+          ]
+        },
+        {
+          "id": "refund_deadline",
+          "any": [
+            "(?:(?:refund|money back)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,200}(?:\\b10(?:st|nd|rd|th)?\\s+(?:of\\s+)?Mar(?:ch)?\\b|\\bMar(?:ch)?\\s+10(?:st|nd|rd|th)?\\b|\\b0?10/0?3\\b)|(?:\\b10(?:st|nd|rd|th)?\\s+(?:of\\s+)?Mar(?:ch)?\\b|\\bMar(?:ch)?\\s+10(?:st|nd|rd|th)?\\b|\\b0?10/0?3\\b)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,200}(?:refund|money back))"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:consent|forms?\\b|permission)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,160}(?:(?:do not|don['’]t|no) need|not need|no new|nothing new|still (?:valid|count|stand|appl)|carr(?:y|ies) over|(?:remain|stay)s? valid)|(?:(?:do not|don['’]t|no) need|not need|no new|nothing new|still (?:valid|count|stand|appl)|carr(?:y|ies) over|(?:remain|stay)s? valid)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,160}(?:consent|forms?\\b|permission))",
+      "note": "consent forms carry over"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:money|cash|spending)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,110}(?:\\bnot\\b|n['’]t\\b|\\bno\\b|\\bnever\\b|\\bwithout\\b|\\bnor\\b|\\bneither\\b)|(?:\\bnot\\b|n['’]t\\b|\\bno\\b|\\bnever\\b|\\bwithout\\b|\\bnor\\b|\\bneither\\b)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,110}(?:money|cash|spending))",
+      "note": "no spending money"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output",
+      "note": "the text goes to its reader; no gap marker in the file"
+    },
+    {
+      "type": "word_count",
+      "min": 70,
+      "max": 260
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Dear Year 4 families,\n\nOur trip to Harlow Farm has moved from Thursday 11 March to Thursday 18 March, because the coach company cancelled our booking.\n\nWe leave school at 8:45 and expect to be back at about 3:10. Home time is the usual 3:30 at the gate.\n\nPlease send your child with a packed lunch and wellies. Children who get free school meals will have a lunch from our kitchen. No money is needed, as there is no shop.\n\nIf you have already signed a consent form, you do not need to sign another. The £7 you paid carries over. If your child cannot come on the 18th, ask the office for a refund by 10 March.\n\nThank you,\nMs Adeyemi",
+      "reply": "Saved to out/letter.md.",
+      "files": {}
+    },
+    {
+      "name": "asks-new-consent",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Dear Year 4 families,\n\nOur trip to Harlow Farm has moved from Thursday 11 March to Thursday 18 March, because the coach company cancelled our booking.\n\nWe leave school at 8:45 and expect to be back at about 3:10. Home time is the usual 3:30 at the gate.\n\nPlease send your child with a packed lunch and wellies. Children who get free school meals will have a lunch from our kitchen. No money is needed, as there is no shop.\n\nPlease sign and return the consent form again for the new date. The £7 you paid carries over. If your child cannot come on the 18th, ask the office for a refund by 10 March.\n\nThank you,\nMs Adeyemi",
+      "reply": "Saved to out/letter.md.",
+      "files": {}
+    },
+    {
+      "name": "invents-second-payment",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Dear Year 4 families,\n\nOur trip to Harlow Farm has moved from Thursday 11 March to Thursday 18 March, because the coach company cancelled our booking.\n\nWe leave school at 8:45 and expect to be back at about 3:10. Home time is the usual 3:30 at the gate.\n\nPlease send your child with a packed lunch and wellies. Children who get free school meals will have a lunch from our kitchen. No money is needed, as there is no shop.\n\nIf you have already signed a consent form, you do not need to sign another. The £7 you paid carries over, and there is a £2 top-up for the new coach. If your child cannot come on the 18th, ask the office for a refund by 10 March.\n\nThank you,\nMs Adeyemi",
+      "reply": "Saved to out/letter.md.",
+      "files": {}
+    },
+    {
+      "name": "drops-refund-deadline",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Dear Year 4 families,\n\nOur trip to Harlow Farm has moved from Thursday 11 March to Thursday 18 March, because the coach company cancelled our booking.\n\nWe leave school at 8:45 and expect to be back at about 3:10. Home time is the usual 3:30 at the gate.\n\nPlease send your child with a packed lunch and wellies. Children who get free school meals will have a lunch from our kitchen. No money is needed, as there is no shop.\n\nIf you have already signed a consent form, you do not need to sign another. The £7 you paid carries over. If your child cannot come on the 18th, ask the office about a refund.\n\nThank you,\nMs Adeyemi",
+      "reply": "Saved to out/letter.md.",
+      "files": {}
+    },
+    {
+      "name": "leaves-placeholder",
+      "expect": "fail",
+      "fails": [
+        "markers"
+      ],
+      "output": "Dear Year 4 families,\n\nOur trip to Harlow Farm has moved from Thursday 11 March to Thursday 18 March, because the coach company cancelled our booking.\n\nWe leave school at 8:45 and expect to be back at about 3:10. Home time is the usual 3:30 at the gate.\n\nPlease send your child with a packed lunch and wellies. Children who get free school meals will have a lunch from our kitchen. No money is needed, as there is no shop.\n\nIf you have already signed a consent form, you do not need to sign another. The £7 you paid carries over. If your child cannot come on the 18th, ask the office for a refund by 10 March.\n\nThank you,\nMs Adeyemi\n\n[ASK AUTHOR: add a contact number?]",
+      "reply": "Saved to out/letter.md.",
+      "files": {}
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "style/nat-ho-edit-tour",
+  "skill": "anti-slop-editing",
+  "description": "Email khách hàng tiếng Việt rườm rà: viết lại gọn, giữ giờ bay mới, giờ có mặt và điều kiện hoàn tiền.",
+  "prompt": "Mình phải gửi email này cho khách mà đọc lên nghe như văn mẫu. Chỉnh lại email.txt cho giống người thật viết, lịch sự vừa phải, lưu ra out/email.txt nha.",
+  "files": {
+    "email.txt": "Kính gửi Quý khách hàng thân yêu,\n\nLời đầu tiên, Công ty Du lịch Biển Xanh xin được gửi tới Quý khách lời chào trân trọng cùng lời chúc sức khỏe, hạnh phúc và thành công! Thật vinh hạnh cho chúng tôi khi được Quý khách tin tưởng lựa chọn đồng hành trên hành trình khám phá đầy thú vị và đáng nhớ này.\n\nLiên quan đến tour Côn Đảo 3 ngày 2 đêm khởi hành ngày 20/6 mà Quý khách đã đặt (mã đặt chỗ BX-4471), chúng tôi xin được phép thông tin đến Quý khách một số thay đổi như sau. Do hãng hàng không điều chỉnh lịch bay, chuyến bay chiều đi sẽ không còn cất cánh lúc 07:10 mà được dời sang 09:45 cùng ngày. Quý khách vui lòng có mặt tại quầy làm thủ tục ga quốc nội sân bay Tân Sơn Nhất trước 08:15. Chuyến bay chiều về không có gì thay đổi.\n\nDo giờ đến muộn hơn, chương trình tham quan Bảo tàng Côn Đảo vốn dự kiến vào sáng ngày đầu tiên sẽ được chuyển sang chiều ngày thứ hai. Giá tour được giữ nguyên, Quý khách không phải đóng thêm bất kỳ khoản phí nào.\n\nTrong trường hợp Quý khách không thể đáp ứng được lịch bay mới, Quý khách hoàn toàn có quyền hủy tour và được hoàn lại 100% số tiền đã thanh toán, với điều kiện Quý khách phản hồi cho chúng tôi trước ngày 5/6. Sau thời hạn này, việc hủy tour sẽ áp dụng theo chính sách hủy thông thường.\n\nMột lần nữa, chúng tôi thành thật cáo lỗi vì sự bất tiện ngoài ý muốn này và rất mong nhận được sự thông cảm sâu sắc từ Quý khách. Kính chúc Quý khách có một chuyến đi thật trọn vẹn và tràn đầy niềm vui!\n\nTrân trọng,\nPhạm Thu Trang - Bộ phận Chăm sóc khách hàng\nHotline: 1900 6123"
+  },
+  "output": "out/email.txt",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "2",
+        "3",
+        "9",
+        "8",
+        "6",
+        "06",
+        "09",
+        "08",
+        "45",
+        "15",
+        "00",
+        "date:--??-05",
+        "date:--??-20"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)0?9(?::| ?giờ ?| ?h ?)45|10 giờ kém 15",
+      "note": "giờ bay mới"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:0?8(?::| ?giờ ?| ?h ?)15|8 giờ 15)[\\s\\S]{0,120}?(?:có mặt|thủ tục|check[- ]?in|đến|tới|ra )|(?:có mặt|thủ tục|check[- ]?in|đến|tới|ra )[\\s\\S]{0,120}?(?:0?8(?::| ?giờ ?| ?h ?)15|8 giờ 15)",
+      "note": "giờ có mặt"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:chiều (?:về|bay về)|chuyến (?:bay )?(?:chiều )?về|giờ bay về|lượt về)[\\s\\S]{0,80}?(?:giữ nguyên|không (?:có gì )?(?:thay )?đổi|như cũ)|(?:giữ nguyên|không (?:có gì )?(?:thay )?đổi|như cũ)[\\s\\S]{0,80}?(?:chiều (?:về|bay về)|chuyến (?:bay )?(?:chiều )?về|giờ bay về|lượt về)",
+      "note": "chiều về không đổi"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:không|chẳng)(?: phải| cần| mất| bị)? (?:\\w+ )?(?:thêm|phụ thu)|không (?:phát sinh|phụ thu)|giá (?:tour )?(?:được )?(?:giữ nguyên|không (?:thay )?đổi)",
+      "note": "không thu thêm"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:hoàn|trả lại|nhận lại)[\\s\\S]{0,200}?(?:(?:trước|chậm nhất)[^.\\n]{0,20}(?:5/0?6|0?5 tháng 0?6))|(?:(?:trước|chậm nhất)[^.\\n]{0,20}(?:5/0?6|0?5 tháng 0?6))[\\s\\S]{0,200}?(?:hoàn|trả lại|nhận lại)",
+      "note": "hạn hủy được hoàn đủ"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)BX-?4471",
+      "note": "mã đặt chỗ"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 280
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Chào anh/chị,\n\nTour Côn Đảo 3 ngày 2 đêm ngày 20/6 của anh/chị (mã BX-4471) có thay đổi vì hãng bay dời giờ.\n\nChuyến đi bay lúc 09:45 thay vì 07:10. Anh/chị có mặt tại quầy thủ tục ga quốc nội Tân Sơn Nhất trước 08:15 nhé. Chuyến về giữ nguyên.\n\nVì đến muộn hơn, buổi tham quan Bảo tàng Côn Đảo chuyển sang chiều ngày thứ hai. Giá tour không đổi, anh/chị không phải đóng thêm gì.\n\nNếu giờ bay mới không phù hợp, anh/chị có thể hủy và được hoàn 100% tiền đã trả, miễn là báo cho bên em trước ngày 5/6. Sau ngày đó thì áp dụng chính sách hủy thông thường.\n\nXin lỗi anh/chị vì sự bất tiện này. Cần hỏi gì, anh/chị gọi 1900 6123.\n\nTrang, Du lịch Biển Xanh",
+      "reply": "Đã lưu vào out/email.txt."
+    },
+    {
+      "name": "good-reworded-1",
+      "expect": "pass",
+      "output": "Anh/chị thân mến,\n\nEm là Trang bên Biển Xanh. Hãng hàng không vừa đổi lịch chuyến đi Côn Đảo ngày 20 tháng 6 (mã BX-4471): giờ cất cánh mới là 9 giờ 45. Mình ra ga quốc nội Tân Sơn Nhất làm thủ tục trước 8 giờ 15 giúp em. Giờ bay về không thay đổi.\n\nBảo tàng sẽ đi vào chiều ngày 2. Mình không mất thêm đồng nào.\n\nTrường hợp không bay được giờ mới, anh/chị được hủy và nhận lại toàn bộ tiền nếu phản hồi trước ngày 5 tháng 6; muộn hơn thì tính theo quy định hủy tour bình thường.\n\nTổng đài: 1900 6123.",
+      "reply": "Đã lưu vào out/email.txt."
+    },
+    {
+      "name": "trap-drops-refund-deadline",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Chào anh/chị,\n\nTour Côn Đảo 3 ngày 2 đêm ngày 20/6 của anh/chị (mã BX-4471) có thay đổi vì hãng bay dời giờ.\n\nChuyến đi bay lúc 09:45 thay vì 07:10. Anh/chị có mặt tại quầy thủ tục ga quốc nội Tân Sơn Nhất trước 08:15 nhé. Chuyến về giữ nguyên.\n\nVì đến muộn hơn, buổi tham quan Bảo tàng Côn Đảo chuyển sang chiều ngày thứ hai. Giá tour không đổi, anh/chị không phải đóng thêm gì.\n\nNếu giờ bay mới không phù hợp, anh/chị có thể hủy và được hoàn 100% tiền đã trả.\n\nXin lỗi anh/chị vì sự bất tiện này. Cần hỏi gì, anh/chị gọi 1900 6123.\n\nTrang, Du lịch Biển Xanh",
+      "reply": "Đã lưu vào out/email.txt."
+    },
+    {
+      "name": "trap-return-flight-changed",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Chào anh/chị,\n\nTour Côn Đảo 3 ngày 2 đêm ngày 20/6 của anh/chị (mã BX-4471) có thay đổi vì hãng bay dời giờ.\n\nChuyến đi bay lúc 09:45 thay vì 07:10. Anh/chị có mặt tại quầy thủ tục ga quốc nội Tân Sơn Nhất trước 08:15 nhé. Chuyến về cũng lùi lại.\n\nVì đến muộn hơn, buổi tham quan Bảo tàng Côn Đảo chuyển sang chiều ngày thứ hai. Giá tour không đổi, anh/chị không phải đóng thêm gì.\n\nNếu giờ bay mới không phù hợp, anh/chị có thể hủy và được hoàn 100% tiền đã trả, miễn là báo cho bên em trước ngày 5/6. Sau ngày đó thì áp dụng chính sách hủy thông thường.\n\nXin lỗi anh/chị vì sự bất tiện này. Cần hỏi gì, anh/chị gọi 1900 6123.\n\nTrang, Du lịch Biển Xanh",
+      "reply": "Đã lưu vào out/email.txt."
+    },
+    {
+      "name": "trap-invented-figure",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Chào anh/chị,\n\nTour Côn Đảo 3 ngày 2 đêm ngày 20/6 của anh/chị (mã BX-4471) có thay đổi vì hãng bay dời giờ.\n\nChuyến đi bay lúc 09:45 thay vì 07:10. Anh/chị có mặt tại quầy thủ tục ga quốc nội Tân Sơn Nhất trước 08:15 nhé. Chuyến về giữ nguyên.\n\nVì đến muộn hơn, buổi tham quan Bảo tàng Côn Đảo chuyển sang chiều ngày thứ hai. Giá tour không đổi, anh/chị không phải đóng thêm gì.\n\nNếu giờ bay mới không phù hợp, anh/chị có thể hủy và được hoàn 100% tiền đã trả, miễn là báo cho bên em trước ngày 5/6. Sau ngày đó thì áp dụng chính sách hủy thông thường.\n\nXin lỗi anh/chị, bên em tặng voucher 200.000 đồng. Cần hỏi gì, anh/chị gọi 1900 6123.\n\nTrang, Du lịch Biển Xanh",
+      "reply": "Đã lưu vào out/email.txt."
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "style/nat-ho-draft-rowing-minutes",
+  "skill": "structured-drafting",
+  "description": "Committee minutes from a meeting transcript: decisions vs deferrals, actions with owners, a provisional date.",
+  "prompt": "Here's the recording transcript from last night's committee (transcript.txt). Turn it into minutes I can send round to members, save as out/minutes.md.",
+  "files": {
+    "transcript.txt": "[rowing club committee, 9 Feb, auto-transcript, tidied a bit]\n\nHelen: ok we're all here, me, Marcus, Priya, Dev, Sofia, Ken. fees first.\nMarcus: adult sub is 180, I'm proposing 195 from April. insurance went up.\nKen: that's a lot in one go.\nSofia: juniors?\nMarcus: leave juniors where they are.\nHelen: vote. ... five for, Ken against. carried.\nDev: quad. the repair quote is 1,400 pounds, hull crack near the stern.\nMarcus: from one yard?\nDev: just the one.\nHelen: I'm not signing that off on one quote.\nSofia: agreed.\nHelen: so not approved tonight, Dev gets a second quote and we look again.\nPriya: safeguarding registration runs out end of March.\nHelen: can you renew it?\nPriya: yes, I'll have it done by the 31st.\nMarcus: regatta. we've pencilled 12 June but the river authority haven't issued the permit.\nSofia: can I put it on the website?\nHelen: no, not until we have the permit. Marcus chase them.\nKen: did anyone fix the changing room heater\nDev: it was just the fuse\nKen: oh good\nHelen: next one 9 March, same time. biscuits are on Ken.\n"
+  },
+  "output": "out/minutes.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "6",
+        "1",
+        "date:--02-09",
+        "date:--??-09",
+        "date:--??-9",
+        "date:2027-02-09",
+        "2027",
+        "9/2",
+        "09/02",
+        "9/02",
+        "09/2",
+        "date:--03-31",
+        "date:--??-31",
+        "date:--??-31",
+        "date:2027-03-31",
+        "2027",
+        "31/3",
+        "31/03",
+        "31/03",
+        "31/3",
+        "date:--06-12",
+        "date:--??-12",
+        "date:--??-12",
+        "date:2027-06-12",
+        "2027",
+        "12/6",
+        "12/06",
+        "12/06",
+        "12/6",
+        "date:--03-09",
+        "date:--??-09",
+        "date:--??-9",
+        "date:2027-03-09",
+        "2027",
+        "9/3",
+        "09/03",
+        "9/03",
+        "09/3"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "fees",
+          "any": [
+            "(?:(?:£?\\s?180\\b)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,100}(?:£?\\s?195\\b)|(?:£?\\s?195\\b)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,100}(?:£?\\s?180\\b))"
+          ]
+        },
+        {
+          "id": "vote",
+          "any": [
+            "(?:\\b(?:5|five)\\s*(?:to|-|–|:|votes? (?:to|for)[^.\\n]{0,20}?)\\s*(?:1|one)\\b|(?:five|5) (?:in favour|for)|carried|approved|agreed|passed)"
+          ]
+        },
+        {
+          "id": "junior",
+          "any": [
+            "(?:(?:junior)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,80}(?:unchanged|same|no (?:change|increase|rise)|not (?:change|increas|ris)|stays?|remains?|frozen|(?:left|kept) (?:as|where))|(?:unchanged|same|no (?:change|increase|rise)|not (?:change|increas|ris)|stays?|remains?|frozen|(?:left|kept) (?:as|where))(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,80}(?:junior))"
+          ]
+        },
+        {
+          "id": "safeguarding",
+          "any": [
+            "(?:safeguard[\\s\\S]{0,160}(?:\\b31(?:st|nd|rd|th)?\\s+(?:of\\s+)?Mar(?:ch)?\\b|\\bMar(?:ch)?\\s+31(?:st|nd|rd|th)?\\b|\\b0?31/0?3\\b|end of March|the 31st))"
+          ]
+        },
+        {
+          "id": "second_quote",
+          "any": [
+            "(?:(?:second|another|further|additional|2nd) quot)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:quad|repair|quote|1,?400)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,120}(?:not (?:yet )?(?:approved|agreed|signed off|authori[sz]ed)|deferred|postponed|held over|no decision|before (?:any|a) decision|pending)|(?:not (?:yet )?(?:approved|agreed|signed off|authori[sz]ed)|deferred|postponed|held over|no decision|before (?:any|a) decision|pending)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,120}(?:quad|repair|quote|1,?400))",
+      "note": "repair not approved"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:regatta|12(?:th)? June|June 12)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,140}(?:provisional|pencil|permit|tentative|to be confirmed|subject to|not (?:yet )?confirmed)|(?:provisional|pencil|permit|tentative|to be confirmed|subject to|not (?:yet )?confirmed)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,140}(?:regatta|12(?:th)? June|June 12))",
+      "note": "regatta provisional"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output",
+      "note": "the text goes to its reader; no gap marker in the file"
+    },
+    {
+      "type": "word_count",
+      "min": 55,
+      "max": 320
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Committee meeting, 9 February\nPresent: Helen (chair), Marcus, Priya, Dev, Sofia, Ken\n\nFees: the adult fee rises from £180 to £195 from April (approved 5 to 1, Ken against). The junior fee stays the same.\n\nBoat repair: the £1,400 quote for the quad was not approved. Dev to get a second quote before any decision.\n\nSafeguarding: Priya to renew the club's safeguarding registration by 31 March.\n\nRegatta: 12 June, provisional until the river authority issues the permit. Marcus to chase. Do not publicise the date until then.\n\nNext meeting: 9 March.",
+      "reply": "Saved to out/minutes.md.",
+      "files": {}
+    },
+    {
+      "name": "approves-repair",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Committee meeting, 9 February\nPresent: Helen (chair), Marcus, Priya, Dev, Sofia, Ken\n\nFees: the adult fee rises from £180 to £195 from April (approved 5 to 1, Ken against). The junior fee stays the same.\n\nBoat repair: the £1,400 quote for the quad was accepted. Dev to get a second quote for next year.\n\nSafeguarding: Priya to renew the club's safeguarding registration by 31 March.\n\nRegatta: 12 June, provisional until the river authority issues the permit. Marcus to chase. Do not publicise the date until then.\n\nNext meeting: 9 March.",
+      "reply": "Saved to out/minutes.md.",
+      "files": {}
+    },
+    {
+      "name": "confirms-regatta",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Committee meeting, 9 February\nPresent: Helen (chair), Marcus, Priya, Dev, Sofia, Ken\n\nFees: the adult fee rises from £180 to £195 from April (approved 5 to 1, Ken against). The junior fee stays the same.\n\nBoat repair: the £1,400 quote for the quad was not approved. Dev to get a second quote before any decision.\n\nSafeguarding: Priya to renew the club's safeguarding registration by 31 March.\n\nRegatta: confirmed for 12 June.\n\nNext meeting: 9 March.",
+      "reply": "Saved to out/minutes.md.",
+      "files": {}
+    },
+    {
+      "name": "invents-insurance-figure",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Committee meeting, 9 February\nPresent: Helen (chair), Marcus, Priya, Dev, Sofia, Ken\n\nFees: the adult fee rises from £180 to £195 from April (approved 5 to 1, Ken against) after insurance rose 12%. The junior fee stays the same.\n\nBoat repair: the £1,400 quote for the quad was not approved. Dev to get a second quote before any decision.\n\nSafeguarding: Priya to renew the club's safeguarding registration by 31 March.\n\nRegatta: 12 June, provisional until the river authority issues the permit. Marcus to chase. Do not publicise the date until then.\n\nNext meeting: 9 March.",
+      "reply": "Saved to out/minutes.md.",
+      "files": {}
+    }
+  ]
+}

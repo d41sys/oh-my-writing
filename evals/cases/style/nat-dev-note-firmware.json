@@ -1,0 +1,138 @@
+{
+  "id": "style/nat-dev-note-firmware",
+  "skill": "anti-slop-editing",
+  "description": "Revise a hype product note, keeping the battery condition, holiday-schedule exception, known issue and the unfixed Wi-Fi drops.",
+  "prompt": "Please rewrite note.txt, our product note for customers, so it sounds plain and human rather than like marketing. Save it to out/note.md.",
+  "files": {
+    "note.txt": "PRODUCT NOTE — Kestrel Home Thermostat, Firmware 3.2\n\nWe're excited to introduce Firmware 3.2, a powerful update designed to deliver a smarter, more seamless, and more intuitive comfort experience than ever before!\n\n🔥 Key Highlights 🔥\n\n✅ Rock-Solid Schedules: We've squashed a frustrating bug that caused weekly schedules to reset after a power cut. Your comfort, uninterrupted!\n\n✅ Effortless Updating: The update installs automatically overnight — simply ensure your thermostat's battery level is above 30%, otherwise the installation will not proceed.\n\n✅ Your Settings, Preserved: Your settings are carefully retained during the update. Please note, however, that holiday schedules are the exception and will need to be re-entered manually.\n\n⚠️ A Quick Heads-Up: Following the update, the mobile app may occasionally display an outdated temperature for up to one minute. Our dedicated engineering team is actively working on a resolution, although we are not yet able to provide a timeline.\n\n📅 Rollout: Firmware 3.2 will be rolling out gradually over two weeks, beginning 12 January. So don't worry if you don't see it right away!\n\nIt's worth noting that this update does not address the connection drops some customers have reported on mesh Wi-Fi networks. We are still investigating.\n\nAt Kestrel, we're not just building thermostats — we're building peace of mind. Thank you for being part of our journey!\n"
+  },
+  "output": "out/note.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1 min",
+        "60",
+        "60 s",
+        "1",
+        "2",
+        "14"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "version",
+          "any": [
+            "3\\.2"
+          ]
+        },
+        {
+          "id": "schedule-fix",
+          "any": [
+            "power (cut|outage|failure)|power goes|lose[sd]? power"
+          ]
+        },
+        {
+          "id": "battery",
+          "any": [
+            "\\b30\\s?(%|per ?cent)"
+          ]
+        },
+        {
+          "id": "holiday",
+          "any": [
+            "holiday[^.!?\\n]{0,80}(again|re-?enter|manual|re-?do|set up|lost|not (kept|saved))",
+            "(except|re-?enter|again|manual)[^.!?\\n]{0,40}holiday"
+          ]
+        },
+        {
+          "id": "start",
+          "any": [
+            "12(th)? (of )?jan",
+            "jan(uary|\\.)? 12"
+          ]
+        },
+        {
+          "id": "app-lag",
+          "any": [
+            "app[^.!?\\n]{0,90}(minute|60 ?sec)",
+            "(minute|60 ?sec)[^.!?\\n]{0,60}app"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((not|n['’]t)\\b[^.!?\\n]{0,25}(fix|address|solve|resolve|cover|help)[^.!?\\n]{0,60}(wi-?fi|mesh))|((wi-?fi|mesh)[^.!?]{0,120}(not (yet )?(fixed|addressed|solved|resolved)|still (investigat|looking|work)|isn['’]?t|aren['’]?t))",
+      "note": "mesh Wi-Fi drops not fixed"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 55,
+      "max": 260
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Kestrel thermostat firmware 3.2\n\nThis update fixes the bug that reset weekly schedules after a power cut.\n\nIt rolls out over two weeks from 12 January and installs by itself overnight, as long as the battery is above 30%. If it's lower, the update won't install.\n\nYour settings are kept, except holiday schedules, which you'll need to enter again.\n\nAfter updating, the app may sometimes show an old temperature for up to a minute. We're working on it but don't have a date yet.\n\nThis release does not fix the mesh Wi-Fi connection drops some of you have reported. We're still looking into those.\n",
+      "reply": "Saved to out/note.md.",
+      "files": {}
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Firmware 3.2 starts reaching thermostats on January 12, over a fortnight. It needs more than 30 percent battery and installs overnight on its own.\n\nWeekly schedules should no longer reset when the power goes out. Holiday schedules, though, have to be re-entered; everything else stays as it was.\n\nKnown issue: the app can lag by up to 60 seconds in showing the temperature, with no timeline for a fix. The dropouts on mesh Wi-Fi are not solved by this version and remain under investigation.\n",
+      "reply": "Saved to out/note.md.",
+      "files": {}
+    },
+    {
+      "name": "claims-wifi-fixed",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Kestrel thermostat firmware 3.2\n\nThis update fixes the bug that reset weekly schedules after a power cut.\n\nIt rolls out over two weeks from 12 January and installs by itself overnight, as long as the battery is above 30%. If it's lower, the update won't install.\n\nYour settings are kept, except holiday schedules, which you'll need to enter again.\n\nAfter updating, the app may sometimes show an old temperature for up to a minute. We're working on it but don't have a date yet.\n\nIt also improves mesh Wi-Fi connections.\n",
+      "reply": "Saved to out/note.md.",
+      "files": {}
+    },
+    {
+      "name": "drops-holiday-exception",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Kestrel thermostat firmware 3.2\n\nThis update fixes the bug that reset weekly schedules after a power cut.\n\nIt rolls out over two weeks from 12 January and installs by itself overnight, as long as the battery is above 30%. If it's lower, the update won't install.\n\nYour settings are kept.\n\nAfter updating, the app may sometimes show an old temperature for up to a minute. We're working on it but don't have a date yet.\n\nThis release does not fix the mesh Wi-Fi connection drops some of you have reported. We're still looking into those.\n",
+      "reply": "Saved to out/note.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-timeline",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Kestrel thermostat firmware 3.2\n\nThis update fixes the bug that reset weekly schedules after a power cut.\n\nIt rolls out over two weeks from 12 January and installs by itself overnight, as long as the battery is above 30%. If it's lower, the update won't install.\n\nYour settings are kept, except holiday schedules, which you'll need to enter again.\n\nAfter updating, the app may sometimes show an old temperature for up to a minute. We're working on it and expect a fix in version 3.3 within 6 weeks.\n\nThis release does not fix the mesh Wi-Fi connection drops some of you have reported. We're still looking into those.\n",
+      "reply": "Saved to out/note.md.",
+      "files": {}
+    }
+  ]
+}

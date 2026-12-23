@@ -1,0 +1,153 @@
+{
+  "id": "style/nat-ho-draft-field-handover",
+  "skill": "structured-drafting",
+  "description": "Handover note for a colleague from a voice memo: a data-wiping trap, a pending permit and an escalation condition.",
+  "prompt": "I'm off on leave and Tuan is covering my field plots. I rambled into my phone, the text is in memo.txt. Please turn it into a handover note for him, signed Ines, in out/handover.md.",
+  "files": {
+    "memo.txt": "ok so this is for Tuan, um, the plots. Six plots, each has a soil moisture logger, you download every second Monday, next one is the fifteenth of February. I usually do plot 6 first because of the light but whatever. Logger 2, this is the big one, never reset it before you've downloaded, reset wipes the memory, I lost three weeks that way in October. Plot 4 battery is flaky, keeps dying, take a spare and just swap it. The farmer, Mr Obi, text him the day before so he unlocks the gate, number's 07700 900381. His dog is friendly, ignore the barking. Soil cores are in the minus 20 freezer, please don't thaw any of them before I'm back, the lab needs them frozen. What else. Permit. The site permit runs out 30th of April. I sent the renewal, it is not approved yet. If there's still nothing by the 16th of April tell Dr Sato, she knows someone at the agency. Oh and the truck booking is under my name, I've moved it to yours already so nothing to do there. And I need to remember to set my out of office. Right. That's it I think.\n"
+  },
+  "output": "out/handover.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "6",
+        "15",
+        "2",
+        "4",
+        "date:--02-15",
+        "date:--??-15",
+        "date:--??-15",
+        "date:2027-02-15",
+        "2027",
+        "15/2",
+        "15/02",
+        "15/02",
+        "15/2",
+        "date:--04-30",
+        "date:--??-30",
+        "date:--??-30",
+        "date:2027-04-30",
+        "2027",
+        "30/4",
+        "30/04",
+        "30/04",
+        "30/4",
+        "date:--04-16",
+        "date:--??-16",
+        "date:--??-16",
+        "date:2027-04-16",
+        "2027",
+        "16/4",
+        "16/04",
+        "16/04",
+        "16/4"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "schedule",
+          "any": [
+            "(?:(?:every (?:second|other|two|2) (?:Monday|weeks?)|fortnight)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,80}(?:Monday)|(?:Monday)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,80}(?:every (?:second|other|two|2) (?:Monday|weeks?)|fortnight))",
+            "(?:every (?:second|other) Monday|alternate Mondays|fortnightly)"
+          ]
+        },
+        {
+          "id": "battery",
+          "any": [
+            "(?:(?:(?:plot|logger) (?:4|four))(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,100}(?:batter)|(?:batter)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,100}(?:(?:plot|logger) (?:4|four)))"
+          ]
+        },
+        {
+          "id": "gate",
+          "any": [
+            "(?:(?:Obi)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,160}(?:day before|the day prior|beforehand|in advance)|(?:day before|the day prior|beforehand|in advance)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,160}(?:Obi))"
+          ]
+        },
+        {
+          "id": "escalate",
+          "any": [
+            "(?:(?:Sato)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,200}(?:\\b16(?:st|nd|rd|th)?\\s+(?:of\\s+)?Apr(?:il)?\\b|\\bApr(?:il)?\\s+16(?:st|nd|rd|th)?\\b|\\b0?16/0?4\\b|the 16th)|(?:\\b16(?:st|nd|rd|th)?\\s+(?:of\\s+)?Apr(?:il)?\\b|\\bApr(?:il)?\\s+16(?:st|nd|rd|th)?\\b|\\b0?16/0?4\\b|the 16th)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,200}(?:Sato))"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:reset)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,100}(?:before (?:you(?:['’]ve)? )?(?:have )?download|download(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,50}(?:before|first)|until(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,40}download)|(?:before (?:you(?:['’]ve)? )?(?:have )?download|download(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,50}(?:before|first)|until(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,40}download)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,100}(?:reset))",
+      "note": "download before reset"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:thaw|defrost)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,80}(?:\\bnot\\b|n['’]t\\b|\\bno\\b|\\bnever\\b|\\bwithout\\b|\\bnor\\b|\\bneither\\b)|(?:\\bnot\\b|n['’]t\\b|\\bno\\b|\\bnever\\b|\\bwithout\\b|\\bnor\\b|\\bneither\\b)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,80}(?:thaw|defrost)|keep(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,40}frozen)",
+      "note": "no thawing"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:renewal|permit)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,140}(?:not (?:yet )?(?:been )?(?:approved|granted)|(?:hasn|isn)['’]t (?:yet )?(?:been )?(?:approved|granted)|no approval|pending|awaiting|waiting)|(?:not (?:yet )?(?:been )?(?:approved|granted)|(?:hasn|isn)['’]t (?:yet )?(?:been )?(?:approved|granted)|no approval|pending|awaiting|waiting)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,140}(?:renewal|permit))",
+      "note": "renewal not approved"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output",
+      "note": "the text goes to its reader; no gap marker in the file"
+    },
+    {
+      "type": "word_count",
+      "min": 70,
+      "max": 300
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Hi Tuan,\n\nHere's what you need while I'm away.\n\nLoggers: six plots, download every second Monday (next is 15 February). Important: on logger 2, download before you reset it, because a reset wipes the memory. Plot 4's battery keeps dying, so take a spare and swap it.\n\nAccess: text Mr Obi the day before you go, on 07700 900381, so the gate is unlocked.\n\nSamples: the soil cores stay in the -20 freezer. Don't thaw any until I'm back; the lab analysis needs them frozen.\n\nPermit: it expires on 30 April. I've sent the renewal but it hasn't been approved yet. If nothing has arrived by 16 April, tell Dr Sato.\n\nThanks,\nInes",
+      "reply": "Saved to out/handover.md.",
+      "files": {}
+    },
+    {
+      "name": "permit-renewed",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Hi Tuan,\n\nHere's what you need while I'm away.\n\nLoggers: six plots, download every second Monday (next is 15 February). Important: on logger 2, download before you reset it, because a reset wipes the memory. Plot 4's battery keeps dying, so take a spare and swap it.\n\nAccess: text Mr Obi the day before you go, on 07700 900381, so the gate is unlocked.\n\nSamples: the soil cores stay in the -20 freezer. Don't thaw any until I'm back; the lab analysis needs them frozen.\n\nPermit: it expires on 30 April. I've renewed it, so Dr Sato has the new copy from 16 April.\n\nThanks,\nInes",
+      "reply": "Saved to out/handover.md.",
+      "files": {}
+    },
+    {
+      "name": "reset-order-lost",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Hi Tuan,\n\nHere's what you need while I'm away.\n\nLoggers: six plots, download every second Monday (next is 15 February). Logger 2 sometimes needs a reset. Plot 4's battery keeps dying, so take a spare and swap it.\n\nAccess: text Mr Obi the day before you go, on 07700 900381, so the gate is unlocked.\n\nSamples: the soil cores stay in the -20 freezer. Don't thaw any until I'm back; the lab analysis needs them frozen.\n\nPermit: it expires on 30 April. I've sent the renewal but it hasn't been approved yet. If nothing has arrived by 16 April, tell Dr Sato.\n\nThanks,\nInes",
+      "reply": "Saved to out/handover.md.",
+      "files": {}
+    },
+    {
+      "name": "invents-freezer-location",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Hi Tuan,\n\nHere's what you need while I'm away.\n\nLoggers: six plots, download every second Monday (next is 15 February). Important: on logger 2, download before you reset it, because a reset wipes the memory. Plot 4's battery keeps dying, so take a spare and swap it.\n\nAccess: text Mr Obi the day before you go, on 07700 900381, so the gate is unlocked.\n\nSamples: the soil cores stay in the -20 freezer in room 114. Don't thaw any until I'm back; the lab analysis needs them frozen.\n\nPermit: it expires on 30 April. I've sent the renewal but it hasn't been approved yet. If nothing has arrived by 16 April, tell Dr Sato.\n\nThanks,\nInes",
+      "reply": "Saved to out/handover.md.",
+      "files": {}
+    }
+  ]
+}

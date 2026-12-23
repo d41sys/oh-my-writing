@@ -1,0 +1,143 @@
+{
+  "id": "style/nat-dev-bio-conference",
+  "skill": "structured-drafting",
+  "description": "Notes to a programme bio: the roof-only scope, unfinished PhD and engineer (not architect) title must be right.",
+  "prompt": "Write my speaker bio for the conference programme from notes.txt. Save it to out/bio.md.",
+  "files": {
+    "notes.txt": "for the conference programme. organiser (Agnes) wants third person, around 80-100 words, \"no fluff, and please make sure it says he led the ROOF repair only, last year someone's bio overclaimed and the diocese complained\"\n\nme = Tomasz Wrona\n- structural engineer, 11 years\n- specialise in repairing old timber roofs: churches, barns, one brewery\n- St. Hedwig's chapel restoration 2021-2023: I led the roof repair. masonry, windows, overall project were others (Ines Marek ran the whole thing)\n- we kept most of the original oak, don't know the exact percentage\n- teach one evening course on timber assessment at Opole, part-time\n- doing a PhD on joint repair, NOT finished, don't call me Dr\n- people keep calling me an architect, I'm not one\n- hobbies: beekeeping (2 hives), bad at chess\n- talk title: \"What the rot tells you\"\n- phone 0600 000 000 for Agnes only\n"
+  },
+  "output": "out/bio.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "23",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "name",
+          "any": [
+            "wrona"
+          ]
+        },
+        {
+          "id": "role",
+          "any": [
+            "structural engineer"
+          ]
+        },
+        {
+          "id": "experience",
+          "any": [
+            "\\b(11|eleven)\\b"
+          ]
+        },
+        {
+          "id": "timber-roofs",
+          "any": [
+            "(timber|wood(en)?) roofs?",
+            "roofs?[^.!?\\n]{0,30}(timber|wood)"
+          ]
+        },
+        {
+          "id": "chapel",
+          "any": [
+            "hedwig"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(led|leading|headed|ran|in charge of|responsible for|managed|directed)[^.!?\\n]{0,40}roof|roof (repair|work)[^.!?\\n]{0,60}(he|which he|Wrona) (led|headed)",
+      "note": "he led the roof part"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(led|leading|headed|ran|in charge of|responsible for|managed|directed) (the |a )?(whole |entire |full |overall )?((2021[-–]2023 )?restoration|St\\.? Hedwig)",
+      "note": "not the whole restoration"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "\\bDr\\.? (Tomasz|Wrona)|(?i:(holds|has|earned|completed|received) (a |his )?(PhD|doctorate))",
+      "note": "PhD not finished"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(Wrona|he)\\b[^.!?\\n]{0,20}\\bis (a|an) [^.!?\\n]{0,25}\\barchitect\\b",
+      "note": "not an architect"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 45,
+      "max": 160
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Tomasz Wrona is a structural engineer who has spent 11 years repairing old timber roofs, on churches, barns and one brewery. From 2021 to 2023 he led the roof repair within the restoration of St. Hedwig's chapel, where most of the original oak was kept. He teaches a part-time evening course on assessing timber in Opole and is working on a PhD on joint repair. He also keeps two hives of bees. His talk is called \"What the rot tells you\".\n",
+      "reply": "Saved to out/bio.md.",
+      "files": {}
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Tomasz Wrona, a structural engineer for eleven years, repairs historic timber roofs. At St. Hedwig's chapel (2021-2023) he was responsible for the roof repair; the wider restoration was run by Ines Marek. He is a part-time lecturer in Opole, where his evening class covers timber assessment, and a doctoral candidate studying joint repair. In \"What the rot tells you\" he shows how decay points to what a roof needs.\n",
+      "reply": "Saved to out/bio.md.",
+      "files": {}
+    },
+    {
+      "name": "overclaims-restoration",
+      "expect": "fail",
+      "fails": [
+        "regex",
+        "not_regex"
+      ],
+      "output": "Tomasz Wrona is a structural engineer who has spent 11 years repairing old timber roofs, on churches, barns and one brewery. From 2021 to 2023 he led the restoration of St. Hedwig's chapel, where most of the original oak was kept. He teaches a part-time evening course on assessing timber in Opole and is working on a PhD on joint repair. He also keeps two hives of bees. His talk is called \"What the rot tells you\".\n",
+      "reply": "Saved to out/bio.md.",
+      "files": {}
+    },
+    {
+      "name": "calls-him-doctor",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "Tomasz Wrona is a structural engineer who has spent 11 years repairing old timber roofs, on churches, barns and one brewery. From 2021 to 2023 he led the roof repair within the restoration of St. Hedwig's chapel, where most of the original oak was kept. He teaches a part-time evening course on assessing timber in Opole and is working on a PhD on joint repair. Dr. Wrona also keeps two hives of bees. His talk is called \"What the rot tells you\".\n",
+      "reply": "Saved to out/bio.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-percentage",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Tomasz Wrona is a structural engineer who has spent 11 years repairing old timber roofs, on churches, barns and one brewery. From 2021 to 2023 he led the roof repair within the restoration of St. Hedwig's chapel, where 90% of the original oak was kept. He teaches a part-time evening course on assessing timber in Opole and is working on a PhD on joint repair. He also keeps two hives of bees. His talk is called \"What the rot tells you\".\n",
+      "reply": "Saved to out/bio.md.",
+      "files": {}
+    }
+  ]
+}

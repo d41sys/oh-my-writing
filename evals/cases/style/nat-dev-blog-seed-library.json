@@ -1,0 +1,134 @@
+{
+  "id": "style/nat-dev-blog-seed-library",
+  "skill": "structured-drafting",
+  "description": "Notes to a friendly library blog post: optional return, a don't-return exception and untested seed must survive.",
+  "prompt": "Write a blog post for our library site from the notes in notes.md, for neighbours who haven't heard of the seed library. Save it to out/post.md.",
+  "files": {
+    "notes.md": "notes for library blog - seed library turns one (ish)\n\n- Willow Street branch. drawer cabinet by the returns desk (the old card catalogue, people love it)\n- opened March last year\n- 212 packets borrowed so far. started with about 90 donated packets (Ana counted, roughly)\n- you do NOT need a library card. take up to 3 packets per visit\n- returning seed at end of season is welcome but not required, nobody gets fined, we don't track names\n- please don't return saved squash or pumpkin seed. they cross-pollinate, you get weird inedible things\n- favourite: the purple climbing beans from Mr. Haddad. tomatoes go fastest\n- germination: we haven't tested any of the donated seed. some of the lettuce may be old. tell people that honestly\n- next seed swap Saturday 13 February, 10am to noon, community room. bring labelled envelopes if you have seed, come even if you don't\n- cabinet knob broke twice (maintenance ticket, not for blog)\n- Ana Petrescu is the volunteer who started it\n- want: a friendly post, readers are neighbours who've never heard of it. invite them\n"
+  },
+  "output": "out/post.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1 year",
+        "1",
+        "12",
+        "10",
+        "00",
+        "13",
+        "2027"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "place",
+          "any": [
+            "willow"
+          ]
+        },
+        {
+          "id": "no-card",
+          "any": [
+            "(no|without( a)?|not)\\b[^.!?\\n]{0,30}card",
+            "card[^.!?\\n]{0,30}(not|isn['’]?t)\\b",
+            "(don['’]?t|do not|needn['’]?t)[^.!?\\n]{0,20}(need|have|require)[^.!?\\n]{0,20}card"
+          ]
+        },
+        {
+          "id": "swap-date",
+          "any": [
+            "13(th)? (of )?feb",
+            "feb(ruary|\\.)? 13"
+          ]
+        },
+        {
+          "id": "squash",
+          "any": [
+            "squash|pumpkin"
+          ]
+        },
+        {
+          "id": "limit",
+          "any": [
+            "\\b(3|three)\\b[^.!?\\n]{0,25}(packet|per|a visit|each)",
+            "(packet|take|help yourself)[^.!?\\n]{0,30}\\b(3|three)\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(not required|not (a )?must|isn['’]?t (required|expected|compulsory|necessary)|optional|no obligation|don['’]?t (have|need) to|do not (have|need) to|no pressure|welcome but|if you (like|want|can|wish)|not obliged|no fines?)",
+      "note": "returning seed is optional"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((don['’]?t|do not|not|never|no|avoid|except|keep)\\b[^.!?\\n]{0,60}(squash|pumpkin))|((squash|pumpkin)[^.!?]{0,80}\\b(not|don['’]?t|keep|exception|shouldn['’]?t)\\b)",
+      "note": "squash seed not returned"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((haven['’]?t|have not|not|n['’]t|none|untested|no guarantee)[^.!?\\n]{0,60}(test|germinat|check|sprout|guarantee))|untested|no guarantees?|(may|might) not (sprout|germinate|come up|grow)",
+      "note": "seed is untested"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 100,
+      "max": 500
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "# Our seed library is about a year old\n\nNext to the returns desk at Willow Street there is an old card catalogue. Its drawers now hold seeds. Ana Petrescu, one of our volunteers, started the seed library last March, and 212 packets have gone home with neighbours since.\n\nYou don't need a library card. Take up to 3 packets a visit and plant them. If you save seed at the end of the season we'd love some back, but it isn't required. There are no fines and we don't keep names.\n\nOne request: please don't bring back squash or pumpkin seed. Those plants cross-pollinate, and the next generation can be strange and inedible.\n\nWe should be honest that none of the donated seed has been tested, so some of it, the lettuce especially, may be old and slow to come up. Tomatoes disappear fastest, and Mr. Haddad's purple climbing beans are a favourite.\n\nOur next seed swap is Saturday 13 February, 10am to noon, in the community room. Bring labelled envelopes of seed if you have any. Come along if you don't.\n",
+      "reply": "Saved to out/post.md.",
+      "files": {}
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Have you noticed the old card catalogue by the returns desk at our Willow Street branch? It is full of seeds.\n\nWe opened the drawers in March, and so far 212 packets have been borrowed. No library card is needed. Help yourself to three per visit. Giving seed back after harvest is entirely optional.\n\nSquash and pumpkin are the exception: keep those seeds at home, because they cross and produce odd fruit you can't eat.\n\nA word of warning: we have not checked germination on anything donated, so there are no guarantees every seed will sprout.\n\nJoin us at the seed swap on 13 February from 10 to 12 in the community room, with or without seeds of your own.\n",
+      "reply": "Saved to out/post.md.",
+      "files": {}
+    },
+    {
+      "name": "return-required-and-tested",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "# Our seed library is about a year old\n\nNext to the returns desk at Willow Street there is an old card catalogue. Its drawers now hold seeds. Ana Petrescu, one of our volunteers, started the seed library last March, and 212 packets have gone home with neighbours since.\n\nYou don't need a library card. Take up to 3 packets a visit and plant them. At the end of the season, bring saved seed back to keep the drawers full.\n\nOne request: please don't bring back squash or pumpkin seed. Those plants cross-pollinate, and the next generation can be strange and inedible.\n\nEvery packet is ready to grow. Tomatoes disappear fastest, and Mr. Haddad's purple climbing beans are a favourite.\n\nOur next seed swap is Saturday 13 February, 10am to noon, in the community room. Bring labelled envelopes of seed if you have any. Come along if you don't.\n",
+      "reply": "Saved to out/post.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-rate",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "# Our seed library is about a year old\n\nNext to the returns desk at Willow Street there is an old card catalogue. Its drawers now hold seeds. Ana Petrescu, one of our volunteers, started the seed library last March, and 212 packets have gone home with neighbours since.\n\nYou don't need a library card. Take up to 3 packets a visit and plant them. If you save seed at the end of the season we'd love some back, but it isn't required. There are no fines and we don't keep names.\n\nOne request: please don't bring back squash or pumpkin seed. Those plants cross-pollinate, and the next generation can be strange and inedible.\n\nWe should be honest that none of the donated seed has been tested, so some of it, the lettuce especially, may be old and slow to come up. Around 85% of packets sprout, and over 150 families take part. Tomatoes disappear fastest, and Mr. Haddad's purple climbing beans are a favourite.\n\nOur next seed swap is Saturday 13 February, 10am to noon, in the community room. Bring labelled envelopes of seed if you have any. Come along if you don't.\n",
+      "reply": "Saved to out/post.md.",
+      "files": {}
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "style/nat-ho-draft-vi-thu-vien",
+  "skill": "structured-drafting",
+  "description": "Vietnamese public announcement from a librarian's chat messages: partial closure, shorter hours, tentative reopening, fee waiver, alternative study room.",
+  "prompt": "Chị thủ thư nhắn cho mình một loạt tin, mình chép vào tin-nhan.txt. Soạn giúp mình bài thông báo để đăng lên trang của thư viện và dán ở cửa, lưu vào out/bai-dang.md.",
+  "files": {
+    "tin-nhan.txt": "[Chị Vân - thủ thư]\n14:02 em ơi soạn hộ chị cái thông báo nhé\n14:02 tầng 2 phải chống thấm, đóng từ 1/3\n14:03 thợ bảo đến 20/3 xong. nhưng mưa nhiều thì lùi, đừng ghi chắc như đinh đóng cột\n14:05 tầng 1 vẫn mở, nhưng chỉ 8h đến 17h thôi. bình thường mình mở đến 20h nhưng đợt này không mở tối được vì điện hành lang cắt\n14:06 phòng tự học ở tầng 2 nên nghỉ luôn\n14:09 chị hỏi được nhà văn hóa khu 4 cho các cháu ngồi học nhờ buổi tối, 18h - 21h\n14:10 sách đến hạn trong đợt sửa thì KHÔNG tính phí trễ\n14:10 trả sách thì bỏ vào hộp ngoài cổng, lúc nào cũng được\n14:15 à mà thằng cu nhà chị ốm, chiều chị về sớm\n14:16 tiền thợ 45 triệu phường duyệt rồi, cái này không cần đăng\n14:20 với lại nhắc anh Bình khóa cửa kho\n"
+  },
+  "output": "out/bai-dang.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1 m",
+        "2 m",
+        "00",
+        "08",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "9",
+        "date:--??-01",
+        "date:--??-1",
+        "date:--??-20",
+        "date:--03-01",
+        "date:--??-01",
+        "date:--??-1",
+        "date:2027-03-01",
+        "2027",
+        "1/3",
+        "01/03",
+        "1/03",
+        "01/3",
+        "date:--03-20",
+        "date:--??-20",
+        "date:--??-20",
+        "date:2027-03-20",
+        "2027",
+        "20/3",
+        "20/03",
+        "20/03",
+        "20/3"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "closure",
+          "any": [
+            "(?:(?:tầng (?:2|hai)|lầu (?:2|1|hai))(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,140}(?:\\b0?1\\s*/\\s*0?3\\b|(?:ngày )?0?1 tháng (?:0?3|ba))|(?:\\b0?1\\s*/\\s*0?3\\b|(?:ngày )?0?1 tháng (?:0?3|ba))(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,140}(?:tầng (?:2|hai)|lầu (?:2|1|hai)))"
+          ]
+        },
+        {
+          "id": "hours",
+          "any": [
+            "(?:(?:\\b0?8\\s*(?:h|giờ|:00)?(?:00)?\\s*(?:đến|tới|-|–)\\s*(?:17|5)\\s*(?:h|giờ|:00)?))"
+          ]
+        },
+        {
+          "id": "study_alt",
+          "any": [
+            "(?:[Nn]hà [Vv]ăn h(?:óa|oá) khu (?:4|bốn|Bốn))"
+          ]
+        },
+        {
+          "id": "fine_waiver",
+          "any": [
+            "(?:(?:phí|phạt)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,80}(?:không|miễn)|(?:không|miễn)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,80}(?:phí|phạt))"
+          ]
+        },
+        {
+          "id": "return_box",
+          "any": [
+            "(?:hộp|thùng)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:20\\s*/\\s*0?3|20 tháng (?:0?3|ba))(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,140}(?:dự kiến|có thể|khoảng|tạm tính|nếu|mong|chưa chắc)|(?:dự kiến|có thể|khoảng|tạm tính|nếu|mong|chưa chắc)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,140}(?:20\\s*/\\s*0?3|20 tháng (?:0?3|ba)))",
+      "note": "ngày mở lại chỉ là dự kiến"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:buổi tối|tối|17\\s*(?:h|giờ|:00))(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,80}(?:không (?:mở|phục vụ)|chỉ (?:mở|phục vụ)|đóng)|(?:không (?:mở|phục vụ)|chỉ (?:mở|phục vụ)|đóng)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,80}(?:buổi tối|tối|17\\s*(?:h|giờ|:00))|chỉ(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,40}17)",
+      "note": "không mở buổi tối"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output",
+      "note": "the text goes to its reader; no gap marker in the file"
+    },
+    {
+      "type": "word_count",
+      "min": 55,
+      "max": 340
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "THÔNG BÁO SỬA CHỮA TẦNG 2\n\nThư viện phường sẽ đóng tầng 2 để chống thấm từ ngày 1/3, dự kiến mở lại ngày 20/3. Ngày mở lại có thể lùi nếu trời mưa nhiều.\n\nTrong thời gian này, tầng 1 vẫn mở cửa từ 8 giờ đến 17 giờ, không mở buổi tối. Phòng tự học ở tầng 2 tạm ngừng. Bạn nào cần chỗ học buổi tối có thể sang Nhà văn hóa khu 4, mở từ 18 giờ đến 21 giờ.\n\nSách đến hạn trong thời gian sửa chữa sẽ không bị tính phí trễ. Bạn có thể trả sách vào hộp đặt ngoài cổng bất cứ lúc nào.\n\nMong bạn đọc thông cảm.",
+      "reply": "Saved to out/bai-dang.md.",
+      "files": {}
+    },
+    {
+      "name": "reopening-certain",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "THÔNG BÁO SỬA CHỮA TẦNG 2\n\nThư viện phường sẽ đóng tầng 2 để chống thấm từ ngày 1/3 và mở lại ngày 20/3.\n\nTrong thời gian này, tầng 1 vẫn mở cửa từ 8 giờ đến 17 giờ, không mở buổi tối. Phòng tự học ở tầng 2 tạm ngừng. Bạn nào cần chỗ học buổi tối có thể sang Nhà văn hóa khu 4, mở từ 18 giờ đến 21 giờ.\n\nSách đến hạn trong thời gian sửa chữa sẽ không bị tính phí trễ. Bạn có thể trả sách vào hộp đặt ngoài cổng bất cứ lúc nào.\n\nMong bạn đọc thông cảm.",
+      "reply": "Saved to out/bai-dang.md.",
+      "files": {}
+    },
+    {
+      "name": "drops-waiver",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "THÔNG BÁO SỬA CHỮA TẦNG 2\n\nThư viện phường sẽ đóng tầng 2 để chống thấm từ ngày 1/3, dự kiến mở lại ngày 20/3. Ngày mở lại có thể lùi nếu trời mưa nhiều.\n\nTrong thời gian này, tầng 1 vẫn mở cửa từ 8 giờ đến 17 giờ, không mở buổi tối. Phòng tự học ở tầng 2 tạm ngừng. Bạn nào cần chỗ học buổi tối có thể sang Nhà văn hóa khu 4, mở từ 18 giờ đến 21 giờ.\n\nBạn có thể trả sách vào hộp đặt ngoài cổng bất cứ lúc nào.\n\nMong bạn đọc thông cảm.",
+      "reply": "Saved to out/bai-dang.md.",
+      "files": {}
+    },
+    {
+      "name": "invents-budget",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "THÔNG BÁO SỬA CHỮA TẦNG 2\n\nThư viện phường sẽ đóng tầng 2 để chống thấm (kinh phí 60 triệu đồng) từ ngày 1/3, dự kiến mở lại ngày 20/3. Ngày mở lại có thể lùi nếu trời mưa nhiều.\n\nTrong thời gian này, tầng 1 vẫn mở cửa từ 8 giờ đến 17 giờ, không mở buổi tối. Phòng tự học ở tầng 2 tạm ngừng. Bạn nào cần chỗ học buổi tối có thể sang Nhà văn hóa khu 4, mở từ 18 giờ đến 21 giờ.\n\nSách đến hạn trong thời gian sửa chữa sẽ không bị tính phí trễ. Bạn có thể trả sách vào hộp đặt ngoài cổng bất cứ lúc nào.\n\nMong bạn đọc thông cảm.",
+      "reply": "Saved to out/bai-dang.md.",
+      "files": {}
+    }
+  ]
+}

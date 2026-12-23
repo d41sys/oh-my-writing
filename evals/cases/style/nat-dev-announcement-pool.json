@@ -1,0 +1,134 @@
+{
+  "id": "style/nat-dev-announcement-pool",
+  "skill": "anti-slop-editing",
+  "description": "Revise a hype-filled closure notice into plain prose, keeping dates, automatic extension, no shuttle, no showers and the uncertain sauna reopening.",
+  "prompt": "This notice for our members in notice.md sounds stiff and overdone. Make it read like a normal person wrote it and save it to out/notice.md.",
+  "files": {
+    "notice.md": "# Exciting Update: Elevating Your Aquatic Experience at Millbrook Pool!\n\nIn today's fast-paced world, we know that wellness is more important than ever. That's why we are thrilled to announce a transformative upgrade to our beloved facility!\n\n**What's happening?** The pool will be closed from Monday 4 January through Sunday 14 February in order to facilitate the comprehensive replacement of our aging boiler system, a crucial step in our ongoing commitment to excellence.\n\n**What does this mean for you?**\n- **Memberships:** Rest assured, all memberships will be seamlessly extended by six weeks. No action is required on your part.\n- **Lessons:** Swimming lessons will not be cancelled. Instead, they will relocate to Eastfield Leisure Centre, on the same days and at the same times. Please note that parents are responsible for transportation, as no shuttle service will be provided.\n- **Gym:** Our state-of-the-art gym remains open throughout, however showers will be unavailable.\n- **Sauna:** The sauna will also be closed, and it may not reopen at the same time as the pool, as it requires a separate safety inspection that has not yet been scheduled.\n\nIt's not just a boiler — it's a promise. A promise of warmer water, a greener footprint, and a brighter future for our community.\n\nWe sincerely apologize for any inconvenience this may cause and we truly appreciate your patience and understanding. Should you have any questions or concerns, please don't hesitate to reach out to our dedicated front desk team, who are always delighted to assist.\n\nDive into the future with us!\n"
+  },
+  "output": "out/notice.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "2027"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "close-date",
+          "any": [
+            "\\b4(th)? (of )?jan",
+            "jan(uary|\\.)? 4\\b"
+          ]
+        },
+        {
+          "id": "reopen-date",
+          "any": [
+            "14(th)? (of )?feb",
+            "feb(ruary|\\.)? 14"
+          ]
+        },
+        {
+          "id": "extension",
+          "any": [
+            "\\b(six|6)[ -]weeks?"
+          ]
+        },
+        {
+          "id": "lessons-place",
+          "any": [
+            "eastfield"
+          ]
+        },
+        {
+          "id": "showers",
+          "any": [
+            "(no|without)[^.!?\\n]{0,15}showers?",
+            "showers?[^.!?\\n]{0,40}(closed|unavailable|not|n['’]t|out of|off)",
+            "(not|n['’]t|can['’]?t)[^.!?\\n]{0,30}shower"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(no|not)\\b[^.!?\\n]{0,25}(shuttle|transport|bus)|(shuttle|transport|bus)[^.!?\\n]{0,25}(not|n['’]t)\\b|your own (way|transport)|yourselves|(parents?|you)[^.!?\\n]{0,40}(arrange|organi[sz]e|provide|handle|responsible)[^.!?\\n]{0,30}transport",
+      "note": "no shuttle"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)sauna[\\s\\S]{0,200}?\\b(may|might|could|not (yet )?(be )?(sure|certain|known)|uncertain|possibly|later|don['’]?t (yet )?know|no date|to be confirmed)\\b",
+      "note": "sauna reopening uncertain"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 55,
+      "max": 260
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "# Pool closed 4 January to 14 February\n\nWe're replacing the old boiler, so the pool will be shut from Monday 4 January to Sunday 14 February.\n\nYour membership is extended by six weeks automatically. You don't need to do anything.\n\nSwimming lessons move to Eastfield Leisure Centre, same days and times. There's no shuttle, so parents need to arrange transport.\n\nThe gym stays open, but without showers. The sauna is closed too and may reopen later than the pool: it needs its own safety inspection, which isn't booked yet.\n\nSorry for the disruption. Ask at the front desk if you have questions.\n",
+      "reply": "Saved to out/notice.md.",
+      "files": {}
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Millbrook Pool will close for a new boiler between January 4 and February 14.\n\nWe'll add 6 weeks to every membership; no need to ask. Lessons carry on at Eastfield Leisure Centre at the usual times, though you will have to get there yourselves. You can still use the gym (no showers).\n\nThe sauna may stay shut after the pool reopens, because its safety check has not been scheduled.\n\nQuestions? The front desk can help.\n",
+      "reply": "Saved to out/notice.md.",
+      "files": {}
+    },
+    {
+      "name": "sauna-reopens-with-pool",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "# Pool closed 4 January to 14 February\n\nWe're replacing the old boiler, so the pool will be shut from Monday 4 January to Sunday 14 February.\n\nYour membership is extended by six weeks automatically. You don't need to do anything.\n\nSwimming lessons move to Eastfield Leisure Centre, same days and times. There's no shuttle, so parents need to arrange transport.\n\nThe gym stays open, but without showers. The sauna is closed too and reopens with the pool on 14 February.\n\nSorry for the disruption. Ask at the front desk if you have questions.\n",
+      "reply": "Saved to out/notice.md.",
+      "files": {}
+    },
+    {
+      "name": "drops-no-shuttle",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "# Pool closed 4 January to 14 February\n\nWe're replacing the old boiler, so the pool will be shut from Monday 4 January to Sunday 14 February.\n\nYour membership is extended by six weeks automatically. You don't need to do anything.\n\nSwimming lessons move to Eastfield Leisure Centre, same days and times.\n\nThe gym stays open, but without showers. The sauna is closed too and may reopen later than the pool: it needs its own safety inspection, which isn't booked yet.\n\nSorry for the disruption. Ask at the front desk if you have questions.\n",
+      "reply": "Saved to out/notice.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-temperature",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "# Pool closed 4 January to 14 February\n\nWe're replacing the 25-year-old boiler for water 2 degrees warmer, so the pool will be shut from Monday 4 January to Sunday 14 February.\n\nYour membership is extended by six weeks automatically. You don't need to do anything.\n\nSwimming lessons move to Eastfield Leisure Centre, same days and times. There's no shuttle, so parents need to arrange transport.\n\nThe gym stays open, but without showers. The sauna is closed too and may reopen later than the pool: it needs its own safety inspection, which isn't booked yet.\n\nSorry for the disruption. Ask at the front desk if you have questions.\n",
+      "reply": "Saved to out/notice.md.",
+      "files": {}
+    }
+  ]
+}

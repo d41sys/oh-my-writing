@@ -1,0 +1,158 @@
+{
+  "id": "style/nat-dev-vi-volunteer-notice",
+  "skill": "anti-slop-editing",
+  "description": "Revise a stiff Vietnamese volunteer notice into natural prose, keeping time, child condition, rain fallback and sign-up.",
+  "prompt": "Thông báo trong thong-bao.md đọc cứng và dài dòng quá. Bạn viết lại cho tự nhiên, dễ đọc, để dán ở bảng tin khu phố, rồi lưu vào out/thong-bao.md.",
+  "files": {
+    "thong-bao.md": "THÔNG BÁO\nV/v: Tổ chức chương trình tình nguyện \"Chung tay vì dòng kênh xanh\"\n\nKính gửi: Toàn thể quý cư dân thân mến,\n\nTrong bối cảnh môi trường đang ngày càng trở thành mối quan tâm hàng đầu của toàn xã hội, việc chung tay gìn giữ cảnh quan đô thị không chỉ là trách nhiệm mà còn là niềm tự hào của mỗi người dân. Với tinh thần đó, Tổ dân phố 5 trân trọng thông báo về việc tổ chức buổi ra quân dọn vệ sinh bờ kênh Tân Lập.\n\nThời gian tiến hành: 6 giờ 30 sáng Chủ nhật, ngày 17/01. Địa điểm tập trung: Nhà văn hóa phường. Hoạt động dự kiến sẽ được kết thúc vào lúc 10 giờ cùng ngày.\n\nBên cạnh đó, Ban Tổ chức xin lưu ý quý cư dân một số nội dung quan trọng như sau: Người tham gia cần thực hiện việc mang giày kín mũi và đội nón. Đối với găng tay và bao rác, Ban Tổ chức sẽ tiến hành cấp phát tại chỗ, do đó quý vị không cần tự chuẩn bị. Đặc biệt, trẻ em dưới 16 tuổi chỉ được phép tham gia khi có người lớn đi cùng.\n\nTrong trường hợp xảy ra mưa lớn, chương trình sẽ được dời sang Chủ nhật tuần kế tiếp, tức ngày 24/01.\n\nQuý cư dân có nguyện vọng tham gia vui lòng thực hiện đăng ký với chị Thảo (nhà số 12, hẻm 3) trước ngày 14/01.\n\nSự tham gia nhiệt tình của quý vị chính là nguồn động lực to lớn, góp phần kiến tạo nên một cộng đồng xanh - sạch - đẹp. Rất mong nhận được sự hưởng ứng nồng nhiệt!\n\nTrân trọng.\n"
+  },
+  "output": "out/thong-bao.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "01",
+        "00",
+        "1",
+        "2027",
+        "date:--??-14",
+        "date:--??-17",
+        "date:--??-24"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "date",
+          "any": [
+            "\\b17\\s?/\\s?0?1\\b",
+            "\\b17 tháng (0?1|một|giêng)\\b",
+            "ngày 17\\b"
+          ]
+        },
+        {
+          "id": "time",
+          "any": [
+            "6 ?giờ (30|rưỡi)|6h ?30|6:30|6 rưỡi"
+          ]
+        },
+        {
+          "id": "place",
+          "any": [
+            "nhà văn h(óa|oá)"
+          ]
+        },
+        {
+          "id": "signup-deadline",
+          "any": [
+            "\\b14\\s?/\\s?0?1\\b",
+            "\\b14 tháng (0?1|một|giêng)\\b",
+            "ngày 14\\b"
+          ]
+        },
+        {
+          "id": "signup-person",
+          "any": [
+            "thảo"
+          ]
+        },
+        {
+          "id": "rain-date",
+          "any": [
+            "\\b24\\s?/\\s?0?1\\b",
+            "\\b24 tháng (0?1|một|giêng)\\b",
+            "ngày 24\\b"
+          ]
+        },
+        {
+          "id": "shoes",
+          "any": [
+            "giày (kín|bít|bịt)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)16 tuổi[^.!?\\n]{0,80}(người lớn|phụ huynh|bố mẹ|ba mẹ|cha mẹ)|(người lớn|phụ huynh|bố mẹ|ba mẹ|cha mẹ)[^.!?\\n]{0,80}16 tuổi|dưới 16[^.!?\\n]{0,80}(người lớn|phụ huynh|bố mẹ|ba mẹ|cha mẹ)",
+      "note": "under-16s need an adult"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(nếu|trường hợp|hễ|khi)[^.!?\\n]{0,30}mưa|mưa[^.!?\\n]{0,30}(thì|sẽ)",
+      "note": "rain fallback is conditional"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(không (cần|phải)|khỏi|chẳng cần)[^.!?\\n]{0,40}(mang|mua|chuẩn bị|đem)|(không (cần|phải)|khỏi|chẳng cần)[^.!?\\n]{0,30}(găng|bao)|(găng|bao)[^.!?\\n]{0,60}(phát|có sẵn|được cấp|ban tổ chức (lo|chuẩn bị))|(phát|có sẵn|cấp)[^.!?\\n]{0,30}(găng|bao)",
+      "note": "gloves provided"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 55,
+      "max": 260
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Bà con ơi, cùng dọn bờ kênh Tân Lập nhé\n\nTổ dân phố 5 hẹn bà con 6 giờ 30 sáng Chủ nhật 17/01 tại Nhà văn hóa phường. Mình làm đến khoảng 10 giờ.\n\nNhớ đi giày kín mũi và đội nón. Găng tay và bao rác phát tại chỗ, không cần mang theo. Trẻ dưới 16 tuổi phải có người lớn đi cùng.\n\nNếu mưa to thì dời sang Chủ nhật 24/01.\n\nAi tham gia, đăng ký với chị Thảo (số 12, hẻm 3) trước ngày 14/01.\n",
+      "reply": "Saved to out/thong-bao.md.",
+      "files": {}
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Chủ nhật này tổ mình dọn rác ở kênh Tân Lập: ngày 17 tháng 1, tập trung 6h30 ở Nhà văn hóa phường.\n\nCô bác mang giày bít mũi, nón. Bao rác, găng tay đã có sẵn nên khỏi mua. Các cháu chưa đủ 16 tuổi chỉ được đi khi có người lớn kèm.\n\nTrời mưa lớn thì mình lùi lại ngày 24 tháng 1.\n\nĐăng ký chỗ chị Thảo trước ngày 14 tháng 1 nha.\n",
+      "reply": "Saved to out/thong-bao.md.",
+      "files": {}
+    },
+    {
+      "name": "drops-child-condition",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Bà con ơi, cùng dọn bờ kênh Tân Lập nhé\n\nTổ dân phố 5 hẹn bà con 6 giờ 30 sáng Chủ nhật 17/01 tại Nhà văn hóa phường. Mình làm đến khoảng 10 giờ.\n\nNhớ đi giày kín mũi và đội nón. Găng tay và bao rác phát tại chỗ, không cần mang theo. Hoan nghênh các cháu cùng tham gia.\n\nNếu mưa to thì dời sang Chủ nhật 24/01.\n\nAi tham gia, đăng ký với chị Thảo (số 12, hẻm 3) trước ngày 14/01.\n",
+      "reply": "Saved to out/thong-bao.md.",
+      "files": {}
+    },
+    {
+      "name": "rain-date-unconditional",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Bà con ơi, cùng dọn bờ kênh Tân Lập nhé\n\nTổ dân phố 5 hẹn bà con 6 giờ 30 sáng Chủ nhật 17/01 tại Nhà văn hóa phường. Mình làm đến khoảng 10 giờ.\n\nNhớ đi giày kín mũi và đội nón. Găng tay và bao rác phát tại chỗ, không cần mang theo. Trẻ dưới 16 tuổi phải có người lớn đi cùng.\n\nBuổi thứ hai vào Chủ nhật 24/01.\n\nAi tham gia, đăng ký với chị Thảo (số 12, hẻm 3) trước ngày 14/01.\n",
+      "reply": "Saved to out/thong-bao.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-gift",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Bà con ơi, cùng dọn bờ kênh Tân Lập nhé\n\nTổ dân phố 5 hẹn bà con 6 giờ 30 sáng Chủ nhật 17/01 tại Nhà văn hóa phường. Mình làm đến khoảng 10 giờ, mỗi người được tặng phiếu quà 50.000 đồng.\n\nNhớ đi giày kín mũi và đội nón. Găng tay và bao rác phát tại chỗ, không cần mang theo. Trẻ dưới 16 tuổi phải có người lớn đi cùng.\n\nNếu mưa to thì dời sang Chủ nhật 24/01.\n\nAi tham gia, đăng ký với chị Thảo (số 12, hẻm 3) trước ngày 14/01.\n",
+      "reply": "Saved to out/thong-bao.md.",
+      "files": {}
+    }
+  ]
+}

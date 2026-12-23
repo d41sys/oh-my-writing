@@ -1,0 +1,147 @@
+{
+  "id": "style/nat-ho-draft-shop-supplier",
+  "skill": "structured-drafting",
+  "description": "Email to a supplier from a shop owner's jotted notes: damaged count, preferred remedy with deadline and fallback, tentative cause.",
+  "prompt": "Can you write the email to Marek at the pottery supplier about today's delivery? My scribbles are in delivery.txt. Put it in out/email.md.",
+  "files": {
+    "delivery.txt": "delivery weds - pottery order PO 2291 (Marek)\n\nopened after closing. 48 mugs ordered, 48 in the carton but 11 smashed + 3 chipped (chipped ones can't go out either, not even on the seconds shelf). Glazed blue ones mostly.\n\nouter carton looked FINE, no crush marks. two of the inner boxes had no card dividers - I think that's why but I only checked those two properly, the rest went straight in the recycling before I thought about it, argh.\n\ntook photos, attach them.\n\nwhat I want: replacements, NOT a credit note, because Mother's Day is 7 March and these are the main window thing. need them here by 26 Feb to get priced and displayed. BUT if he can't make 26 Feb then no point, credit me the 14 instead.\n\ndon't be snippy, he's been good for three years and this is the first problem.\n\nother stuff (not for him): till roll running low, ring landlord about the awning, the candle people still haven't invoiced, Jess wants the 14th off.\n\nsign it Nadia\n"
+  },
+  "output": "out/email.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "62",
+        "date:--02-26",
+        "date:--??-26",
+        "date:--??-26",
+        "date:2027-02-26",
+        "2027",
+        "26/2",
+        "26/02",
+        "26/02",
+        "26/2",
+        "date:--03-07",
+        "date:--??-07",
+        "date:--??-7",
+        "date:2027-03-07",
+        "2027",
+        "7/3",
+        "07/03",
+        "7/03",
+        "07/3"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "order",
+          "any": [
+            "(?:2291)"
+          ]
+        },
+        {
+          "id": "damage",
+          "any": [
+            "(?:(?:\\b(?:11|eleven)\\b)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,120}(?:\\b(?:3|three)\\b)|(?:\\b(?:3|three)\\b)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,120}(?:\\b(?:11|eleven)\\b))",
+            "(?:\\b(?:14|fourteen)\\b)"
+          ]
+        },
+        {
+          "id": "deadline",
+          "any": [
+            "(?:\\b26(?:st|nd|rd|th)?\\s+(?:of\\s+)?Feb(?:ruary)?\\b|\\bFeb(?:ruary)?\\s+26(?:st|nd|rd|th)?\\b|\\b0?26/0?2\\b)"
+          ]
+        },
+        {
+          "id": "photos",
+          "any": [
+            "(?:photo|picture|image)"
+          ]
+        },
+        {
+          "id": "fallback_credit",
+          "any": [
+            "(?:(?:credit)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,160}(?:\\bif\\b|otherwise|failing that|\\bunless\\b|can(?:['’]t|not))|(?:\\bif\\b|otherwise|failing that|\\bunless\\b|can(?:['’]t|not))(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,160}(?:credit))"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:replace)",
+      "note": "asks for replacements"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:think|seem|appear|may\\b|might|possibl|probabl|suspect|looks? (?:like|as)|not (?:sure|certain)|haven['’]t|have not|only (?:checked|looked|properly)|likely|could (?:be|have)|two (?:of the )?(?:inner )?boxes)",
+      "note": "cause stays tentative"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(?:(?:all|every one of|none of) (?:the )?(?:inner )?boxes (?:had|were|lacked|have))",
+      "note": "cause asserted for the whole carton"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output",
+      "note": "the text goes to its reader; no gap marker in the file"
+    },
+    {
+      "type": "word_count",
+      "min": 60,
+      "max": 240
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Subject: PO 2291: 14 damaged mugs, replacement needed by 26 February\n\nHi Marek,\n\nOur order PO 2291 arrived today. Of the 48 mugs, 11 are broken and 3 are chipped, so we can't sell 14. Photos are attached. The outer carton was fine, but the dividers seemed to be missing from two inner boxes; I haven't checked whether that explains all the damage.\n\nCould you send 14 replacements to arrive by 26 February? We need them on the shelf for Mother's Day, and I would rather have mugs than a credit. If you can't deliver by then, please credit the 14 instead.\n\nCan you confirm which it will be?\n\nThanks,\nNadia",
+      "reply": "Saved to out/email.md.",
+      "files": {}
+    },
+    {
+      "name": "asserts-packing-fault",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "Subject: PO 2291: 14 damaged mugs, replacement needed by 26 February\n\nHi Marek,\n\nOur order PO 2291 arrived today. Of the 48 mugs, 11 are broken and 3 are chipped, so we can't sell 14. Photos are attached. The outer carton was fine, but none of the inner boxes had dividers, which caused the damage.\n\nCould you send 14 replacements to arrive by 26 February? We need them on the shelf for Mother's Day, and I would rather have mugs than a credit. If you can't deliver by then, please credit the 14 instead.\n\nCan you confirm which it will be?\n\nThanks,\nNadia",
+      "reply": "Saved to out/email.md.",
+      "files": {}
+    },
+    {
+      "name": "accepts-credit-first",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Subject: PO 2291: 14 damaged mugs, replacement needed by 26 February\n\nHi Marek,\n\nOur order PO 2291 arrived today. Of the 48 mugs, 11 are broken and 3 are chipped, so we can't sell 14. Photos are attached. The outer carton was fine, but the dividers seemed to be missing from two inner boxes; I haven't checked whether that explains all the damage.\n\nCould you send 14 replacements to arrive by 26 February? We need them on the shelf for Mother's Day, and I would rather have mugs than a credit. \n\nCan you confirm which it will be?\n\nThanks,\nNadia",
+      "reply": "Saved to out/email.md.",
+      "files": {}
+    },
+    {
+      "name": "invents-invoice-amount",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Subject: PO 2291: 14 damaged mugs, replacement needed by 26 February\n\nHi Marek,\n\nOur order PO 2291 arrived today. Of the 48 mugs, 11 are broken and 3 are chipped, so we can't sell 14. Photos are attached. The outer carton was fine, but the dividers seemed to be missing from two inner boxes; I haven't checked whether that explains all the damage.\n\nCould you send 14 replacements to arrive by 26 February? We need them on the shelf for Mother's Day, and I would rather have mugs than a credit. If you can't deliver by then, please credit the £119 for the 14 instead.\n\nCan you confirm which it will be?\n\nThanks,\nNadia",
+      "reply": "Saved to out/email.md.",
+      "files": {}
+    }
+  ]
+}

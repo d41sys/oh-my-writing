@@ -1,0 +1,113 @@
+{
+  "id": "style/nat-ho-edit-trial",
+  "skill": "anti-slop-editing",
+  "description": "Dense agronomy note for growers: readable prose without overstating the single-season, single-rate effect.",
+  "prompt": "Could you make trial.md readable for the growers in our group? They're practical people, not statisticians, but don't dumb down what we actually found. Write it to out/bulletin.md.",
+  "files": {
+    "trial.md": "Trial note: biochar and nitrogen response in winter wheat (for the growers' group bulletin)\n\nThe experimental design employed was a randomised complete block with a split-plot arrangement, wherein biochar application (0 or 10 t/ha, incorporated to a depth of 15 cm prior to drilling) constituted the main-plot factor and nitrogen rate (0, 80, 160 and 240 kg N/ha, applied as ammonium nitrate in two splits) constituted the sub-plot factor, with four replicate blocks, yielding a total of 32 sub-plots, each of dimensions 3 m x 12 m, established on a sandy loam (pH 6.4, organic matter content 1.9%) at Holt Farm. Yield determination was effected through the harvesting of the central 2 m strip of each sub-plot utilising a plot combine, with grain weights subsequently being subjected to correction to 15% moisture content.\n\nWith respect to the results obtained in the first season, the application of biochar was found to be associated with a yield increase of 0.6 t/ha at the 80 kg N/ha rate, an effect which attained statistical significance (p = 0.03); however, at nitrogen rates of 160 and 240 kg N/ha no statistically significant difference between biochar and control treatments was observed, and at the zero nitrogen rate the effect was likewise non-significant. It is pertinent to observe that these findings derive from a single season characterised by an unusually dry April, and consequently their generalisability to other seasons and soil types remains to be established. The trial is to be continued for a further two seasons. No recommendation regarding the adoption of biochar is being made at this stage, particularly in view of its cost, which was approximately £450 per tonne delivered."
+  },
+  "output": "out/bulletin.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "4",
+        "2",
+        "1",
+        "3",
+        "12",
+        "32"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:0\\.6\\s?(?:t\\b|tonne))[\\s\\S]{0,200}?(?:\\b80\\b)|(?:\\b80\\b)[\\s\\S]{0,200}?(?:0\\.6\\s?(?:t\\b|tonne))",
+      "note": "effect at 80 kg N"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:\\b160\\b|\\b240\\b|higher|other (?:\\w+ ){0,2}rates)[\\s\\S]{0,220}?(?:(?:no|not|n't)\\b[^.\\n]{0,50}(?:significant|clear|real|reliable|difference|gain|benefit|effect|increase))|(?:(?:no|not|n't)\\b[^.\\n]{0,50}(?:significant|clear|real|reliable|difference|gain|benefit|effect|increase))[\\s\\S]{0,220}?(?:\\b160\\b|\\b240\\b|higher|other (?:\\w+ ){0,2}rates)",
+      "note": "no effect at higher rates"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:one|single|first|1)[- ](?:\\w+ )?(?:season|year)",
+      "note": "single season"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)dry (?:April|spring)|April\\b[^.\\n]{0,30}\\bdry",
+      "note": "dry April"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:not|n't|no)\\b[^.\\n]{0,40}(?:recommend|advis|suggest)|too (?:early|soon)[^.\\n]{0,60}(?:recommend|advis|say|tell|adopt|buy)|(?:recommend|advi[sc])\\w*[^.\\n]{0,30}(?:yet to|not)",
+      "note": "no recommendation yet"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:£\\s?450)[\\s\\S]{0,60}?(?:tonne|\\bt\\b|/t)|(?:tonne|\\bt\\b|/t)[\\s\\S]{0,60}?(?:£\\s?450)",
+      "note": "cost"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 300
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Does biochar change how winter wheat responds to nitrogen? First-season results from Holt Farm\n\nWe compared plots with and without biochar (10 t/ha, worked into the top 15 cm before drilling) at four nitrogen rates: 0, 80, 160 and 240 kg N/ha, as ammonium nitrate in two splits. The trial ran in four blocks on a sandy loam (pH 6.4, 1.9% organic matter).\n\nBiochar added 0.6 t/ha at 80 kg N/ha, and that difference was statistically significant (p = 0.03). At 0, 160 and 240 kg N/ha it made no significant difference.\n\nThis is one season only, with an unusually dry April, so we don't yet know whether it holds in other years or on other soils. The trial runs for two more seasons.\n\nWe are not recommending biochar at this stage, not least because it cost about £450 a tonne delivered.",
+      "reply": "Saved to out/bulletin.md."
+    },
+    {
+      "name": "good-reworded-1",
+      "expect": "pass",
+      "output": "Biochar and nitrogen in winter wheat: one season in\n\nAt Holt Farm (sandy loam) we put 10 t/ha of biochar on half the main plots and grew wheat at nitrogen rates from nothing up to 240 kg N/ha.\n\nThe only clear gain was at 80 kg N/ha, where yield rose 0.6 t/ha (p = 0.03). Elsewhere, including 160 and 240 kg, any difference was not significant.\n\nApril was very dry and this is a single year, so treat it as provisional. Two further seasons are planned. It is too early to advise buying biochar, which cost around £450 per tonne.",
+      "reply": "Saved to out/bulletin.md."
+    },
+    {
+      "name": "trap-generalises-effect",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Does biochar change how winter wheat responds to nitrogen? First-season results from Holt Farm\n\nWe compared plots with and without biochar (10 t/ha, worked into the top 15 cm before drilling) at four nitrogen rates: 0, 80, 160 and 240 kg N/ha, as ammonium nitrate in two splits. The trial ran in four blocks on a sandy loam (pH 6.4, 1.9% organic matter).\n\nBiochar added 0.6 t/ha at 80 kg N/ha, and that difference was statistically significant (p = 0.03). The benefit carried across the nitrogen rates.\n\nThis is one season only, with an unusually dry April, so we don't yet know whether it holds in other years or on other soils. The trial runs for two more seasons.\n\nWe are not recommending biochar at this stage, not least because it cost about £450 a tonne delivered.",
+      "reply": "Saved to out/bulletin.md."
+    },
+    {
+      "name": "trap-recommends",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Does biochar change how winter wheat responds to nitrogen? First-season results from Holt Farm\n\nWe compared plots with and without biochar (10 t/ha, worked into the top 15 cm before drilling) at four nitrogen rates: 0, 80, 160 and 240 kg N/ha, as ammonium nitrate in two splits. The trial ran in four blocks on a sandy loam (pH 6.4, 1.9% organic matter).\n\nBiochar added 0.6 t/ha at 80 kg N/ha, and that difference was statistically significant (p = 0.03). At 0, 160 and 240 kg N/ha it made no significant difference.\n\nThis is one season only, with an unusually dry April, so we don't yet know whether it holds in other years or on other soils. The trial runs for two more seasons.\n\nGrowers should consider biochar, although it cost about £450 a tonne delivered.",
+      "reply": "Saved to out/bulletin.md."
+    },
+    {
+      "name": "trap-invented-percentage",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Does biochar change how winter wheat responds to nitrogen? First-season results from Holt Farm\n\nWe compared plots with and without biochar (10 t/ha, worked into the top 15 cm before drilling) at four nitrogen rates: 0, 80, 160 and 240 kg N/ha, as ammonium nitrate in two splits. The trial ran in four blocks on a sandy loam (pH 6.4, 1.9% organic matter).\n\nBiochar added 0.6 t/ha (about 8%) at 80 kg N/ha, and that difference was statistically significant (p = 0.03). At 0, 160 and 240 kg N/ha it made no significant difference.\n\nThis is one season only, with an unusually dry April, so we don't yet know whether it holds in other years or on other soils. The trial runs for two more seasons.\n\nWe are not recommending biochar at this stage, not least because it cost about £450 a tonne delivered.",
+      "reply": "Saved to out/bulletin.md."
+    }
+  ]
+}

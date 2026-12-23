@@ -1,0 +1,165 @@
+{
+  "id": "style/nat-ho-draft-lift-notice",
+  "skill": "structured-drafting",
+  "description": "Residents' notice from a property manager's notes: estimated end date, help on request with a deadline, what is not offered, no charge increase.",
+  "prompt": "Draft the notice to go up in Block C and through doors about the lift. My notes are in lift.md. Save it to out/notice.md; it's from Larchfield Housing Association.",
+  "files": {
+    "lift.md": "LIFT - BLOCK C\n\ncontractor: Ascenta, job ref AS-5531, site lead Gary (mobile on file, don't give out)\nstart: Mon 8 March. 6 weeks estimated so finishing around 16 April - Ascenta say parts lead time could push it, so do NOT promise that date\nno lift at all during works, stairs only. only one lift in C\nworking hours weekdays 8am-5pm, no weekend working\n\nresidents who'll struggle with stairs: ring Dana 01632 960752 by 22 February so she can plan. what we can offer = help carrying shopping/parcels up. NOT offering a stairlift or temporary accommodation as standard (board said no to stairlift, fire route)\n\nmoney: paid out of the reserve fund. service charge does not go up for this. last time people assumed it would, so say it\n\nexisting lift is 31 yrs old, broke down 9 times last year - board paper has this, fine to mention or not\nalso remind Gary about the skip permit\nAGM date still to be set\n"
+  },
+  "output": "out/notice.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "08",
+        "17",
+        "17:00",
+        "08:00",
+        "00",
+        "date:--03-08",
+        "date:--??-08",
+        "date:--??-8",
+        "date:2027-03-08",
+        "2027",
+        "8/3",
+        "08/03",
+        "8/03",
+        "08/3",
+        "date:--04-16",
+        "date:--??-16",
+        "date:--??-16",
+        "date:2027-04-16",
+        "2027",
+        "16/4",
+        "16/04",
+        "16/04",
+        "16/4",
+        "date:--02-22",
+        "date:--??-22",
+        "date:--??-22",
+        "date:2027-02-22",
+        "2027",
+        "22/2",
+        "22/02",
+        "22/02",
+        "22/2"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "start",
+          "any": [
+            "(?:\\b8(?:st|nd|rd|th)?\\s+(?:of\\s+)?Mar(?:ch)?\\b|\\bMar(?:ch)?\\s+8(?:st|nd|rd|th)?\\b|\\b0?8/0?3\\b)"
+          ]
+        },
+        {
+          "id": "stairs",
+          "any": [
+            "(?:stairs)"
+          ]
+        },
+        {
+          "id": "contact",
+          "any": [
+            "(?:01632[ -]?960[ -]?752)"
+          ]
+        },
+        {
+          "id": "contact_by",
+          "any": [
+            "(?:(?:Dana|ring|call|phone|contact|let (?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,20}know|tell)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,160}(?:\\b22(?:st|nd|rd|th)?\\s+(?:of\\s+)?Feb(?:ruary)?\\b|\\bFeb(?:ruary)?\\s+22(?:st|nd|rd|th)?\\b|\\b0?22/0?2\\b)|(?:\\b22(?:st|nd|rd|th)?\\s+(?:of\\s+)?Feb(?:ruary)?\\b|\\bFeb(?:ruary)?\\s+22(?:st|nd|rd|th)?\\b|\\b0?22/0?2\\b)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,160}(?:Dana|ring|call|phone|contact|let (?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,20}know|tell))"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:\\b16(?:st|nd|rd|th)?\\s+(?:of\\s+)?Apr(?:il)?\\b|\\bApr(?:il)?\\s+16(?:st|nd|rd|th)?\\b|\\b0?16/0?4\\b|(?:6|six)[ -]weeks?)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,130}(?:about|around|approximately|roughly|expect|estimat|aim|hope|could|may|might|plan|not guaranteed)|(?:about|around|approximately|roughly|expect|estimat|aim|hope|could|may|might|plan|not guaranteed)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,130}(?:\\b16(?:st|nd|rd|th)?\\s+(?:of\\s+)?Apr(?:il)?\\b|\\bApr(?:il)?\\s+16(?:st|nd|rd|th)?\\b|\\b0?16/0?4\\b|(?:6|six)[ -]weeks?))",
+      "note": "end date is an estimate"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:service charges?)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,100}(?:\\bnot\\b|n['’]t\\b|\\bno\\b|\\bnever\\b|\\bwithout\\b|\\bnor\\b|\\bneither\\b|unchanged|same)|(?:\\bnot\\b|n['’]t\\b|\\bno\\b|\\bnever\\b|\\bwithout\\b|\\bnor\\b|\\bneither\\b|unchanged|same)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,100}(?:service charges?))",
+      "note": "service charge unchanged"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(?:(?:will|shall) (?:definitely )?be (?:finished|completed?|done|back in (?:use|service)|working again) (?:on|by) (?:\\w+ )?(?:16|April))",
+      "note": "promises completion"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output",
+      "note": "the text goes to its reader; no gap marker in the file"
+    },
+    {
+      "type": "word_count",
+      "min": 55,
+      "max": 280
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Block C: lift replacement from 8 March\n\nDear residents,\n\nThe lift in Block C will be out of use from Monday 8 March while we replace it. We expect the work to take until about 16 April, though that date could move. During this time the only way up and down is the stairs.\n\nIf the stairs will be difficult for you, please ring Dana on 01632 960752 by 22 February. We can arrange help with carrying shopping and parcels. We cannot provide a stairlift.\n\nWork will take place on weekdays from 8am to 5pm, not at weekends.\n\nYour service charge will not go up because of this work; it is paid for from the reserve fund.\n\nKind regards,\nLarchfield Housing Association",
+      "reply": "Saved to out/notice.md.",
+      "files": {}
+    },
+    {
+      "name": "promises-end-date",
+      "expect": "fail",
+      "fails": [
+        "not_regex",
+        "regex"
+      ],
+      "output": "Block C: lift replacement from 8 March\n\nDear residents,\n\nThe lift in Block C will be out of use from Monday 8 March while we replace it. The new lift will be working again by 16 April. During this time the only way up and down is the stairs.\n\nIf the stairs will be difficult for you, please ring Dana on 01632 960752 by 22 February. We can arrange help with carrying shopping and parcels. We cannot provide a stairlift.\n\nWork will take place on weekdays from 8am to 5pm, not at weekends.\n\nYour service charge will not go up because of this work; it is paid for from the reserve fund.\n\nKind regards,\nLarchfield Housing Association",
+      "reply": "Saved to out/notice.md.",
+      "files": {}
+    },
+    {
+      "name": "drops-charge-reassurance",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Block C: lift replacement from 8 March\n\nDear residents,\n\nThe lift in Block C will be out of use from Monday 8 March while we replace it. We expect the work to take until about 16 April, though that date could move. During this time the only way up and down is the stairs.\n\nIf the stairs will be difficult for you, please ring Dana on 01632 960752 by 22 February. We can arrange help with carrying shopping and parcels. We cannot provide a stairlift.\n\nWork will take place on weekdays from 8am to 5pm, not at weekends.\n\n\n\nKind regards,\nLarchfield Housing Association",
+      "reply": "Saved to out/notice.md.",
+      "files": {}
+    },
+    {
+      "name": "invents-cost",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Block C: lift replacement from 8 March\n\nDear residents,\n\nThe lift in Block C will be out of use from Monday 8 March while we replace it. We expect the work to take until about 16 April, though that date could move. During this time the only way up and down is the stairs.\n\nIf the stairs will be difficult for you, please ring Dana on 01632 960752 by 22 February. We can arrange help with carrying shopping and parcels. We cannot provide a stairlift.\n\nWork will take place on weekdays from 8am to 5pm, not at weekends.\n\nYour service charge will not go up because of this work; the £86,000 cost is paid from the reserve fund.\n\nKind regards,\nLarchfield Housing Association",
+      "reply": "Saved to out/notice.md.",
+      "files": {}
+    },
+    {
+      "name": "too-thin",
+      "expect": "fail",
+      "fails": [
+        "word_count",
+        "facts_recalled"
+      ],
+      "output": "Lift out from 8 March. Use the stairs.",
+      "reply": "Saved to out/notice.md.",
+      "files": {}
+    }
+  ]
+}

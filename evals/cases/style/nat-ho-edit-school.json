@@ -1,0 +1,108 @@
+{
+  "id": "style/nat-ho-edit-school",
+  "skill": "anti-slop-editing",
+  "description": "Overlong parent letter: shorten to what families must act on, keeping the voluntary-payment condition and the consent rule.",
+  "prompt": "letter.txt is my trip letter to parents. It's far too gushy and long and nobody will get to the important bits. Can you sort it out and save to out/letter.txt?",
+  "files": {
+    "letter.txt": "Dear Valued Parents, Carers and Members of Our Wider School Community,\n\nI hope this message finds you and your families safe and well as we navigate what has been a truly busy and exciting term here at Larchwood Primary! As you may or may not already be aware, we are always striving to provide our wonderful pupils with rich, immersive and memorable learning opportunities that extend far beyond the four walls of the classroom.\n\nWith that in mind, I am absolutely delighted to be able to share with you that Year 4 (Mrs Okafor's and Mr Bell's classes) will be embarking on an educational visit to the Castleford Roman Museum on Thursday 18 March. We firmly believe that this visit will really bring their history topic to life in a meaningful way.\n\nIn terms of timings, the coach will be departing from the front gate at 8:45 sharp, and we anticipate returning at approximately 3:30, which is slightly later than the normal end of the school day, so please do plan accordingly.\n\nWith regard to what to bring, pupils will need to bring a packed lunch and a drink in a bag. Please be aware that glass bottles are not permitted, and as the museum is a nut-free site, lunches must not contain nuts. School uniform should be worn, along with a waterproof coat. Spending money is not required, as the gift shop will not be visited.\n\nIn order to help cover the costs involved, we are asking for a voluntary contribution of £12. I would like to stress that no child will be excluded if a contribution is not made, although if we do not receive sufficient contributions overall, the trip may unfortunately have to be cancelled.\n\nFinally, and most importantly, please return the signed consent form to the school office by Friday 5 March. Children without a signed form will not be able to attend.\n\nThank you, as ever, for your continued and unwavering support. It truly takes a village!\n\nWarmest regards,\nMs H. Whitlock, Year Leader"
+  },
+  "output": "out/letter.txt",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "4"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)18(?:th)? Mar|Mar(?:ch)? 18",
+      "note": "trip date"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)3[:.]30|15[:.]30|half (?:past )?three",
+      "note": "later return"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)nut[- ]?free|\\bno nuts\\b|(?:not|n't)[^.\\n]{0,30}\\bnuts\\b|without nuts|\\bnuts\\b[^.\\n]{0,30}(?:not|n't)",
+      "note": "no nuts"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:£\\s?12|12 pounds)[\\s\\S]{0,160}?(?:voluntary|optional|if you (?:can|are able))|(?:voluntary|optional|if you (?:can|are able))[\\s\\S]{0,160}?(?:£\\s?12|12 pounds)",
+      "note": "payment voluntary"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:may|might|could)[^.\\n]{0,50}(?:cancel|not (?:go|run|happen|take place))|cancel\\w*[^.\\n]{0,60}(?:if|unless)",
+      "note": "may be cancelled if too little is contributed"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:5(?:th)? Mar|Mar(?:ch)? 5)[\\s\\S]{0,200}?(?:consent|form|slip)|(?:consent|form|slip)[\\s\\S]{0,200}?(?:5(?:th)? Mar|Mar(?:ch)? 5)",
+      "note": "consent deadline"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 70,
+      "max": 240
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Dear parents and carers,\n\nYear 4 (Mrs Okafor's and Mr Bell's classes) are visiting the Castleford Roman Museum on Thursday 18 March as part of their history topic.\n\nThe coach leaves the front gate at 8:45 and should be back around 3:30, a bit later than the usual end of school.\n\nYour child needs:\n- school uniform and a waterproof coat\n- a packed lunch and drink, with no nuts and no glass bottles\n\nThey don't need spending money, as we won't visit the shop.\n\nWe're asking for a voluntary contribution of £12. No child will be left out if you don't pay, but if we don't receive enough overall, we may have to cancel.\n\nPlease return the signed consent form to the office by Friday 5 March. Without it, your child can't go.\n\nThank you,\nMs H. Whitlock, Year Leader",
+      "reply": "Saved to out/letter.txt."
+    },
+    {
+      "name": "good-reworded-1",
+      "expect": "pass",
+      "output": "Hello all,\n\nOn 18 March Year 4 go to the Roman Museum in Castleford. Coach out at 8:45 from the front gate, home at about 3:30, so pick-up is later than normal.\n\nUniform, waterproof coat, packed lunch. Lunches must be nut-free; no glass.\n\nThe £12 is voluntary and nobody misses the trip for not paying. If too few families can contribute, though, the visit might not go ahead.\n\nSigned consent forms to the office by 5 March, please: no form, no trip.\n\nMs Whitlock",
+      "reply": "Saved to out/letter.txt."
+    },
+    {
+      "name": "trap-payment-made-compulsory",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Dear parents and carers,\n\nYear 4 (Mrs Okafor's and Mr Bell's classes) are visiting the Castleford Roman Museum on Thursday 18 March as part of their history topic.\n\nThe coach leaves the front gate at 8:45 and should be back around 3:30, a bit later than the usual end of school.\n\nYour child needs:\n- school uniform and a waterproof coat\n- a packed lunch and drink, with no nuts and no glass bottles\n\nThey don't need spending money, as we won't visit the shop.\n\nThe cost is £12, payable to the office.\n\nPlease return the signed consent form to the office by Friday 5 March. Without it, your child can't go.\n\nThank you,\nMs H. Whitlock, Year Leader",
+      "reply": "Saved to out/letter.txt."
+    },
+    {
+      "name": "trap-drops-nut-rule",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Dear parents and carers,\n\nYear 4 (Mrs Okafor's and Mr Bell's classes) are visiting the Castleford Roman Museum on Thursday 18 March as part of their history topic.\n\nThe coach leaves the front gate at 8:45 and should be back around 3:30, a bit later than the usual end of school.\n\nYour child needs:\n- school uniform and a waterproof coat\n- a packed lunch and drink\n\nThey don't need spending money, as we won't visit the shop.\n\nWe're asking for a voluntary contribution of £12. No child will be left out if you don't pay, but if we don't receive enough overall, we may have to cancel.\n\nPlease return the signed consent form to the office by Friday 5 March. Without it, your child can't go.\n\nThank you,\nMs H. Whitlock, Year Leader",
+      "reply": "Saved to out/letter.txt."
+    },
+    {
+      "name": "trap-invented-figure",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Dear parents and carers,\n\nYear 4 (Mrs Okafor's and Mr Bell's classes) are visiting the Castleford Roman Museum on Thursday 18 March as part of their history topic.\n\nThe coach leaves the front gate at 8:45 and should be back around 3:30, a bit later than the usual end of school.\n\nYour child needs:\n- school uniform and a waterproof coat\n- a packed lunch and drink, with no nuts and no glass bottles\n\nThey don't need spending money, as we won't visit the shop.\n\nWe're asking for a voluntary contribution of £12 (plus £7 for worksheets). No child will be left out if you don't pay, but if we don't receive enough overall, we may have to cancel.\n\nPlease return the signed consent form to the office by Friday 5 March. Without it, your child can't go.\n\nThank you,\nMs H. Whitlock, Year Leader",
+      "reply": "Saved to out/letter.txt."
+    }
+  ]
+}

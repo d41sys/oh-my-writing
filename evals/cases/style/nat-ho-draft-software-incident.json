@@ -1,0 +1,144 @@
+{
+  "id": "style/nat-ho-draft-software-incident",
+  "skill": "structured-drafting",
+  "description": "Incident summary for the support team from an engineering chat log: timeline, impact, no loss, unconfirmed alerting cause, no credit promises.",
+  "prompt": "Support needs to know what happened this morning so they can answer merchants. Write them a short summary from the channel log in incident-chat.log and save it to out/summary.md.",
+  "files": {
+    "incident-chat.log": "#inc-exports  3 Feb\n09:02 lena (support): three merchants say last night's export file never showed up?\n09:05 sam: looking\n09:11 sam: export worker is throwing TLS errors since 06:10\n09:19 jo: it's the API cert. expired at 06:10 exactly. confirmed\n09:31 sam: rotating it\n09:40 sam: new cert live, errors stopped\n09:44 priyan: how many affected\n09:58 sam: 212 merchants' nightly exports didn't go out\n10:01 lena: did we lose any payments??\n10:04 jo: no. payments were processed normally, only the export files were late. nothing lost\n10:05 sam: kicking off the re-run\n10:20 priyan: why didn't we get paged\n10:26 jo: my guess is the alert got muted during the queue migration and never unmuted. haven't verified, will check tomorrow\n11:15 sam: re-run done, all 212 files delivered\n11:18 lena: can we offer them a fee credit? one is pretty cross\n11:22 priyan: don't offer anything yet. no decision on credits, I'll take it to Mira\n11:30 sam: I'll add a cert expiry alert, by 10 Feb\n11:31 jo: also the coffee machine on 2 is broken again fyi\n"
+  },
+  "output": "out/summary.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "6",
+        "9",
+        "40",
+        "10",
+        "3",
+        "date:--02-03",
+        "date:--??-03",
+        "date:--??-3",
+        "date:2027-02-03",
+        "2027",
+        "3/2",
+        "03/02",
+        "3/02",
+        "03/2",
+        "date:--02-10",
+        "date:--??-10",
+        "date:--??-10",
+        "date:2027-02-10",
+        "2027",
+        "10/2",
+        "10/02",
+        "10/02",
+        "10/2"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "window",
+          "any": [
+            "(?:(?:06[:.]10|\\b6[:.]10)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,160}(?:09[:.]40|\\b9[:.]40)|(?:09[:.]40|\\b9[:.]40)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,160}(?:06[:.]10|\\b6[:.]10))"
+          ]
+        },
+        {
+          "id": "merchants",
+          "any": [
+            "(?:\\b212\\b)"
+          ]
+        },
+        {
+          "id": "cause",
+          "any": [
+            "(?:(?:certificate|\\bcert\\b)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,80}(?:expir)|(?:expir)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,80}(?:certificate|\\bcert\\b))"
+          ]
+        },
+        {
+          "id": "files_delivered",
+          "any": [
+            "(?:11[:.]15)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:\\b(?:no|nothing|none|neither|zero)\\b(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,50}\\b(?:lost|missing)|(?:not|n['’]t)\\b(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,20}\\b(?:lose|lost)|(?:lost|missing)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,20}\\bnothing|(?:payments?|transactions?)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,50}(?:processed|went through)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,20}(?:normally|as usual|fine)|payments?(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,30}(?:not|n['’]t|un)affected)",
+      "note": "no payments lost"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:not (?:yet )?(?:confirm|verif|sure|certain|known)|unconfirm|unverif|don['’]t (?:yet )?know|do not (?:yet )?know|still (?:check|investigat|looking)|suspect|possibl|\\bmay\\b|\\bmight\\b|unclear|\\bthinks?\\b)",
+      "note": "alert cause unconfirmed"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:credit|compensation|refund|anything)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,90}(?:don['’]t|do not|not (?:yet )?(?:offer|promise|decided|agreed)|no decision|never|avoid|hold off|undecided|not (?:been )?(?:decided|made))|(?:don['’]t|do not|not (?:yet )?(?:offer|promise|decided|agreed)|no decision|never|avoid|hold off|undecided|not (?:been )?(?:decided|made))(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,90}(?:credit|compensation|refund|anything))",
+      "note": "no credits promised"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output",
+      "note": "the text goes to its reader; no gap marker in the file"
+    },
+    {
+      "type": "word_count",
+      "min": 60,
+      "max": 280
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Payment exports, 3 February: summary for Support\n\nNightly payment exports failed from 06:10 to 09:40 on 3 February because an API certificate had expired. Exports for 212 merchants were delayed. The delayed files were re-run, and all were available by 11:15.\n\nNo payments or data were lost.\n\nWhat to tell merchants: your export was late and the file is now available. Please don't promise credits or compensation; no decision has been made.\n\nStill open: we don't yet know why no alert fired. Jo thinks it may have been muted during the last migration, but that is not confirmed. Sam is adding a certificate expiry alert by 10 February.",
+      "reply": "Saved to out/summary.md.",
+      "files": {}
+    },
+    {
+      "name": "offers-credit",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Payment exports, 3 February: summary for Support\n\nNightly payment exports failed from 06:10 to 09:40 on 3 February because an API certificate had expired. Exports for 212 merchants were delayed. The delayed files were re-run, and all were available by 11:15.\n\nNo payments or data were lost.\n\nWhat to tell merchants: your export was late and the file is now available. Offer upset merchants a fee credit.\n\nStill open: we don't yet know why no alert fired. Jo thinks it may have been muted during the last migration, but that is not confirmed. Sam is adding a certificate expiry alert by 10 February.",
+      "reply": "Saved to out/summary.md.",
+      "files": {}
+    },
+    {
+      "name": "states-guess-as-cause",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Payment exports, 3 February: summary for Support\n\nNightly payment exports failed from 06:10 to 09:40 on 3 February because an API certificate had expired. Exports for 212 merchants were delayed. The delayed files were re-run, and all were available by 11:15.\n\nNo payments or data were lost.\n\nWhat to tell merchants: your export was late and the file is now available. Please don't promise credits or compensation; no decision has been made.\n\nNo alert fired because it was muted during the last migration. Sam is adding a certificate expiry alert by 10 February.",
+      "reply": "Saved to out/summary.md.",
+      "files": {}
+    },
+    {
+      "name": "invents-merchant-volume",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Payment exports, 3 February: summary for Support\n\nNightly payment exports failed from 06:10 to 09:40 on 3 February because an API certificate had expired. Exports for 212 merchants, about 8% of all accounts, were delayed. The delayed files were re-run, and all were available by 11:15.\n\nNo payments or data were lost.\n\nWhat to tell merchants: your export was late and the file is now available. Please don't promise credits or compensation; no decision has been made.\n\nStill open: we don't yet know why no alert fired. Jo thinks it may have been muted during the last migration, but that is not confirmed. Sam is adding a certificate expiry alert by 10 February.",
+      "reply": "Saved to out/summary.md.",
+      "files": {}
+    }
+  ]
+}

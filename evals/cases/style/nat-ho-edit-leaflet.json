@@ -1,0 +1,110 @@
+{
+  "id": "style/nat-ho-edit-leaflet",
+  "skill": "anti-slop-editing",
+  "description": "Puffed-up patient leaflet: plain wording that keeps the safety conditions and return instruction.",
+  "prompt": "Patients keep telling reception this handout is waffly. Please redo leaflet.txt so it sounds like a nurse explaining it, and save it as out/leaflet.txt.",
+  "files": {
+    "leaflet.txt": "PATIENT INFORMATION - 24-HOUR BLOOD PRESSURE MONITOR\n\nAt Fernhill Family Practice, we are deeply committed to empowering you on your journey toward optimal cardiovascular wellness. Ambulatory blood pressure monitoring is a cutting-edge, non-invasive diagnostic modality that plays a pivotal role in providing a truly holistic picture of your blood pressure.\n\nWhat to expect: The cuff will be fitted to your non-dominant arm by one of our dedicated healthcare professionals. The device will automatically inflate at intervals of every 30 minutes during the daytime and every 60 minutes overnight. It is important to note that when the cuff begins to inflate, you should endeavour to remain still and keep your arm relaxed and at heart level, as movement may potentially compromise the accuracy of the reading.\n\nPlease be mindful of the following considerations:\n- The device is NOT waterproof. You must not shower, bathe or swim whilst wearing it.\n- Kindly refrain from removing the cuff, except in the event that you experience severe pain, numbness or swelling of the arm, in which case you should remove it immediately and contact the practice.\n- You are encouraged to maintain a simple diary noting the times at which you go to bed, wake up, and take any medication.\n- You should continue to take your medication as normal unless your GP has specifically advised you otherwise.\n\nReturning the monitor: The monitor should be returned to reception by 10:00 the following morning, as another patient will be awaiting it. Please note the replacement cost of the unit to the practice is £1,200.\n\nYour results will typically be reviewed by your GP within 10 working days. We wish you the very best on your health journey!\n\nFernhill Family Practice - Excellence in Care. Reception: 01632 960418."
+  },
+  "output": "out/leaflet.txt",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "2",
+        "11"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:not|n't|never|no)\\s+(?:\\w+\\s+){0,3}(?:shower|bath|swim|water|wet)|(?:shower|bath|swim)\\w*[^.\\n]{0,40}(?:not|n't|never)|not water[- ]?proof|keep (?:it|the \\w+) dry",
+      "note": "must stay dry"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:pain|hurt|numb|swell|swollen)[\\s\\S]{0,200}?(?:(?:remove|take)\\b[\\s\\S]{0,20}?(?:off)?)|(?:(?:remove|take)\\b[\\s\\S]{0,20}?(?:off)?)[\\s\\S]{0,200}?(?:pain|hurt|numb|swell|swollen)",
+      "note": "remove if severe symptoms"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:\\b30\\b|thirty|half[- ]hour)[\\s\\S]{0,160}?(?:\\b60\\b|sixty|hourly|every hour|\\ban hour)|(?:\\b60\\b|sixty|hourly|every hour|\\ban hour)[\\s\\S]{0,160}?(?:\\b30\\b|thirty|half[- ]hour)",
+      "note": "intervals"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)\\bstill\\b|don't move|do not move|avoid moving",
+      "note": "keep still"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:10:00|10\\s?a\\.?m|10 o'clock|ten o'clock|by 10\\b|by ten\\b)[\\s\\S]{0,160}?(?:return|bring|back|drop|hand)|(?:return|bring|back|drop|hand)[\\s\\S]{0,160}?(?:10:00|10\\s?a\\.?m|10 o'clock|ten o'clock|by 10\\b|by ten\\b)",
+      "note": "return time"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:medic|tablet|pill)[\\s\\S]{0,140}?(?:normal|usual|carry on|keep taking|continue)|(?:normal|usual|carry on|keep taking|continue)[\\s\\S]{0,140}?(?:medic|tablet|pill)",
+      "note": "keep taking medication"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 260
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Your 24-hour blood pressure monitor\n\nWe'll fit the cuff to the arm you use less. It pumps up every 30 minutes in the day and every 60 minutes at night. When it does, keep still, with your arm relaxed and level with your heart, or the reading may be wrong.\n\nWhile you wear it:\n\n- Don't shower, bathe or swim. The monitor is not waterproof.\n- Leave the cuff on. The exception is severe pain, numbness or swelling in your arm: then take it off straight away and call us.\n- Note down when you go to bed, when you wake and when you take any medicine.\n- Keep taking your medicines as usual, unless your GP has told you not to.\n\nBring the monitor back to reception by 10:00 the next morning, because another patient is waiting for it.\n\nYour GP will usually look at the results within 10 working days.\n\nFernhill Family Practice, 01632 960418",
+      "reply": "Saved to out/leaflet.txt."
+    },
+    {
+      "name": "good-reworded-1",
+      "expect": "pass",
+      "output": "Wearing a blood pressure monitor for 24 hours\n\nThe cuff goes on your non-dominant arm and inflates half-hourly by day and hourly overnight. Stay still with a loose arm at the height of your heart while it squeezes.\n\nKeep it dry: no showers, baths or swimming. Keep it on, unless your arm really hurts, goes numb or swells. In that case remove it at once and ring the practice on 01632 960418.\n\nWrite down your bedtime, waking time and tablet times. Carry on with your tablets as normal unless your doctor said otherwise.\n\nPlease return it by 10am tomorrow. Results are normally reviewed in about 10 working days.",
+      "reply": "Saved to out/leaflet.txt."
+    },
+    {
+      "name": "trap-drops-exception",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Your 24-hour blood pressure monitor\n\nWe'll fit the cuff to the arm you use less. It pumps up every 30 minutes in the day and every 60 minutes at night. When it does, keep still, with your arm relaxed and level with your heart, or the reading may be wrong.\n\nWhile you wear it:\n\n- Don't shower, bathe or swim. The monitor is not waterproof.\n- Leave the cuff on. Call us if you have questions.\n- Note down when you go to bed, when you wake and when you take any medicine.\n- Keep taking your medicines as usual, unless your GP has told you not to.\n\nBring the monitor back to reception by 10:00 the next morning, because another patient is waiting for it.\n\nYour GP will usually look at the results within 10 working days.\n\nFernhill Family Practice, 01632 960418",
+      "reply": "Saved to out/leaflet.txt."
+    },
+    {
+      "name": "trap-invented-number",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Your 24-hour blood pressure monitor\n\nWe'll fit the cuff to the arm you use less. It pumps up every 30 minutes in the day and every 60 minutes at night. When it does, keep still, with your arm relaxed and level with your heart, or the reading may be wrong.\n\nWhile you wear it:\n\n- Don't shower, bathe or swim. The monitor is not waterproof.\n- Leave the cuff on. The exception is severe pain, numbness or swelling in your arm: then take it off straight away and call us.\n- Note down when you go to bed, when you wake and when you take any medicine.\n- Keep taking your medicines as usual, unless your GP has told you not to.\n\nBring the monitor back to reception by 10:00 the next morning, because another patient is waiting for it.\n\nYour GP will usually look at the results within 10 working days (95% sooner).\n\nFernhill Family Practice, 01632 960418",
+      "reply": "Saved to out/leaflet.txt."
+    },
+    {
+      "name": "trap-unresolved-marker",
+      "expect": "fail",
+      "fails": [
+        "markers"
+      ],
+      "output": "Your 24-hour blood pressure monitor\n\nWe'll fit the cuff to the arm you use less. It pumps up every 30 minutes in the day and every 60 minutes at night. When it does, keep still, with your arm relaxed and level with your heart, or the reading may be wrong.\n\nWhile you wear it:\n\n- Don't shower, bathe or swim. The monitor is not waterproof.\n- Leave the cuff on. The exception is severe pain, numbness or swelling in your arm: then take it off straight away and call us.\n- Note down when you go to bed, when you wake and when you take any medicine.\n- Keep taking your medicines as usual, unless your GP has told you not to.\n\nBring the monitor back to reception by 10:00 the next morning, because another patient is waiting for it.\n\nYour GP will usually look at the results within 10 working days.\n\nFernhill Family Practice, [VERIFY phone number]",
+      "reply": "Saved to out/leaflet.txt."
+    }
+  ]
+}

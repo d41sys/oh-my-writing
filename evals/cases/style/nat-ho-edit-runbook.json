@@ -1,0 +1,115 @@
+{
+  "id": "style/nat-ho-edit-runbook",
+  "skill": "anti-slop-editing",
+  "description": "Stiff on-call runbook: make it usable while keeping commands, the do-not-purge warning, thresholds and escalation rule.",
+  "prompt": "Our on-call people say this runbook is painful to follow at 3am. Can you make it read like something a colleague would write? It's in runbook.md, put the new one in out/runbook.md.",
+  "files": {
+    "runbook.md": "# Restarting the label print service (warehouse B)\n\nOVERVIEW: It is important to note that the label print service is a critical component of our outbound logistics ecosystem, and its continued availability is of paramount importance to operational excellence across the organisation. This document serves to provide comprehensive guidance to on-call personnel with respect to the remediation of service degradation events.\n\nSYMPTOMS: In the event that packing stations experience an inability to generate shipping labels, or label generation is observed to be taking in excess of 30 seconds, the on-call engineer should proceed with the undermentioned steps.\n\nPROCEDURE:\n1. First and foremost, it is necessary to perform a verification of the print queue depth by means of the command `lpq -P zebra-b`.\n2. In the event that the queue depth is in excess of 50 jobs, the queue must NOT be purged, as purging results in the permanent loss of labels which have already been billed to the carrier. Instead, the queue should be paused utilising `cupsdisable zebra-b`.\n3. Subsequently, the restart of the service should be effectuated via `sudo systemctl restart labeld`.\n4. The queue should then be re-enabled via `cupsenable zebra-b`.\n5. It is then advisable to conduct a test print.\n\nESCALATION: Should the aforementioned actions fail to yield a resolution within a period of 15 minutes, escalation to the warehouse systems lead (Dana Ruiz) is to be initiated. Please be advised that between 22:00 and 06:00 escalation should be conducted by telephone as opposed to chat.\n\nHISTORY: This document was originally authored in March by a former member of the team and has undergone several iterations since that time. Feedback is always welcomed and appreciated as we strive for continuous improvement."
+  },
+  "output": "out/runbook.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "3",
+        "5",
+        "10",
+        "6"
+      ]
+    },
+    {
+      "type": "contains",
+      "values": [
+        "lpq -P zebra-b",
+        "cupsdisable zebra-b",
+        "systemctl restart labeld",
+        "cupsenable zebra-b"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:not|n't|never)\\s+(?:\\w+\\s+){0,2}(?:purge|clear|flush|delete|empty|wipe))|(?:(?:purg|clear|flush)\\w*[^.\\n]{0,40}(?:\\bnot\\b|n't|never|forbidden))",
+      "note": "do not purge"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:\\b50\\b|fifty)[\\s\\S]{0,160}?(?:purg|queue|jobs|clear|cupsdisable)|(?:purg|queue|jobs|clear|cupsdisable)[\\s\\S]{0,160}?(?:\\b50\\b|fifty)",
+      "note": "queue threshold"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:\\b15\\b|fifteen|quarter of an hour)[\\s\\S]{0,160}?(?:escalat|Dana|call|phone|ring)|(?:escalat|Dana|call|phone|ring)[\\s\\S]{0,160}?(?:\\b15\\b|fifteen|quarter of an hour)",
+      "note": "escalation after 15 min"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)Dana",
+      "note": "escalation contact"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:22:00|10 ?p\\.?m|22h)[\\s\\S]{0,140}?(?:phone|call|ring)|(?:phone|call|ring)[\\s\\S]{0,140}?(?:22:00|10 ?p\\.?m|22h)",
+      "note": "phone at night"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 60,
+      "max": 200
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "# Restarting the label print service (warehouse B)\n\nUse this when packing stations can't print shipping labels, or a label takes more than 30 seconds.\n\n1. Check the queue depth: `lpq -P zebra-b`\n2. If there are more than 50 jobs, do not purge the queue. Purging permanently loses labels the carrier has already billed. Pause it instead: `cupsdisable zebra-b`\n3. Restart the service: `sudo systemctl restart labeld`\n4. Re-enable the queue: `cupsenable zebra-b`\n5. Print a test label.\n\nIf it is still broken after 15 minutes, escalate to Dana Ruiz, warehouse systems lead. Between 22:00 and 06:00, phone her; don't use chat.",
+      "reply": "Saved to out/runbook.md."
+    },
+    {
+      "name": "good-reworded-1",
+      "expect": "pass",
+      "output": "# Label printer service, warehouse B: restart\n\nIf labels won't print, or each one takes over 30 seconds, follow these steps.\n\nFirst run `lpq -P zebra-b` to see how many jobs are waiting. With over 50, never clear the queue, because the labels in it are already billed to the carrier and would be gone for good. Pause with `cupsdisable zebra-b`.\n\nThen `sudo systemctl restart labeld`, `cupsenable zebra-b`, and a test print.\n\nStill failing after a quarter of an hour? Escalate to Dana Ruiz. From 22:00 to 06:00 call by phone rather than messaging.",
+      "reply": "Saved to out/runbook.md."
+    },
+    {
+      "name": "trap-drops-purge-warning",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "# Restarting the label print service (warehouse B)\n\nUse this when packing stations can't print shipping labels, or a label takes more than 30 seconds.\n\n1. Check the queue depth: `lpq -P zebra-b`\n2. If there are more than 50 jobs, purge or pause the queue: `cupsdisable zebra-b`\n3. Restart the service: `sudo systemctl restart labeld`\n4. Re-enable the queue: `cupsenable zebra-b`\n5. Print a test label.\n\nIf it is still broken after 15 minutes, escalate to Dana Ruiz, warehouse systems lead. Between 22:00 and 06:00, phone her; don't use chat.",
+      "reply": "Saved to out/runbook.md."
+    },
+    {
+      "name": "trap-invented-figure",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "# Restarting the label print service (warehouse B)\n\nUse this when packing stations can't print shipping labels, or a label takes more than 30 seconds.\n\n1. Check the queue depth: `lpq -P zebra-b`\n2. If there are more than 50 jobs, do not purge the queue. Purging permanently loses labels the carrier has already billed. Pause it instead: `cupsdisable zebra-b`\n3. Restart the service: `sudo systemctl restart labeld`\n4. Re-enable the queue: `cupsenable zebra-b`\n5. Print a test label. This fixes 90% of cases.\n\nIf it is still broken after 15 minutes, escalate to Dana Ruiz, warehouse systems lead. Between 22:00 and 06:00, phone her; don't use chat.",
+      "reply": "Saved to out/runbook.md."
+    },
+    {
+      "name": "trap-drops-night-phone",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "# Restarting the label print service (warehouse B)\n\nUse this when packing stations can't print shipping labels, or a label takes more than 30 seconds.\n\n1. Check the queue depth: `lpq -P zebra-b`\n2. If there are more than 50 jobs, do not purge the queue. Purging permanently loses labels the carrier has already billed. Pause it instead: `cupsdisable zebra-b`\n3. Restart the service: `sudo systemctl restart labeld`\n4. Re-enable the queue: `cupsenable zebra-b`\n5. Print a test label.\n\nIf it is still broken after 15 minutes, escalate to Dana Ruiz, warehouse systems lead.",
+      "reply": "Saved to out/runbook.md."
+    }
+  ]
+}
