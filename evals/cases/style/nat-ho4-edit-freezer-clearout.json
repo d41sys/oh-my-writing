@@ -1,0 +1,174 @@
+{
+  "id": "style/nat-ho4-edit-freezer-clearout",
+  "skill": "anti-slop-editing",
+  "description": "Stiff lab email about a -80 freezer clear-out: deadline, labelling rule, disposal condition and the do-not-discard exception must survive.",
+  "prompt": "This email to the lab about clearing the freezer is painfully formal and nobody will read it. Rework it so it sounds like me asking colleagues. It's freezer.md; save to out/freezer.md.",
+  "files": {
+    "freezer.md": "Subject: Mandatory Remediation of Ultra-Low Temperature Sample Storage\n\nDear Colleagues,\n\nIt has come to the attention of the laboratory management function that the capacity of the -80 freezer located in Room 214 is approaching its upper limit. Accordingly, a clearance exercise is required to be undertaken.\n\nAll researchers are requested to ensure that each of their boxes is labelled with the owner's initials and the date of storage no later than Friday 12 February.\n\nAny box which remains unlabelled after the aforementioned date will be relocated to the holding rack in the -20 freezer. It should be emphasised that such boxes will not be discarded immediately; they will be retained for a period of 30 days, following which disposal will take place.\n\nUnder no circumstances are samples belonging to the Okafor clinical cohort to be moved or discarded by any person other than Dr. Lindqvist, irrespective of their labelling status.\n\nThe freezer is further scheduled to undergo defrosting on 22 February. Researchers should note that temporary storage for this purpose has been arranged on the third floor.\n\nYour prompt attention to this matter would be appreciated.\n\nKind regards,\nPriyanka Rao\nLaboratory Manager\n"
+  },
+  "output": "out/freezer.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "3",
+        "80",
+        "20",
+        "-80",
+        "-20",
+        "date:--??-03",
+        "1"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "freezer",
+          "any": [
+            "(-|−|minus )80"
+          ]
+        },
+        {
+          "id": "room",
+          "any": [
+            "\\b214\\b"
+          ]
+        },
+        {
+          "id": "label-what",
+          "any": [
+            "initials"
+          ]
+        },
+        {
+          "id": "deadline",
+          "any": [
+            "\\b12(th)? (of )?feb",
+            "feb(ruary|\\.)? (the )?12"
+          ]
+        },
+        {
+          "id": "holding",
+          "any": [
+            "(-|−|minus )20"
+          ]
+        },
+        {
+          "id": "grace",
+          "any": [
+            "\\b(30|thirty) days",
+            "\\b30-day",
+            "\\ba month\\b"
+          ]
+        },
+        {
+          "id": "defrost",
+          "any": [
+            "\\b22(nd)? (of )?feb",
+            "feb(ruary|\\.)? (the )?22"
+          ]
+        },
+        {
+          "id": "temp",
+          "any": [
+            "third floor",
+            "3rd floor",
+            "floor 3\\b",
+            "level 3\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((only|nobody|no one|no-one|not|n['’]t|never|leave|hands off)[\\s\\S]{0,200}?(okafor|lindqvist)|okafor[\\s\\S]{0,160}?(only|alone|nobody|no one|not|n['’]t|never|leave|hands off))",
+      "note": "clinical cohort only Lindqvist"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(lindqvist)",
+      "note": "Lindqvist named"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((\\b30\\b|thirty|a month)[\\s\\S]{0,160}?(bin|discard|dispos|thrown|chuck)|(bin|discard|dispos|thrown|chuck|toss)[\\s\\S]{0,120}?(after|in) (30|thirty|a month)|(not|n['’]t)[\\s\\S]{0,30}?(binned|discarded|thrown|chucked|disposed)[\\s\\S]{0,30}?(straight|right|immediately|yet))",
+      "note": "unlabelled not binned at once"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 70,
+      "max": 250
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Subject: -80 in Room 214 is nearly full\n\nHi all,\n\nThe -80 freezer in Room 214 is running out of space, so we need a clear-out.\n\nPlease label each of your boxes with your initials and the storage date by Friday 12 February. Unlabelled boxes will go to the holding rack in the -20. We won't bin them straight away: they sit there for 30 days, and after that they're disposed of.\n\nOne hard rule. Leave the Okafor clinical cohort samples alone, labelled or not. Only Dr. Lindqvist may move or discard them.\n\nThe freezer gets defrosted on 22 February. There's temporary storage sorted on the third floor.\n\nThanks,\nPriyanka\n",
+      "reply": "Saved to out/freezer.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Subject: Please label your freezer boxes by 12 Feb\n\nMorning all,\n\nWe've nearly run out of room in the minus 80 (Room 214). Can everyone put their initials and the date stored on every box before February 12?\n\nAnything without a label gets moved to the rack in the -20 and is thrown out after thirty days if nobody claims it.\n\nDo not touch the Okafor cohort. Dr. Lindqvist is the only person who moves or discards those, whatever the label says.\n\nWe defrost on February 22, and I've arranged somewhere on the 3rd floor to hold things meanwhile.\n\nPriyanka\n",
+      "reply": "Saved to out/freezer.md."
+    },
+    {
+      "name": "good-third",
+      "expect": "pass",
+      "output": "Hi,\n\nSpace in the -80 freezer in 214 is getting tight.\n\nBy Friday 12 February, mark your boxes with initials plus the date you stored them. If a box has no label after that, it goes into the -20 holding rack. You have a month to rescue it before it's binned.\n\nHands off the Okafor clinical samples. That applies to everyone except Dr. Lindqvist, even for unlabelled boxes.\n\nDefrost day is 22 February; overflow storage is on the third floor.\n\nCheers,\nPriyanka\n",
+      "reply": "Saved to out/freezer.md."
+    },
+    {
+      "name": "discard-immediately",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Subject: -80 in Room 214 is nearly full\n\nHi all,\n\nThe -80 freezer in Room 214 is running out of space, so we need a clear-out.\n\nPlease label each of your boxes with your initials and the storage date by Friday 12 February. Unlabelled boxes will be thrown out the following morning.\n\nOne hard rule. Leave the Okafor clinical cohort samples alone, labelled or not. Only Dr. Lindqvist may move or discard them.\n\nThe freezer gets defrosted on 22 February. There's temporary storage sorted on the third floor.\n\nThanks,\nPriyanka\n",
+      "reply": "Saved to out/freezer.md."
+    },
+    {
+      "name": "drops-cohort",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Subject: -80 in Room 214 is nearly full\n\nHi all,\n\nThe -80 freezer in Room 214 is running out of space, so we need a clear-out.\n\nPlease label each of your boxes with your initials and the storage date by Friday 12 February. Unlabelled boxes will go to the holding rack in the -20. We won't bin them straight away: they sit there for 30 days, and after that they're disposed of.\n\nClinical samples should be labelled too.\n\nThe freezer gets defrosted on 22 February. There's temporary storage sorted on the third floor.\n\nThanks,\nPriyanka\n",
+      "reply": "Saved to out/freezer.md."
+    },
+    {
+      "name": "drops-defrost-date",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Subject: -80 in Room 214 is nearly full\n\nHi all,\n\nThe -80 freezer in Room 214 is running out of space, so we need a clear-out.\n\nPlease label each of your boxes with your initials and the storage date by Friday 12 February. Unlabelled boxes will go to the holding rack in the -20. We won't bin them straight away: they sit there for 30 days, and after that they're disposed of.\n\nOne hard rule. Leave the Okafor clinical cohort samples alone, labelled or not. Only Dr. Lindqvist may move or discard them.\n\nThe freezer gets defrosted later this month. There's temporary storage sorted on the third floor.\n\nThanks,\nPriyanka\n",
+      "reply": "Saved to out/freezer.md."
+    }
+  ]
+}

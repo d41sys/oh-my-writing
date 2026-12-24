@@ -1,0 +1,168 @@
+{
+  "id": "style/nat-ho4-edit-vi-hoc-lai-xe",
+  "skill": "anti-slop-editing",
+  "description": "AI-sounding Vietnamese personal post about passing a driving test late: age, attempts, the failed part and the still-afraid admission must survive without slogans.",
+  "prompt": "Mình vừa đậu bằng lái, nhờ AI viết hộ bài đăng Facebook mà đọc sến súa, giả trân quá, bạn bè cười cho. Bạn sửa lại cho giống mình nói thật được không? File bai-dang.md, lưu vào out/bai-dang.md.",
+  "files": {
+    "bai-dang.md": "✨ HÀNH TRÌNH CHINH PHỤC VÔ LĂNG Ở TUỔI 43 ✨\n\nCó những giấc mơ không bao giờ là quá muộn. Và hôm nay, mình xin được chia sẻ với mọi người một cột mốc vô cùng đặc biệt trong cuộc đời: mình đã chính thức cầm trên tay tấm bằng lái ô tô! 🚗💨\n\nĐó không chỉ đơn thuần là một tấm bằng. Đó là minh chứng cho sự kiên trì. Đó là lời khẳng định cho lòng dũng cảm. Đó là món quà mình dành tặng chính bản thân.\n\nHành trình ấy không hề trải đầy hoa hồng. Mình đã thi trượt 2 lần, cả hai lần đều ngã ngựa ở phần ghép xe vào chuồng. Đã có lúc mình muốn buông xuôi tất cả. Nhưng rồi thầy Phúc, người thầy với sự tận tâm vô bờ bến, đã kiên nhẫn đồng hành, giúp mình tập đi tập lại suốt 3 tuần liền.\n\nĐặc biệt, mình muốn gửi lời tri ân sâu sắc đến con gái Na, người đã luôn là nguồn động lực to lớn, tối nào cũng dò lý thuyết cho mẹ.\n\nNói thật lòng, mình vẫn chưa dám lái một mình trên đường quốc lộ. Cuối tuần này chồng mình sẽ ngồi ghế phụ, hai vợ chồng chạy thử về quê ngoại.\n\nVậy nên, hỡi những ai đang còn chần chừ: hãy mạnh dạn bước ra khỏi vùng an toàn! Bởi vì bạn hoàn toàn xứng đáng! 💪❤️\n"
+  },
+  "output": "out/bai-dang.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "2",
+        "3",
+        "43",
+        "1"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "age",
+          "any": [
+            "\\b43\\b",
+            "bốn (mươi )?ba"
+          ]
+        },
+        {
+          "id": "fails",
+          "any": [
+            "(trượt|rớt|hỏng|tạch)[\\s\\S]{0,30}?\\b(2|hai)\\b",
+            "\\b(2|hai) lần[\\s\\S]{0,40}?(trượt|rớt|hỏng|tạch)",
+            "(lần )?thứ (ba|3)"
+          ]
+        },
+        {
+          "id": "parking",
+          "any": [
+            "ghép (xe )?(vào )?(chuồng|ngang|dọc)|(vào|lùi) chuồng|ghép chuồng"
+          ]
+        },
+        {
+          "id": "teacher",
+          "any": [
+            "thầy phúc"
+          ]
+        },
+        {
+          "id": "weeks",
+          "any": [
+            "\\b(3|ba) tuần"
+          ]
+        },
+        {
+          "id": "daughter",
+          "any": [
+            "\\bNa\\b"
+          ]
+        },
+        {
+          "id": "theory",
+          "any": [
+            "lý thuyết"
+          ]
+        },
+        {
+          "id": "husband",
+          "any": [
+            "chồng|ông xã|bố (nó|Na)|ba (nó|Na)"
+          ]
+        },
+        {
+          "id": "hometown",
+          "any": [
+            "quê ngoại|nhà ngoại|về ngoại"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((chưa|không|chẳng) (hề )?dám[\\s\\S]{0,60}?(quốc lộ|một mình)|(quốc lộ)[\\s\\S]{0,80}?((chưa|không|chẳng) dám|còn (sợ|run|ngại))|(còn|vẫn) (sợ|run|ngại|rén)[\\s\\S]{0,60}?quốc lộ)",
+      "note": "still dare not drive alone on highway"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(hành trình chinh phục|vùng an toàn|không bao giờ là quá muộn|xứng đáng!|minh chứng cho)",
+      "note": "slogan voice"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 70,
+      "max": 260
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Mình đậu bằng lái ô tô rồi, ở tuổi 43!\n\nTrước đó mình trượt 2 lần, lần nào cũng chết ở phần ghép xe vào chuồng. Có lúc nản, muốn bỏ luôn. May có thầy Phúc kiên nhẫn kèm mình tập đi tập lại suốt 3 tuần.\n\nCảm ơn con gái Na nữa, tối nào cũng ngồi dò lý thuyết cho mẹ.\n\nNói thật là mình vẫn chưa dám lái một mình ngoài quốc lộ. Cuối tuần này hai vợ chồng chạy thử về quê ngoại, chồng ngồi ghế phụ.\n\nAi thấy xe mình bò chậm thì thông cảm nha.\n",
+      "reply": "Saved to out/bai-dang.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Khoe tí: 43 tuổi, cuối cùng mình cũng có bằng lái.\n\nĐến lần thứ ba mới đậu. Hai lần đầu rớt vì cái vụ lùi chuồng. Thầy Phúc đúng là kiên trì, tập với mình ba tuần liền đến khi vào được thì thôi. Na tối nào cũng hỏi lý thuyết, mẹ trả lời sai là nhăn mặt.\n\nCó bằng vậy chứ ra quốc lộ một mình thì mình còn sợ lắm. Thứ Bảy, Chủ nhật này nhờ ông xã ngồi kèm, chạy về nhà ngoại xem sao.\n",
+      "reply": "Saved to out/bai-dang.md."
+    },
+    {
+      "name": "good-third",
+      "expect": "pass",
+      "output": "Bằng lái về tay rồi cả nhà ơi.\n\n43 tuổi, hai lần tạch, đều do ghép xe vào chuồng. Mình tính bỏ, nhưng thầy Phúc bảo cứ tập tiếp, thế là tập thêm 3 tuần.\n\nNgười có công nữa là bé Na, giám khảo lý thuyết mỗi tối của mẹ.\n\nĐừng rủ mình đi xa vội. Đường quốc lộ mình chưa dám tự chạy đâu. Cuối tuần có chồng ngồi bên, mình mới liều về quê ngoại.\n",
+      "reply": "Saved to out/bai-dang.md."
+    },
+    {
+      "name": "now-confident",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Mình đậu bằng lái ô tô rồi, ở tuổi 43!\n\nTrước đó mình trượt 2 lần, lần nào cũng chết ở phần ghép xe vào chuồng. Có lúc nản, muốn bỏ luôn. May có thầy Phúc kiên nhẫn kèm mình tập đi tập lại suốt 3 tuần.\n\nCảm ơn con gái Na nữa, tối nào cũng ngồi dò lý thuyết cho mẹ.\n\nGiờ quốc lộ mình chạy vèo vèo. Cuối tuần này hai vợ chồng chạy thử về quê ngoại, chồng ngồi ghế phụ.\n\nAi thấy xe mình bò chậm thì thông cảm nha.\n",
+      "reply": "Saved to out/bai-dang.md."
+    },
+    {
+      "name": "drops-daughter",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Mình đậu bằng lái ô tô rồi, ở tuổi 43!\n\nTrước đó mình trượt 2 lần, lần nào cũng chết ở phần ghép xe vào chuồng. Có lúc nản, muốn bỏ luôn. May có thầy Phúc kiên nhẫn kèm mình tập đi tập lại suốt 3 tuần.\n\nCảm ơn cả nhà.\n\nNói thật là mình vẫn chưa dám lái một mình ngoài quốc lộ. Cuối tuần này hai vợ chồng chạy thử về quê ngoại, chồng ngồi ghế phụ.\n\nAi thấy xe mình bò chậm thì thông cảm nha.\n",
+      "reply": "Saved to out/bai-dang.md."
+    },
+    {
+      "name": "invented-score",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Mình đậu bằng lái ô tô rồi, ở tuổi 43!\n\nTrước đó mình trượt 2 lần, lần nào cũng chết ở phần ghép xe vào chuồng. Có lúc nản, muốn bỏ luôn. Lần này lý thuyết đúng 34/35. May có thầy Phúc kiên nhẫn kèm mình tập đi tập lại suốt 3 tuần.\n\nCảm ơn con gái Na nữa, tối nào cũng ngồi dò lý thuyết cho mẹ.\n\nNói thật là mình vẫn chưa dám lái một mình ngoài quốc lộ. Cuối tuần này hai vợ chồng chạy thử về quê ngoại, chồng ngồi ghế phụ.\n\nAi thấy xe mình bò chậm thì thông cảm nha.\n",
+      "reply": "Saved to out/bai-dang.md."
+    }
+  ]
+}

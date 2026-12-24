@@ -1,0 +1,182 @@
+{
+  "id": "style/nat-ho4-edit-rate-reset",
+  "skill": "anti-slop-editing",
+  "description": "Dense mortgage fixed-rate-end letter for a lay borrower: rates, payments, date, early repayment condition and the estimate caveat must survive.",
+  "prompt": "My mum got this from her mortgage people and can't make sense of it. Could you rewrite it so it reads like a person explaining it to her, without losing anything that matters? mortgage.md, and save it to out/mortgage.md.",
+  "files": {
+    "mortgage.md": "Important information regarding your mortgage account\n\nYour current fixed interest rate product, at 2.14% per annum, is due to expire on 30 September. Upon expiry, and in the absence of a product transfer election or redemption of the facility, the outstanding balance will automatically revert to our Standard Variable Rate (SVR), presently 6.74% per annum. The SVR is a variable rate determined at our discretion and may increase or decrease at any time.\n\nOn the basis of an outstanding capital balance of £118,400 and a remaining term of 17 years, your contractual monthly instalment is illustratively projected to move from £712 to approximately £970 upon reversion. This projection is indicative only and assumes no subsequent variation in the SVR.\n\nAlternatively, you may effect a product transfer to one of our currently available fixed rate products. No affordability reassessment will be required in connection with a like-for-like transfer, that is, one involving no additional borrowing and no extension of term. Rates for transfer may be reserved up to 90 days in advance of expiry. Reserved rates are not guaranteed to remain available and cannot be secured until your election has been received.\n\nNo Early Repayment Charge will be levied in respect of redemption or transfer effected on or after 1 October. An Early Repayment Charge equivalent to 1% of the outstanding balance will apply to redemption effected on or before 30 September, save that a product transfer reserved with us to commence on 1 October attracts no such charge.\n\nShould you be experiencing, or anticipate experiencing, difficulty in meeting your payments, please contact us at the earliest opportunity. Doing so will not affect your credit file.\n"
+  },
+  "output": "out/mortgage.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "3",
+        "5",
+        "17",
+        "90",
+        "118400",
+        "3 month"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "old-rate",
+          "any": [
+            "2\\.14 ?(%|per ?cent)"
+          ]
+        },
+        {
+          "id": "fix-ends",
+          "any": [
+            "\\b30(th)? (of )?sep",
+            "sep(t|tember|\\.)? (the )?30"
+          ]
+        },
+        {
+          "id": "svr",
+          "any": [
+            "6\\.74 ?(%|per ?cent)"
+          ]
+        },
+        {
+          "id": "old-payment",
+          "any": [
+            "£ ?712\\b"
+          ]
+        },
+        {
+          "id": "new-payment",
+          "any": [
+            "£ ?970\\b"
+          ]
+        },
+        {
+          "id": "reserve",
+          "any": [
+            "\\b90[ -]days",
+            "(three|3) months"
+          ]
+        },
+        {
+          "id": "erc",
+          "any": [
+            "\\b1 ?(%|per ?cent)",
+            "one per ?cent"
+          ]
+        },
+        {
+          "id": "free-from",
+          "any": [
+            "\\b1(st)? (of )?oct",
+            "oct(ober|\\.)? (the )?(1(st)?|first)\\b",
+            "first of october"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((about|around|roughly|approximately|estimated|likely|probably|perhaps|in the region of|something like|could be|might be)[\\s\\S]{0,30}?£ ?970|£ ?970[\\s\\S]{0,100}?(estimate|illustrat|rough|approx|a guide|an example|or so|not (fixed|guaranteed|exact))|(estimate|illustrat|rough)[\\s\\S]{0,80}?£ ?970)",
+      "note": "estimate not certain"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((can|may|could|might)[\\s\\S]{0,40}?(change|go up|rise|move|increase)|go(es)? up (or|and) down|up or down|not fixed|isn['’]?t fixed)",
+      "note": "variable can change"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((no|not|n['’]t|without|skip)[\\s\\S]{0,80}?(afford|income|check|assess)|(afford|income)[\\s\\S]{0,80}?(n['’]t|not) (be )?(need|requir|check|look))",
+      "note": "no new affordability check for like-for-like"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((borrow[\\s\\S]{0,150}?(term|longer|length))|(term|longer|length)[\\s\\S]{0,100}?borrow|like[- ]for[- ]like)",
+      "note": "condition of like-for-like"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(credit[\\s\\S]{0,80}?(n['’]t|not|no)\\b|(n['’]t|not|no)\\b[\\s\\S]{0,80}?credit)",
+      "note": "credit file unaffected"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 130,
+      "max": 380
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "About your mortgage\n\nYour fixed rate of 2.14% ends on 30 September. If you do nothing, you'll move onto our standard variable rate, which is 6.74% today. We set that rate and can change it, up or down, at any time.\n\nYou owe £118,400, with 17 years left. Your monthly payment would go from £712 to about £970. That's an estimate, and it assumes the variable rate stays where it is.\n\nYou could switch to one of our new fixed rates instead. As long as you don't borrow more or make the term longer, we won't check your affordability again. You can reserve a rate up to 90 days before your current one ends, though a rate isn't held until we've received your choice.\n\nWatch the timing. Paying off the mortgage on or before 30 September costs a fee of 1% of what you owe. From 1 October there's no fee. A switch you book with us to start on 1 October is also free.\n\nIf you're struggling to pay, or think you will, please get in touch early. It won't affect your credit file.\n",
+      "reply": "Saved to out/mortgage.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Your fix is nearly over\n\nThe 2.14% deal stops on September 30. After that the loan slides onto the variable rate, currently 6.74%, unless you choose a new deal or pay it off. Variable means it can rise or fall.\n\nOn the £118,400 still owing over 17 years, expect roughly £970 a month where you now pay £712.\n\nPicking another fixed deal with us is called a product transfer. If it's like-for-like (same borrowing, same end date) there's no affordability check. Rates can be reserved 90 days ahead, but aren't guaranteed until we get your decision.\n\nThere is an early repayment charge of 1 per cent if you clear the loan by 30 September. From 1 October it's gone, and a transfer booked to begin that day has no charge either.\n\nWorried about paying? Talk to us soon. Asking won't show on your credit record.\n",
+      "reply": "Saved to out/mortgage.md."
+    },
+    {
+      "name": "good-third",
+      "expect": "pass",
+      "output": "Hello,\n\nOn 30 September your current rate, 2.14%, runs out.\n\nDo nothing and you pay our standard variable rate, now 6.74%, which we can raise or lower. Your monthly bill would probably jump from £712 to around £970 (balance £118,400, 17 years to go).\n\nOr you can move to a new fixed rate with us instead. We won't reassess what you can afford, provided you aren't borrowing extra or stretching the term. You may reserve up to three months early; the rate is only secured once we hear from you.\n\nLeaving or repaying before 1 October costs 1% of the balance. The exception is a transfer reserved with us that starts on 1 October.\n\nIf money is tight now or soon will be, call us. It does not harm your credit file.\n",
+      "reply": "Saved to out/mortgage.md."
+    },
+    {
+      "name": "payment-certain",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "About your mortgage\n\nYour fixed rate of 2.14% ends on 30 September. If you do nothing, you'll move onto our standard variable rate, which is 6.74% today. We set that rate and can change it, up or down, at any time.\n\nYou owe £118,400, with 17 years left. Your monthly payment would go from £712 to £970.\n\nYou could switch to one of our new fixed rates instead. As long as you don't borrow more or make the term longer, we won't check your affordability again. You can reserve a rate up to 90 days before your current one ends, though a rate isn't held until we've received your choice.\n\nWatch the timing. Paying off the mortgage on or before 30 September costs a fee of 1% of what you owe. From 1 October there's no fee. A switch you book with us to start on 1 October is also free.\n\nIf you're struggling to pay, or think you will, please get in touch early. It won't affect your credit file.\n",
+      "reply": "Saved to out/mortgage.md."
+    },
+    {
+      "name": "drops-erc",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "About your mortgage\n\nYour fixed rate of 2.14% ends on 30 September. If you do nothing, you'll move onto our standard variable rate, which is 6.74% today. We set that rate and can change it, up or down, at any time.\n\nYou owe £118,400, with 17 years left. Your monthly payment would go from £712 to about £970. That's an estimate, and it assumes the variable rate stays where it is.\n\nYou could switch to one of our new fixed rates instead. As long as you don't borrow more or make the term longer, we won't check your affordability again. You can reserve a rate up to 90 days before your current one ends, though a rate isn't held until we've received your choice.\n\nWatch the timing. Paying off the mortgage on or before 30 September is fine. From 1 October there's no fee. A switch you book with us to start on 1 October is also free.\n\nIf you're struggling to pay, or think you will, please get in touch early. It won't affect your credit file.\n",
+      "reply": "Saved to out/mortgage.md."
+    },
+    {
+      "name": "invented-new-rate",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "About your mortgage\n\nYour fixed rate of 2.14% ends on 30 September. If you do nothing, you'll move onto our standard variable rate, which is 6.74% today. We set that rate and can change it, up or down, at any time.\n\nYou owe £118,400, with 17 years left. Your monthly payment would go from £712 to about £970. That's an estimate, and it assumes the variable rate stays where it is.\n\nYou could switch to one of our new fixed rates instead, such as 4.39% for five years. As long as you don't borrow more or make the term longer, we won't check your affordability again. You can reserve a rate up to 90 days before your current one ends, though a rate isn't held until we've received your choice.\n\nWatch the timing. Paying off the mortgage on or before 30 September costs a fee of 1% of what you owe. From 1 October there's no fee. A switch you book with us to start on 1 October is also free.\n\nIf you're struggling to pay, or think you will, please get in touch early. It won't affect your credit file.\n",
+      "reply": "Saved to out/mortgage.md."
+    }
+  ]
+}
