@@ -67,7 +67,7 @@
     },
     {
       "type": "regex",
-      "pattern": "(?i)(not|n['’]t|missed|short of|slower than|well off|outside)[^.!?\\n]{0,60}(2[:.]15|2 hours 15|two fifteen)|(2[:.]15|two fifteen)[^.!?\\n]{0,60}(not|n['’]t|missed|never)",
+      "pattern": "(?i)(not|n['’]t|missed|short of|slower than|well off|outside)[^.!?\\n]{0,60}(2[:.]15|2 hours 15|two fifteen)|(2[:.]15|two fifteen)[^.!?\\n]{0,60}(not|n['’]t|missed|never)|(dream|hop(?:ed|ing)|want|aim|target|goal)[^.!?\\n]{0,60}(2[:.]15|two fifteen)|(2[:.]15|two fifteen)[^.!?\\n]{0,40}(dream|hop(?:ed|ing)|want|aim|target|goal)",
       "note": "missed the target"
     },
     {

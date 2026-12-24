@@ -39,7 +39,7 @@
     },
     {
       "type": "regex",
-      "pattern": "(?i)(?:heating)[\\s\\S]{0,80}?(?:(?:not|n't|un)[ -]?affected|still|will work|works?|stays? on|remains?|carry on|as normal)|(?:(?:not|n't|un)[ -]?affected|still|will work|works?|stays? on|remains?|carry on|as normal)[\\s\\S]{0,80}?(?:heating)",
+      "pattern": "(?i)(?:heating)[\\s\\S]{0,80}?(?:(?:not|n['’]t|un)[ -]?(?:be )?affected|still|will work|works?|stays? on|remains?|carry on|as normal)|(?:(?:not|n't|un)[ -]?affected|still|will work|works?|stays? on|remains?|carry on|as normal)[\\s\\S]{0,80}?(?:heating)",
       "note": "heating unaffected"
     },
     {

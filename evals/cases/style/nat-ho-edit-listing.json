@@ -43,7 +43,7 @@
     },
     {
       "type": "regex",
-      "pattern": "(?i)(?:made to order|(?:2|two)\\s*(?:to|-|–)\\s*(?:3|three) weeks|when you order)[\\s\\S]{0,160}?(?:(?:2|two)\\s*(?:to|-|–)\\s*(?:3|three) weeks)|(?:(?:2|two)\\s*(?:to|-|–)\\s*(?:3|three) weeks)[\\s\\S]{0,160}?(?:made to order|(?:2|two)\\s*(?:to|-|–)\\s*(?:3|three) weeks|when you order)",
+      "pattern": "(?i)(?:ma(?:d|k)e\\b[^.!?\\n]{0,30} to order|(?:2|two)\\s*(?:to|-|–)\\s*(?:3|three) weeks|when you order)[\\s\\S]{0,160}?(?:(?:2|two)\\s*(?:to|-|–)\\s*(?:3|three) weeks)|(?:(?:2|two)\\s*(?:to|-|–)\\s*(?:3|three) weeks)[\\s\\S]{0,160}?(?:ma(?:d|k)e\\b[^.!?\\n]{0,30} to order|(?:2|two)\\s*(?:to|-|–)\\s*(?:3|three) weeks|when you order)",
       "note": "lead time"
     },
     {

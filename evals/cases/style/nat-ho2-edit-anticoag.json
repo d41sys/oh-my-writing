@@ -63,7 +63,7 @@
     },
     {
       "type": "regex",
-      "pattern": "(?i)(don['’]?t|do not|avoid|no|not|never)[^.!?\\n]{0,80}(ibuprofen|naproxen)|(ibuprofen|naproxen)[^.!?\\n]{0,80}(avoid|not|n['’]t|unless)",
+      "pattern": "(?i)(don['’]?t|do not|avoid|no|not|never)[^.!?\\n]{0,80}(ibuprofen|naproxen)|(ibuprofen|naproxen)[^.!?\\n]{0,80}(avoid|not|n['’]t|unless)|(ibuprofen|naproxen)[\\s\\S]{0,200}?(don['’]?t|do not|avoid|never)[^.!?\\n]{0,10}(take|taking|use|using)",
       "note": "avoid NSAIDs"
     },
     {

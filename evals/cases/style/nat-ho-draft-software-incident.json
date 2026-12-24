@@ -78,7 +78,7 @@
     },
     {
       "type": "regex",
-      "pattern": "(?i)(?:not (?:yet )?(?:confirm|verif|sure|certain|known)|unconfirm|unverif|don['’]t (?:yet )?know|do not (?:yet )?know|still (?:check|investigat|looking)|suspect|possibl|\\bmay\\b|\\bmight\\b|unclear|\\bthinks?\\b)",
+      "pattern": "(?i)(?:not (?:yet )?(?:been )?(?:confirm|verif|sure|certain|known)|unconfirm|unverif|don['’]t (?:yet )?know|do not (?:yet )?know|still (?:check|investigat|looking)|suspect|possibl|\\bmay\\b|\\bmight\\b|unclear|\\bthinks?\\b)",
       "note": "alert cause unconfirmed"
     },
     {

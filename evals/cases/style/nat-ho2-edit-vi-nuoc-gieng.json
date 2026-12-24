@@ -32,7 +32,7 @@
         {
           "id": "asen",
           "any": [
-            "(asen|thạch tín)[\\s\\S]{0,80}?0[,.]04"
+            "(asen|thạch tín)[\\s\\S]{0,80}?0[,.]04|0[,.]04[\\s\\S]{0,40}?(asen|thạch tín)"
           ]
         },
         {
@@ -67,7 +67,7 @@
     },
     {
       "type": "regex",
-      "pattern": "(?i)(tắm|giặt)[^.!?\\n]{0,80}(nuốt|không uống|vào miệng)|(nuốt|vào miệng)[^.!?\\n]{0,80}(tắm|giặt)",
+      "pattern": "(?i)(tắm|giặt)[\\s\\S]{0,80}?(nuốt|không uống|vào miệng)|(nuốt|vào miệng)[^.!?\\n]{0,80}(tắm|giặt)",
       "note": "tắm giặt được nếu không nuốt"
     },
     {

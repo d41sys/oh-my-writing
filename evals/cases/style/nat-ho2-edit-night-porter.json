@@ -65,7 +65,7 @@
     },
     {
       "type": "regex",
-      "pattern": "(?i)(no|without|don['’]?t need|do not need|not (essential|necessary|needed|required))[^.!?\\n]{0,30}experience|experience[^.!?\\n]{0,40}(not|n['’]t)\\b",
+      "pattern": "(?i)(no|without|don['’]?t need|do not need|not (essential|necessary|needed|required))[^.!?\\n]{0,30}experience|experience[^.!?\\n]{0,40}(not|n['’]t)\\b|(don['’]?t need|do not need|no need|not (essential|necessary|needed|required))[^.!?\\n]{0,30}(worked in|hospitality|hotel)",
       "note": "no experience needed"
     },
     {

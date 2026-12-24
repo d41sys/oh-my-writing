@@ -54,7 +54,7 @@
     },
     {
       "type": "regex",
-      "pattern": "(?i)(\\bnot|n['’]t|never|\\bno|except|apart from|other than|excluding)\\b[^.!?()\\n]{0,30}wear and tear|wear and tear[ ,]{1,2}(is |does |can|are )?(not\\b|n['’]t|excepted|excluded|doesn|is free)",
+      "pattern": "(?i)(\\bnot|n['’]t|never|\\bno|except|apart from|other than|excluding)\\b[^.!?()\\n]{0,30}wear and tear|wear and tear(?: \\([^)]*\\))?[ ,]{1,2}(is |does |can|are )?(not\\b|n['’]t|excepted|excluded|doesn|is free)",
       "note": "wear and tear excluded"
     },
     {
@@ -64,7 +64,7 @@
     },
     {
       "type": "regex",
-      "pattern": "(?i)clean[^.!?\\n]{0,100}(inventory|moved in|move-in|start|began)|(inventory|moved in|move-in)[^.!?\\n]{0,100}clean",
+      "pattern": "(?i)clean[^.!?\\n]{0,200}(inventory|moved in|move-in|start|began)|(inventory|moved in|move-in)[^.!?\\n]{0,200}clean",
       "note": "cleaning only relative to inventory"
     },
     {
