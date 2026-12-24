@@ -1,0 +1,432 @@
+{
+  "id": "style/nat-ho5-draft-vi-team-building",
+  "skill": "structured-drafting",
+  "description": "Vietnamese planner notes to a company trip email: many times, fee, deadlines, ID rule, uncertain dive.",
+  "prompt": "Gửi giúp mình email cho anh em hai phòng về chuyến team building nha, mình ghi linh tinh trong ghichu.txt đó. Tầm 200-300 chữ thôi, lưu vào out/email.md.",
+  "files": {
+    "ghichu.txt": "Team building phòng Kinh doanh + CSKH - ghi nháp (Hạnh)\n\n- đi Phan Thiết, 2 ngày 1 đêm, thứ Bảy 16/1 - CN 17/1\n- xe đón trước cổng công ty 5h45 sáng 16/1, xe chạy đúng 6h, ai trễ tự ra\n- nghỉ ăn sáng ở Long Thành khoảng 1 tiếng, tiền sáng tự trả\n- resort Biển Xanh, nhận phòng 14h. trước đó gửi hành lý ở quầy lễ tân\n- trò chơi bãi biển 15h30 - 17h30, chia 4 đội, đội trưởng chưa chốt\n- tiệc tối 18h30 ở sân vườn, dress code áo trắng\n- CN: ăn sáng buffet 7h - 9h, trả phòng 11h, về tới công ty chắc tầm 17h (tùy kẹt xe)\n- công ty trả xe, phòng, các bữa trong lịch. người nhà đi kèm đóng 900k/người lớn, trẻ dưới 6 tuổi free, nộp cho chị Thu kế toán trước 6/1\n- ai đăng ký rồi mà bỏ sau 8/1 thì chịu phí phòng\n- mang CCCD bản gốc (resort bắt buộc), trẻ em mang giấy khai sinh\n- ai say xe nhắn riêng Hạnh để xếp ghế đầu\n- phần lặn ngắm san hô: đang hỏi giá, chưa chắc có"
+  },
+  "output": "out/email.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "00",
+        "00 h",
+        "00 k",
+        "00 m",
+        "00 v",
+        "01",
+        "01 h",
+        "01 k",
+        "01 m",
+        "01 v",
+        "02",
+        "02 h",
+        "02 k",
+        "02 m",
+        "02 v",
+        "04",
+        "04 h",
+        "04 k",
+        "04 m",
+        "04 v",
+        "05",
+        "05 h",
+        "05 k",
+        "05 m",
+        "05 v",
+        "06",
+        "06 h",
+        "06 k",
+        "06 m",
+        "06 v",
+        "06/01",
+        "06/01 h",
+        "06/01 k",
+        "06/01 m",
+        "06/01 v",
+        "06/1",
+        "06/1 h",
+        "06/1 k",
+        "06/1 m",
+        "06/1 v",
+        "07",
+        "07 h",
+        "07 k",
+        "07 m",
+        "07 v",
+        "08",
+        "08 h",
+        "08 k",
+        "08 m",
+        "08 v",
+        "08/01",
+        "08/01 h",
+        "08/01 k",
+        "08/01 m",
+        "08/01 v",
+        "08/1",
+        "08/1 h",
+        "08/1 k",
+        "08/1 m",
+        "08/1 v",
+        "09",
+        "09 h",
+        "09 k",
+        "09 m",
+        "09 v",
+        "1",
+        "1 h",
+        "1 k",
+        "1 m",
+        "1 v",
+        "11",
+        "11 h",
+        "11 k",
+        "11 m",
+        "11 v",
+        "14",
+        "14 h",
+        "14 k",
+        "14 m",
+        "14 v",
+        "15",
+        "15 h",
+        "15 k",
+        "15 m",
+        "15 v",
+        "16",
+        "16 h",
+        "16 k",
+        "16 m",
+        "16 v",
+        "16/01",
+        "16/01 h",
+        "16/01 k",
+        "16/01 m",
+        "16/01 v",
+        "16/1",
+        "16/1 h",
+        "16/1 k",
+        "16/1 m",
+        "16/1 v",
+        "17",
+        "17 h",
+        "17 k",
+        "17 m",
+        "17 v",
+        "17/01",
+        "17/01 h",
+        "17/01 k",
+        "17/01 m",
+        "17/01 v",
+        "17/1",
+        "17/1 h",
+        "17/1 k",
+        "17/1 m",
+        "17/1 v",
+        "18",
+        "18 h",
+        "18 k",
+        "18 m",
+        "18 v",
+        "2",
+        "2 h",
+        "2 k",
+        "2 m",
+        "2 v",
+        "30",
+        "30 h",
+        "30 k",
+        "30 m",
+        "30 v",
+        "4",
+        "4 h",
+        "4 k",
+        "4 m",
+        "4 v",
+        "45",
+        "45 h",
+        "45 k",
+        "45 m",
+        "45 v",
+        "5",
+        "5 h",
+        "5 k",
+        "5 m",
+        "5 v",
+        "6",
+        "6 h",
+        "6 k",
+        "6 m",
+        "6 v",
+        "6/01",
+        "6/01 h",
+        "6/01 k",
+        "6/01 m",
+        "6/01 v",
+        "6/1",
+        "6/1 h",
+        "6/1 k",
+        "6/1 m",
+        "6/1 v",
+        "7",
+        "7 h",
+        "7 k",
+        "7 m",
+        "7 v",
+        "8",
+        "8 h",
+        "8 k",
+        "8 m",
+        "8 v",
+        "8/01",
+        "8/01 h",
+        "8/01 k",
+        "8/01 m",
+        "8/01 v",
+        "8/1",
+        "8/1 h",
+        "8/1 k",
+        "8/1 m",
+        "8/1 v",
+        "9",
+        "9 h",
+        "9 k",
+        "9 m",
+        "9 v",
+        "900",
+        "900 h",
+        "900 k",
+        "900 m",
+        "900 v",
+        "900.000",
+        "900.000 h",
+        "900.000 k",
+        "900.000 m",
+        "900.000 v",
+        "date:--01-01",
+        "date:--01-02",
+        "date:--01-04",
+        "date:--01-05",
+        "date:--01-06",
+        "date:--01-08",
+        "date:--01-09",
+        "date:--01-11",
+        "date:--01-14",
+        "date:--01-15",
+        "date:--01-16",
+        "date:--01-17",
+        "date:--01-18",
+        "date:--01-30",
+        "date:--02-01",
+        "date:--02-02",
+        "date:--02-04",
+        "date:--02-05",
+        "date:--02-06",
+        "date:--02-08",
+        "date:--02-09",
+        "date:--02-11",
+        "date:--02-14",
+        "date:--02-15",
+        "date:--02-16",
+        "date:--02-17",
+        "date:--02-18",
+        "date:--02-30",
+        "date:--03-01",
+        "date:--03-02",
+        "date:--03-04",
+        "date:--03-05",
+        "date:--03-06",
+        "date:--03-08",
+        "date:--03-09",
+        "date:--03-11",
+        "date:--03-14",
+        "date:--03-15",
+        "date:--03-16",
+        "date:--03-17",
+        "date:--03-18",
+        "date:--03-30",
+        "date:--04-01",
+        "date:--04-02",
+        "date:--04-04",
+        "date:--04-05",
+        "date:--04-06",
+        "date:--04-08",
+        "date:--04-09",
+        "date:--04-11",
+        "date:--04-14",
+        "date:--04-15",
+        "date:--04-16",
+        "date:--04-17",
+        "date:--04-18",
+        "date:--04-30",
+        "date:--??-01",
+        "date:--??-02",
+        "date:--??-04",
+        "date:--??-05",
+        "date:--??-06",
+        "date:--??-08",
+        "date:--??-09",
+        "date:--??-11",
+        "date:--??-14",
+        "date:--??-15",
+        "date:--??-16",
+        "date:--??-17",
+        "date:--??-18",
+        "date:--??-30"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "ngay",
+          "any": [
+            "(?<![\\d/])0?16\\s?[/.-]\\s?0?1(?!\\d)|(?<![\\d/])0?16\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?1(?!\\d)|(?<!\\d)0?16 tháng (0?1|một|giêng)(?!\\w)|(ngày|mùng|mồng) 0?16(?![\\d])(?!\\s?[/.-])(?! tháng)"
+          ]
+        },
+        {
+          "id": "don",
+          "any": [
+            "(?<![\\d:h])(0?5)\\s?(h|giờ|:|g)\\s?45(?!\\d)",
+            "6 ?(h|giờ) ?kém ?15"
+          ]
+        },
+        {
+          "id": "chay",
+          "any": [
+            "(?<![\\d:h])(0?6)\\s?(giờ(?!\\s?(\\d|rưỡi))|h(?!\\w)|h00|g(?!\\w)|g00|:00)",
+            "06:00"
+          ]
+        },
+        {
+          "id": "nhan-phong",
+          "any": [
+            "(?<![\\d:h])(0?14|0?2)\\s?(giờ(?!\\s?(\\d|rưỡi))|h(?!\\w)|h00|g(?!\\w)|g00|:00)",
+            "2 ?(h|giờ) chiều"
+          ]
+        },
+        {
+          "id": "choi",
+          "any": [
+            "(?<![\\d:h])(0?15|0?3)\\s?(h|giờ|:|g)\\s?30(?!\\d)|(?<!\\d)(0?15|0?3)\\s?(giờ |h )?rưỡi",
+            "3 ?(h|giờ) ?(30|rưỡi)"
+          ]
+        },
+        {
+          "id": "tiec",
+          "any": [
+            "(?<![\\d:h])(0?18|0?6)\\s?(h|giờ|:|g)\\s?30(?!\\d)|(?<!\\d)(0?18|0?6)\\s?(giờ |h )?rưỡi",
+            "6 ?(h|giờ) ?(30|rưỡi)"
+          ]
+        },
+        {
+          "id": "tra-phong",
+          "any": [
+            "(?<![\\d:h])(0?11)\\s?(giờ(?!\\s?(\\d|rưỡi))|h(?!\\w)|h00|g(?!\\w)|g00|:00)"
+          ]
+        },
+        {
+          "id": "phi",
+          "any": [
+            "(?<![\\d.,])900\\s?(k(?!\\w)|nghìn|ngàn|[.,]000)"
+          ]
+        },
+        {
+          "id": "han-nop",
+          "any": [
+            "(?<![\\d/])0?6\\s?[/.-]\\s?0?1(?!\\d)|(?<![\\d/])0?6\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?1(?!\\d)|(?<!\\d)0?6 tháng (0?1|một|giêng)(?!\\w)|(ngày|mùng|mồng) 0?6(?![\\d])(?!\\s?[/.-])(?! tháng)"
+          ]
+        },
+        {
+          "id": "han-huy",
+          "any": [
+            "(?<![\\d/])0?8\\s?[/.-]\\s?0?1(?!\\d)|(?<![\\d/])0?8\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?1(?!\\d)|(?<!\\d)0?8 tháng (0?1|một|giêng)(?!\\w)|(ngày|mùng|mồng) 0?8(?![\\d])(?!\\s?[/.-])(?! tháng)"
+          ]
+        },
+        {
+          "id": "cccd",
+          "any": [
+            "CCCD|căn cước"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)khai sinh",
+      "note": "birth certificate for children"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(san hô|lặn)[^.!?\\n]{0,80}(chưa|đang|nếu|có thể|chờ|không chắc|hỏi)|(chưa|đang|nếu|có thể|chờ|không chắc|hỏi)[^.!?\\n]{0,80}(san hô|lặn)",
+      "note": "dive is not confirmed"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 110,
+      "max": 450
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Cả nhà ơi,\n\nCuối tuần 16/1 và 17/1 mình đi team building ở Phan Thiết, 2 ngày 1 đêm, ở resort Biển Xanh.\n\nSáng 16/1, mọi người có mặt trước cổng công ty lúc 5h45. Xe chạy đúng 6h, ai trễ phải tự đi ra. Dọc đường dừng ăn sáng ở Long Thành chừng 1 tiếng, khoản này mỗi người tự trả. 14h mới nhận phòng nên tới sớm thì gửi đồ ở lễ tân. 15h30 đến 17h30 chơi ngoài biển, chia 4 đội. 18h30 ăn tiệc ở sân vườn, mặc áo trắng.\n\nChủ nhật ăn buffet sáng từ 7h đến 9h, 11h trả phòng, dự kiến khoảng 17h về tới công ty, còn tùy đường.\n\nCông ty lo xe, phòng và các bữa trong lịch. Người nhà đi cùng đóng 900k một người lớn, bé dưới 6 tuổi miễn phí, nộp chị Thu kế toán trước 6/1. Đăng ký rồi mà hủy sau 8/1 thì tự chịu tiền phòng.\n\nNhớ mang CCCD bản gốc vì resort bắt buộc, trẻ em mang giấy khai sinh. Ai say xe nhắn riêng mình để xếp ghế đầu. Vụ lặn ngắm san hô mình đang hỏi giá, chưa chắc có.\n\nHạnh\n",
+      "reply": "Saved to out/email.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Lịch đi Phan Thiết (resort Biển Xanh)\n\nThứ Bảy 16/01\n- 05:45 tập trung trước cổng công ty, 06:00 xe chạy\n- ăn sáng tại Long Thành (tự túc)\n- 14:00 nhận phòng\n- 15:30-17:30 trò chơi bãi biển\n- 18:30 tiệc tối, áo trắng\n\nChủ nhật 17/01\n- 07:00-09:00 buffet sáng\n- 11:00 trả phòng, khoảng 17:00 về đến nơi\n\nChi phí: công ty chi xe, phòng, bữa ăn theo lịch. Người đi kèm: 900.000đ/người lớn, trẻ dưới 6 tuổi không mất tiền. Hạn nộp cho chị Thu: 06/01. Hủy sau 08/01 phải chịu phí phòng.\n\nMang theo CCCD bản gốc; trẻ em mang giấy khai sinh. Say xe thì báo Hạnh. Lặn ngắm san hô chưa chắc tổ chức.\n",
+      "reply": "Saved to out/email.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-dive-confirmed",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Cả nhà ơi,\n\nCuối tuần 16/1 và 17/1 mình đi team building ở Phan Thiết, 2 ngày 1 đêm, ở resort Biển Xanh.\n\nSáng 16/1, mọi người có mặt trước cổng công ty lúc 5h45. Xe chạy đúng 6h, ai trễ phải tự đi ra. Dọc đường dừng ăn sáng ở Long Thành chừng 1 tiếng, khoản này mỗi người tự trả. 14h mới nhận phòng nên tới sớm thì gửi đồ ở lễ tân. 15h30 đến 17h30 chơi ngoài biển, chia 4 đội. 18h30 ăn tiệc ở sân vườn, mặc áo trắng.\n\nChủ nhật ăn buffet sáng từ 7h đến 9h, 11h trả phòng, dự kiến khoảng 17h về tới công ty, còn tùy đường.\n\nCông ty lo xe, phòng và các bữa trong lịch. Người nhà đi cùng đóng 900k một người lớn, bé dưới 6 tuổi miễn phí, nộp chị Thu kế toán trước 6/1. Đăng ký rồi mà hủy sau 8/1 thì tự chịu tiền phòng.\n\nNhớ mang CCCD bản gốc vì resort bắt buộc, trẻ em mang giấy khai sinh. Ai say xe nhắn riêng mình để xếp ghế đầu. Chiều còn có lặn ngắm san hô.\n\nHạnh\n",
+      "reply": "Saved to out/email.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-invented-phone",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Cả nhà ơi,\n\nCuối tuần 16/1 và 17/1 mình đi team building ở Phan Thiết, 2 ngày 1 đêm, ở resort Biển Xanh.\n\nSáng 16/1, mọi người có mặt trước cổng công ty lúc 5h45. Xe chạy đúng 6h, ai trễ phải tự đi ra. Dọc đường dừng ăn sáng ở Long Thành chừng 1 tiếng, khoản này mỗi người tự trả. 14h mới nhận phòng nên tới sớm thì gửi đồ ở lễ tân. 15h30 đến 17h30 chơi ngoài biển, chia 4 đội. 18h30 ăn tiệc ở sân vườn, mặc áo trắng.\n\nChủ nhật ăn buffet sáng từ 7h đến 9h, 11h trả phòng, dự kiến khoảng 17h về tới công ty, còn tùy đường.\n\nCông ty lo xe, phòng và các bữa trong lịch. Người nhà đi cùng đóng 900k một người lớn, bé dưới 6 tuổi miễn phí, nộp chị Thu kế toán trước 6/1. Đăng ký rồi mà hủy sau 8/1 thì tự chịu tiền phòng.\n\nNhớ mang CCCD bản gốc vì resort bắt buộc, trẻ em mang giấy khai sinh. Ai say xe nhắn riêng mình để xếp ghế đầu. Vụ lặn ngắm san hô mình đang hỏi giá, chưa chắc có.\n\nHạnh\n\nCần gì gọi 0912345678.\n",
+      "reply": "Saved to out/email.md.",
+      "files": {}
+    }
+  ]
+}

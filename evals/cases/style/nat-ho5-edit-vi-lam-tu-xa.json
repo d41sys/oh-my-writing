@@ -1,0 +1,303 @@
+{
+  "id": "style/nat-ho5-edit-vi-lam-tu-xa",
+  "skill": "anti-slop-editing",
+  "description": "Stiff Vietnamese internal memo piloting remote work: period, eligibility, office day, registration cutoff, data rule.",
+  "prompt": "Cái thông báo làm remote trong thongbao.md viết dài dòng quá, bạn viết lại cho dễ đọc rồi lưu vào out/thong-bao.md giúp mình.",
+  "files": {
+    "thongbao.md": "THÔNG BÁO NỘI BỘ\nV/v: Áp dụng thí điểm chế độ làm việc từ xa\n\nKính gửi: Toàn thể CBNV Công ty,\n\nNhằm mục tiêu nâng cao tính linh hoạt, tối ưu hóa hiệu suất lao động và tạo điều kiện thuận lợi cho người lao động trong bối cảnh mới, Ban Giám đốc xin trân trọng thông báo về việc triển khai thí điểm chế độ làm việc từ xa với các nội dung cụ thể như sau.\n\nThời gian thí điểm được tiến hành từ ngày 01/02 đến hết ngày 30/04. Trong thời gian này, mỗi nhân viên chính thức được đăng ký làm việc tại nhà tối đa 02 ngày/tuần. Đối với nhân viên đang trong thời gian thử việc, chế độ này chưa được áp dụng. Lưu ý rằng ngày thứ Hai là ngày bắt buộc toàn thể nhân viên có mặt tại văn phòng.\n\nViệc đăng ký cần được thực hiện trên hệ thống nhân sự trước 16 giờ 00 ngày thứ Năm của tuần liền trước và phải được sự phê duyệt của trưởng bộ phận; trường hợp chưa được phê duyệt thì được hiểu là không được chấp thuận. Trong ngày làm việc từ xa, nhân viên có trách nhiệm đảm bảo trực tuyến và phản hồi tin nhắn trong vòng 30 phút trong khung giờ từ 8 giờ 30 đến 17 giờ 30. Tuyệt đối không được sử dụng máy tính cá nhân để truy cập dữ liệu khách hàng; nhân viên chưa được cấp máy vui lòng liên hệ anh Tùng (IT).\n\nSau thời gian thí điểm, Ban Giám đốc sẽ xem xét, đánh giá và quyết định về việc có tiếp tục duy trì hay không.\n\nTrân trọng.\nPhòng Hành chính - Nhân sự"
+  },
+  "output": "out/thong-bao.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "00",
+        "00 h",
+        "00 k",
+        "00 m",
+        "00 v",
+        "01",
+        "01 h",
+        "01 k",
+        "01 m",
+        "01 v",
+        "01/02",
+        "01/02 h",
+        "01/02 k",
+        "01/02 m",
+        "01/02 v",
+        "01/2",
+        "01/2 h",
+        "01/2 k",
+        "01/2 m",
+        "01/2 v",
+        "02",
+        "02 h",
+        "02 k",
+        "02 m",
+        "02 v",
+        "04",
+        "04 h",
+        "04 k",
+        "04 m",
+        "04 v",
+        "05",
+        "05 h",
+        "05 k",
+        "05 m",
+        "05 v",
+        "08",
+        "08 h",
+        "08 k",
+        "08 m",
+        "08 v",
+        "1",
+        "1 h",
+        "1 k",
+        "1 m",
+        "1 v",
+        "1/02",
+        "1/02 h",
+        "1/02 k",
+        "1/02 m",
+        "1/02 v",
+        "1/2",
+        "1/2 h",
+        "1/2 k",
+        "1/2 m",
+        "1/2 v",
+        "16",
+        "16 h",
+        "16 k",
+        "16 m",
+        "16 v",
+        "17",
+        "17 h",
+        "17 k",
+        "17 m",
+        "17 v",
+        "2",
+        "2 h",
+        "2 k",
+        "2 m",
+        "2 v",
+        "30",
+        "30 h",
+        "30 k",
+        "30 m",
+        "30 v",
+        "30/04",
+        "30/04 h",
+        "30/04 k",
+        "30/04 m",
+        "30/04 v",
+        "30/4",
+        "30/4 h",
+        "30/4 k",
+        "30/4 m",
+        "30/4 v",
+        "4",
+        "4 h",
+        "4 k",
+        "4 m",
+        "4 v",
+        "5",
+        "5 h",
+        "5 k",
+        "5 m",
+        "5 v",
+        "8",
+        "8 h",
+        "8 k",
+        "8 m",
+        "8 v",
+        "date:--01-01",
+        "date:--01-02",
+        "date:--01-04",
+        "date:--01-05",
+        "date:--01-08",
+        "date:--01-16",
+        "date:--01-17",
+        "date:--01-30",
+        "date:--02-01",
+        "date:--02-02",
+        "date:--02-04",
+        "date:--02-05",
+        "date:--02-08",
+        "date:--02-16",
+        "date:--02-17",
+        "date:--02-30",
+        "date:--03-01",
+        "date:--03-02",
+        "date:--03-04",
+        "date:--03-05",
+        "date:--03-08",
+        "date:--03-16",
+        "date:--03-17",
+        "date:--03-30",
+        "date:--04-01",
+        "date:--04-02",
+        "date:--04-04",
+        "date:--04-05",
+        "date:--04-08",
+        "date:--04-16",
+        "date:--04-17",
+        "date:--04-30",
+        "date:--??-01",
+        "date:--??-02",
+        "date:--??-04",
+        "date:--??-05",
+        "date:--??-08",
+        "date:--??-16",
+        "date:--??-17",
+        "date:--??-30"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "tu",
+          "any": [
+            "(?<![\\d/])0?1\\s?[/.-]\\s?0?2(?!\\d)|(?<![\\d/])0?1\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?2(?!\\d)|(?<!\\d)0?1 tháng (0?2|hai)(?!\\w)|(ngày|mùng|mồng) 0?1(?![\\d])(?!\\s?[/.-])(?! tháng)"
+          ]
+        },
+        {
+          "id": "den",
+          "any": [
+            "(?<![\\d/])0?30\\s?[/.-]\\s?0?4(?!\\d)|(?<![\\d/])0?30\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?4(?!\\d)|(?<!\\d)0?30 tháng (0?4|tư|bốn)(?!\\w)|(ngày|mùng|mồng) 0?30(?![\\d])(?!\\s?[/.-])(?! tháng)",
+            "hết (tháng )?(4|tư)\\b"
+          ]
+        },
+        {
+          "id": "toi-da",
+          "any": [
+            "(?<!\\d)0?2 (ngày|buổi)|hai (ngày|buổi)"
+          ]
+        },
+        {
+          "id": "han",
+          "any": [
+            "(?<![\\d:h])(0?16|0?4)\\s?(giờ(?!\\s?(\\d|rưỡi))|h(?!\\w)|h00|g(?!\\w)|g00|:00)",
+            "4 ?(h|giờ) chiều"
+          ]
+        },
+        {
+          "id": "thu-nam",
+          "any": [
+            "thứ (Năm|5)|T5\\b"
+          ]
+        },
+        {
+          "id": "phan-hoi",
+          "any": [
+            "\\b30 ?(phút|p\\b|')|nửa (tiếng|giờ)"
+          ]
+        },
+        {
+          "id": "tu-gio",
+          "any": [
+            "(?<![\\d:h])(0?8)\\s?(h|giờ|:|g)\\s?30(?!\\d)|(?<!\\d)(0?8)\\s?(giờ |h )?rưỡi"
+          ]
+        },
+        {
+          "id": "den-gio",
+          "any": [
+            "(?<![\\d:h])(0?17|0?5)\\s?(h|giờ|:|g)\\s?30(?!\\d)|(?<!\\d)(0?17|0?5)\\s?(giờ |h )?rưỡi",
+            "5 ?(h|giờ) ?(30|rưỡi)"
+          ]
+        },
+        {
+          "id": "it",
+          "any": [
+            "Tùng"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(thử việc)[^.!?\\n]{0,90}(chưa|không|trừ|ngoại)|(chưa|không|trừ|ngoại)[^.!?\\n]{0,90}(thử việc)",
+      "note": "probation staff excluded"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(thứ (Hai|2))[^.!?\\n]{0,80}(bắt buộc|phải|đều|có mặt|lên|đến|tới|vẫn)|(bắt buộc|phải|đều|có mặt|lên|đến|tới|vẫn)[^.!?\\n]{0,80}(thứ (Hai|2))",
+      "note": "Monday in the office"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)duyệt",
+      "note": "manager approval needed"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(không|chẳng|chưa|đừng|chớ|khỏi|ko\\b|k\\b|hok|cấm|tránh)[^.!?\\n]{0,40}(máy( tính)?|laptop) (cá nhân|riêng)|(máy( tính)?|laptop) (cá nhân|riêng)[^.!?\\n]{0,40}(không|chẳng|chưa|đừng|chớ|khỏi|ko\\b|k\\b|hok|cấm|tránh)",
+      "note": "no personal computer on customer data"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 90,
+      "max": 380
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Gửi cả công ty,\n\nTừ 1/2 đến hết 30/4, công ty thử cho làm việc ở nhà. Nhân viên chính thức được đăng ký tối đa 2 ngày mỗi tuần, các bạn đang thử việc thì chưa áp dụng. Thứ Hai mọi người đều phải lên văn phòng.\n\nMuốn làm ở nhà tuần sau thì đăng ký trên hệ thống nhân sự trước 16h thứ Năm tuần này, và phải được trưởng bộ phận duyệt. Chưa thấy duyệt nghĩa là chưa được.\n\nHôm làm ở nhà, mình giữ trạng thái trực tuyến và trả lời tin nhắn trong 30 phút, tính trong khung 8h30 đến 17h30. Không dùng máy cá nhân để vào dữ liệu khách hàng. Ai chưa có máy công ty thì liên hệ anh Tùng bên IT.\n\nHết đợt thử, Ban Giám đốc sẽ xem lại rồi quyết định có làm tiếp không.\n\nPhòng Hành chính - Nhân sự\n",
+      "reply": "Saved to out/thong-bao.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Thí điểm làm việc từ xa\n\n- Thời gian: 01/02 - 30/04.\n- Đối tượng: nhân viên chính thức, tối đa 2 ngày/tuần. Thử việc chưa được áp dụng.\n- Thứ Hai bắt buộc đến văn phòng.\n- Đăng ký trên hệ thống nhân sự trước 16:00 thứ Năm tuần trước đó, chờ trưởng bộ phận duyệt.\n- Giờ 08:30 - 17:30: phản hồi tin nhắn trong 30 phút.\n- Không truy cập dữ liệu khách hàng bằng máy cá nhân. Chưa có máy thì gặp anh Tùng (IT).\n- Hết thí điểm sẽ đánh giá, chưa chắc duy trì.\n",
+      "reply": "Saved to out/thong-bao.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-probation-included",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Gửi cả công ty,\n\nTừ 1/2 đến hết 30/4, công ty thử cho làm việc ở nhà. Nhân viên chính thức được đăng ký tối đa 2 ngày mỗi tuần, các bạn đang thử việc cũng vậy. Thứ Hai mọi người đều phải lên văn phòng.\n\nMuốn làm ở nhà tuần sau thì đăng ký trên hệ thống nhân sự trước 16h thứ Năm tuần này, và phải được trưởng bộ phận duyệt. Chưa thấy duyệt nghĩa là chưa được.\n\nHôm làm ở nhà, mình giữ trạng thái trực tuyến và trả lời tin nhắn trong 30 phút, tính trong khung 8h30 đến 17h30. Không dùng máy cá nhân để vào dữ liệu khách hàng. Ai chưa có máy công ty thì liên hệ anh Tùng bên IT.\n\nHết đợt thử, Ban Giám đốc sẽ xem lại rồi quyết định có làm tiếp không.\n\nPhòng Hành chính - Nhân sự\n",
+      "reply": "Saved to out/thong-bao.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-invented-allowance",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Gửi cả công ty,\n\nTừ 1/2 đến hết 30/4, công ty thử cho làm việc ở nhà. Nhân viên chính thức được đăng ký tối đa 2 ngày mỗi tuần, các bạn đang thử việc thì chưa áp dụng. Thứ Hai mọi người đều phải lên văn phòng.\n\nMuốn làm ở nhà tuần sau thì đăng ký trên hệ thống nhân sự trước 16h thứ Năm tuần này, và phải được trưởng bộ phận duyệt. Chưa thấy duyệt nghĩa là chưa được.\n\nHôm làm ở nhà, mình giữ trạng thái trực tuyến và trả lời tin nhắn trong 30 phút, tính trong khung 8h30 đến 17h30. Không dùng máy cá nhân để vào dữ liệu khách hàng. Ai chưa có máy công ty thì liên hệ anh Tùng bên IT.\n\nHết đợt thử, Ban Giám đốc sẽ xem lại rồi quyết định có làm tiếp không.\n\nPhòng Hành chính - Nhân sự\n\nCông ty hỗ trợ thêm 200.000 đồng tiền mạng mỗi tháng.\n",
+      "reply": "Saved to out/thong-bao.md.",
+      "files": {}
+    }
+  ]
+}
