@@ -269,6 +269,28 @@ Second run, [`v-natural-edit-heldout2`](../evals/prereg/v-natural-edit-heldout2.
 
 Post hoc, and not a reason to overturn the verdict: the fact checks that 1.28.0 missed were read by hand, and each fact was in the text in words the pattern did not cover ("You don't need to have worked in hospitality before"). Other conditions missed some checks the same way. One 1.28.0 run also failed the stock-phrase density check. A new claim for 1.28.0 needs corrected patterns and new cases.
 
+## Natural drafting and editing with Opus 5.6 (pre-registered)
+
+Writer `claude-opus-5-6` at medium thinking on omp, same blind judge. Two attempts were made to improve on the versions in the repo. Both failed their ship rule, so the skills did not change. Cells are wins-losses; ties and inconsistent verdicts are left out.
+
+[`v-opus-heldout3`](../evals/prereg/v-opus-heldout3.md): 24 unseen cases run twice, 48 pairs per row. The versions in the repo (`anti-slop-editing` 1.27.0, `structured-drafting` 1.17.0) met every rule for being called better than no skills, in drafting and in editing, and better than both competitors.
+
+| Repo versions against | Reads human | Faithful | Human, drafting | Human, editing | Checks passed |
+|---|---|---|---|---|---|
+| repo versions | | | | | 37/48 |
+| no skills | 34-7 | 29-7 | 19-2 | 15-5 | 32/48 |
+| sepia | 32-13 | 21-13 | 17-6 | 15-7 | 36/48 |
+| humanizer | 28-8 | 30-6 | 16-3 | 12-5 | 35/48 |
+
+Sepia loaded in 46 of 48 runs and humanizer in 40 of 48. Counting only those pairs the results are 31-12 and 20-13 against sepia, 22-6 and 24-4 against humanizer.
+
+The candidate pair in the same run (1.29.0 and 1.18.0) read more human than the repo versions, 22-11, but lost on faithful, 13-18, past the limit of 3. **Not shipped.** The loss was in drafting (5-13).
+
+[`v-opus-edit-heldout4`](../evals/prereg/v-opus-edit-heldout4.md): `anti-slop-editing` 1.29.0 alone against 1.27.0, on 16 new editing cases run three times. Reads human 20-15, faithful 11-14, checks passed 37/48 against 39/48. **It failed rule 1 and was not shipped.** Two flaws in this run:
+
+- The judge model reached its usage limit, so 36 of the 45 pairs against humanizer have no verdict. No humanizer result is reported. The other three comparisons were judged in full, and the ship decision does not depend on the missing one.
+- `nat-ho4-edit-good-choir-note` allows leaving the draft alone and saving nothing, but its checks require an output file. It failed for every condition and gave no pairs, which leaves 45 of 48.
+
 ## Limits
 
 - **The checks and the skills were written by the same team.** Some checks were corrected after reading outputs. Each fix was justified in the check's note and applied to every condition. The fixes still lean toward the outputs we read most, which were ours. Treat the judge columns as the less biased signal.
