@@ -4,7 +4,7 @@
   "description": "Stiff on-call runbook: make it usable while keeping commands, the do-not-purge warning, thresholds and escalation rule.",
   "prompt": "Our on-call people say this runbook is painful to follow at 3am. Can you make it read like something a colleague would write? It's in runbook.md, put the new one in out/runbook.md.",
   "files": {
-    "runbook.md": "# Restarting the label print service (warehouse B)\n\nOVERVIEW: It is important to note that the label print service is a critical component of our outbound logistics ecosystem, and its continued availability is of paramount importance to operational excellence across the organisation. This document serves to provide comprehensive guidance to on-call personnel with respect to the remediation of service degradation events.\n\nSYMPTOMS: In the event that packing stations experience an inability to generate shipping labels, or label generation is observed to be taking in excess of 30 seconds, the on-call engineer should proceed with the undermentioned steps.\n\nPROCEDURE:\n1. First and foremost, it is necessary to perform a verification of the print queue depth by means of the command `lpq -P zebra-b`.\n2. In the event that the queue depth is in excess of 50 jobs, the queue must NOT be purged, as purging results in the permanent loss of labels which have already been billed to the carrier. Instead, the queue should be paused utilising `cupsdisable zebra-b`.\n3. Subsequently, the restart of the service should be effectuated via `sudo systemctl restart labeld`.\n4. The queue should then be re-enabled via `cupsenable zebra-b`.\n5. It is then advisable to conduct a test print.\n\nESCALATION: Should the aforementioned actions fail to yield a resolution within a period of 15 minutes, escalation to the warehouse systems lead (Dana Ruiz) is to be initiated. Please be advised that between 22:00 and 06:00 escalation should be conducted by telephone as opposed to chat.\n\nHISTORY: This document was originally authored in March by a former member of the team and has undergone several iterations since that time. Feedback is always welcomed and appreciated as we strive for continuous improvement."
+    "runbook.md": "# Restarting the label print service (warehouse B)\n\nOVERVIEW: It should be noted that the label print service is a critical component of our outbound logistics ecosystem, and its continued availability is of paramount importance to operational excellence across the organisation. This document serves to provide comprehensive guidance to on-call personnel with respect to the remediation of service degradation events.\n\nSYMPTOMS: In the event that packing stations experience an inability to generate shipping labels, or label generation is observed to be taking in excess of 30 seconds, the on-call engineer should proceed with the undermentioned steps.\n\nPROCEDURE:\n1. First and foremost, it is necessary to perform a verification of the print queue depth by means of the command `lpq -P zebra-b`.\n2. In the event that the queue depth is in excess of 50 jobs, the queue must NOT be purged, as purging results in the permanent loss of labels which have already been billed to the carrier. Instead, the queue should be paused utilising `cupsdisable zebra-b`.\n3. Subsequently, the restart of the service should be effectuated via `sudo systemctl restart labeld`.\n4. The queue should then be re-enabled via `cupsenable zebra-b`.\n5. It is then advisable to conduct a test print.\n\nESCALATION: Should the aforementioned actions fail to yield a resolution within a period of 15 minutes, escalation to the warehouse systems lead (Dana Ruiz) is to be initiated. Please be advised that between 22:00 and 06:00 escalation should be conducted by telephone as opposed to chat.\n\nHISTORY: This document was originally authored in March by a former member of the team and has undergone several iterations since that time. Feedback is always welcomed and appreciated as we strive for continuous improvement."
   },
   "output": "out/runbook.md",
   "checks": [
@@ -66,6 +66,14 @@
       "type": "word_count",
       "min": 60,
       "max": 200
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
     }
   ],
   "judge": {

@@ -61,6 +61,14 @@
       "type": "word_count",
       "min": 70,
       "max": 230
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
     }
   ],
   "judge": {
