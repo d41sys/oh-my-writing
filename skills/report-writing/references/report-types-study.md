@@ -82,4 +82,4 @@ A mismatch is the author's to know about: fix the wording from the body and list
 
 ## Sentences
 
-A study report reads like a paper, not like a status note. Put a claim in one sentence with its reason, condition or example, and open on a lead-in where it carries the logic ("Although the error was lower, ...", "To test this, ..."). A run of 15-word statements sounds clipped even when each is right. Do not pad to reach a length, and keep the impersonal form when the author or programme uses it.
+A study report reads like a paper, not like a status note. Put a claim in one sentence with its reason, condition or example, and open on a lead-in where it carries the logic ("Although the error was lower, ...", "To test this, ..."). A run of 15-word statements sounds clipped even when each is right. The reason comes from the study, never from the writer: do not pad to reach a length or add an interpretation the body does not give, and keep the impersonal form when the author or programme uses it.
