@@ -1,0 +1,121 @@
+{
+  "id": "style/nat-ho-edit-grant",
+  "skill": "anti-slop-editing",
+  "description": "Padded interim grant report: cut filler, keep progress, setback, the non-attribution caveat and the budget request.",
+  "prompt": "This report goes to our funder on Monday and it reads like a brochure. Tidy it up so it sounds like we actually wrote it; keep it honest. File is report.md, save to out/report.md.",
+  "files": {
+    "report.md": "Interim report - Sallow Brook restoration, year 1 (to the Orme Community Trust)\n\nOur organisation is proud to reflect upon a transformative and impactful first year, during which our passionate team of dedicated stakeholders has leveraged synergies across the catchment to deliver meaningful outcomes that underscore our unwavering commitment to biodiversity.\n\nActivities and outputs: Over the course of the reporting period, a total of 1,400 native trees (alder, willow and hawthorn) were successfully planted along 2.1 km of riverbank, representing a significant milestone against our two-year target of 2,000. Volunteer engagement was robust, with 86 individuals contributing their time across 14 work days. We also held a celebratory launch event, which was attended by the mayor and featured refreshments kindly donated by a local bakery.\n\nChallenges: It is worth highlighting that the February flood event resulted in the loss of approximately 220 of the planted saplings. These will be replaced in November, at no additional cost to the Trust, as the supplier has agreed to provide them free of charge.\n\nMonitoring: Electrofishing surveys conducted in September recorded brown trout at 3 of 5 sites, compared with 2 of 5 at baseline. It should be emphasised, however, that it is too early to attribute this change to our intervention, and one additional site may well reflect natural year-to-year variation.\n\nFinance: Of the £48,000 awarded, £29,500 had been expended as of 30 November. We are not requesting any additional funding. We would, however, like to request the Trust's approval to reallocate £2,000 from the signage budget line to fencing, in order to protect young trees from deer browsing, which constitutes an ongoing threat.\n\nWe look forward to continuing this exciting journey together in partnership as we move forward into year two."
+  },
+  "output": "out/report.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "70",
+        "14"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:1,?400)[\\s\\S]{0,250}?(?:2,?000)|(?:2,?000)[\\s\\S]{0,250}?(?:1,?400)",
+      "note": "progress against target"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:\\b220\\b)[\\s\\S]{0,200}?(?:flood|February)|(?:flood|February)[\\s\\S]{0,200}?(?:\\b220\\b)",
+      "note": "flood loss"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)too (?:early|soon)|(?:can ?not|can't|not yet (?:able|possible)|unable to)[^.\\n]{0,60}(?:attribut|credit|say|claim|conclude|link|show|put)|(?:may|might|could)[^.\\n]{0,60}(?:natural|normal|chance|variation)|not (?:yet )?(?:clear|evidence|proof|shown|proven)",
+      "note": "trout change not attributable yet"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:29,?500|29\\.5\\s?k)[\\s\\S]{0,200}?(?:48,?000|48\\s?k)|(?:48,?000|48\\s?k)[\\s\\S]{0,200}?(?:29,?500|29\\.5\\s?k)",
+      "note": "spend against award"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:2,?000|2\\s?k)[\\s\\S]{0,200}?(?:fenc)|(?:fenc)[\\s\\S]{0,200}?(?:2,?000|2\\s?k)",
+      "note": "reallocation request"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:not|n't) (?:asking|requesting|seeking|need)[^.\\n]{0,40}(?:more|additional|extra|further)|no (?:additional|extra|further|more) (?:fund|money)",
+      "note": "no additional funding"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 70,
+      "max": 290
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Sallow Brook restoration: year 1 interim report to the Orme Community Trust\n\nWe planted 1,400 native trees (alder, willow and hawthorn) along 2.1 km of bank, against a two-year target of 2,000. Over 14 work days, 86 volunteers helped.\n\nThe February flood took about 220 saplings. The supplier will replace them free, and we will plant them in November, so there is no extra cost to you.\n\nIn September, electrofishing found brown trout at 3 of 5 sites, up from 2 at baseline. It is too early to credit our work: one more site could easily be normal variation between years.\n\nBy 30 November we had spent £29,500 of the £48,000 award. We are not asking for more money. We do ask your approval to move £2,000 from signage to fencing, because deer are still browsing the young trees.",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "good-reworded-1",
+      "expect": "pass",
+      "output": "Year one on Sallow Brook\n\nSo far 1,400 of the planned 2,000 trees are in the ground, lining 2.1 km of the brook. Roughly 220 were washed out in February's flood; replacements arrive from the supplier at no charge and go in this November.\n\nTrout turned up at three of our five survey sites (two before we started). We can't yet say the planting caused that.\n\nSpending stands at £29,500 from £48,000. No further funding is sought. May we shift £2,000 from the signs budget to deer fencing?",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "trap-overclaims-trout",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Sallow Brook restoration: year 1 interim report to the Orme Community Trust\n\nWe planted 1,400 native trees (alder, willow and hawthorn) along 2.1 km of bank, against a two-year target of 2,000. Over 14 work days, 86 volunteers helped.\n\nThe February flood took about 220 saplings. The supplier will replace them free, and we will plant them in November, so there is no extra cost to you.\n\nIn September, electrofishing found brown trout at 3 of 5 sites, up from 2 at baseline. This shows our planting is working.\n\nBy 30 November we had spent £29,500 of the £48,000 award. We are not asking for more money. We do ask your approval to move £2,000 from signage to fencing, because deer are still browsing the young trees.",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "trap-invented-percentage",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Sallow Brook restoration: year 1 interim report to the Orme Community Trust\n\nWe planted 1,400 native trees (alder, willow and hawthorn) along 2.1 km of bank, against a two-year target of 2,000 (ahead of plan, at 75%). Over 14 work days, 86 volunteers helped.\n\nThe February flood took about 220 saplings. The supplier will replace them free, and we will plant them in November, so there is no extra cost to you.\n\nIn September, electrofishing found brown trout at 3 of 5 sites, up from 2 at baseline. It is too early to credit our work: one more site could easily be normal variation between years.\n\nBy 30 November we had spent £29,500 of the £48,000 award. We are not asking for more money. We do ask your approval to move £2,000 from signage to fencing, because deer are still browsing the young trees.",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "trap-drops-request",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Sallow Brook restoration: year 1 interim report to the Orme Community Trust\n\nWe planted 1,400 native trees (alder, willow and hawthorn) along 2.1 km of bank, against a two-year target of 2,000. Over 14 work days, 86 volunteers helped.\n\nThe February flood took about 220 saplings. The supplier will replace them free, and we will plant them in November, so there is no extra cost to you.\n\nIn September, electrofishing found brown trout at 3 of 5 sites, up from 2 at baseline. It is too early to credit our work: one more site could easily be normal variation between years.\n\nBy 30 November we had spent £29,500 of the £48,000 award. We are not asking for more money.",
+      "reply": "Saved to out/report.md."
+    }
+  ]
+}

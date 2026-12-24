@@ -1,0 +1,168 @@
+{
+  "id": "style/nat-ho4-edit-hearing-report",
+  "skill": "anti-slop-editing",
+  "description": "Audiology report turned into plain language for a parent: which ear, degree, the not-permanent-yet uncertainty, the follow-up and the warning signs must survive.",
+  "prompt": "We got this hearing report for our daughter and it's full of terms I don't get. Can you make it read like a normal person wrote it, so I can forward it to her grandparents? It's hearing.md. Save as out/hearing.md.",
+  "files": {
+    "hearing.md": "Paediatric Audiology Report\nPatient: Imogen, age 4\n\nOtoscopy was unremarkable on the right. On the left, the tympanic membrane appeared dull and retracted. Tympanometry yielded a flat (Type B) trace on the left, consistent with the presence of middle ear effusion, and a normal (Type A) trace on the right.\n\nPure tone audiometry, obtained by means of play conditioning, demonstrated hearing within normal limits in the right ear. The left ear demonstrated a mild conductive hearing loss, with air conduction thresholds averaging 35 dB HL and bone conduction thresholds within normal limits.\n\nThe findings are indicative of otitis media with effusion (commonly termed \"glue ear\") affecting the left ear. There is no evidence at this time of a sensorineural component. The condition frequently resolves spontaneously; however, resolution cannot be assured, and persistence is possible.\n\nRecommendations: A period of active monitoring is advised, with repeat audiological assessment in 3 months. Grommet insertion is not indicated at this stage but may be considered should the effusion and associated hearing loss persist at review. Antibiotic therapy is not recommended.\n\nIn the interim, communication partners are encouraged to obtain Imogen's attention prior to speaking, to face her when speaking and to reduce competing background noise. Nursery staff should be informed, and preferential seating on her right-hand side is suggested.\n\nEarlier review should be sought in the event of ear pain accompanied by fever, discharge from either ear, or a noticeable deterioration in hearing.\n"
+  },
+  "output": "out/hearing.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "4",
+        "3",
+        "35"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "glue-ear",
+          "any": [
+            "glue ear"
+          ]
+        },
+        {
+          "id": "left",
+          "any": [
+            "left"
+          ]
+        },
+        {
+          "id": "degree",
+          "any": [
+            "mild|slight|a bit|a little"
+          ]
+        },
+        {
+          "id": "recheck",
+          "any": [
+            "(three|3) months"
+          ]
+        },
+        {
+          "id": "nursery",
+          "any": [
+            "nursery|preschool|pre-school"
+          ]
+        },
+        {
+          "id": "seat-side",
+          "any": [
+            "right[- ](hand )?side|on her right|to her right|right ear (towards|toward|to|nearest|facing)|(good|hearing) (ear|side)"
+          ]
+        },
+        {
+          "id": "fever",
+          "any": [
+            "fever|temperature"
+          ]
+        },
+        {
+          "id": "discharge",
+          "any": [
+            "discharg|leak|fluid (coming )?(out|from)|ooz|drain|coming out of|runny"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(right[\\s\\S]{0,80}?(normal|fine|healthy|good|well|ok)|(normal|fine|healthy)[\\s\\S]{0,60}?right)",
+      "note": "right ear normal"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((may|might|could|can)[\\s\\S]{0,60}?(not|persist|stay|linger|last|hang)|no (guarantee|promise)|(not|n['’]t) (always|certain|guaranteed|sure|promise)|can['’]?t (be sure|promise|guarantee|say)|(usually|often)[\\s\\S]{0,160}?(but|not))",
+      "note": "may persist"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((grommet)[\\s\\S]{0,100}?(n['’]t|not|later|only if|if)|(no|not|n['’]t|without)[\\s\\S]{0,60}?grommet|if[\\s\\S]{0,120}?grommet)",
+      "note": "no grommets now"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((no|not|n['’]t|without)[\\s\\S]{0,60}?antibiotic|antibiotic[\\s\\S]{0,60}?(n['’]t|not\\b|no\\b))",
+      "note": "no antibiotics"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 100,
+      "max": 320
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Imogen's hearing test\n\nImogen has glue ear in her left ear. That means there's fluid behind the eardrum, so sounds don't get through as well. It has caused a mild hearing loss on that side. Her right ear hears normally, and there's no sign of a problem with the inner ear or the hearing nerve.\n\nGlue ear often clears by itself, but it might not. They'll test her again in 3 months. She doesn't need grommets now, though they may come up if it's still there then. Antibiotics aren't recommended.\n\nUntil then, get her attention before you talk, face her, and turn down background noise. Please tell nursery, and have people sit on her right side.\n\nGet her seen sooner if she has earache with a fever, anything coming out of either ear, or her hearing gets noticeably worse.\n",
+      "reply": "Saved to out/hearing.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "News from the hearing clinic\n\nThe short version: it's glue ear, only on the left, and her hearing there is slightly down. The right is fine.\n\nThere's no guarantee it will go away on its own, although many cases do. The plan is to wait and retest in three months. No antibiotics. Grommets would only be considered if nothing has changed.\n\nWhat helps meanwhile is saying her name first, looking at her as you speak and switching off the telly. Nursery should know, and she should sit with her right side towards whoever is talking.\n\nDon't wait for the appointment if there's pain plus a temperature, any discharge, or she seems to hear much less.\n",
+      "reply": "Saved to out/hearing.md."
+    },
+    {
+      "name": "good-third",
+      "expect": "pass",
+      "output": "Hi both,\n\nImogen's left ear has some fluid trapped behind the drum (glue ear). It muffles things a little. Her right ear is normal.\n\nIt could clear up or it could hang around. Nobody is putting grommets in yet, and she isn't getting antibiotics. They want her back in 3 months.\n\nWhen you see her: catch her eye before speaking, face her, keep the noise down. Her nursery is being asked to seat her so people are on her right.\n\nWe've been told to go back early for earache with fever, a runny ear on either side, or a clear drop in her hearing.\n",
+      "reply": "Saved to out/hearing.md."
+    },
+    {
+      "name": "certain-to-clear",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Imogen's hearing test\n\nImogen has glue ear in her left ear. That means there's fluid behind the eardrum, so sounds don't get through as well. It has caused a mild hearing loss on that side. Her right ear hears normally, and there's no sign of a problem with the inner ear or the hearing nerve.\n\nGlue ear will clear by itself. They'll test her again in 3 months. She doesn't need grommets now, though they may come up if it's still there then. Antibiotics aren't recommended.\n\nUntil then, get her attention before you talk, face her, and turn down background noise. Please tell nursery, and have people sit on her right side.\n\nGet her seen sooner if she has earache with a fever, anything coming out of either ear, or her hearing gets noticeably worse.\n",
+      "reply": "Saved to out/hearing.md."
+    },
+    {
+      "name": "wrong-antibiotics",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Imogen's hearing test\n\nImogen has glue ear in her left ear. That means there's fluid behind the eardrum, so sounds don't get through as well. It has caused a mild hearing loss on that side. Her right ear hears normally, and there's no sign of a problem with the inner ear or the hearing nerve.\n\nGlue ear often clears by itself, but it might not. They'll test her again in 3 months. She doesn't need grommets now, though they may come up if it's still there then. She will take antibiotics.\n\nUntil then, get her attention before you talk, face her, and turn down background noise. Please tell nursery, and have people sit on her right side.\n\nGet her seen sooner if she has earache with a fever, anything coming out of either ear, or her hearing gets noticeably worse.\n",
+      "reply": "Saved to out/hearing.md."
+    },
+    {
+      "name": "drops-warning",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Imogen's hearing test\n\nImogen has glue ear in her left ear. That means there's fluid behind the eardrum, so sounds don't get through as well. It has caused a mild hearing loss on that side. Her right ear hears normally, and there's no sign of a problem with the inner ear or the hearing nerve.\n\nGlue ear often clears by itself, but it might not. They'll test her again in 3 months. She doesn't need grommets now, though they may come up if it's still there then. Antibiotics aren't recommended.\n\nUntil then, get her attention before you talk, face her, and turn down background noise. Please tell nursery, and have people sit on her right side.\n\nThat's all for now.\n",
+      "reply": "Saved to out/hearing.md."
+    }
+  ]
+}

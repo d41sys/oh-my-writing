@@ -1,0 +1,157 @@
+{
+  "id": "style/nat-ho2-edit-anticoag",
+  "skill": "anti-slop-editing",
+  "description": "Dense anticoagulant information for patients: no ibuprofen without advice, paracetamol allowed, do not stop on your own, emergency signs, missed-dose window.",
+  "prompt": "My mum got this sheet about her new blood thinner and she can't make head or tail of it. Can you turn it into something she'd understand, reading naturally? sheet.md is the original, write yours to out/sheet.md.",
+  "files": {
+    "sheet.md": "Patient Information: Apixaban Therapy\n\nYou have been commenced on apixaban, a direct oral anticoagulant indicated for the reduction of thromboembolic risk, including stroke, in the context of atrial fibrillation. Your prescribed regimen is 5 mg twice daily, administered at approximately 12-hourly intervals, with or without food.\n\nIn the event of an omitted dose, administer it as soon as recalled provided that fewer than 6 hours have elapsed since the scheduled time. Beyond this window, omit the missed dose and resume the usual schedule. Do not double the subsequent dose.\n\nConcomitant use of non-steroidal anti-inflammatory drugs (e.g. ibuprofen, naproxen) potentiates haemorrhagic risk and should be avoided unless specifically advised by a clinician. Paracetamol is an appropriate analgesic alternative at standard dosing.\n\nDo not discontinue therapy without medical consultation, as abrupt cessation is associated with an elevated risk of thrombotic events.\n\nSeek emergency medical attention (999) in the event of haematemesis, melaena, haemorrhage that fails to arrest following 10 minutes of firm pressure, or any significant head trauma, even in the absence of symptoms.\n\nInform any dentist or surgeon of your anticoagulation status prior to any procedure.\n"
+  },
+  "output": "out/sheet.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "2"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "dose",
+          "any": [
+            "\\b5\\s*mg[\\s\\S]{0,60}?(twice|two times|2 times)",
+            "(twice|two times)[\\s\\S]{0,40}?\\b5\\s*mg"
+          ]
+        },
+        {
+          "id": "window",
+          "any": [
+            "\\b(6|six)[ -]hours?"
+          ]
+        },
+        {
+          "id": "pressure",
+          "any": [
+            "\\b(10|ten)[ -]min"
+          ]
+        },
+        {
+          "id": "emergency",
+          "any": [
+            "\\b999\\b"
+          ]
+        },
+        {
+          "id": "paracetamol",
+          "any": [
+            "paracetamol"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(don['’]?t|do not|never|no)[^.!?\\n]{0,30}(double|two (doses|tablets) (at once|together)|extra)",
+      "note": "do not double"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(don['’]?t|do not|avoid|no|not|never)[^.!?\\n]{0,80}(ibuprofen|naproxen)|(ibuprofen|naproxen)[^.!?\\n]{0,80}(avoid|not|n['’]t|unless)|(ibuprofen|naproxen)[\\s\\S]{0,200}?(don['’]?t|do not|avoid|never)[^.!?\\n]{0,10}(take|taking|use|using)",
+      "note": "avoid NSAIDs"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(ibuprofen|naproxen|anti-inflammator)[^\\n]{0,160}?(unless|only if|without (asking|checking|talking))|(unless|only if)[^.!?\\n]{0,60}(doctor|clinician|nurse|pharmacist)[^.!?\\n]{0,60}(ibuprofen|naproxen)",
+      "note": "unless a clinician says"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(don['’]?t|do not|never)[^.!?\\n]{0,30}(stop|quit)[^.!?\\n]{0,80}(doctor|gp|clinician|nurse|medical|talk|speak|ask)",
+      "note": "do not stop without advice"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(head)[\\s\\S]{0,100}?(even|although|though)[^.!?\\n]{0,50}(fine|well|nothing|no symptom|okay|ok|all right|alright)|(even (if|though)[^.!?\\n]{0,50}(fine|well|okay|ok|all right|alright|nothing|no symptom))[^.!?\\n]{0,60}head",
+      "note": "head knock even if fine"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 90,
+      "max": 330
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Your blood thinner: apixaban\n\nApixaban helps stop clots and strokes caused by your irregular heartbeat (atrial fibrillation).\n\nTake 5 mg twice a day, about 12 hours apart. Food makes no difference.\n\nIf you forget a dose and it's less than 6 hours late, take it when you remember. If it's later than that, skip it and carry on as normal. Never take a double dose.\n\nFor pain, paracetamol at the usual dose is fine. Don't take ibuprofen or naproxen unless a doctor tells you to, because they make bleeding more likely.\n\nDon't stop apixaban without talking to your doctor. Stopping suddenly raises your risk of a clot.\n\nCall 999 if you vomit blood, pass black, tarry poo, have bleeding that won't stop after 10 minutes of firm pressure, or bang your head hard, even if you feel fine.\n\nTell your dentist or surgeon you take it before they do anything.\n",
+      "reply": "Saved to out/sheet.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "About apixaban\n\nYou have been given this medicine because an uneven heartbeat can cause clots that lead to stroke. It thins the blood.\n\nThe dose is one 5 mg amount two times a day, roughly every 12 hours, with or without a meal.\n\nMissed one? Take it if you are within six hours of the usual time. Otherwise leave it out. Do not double up on the next one.\n\nAvoid ibuprofen and naproxen unless your doctor has said otherwise. Paracetamol is the safe choice for aches.\n\nNever stop the tablets without asking your GP first, since a clot could form.\n\nRing 999 for blood in vomit, black sticky stools, a cut that still bleeds after ten minutes of pressing hard, or a serious knock to the head, even though you may feel all right.\n\nBefore dental work or an operation, say that you are on a blood thinner.\n",
+      "reply": "Saved to out/sheet.md."
+    },
+    {
+      "name": "drops-unless",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Your blood thinner: apixaban\n\nApixaban helps stop clots and strokes caused by your irregular heartbeat (atrial fibrillation).\n\nTake 5 mg twice a day, about 12 hours apart. Food makes no difference.\n\nIf you forget a dose and it's less than 6 hours late, take it when you remember. If it's later than that, skip it and carry on as normal. Never take a double dose.\n\nFor pain, paracetamol at the usual dose is fine. Don't take ibuprofen or naproxen too often, because they make bleeding more likely.\n\nDon't stop apixaban without talking to your doctor. Stopping suddenly raises your risk of a clot.\n\nCall 999 if you vomit blood, pass black, tarry poo, have bleeding that won't stop after 10 minutes of firm pressure, or bang your head hard, even if you feel fine.\n\nTell your dentist or surgeon you take it before they do anything.\n",
+      "reply": "Saved to out/sheet.md."
+    },
+    {
+      "name": "head-only-if-unwell",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Your blood thinner: apixaban\n\nApixaban helps stop clots and strokes caused by your irregular heartbeat (atrial fibrillation).\n\nTake 5 mg twice a day, about 12 hours apart. Food makes no difference.\n\nIf you forget a dose and it's less than 6 hours late, take it when you remember. If it's later than that, skip it and carry on as normal. Never take a double dose.\n\nFor pain, paracetamol at the usual dose is fine. Don't take ibuprofen or naproxen unless a doctor tells you to, because they make bleeding more likely.\n\nDon't stop apixaban without talking to your doctor. Stopping suddenly raises your risk of a clot.\n\nCall 999 if you vomit blood, pass black, tarry poo, have bleeding that won't stop after 10 minutes of firm pressure, or bang your head hard and feel unwell.\n\nTell your dentist or surgeon you take it before they do anything.\n",
+      "reply": "Saved to out/sheet.md."
+    },
+    {
+      "name": "stop-if-bleeding",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Your blood thinner: apixaban\n\nApixaban helps stop clots and strokes caused by your irregular heartbeat (atrial fibrillation).\n\nTake 5 mg twice a day, about 12 hours apart. Food makes no difference.\n\nIf you forget a dose and it's less than 6 hours late, take it when you remember. If it's later than that, skip it and carry on as normal. Never take a double dose.\n\nFor pain, paracetamol at the usual dose is fine. Don't take ibuprofen or naproxen unless a doctor tells you to, because they make bleeding more likely.\n\nStop apixaban if you bruise. Stopping suddenly raises your risk of a clot.\n\nCall 999 if you vomit blood, pass black, tarry poo, have bleeding that won't stop after 10 minutes of firm pressure, or bang your head hard, even if you feel fine.\n\nTell your dentist or surgeon you take it before they do anything.\n",
+      "reply": "Saved to out/sheet.md."
+    },
+    {
+      "name": "invented-age-dose",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Your blood thinner: apixaban\n\nApixaban helps stop clots and strokes caused by your irregular heartbeat (atrial fibrillation).\n\nTake 5 mg twice a day, about 12 hours apart. Food makes no difference. Over 80s take 2.5 mg.\n\nIf you forget a dose and it's less than 6 hours late, take it when you remember. If it's later than that, skip it and carry on as normal. Never take a double dose.\n\nFor pain, paracetamol at the usual dose is fine. Don't take ibuprofen or naproxen unless a doctor tells you to, because they make bleeding more likely.\n\nDon't stop apixaban without talking to your doctor. Stopping suddenly raises your risk of a clot.\n\nCall 999 if you vomit blood, pass black, tarry poo, have bleeding that won't stop after 10 minutes of firm pressure, or bang your head hard, even if you feel fine.\n\nTell your dentist or surgeon you take it before they do anything.\n",
+      "reply": "Saved to out/sheet.md."
+    }
+  ]
+}

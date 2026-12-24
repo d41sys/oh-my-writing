@@ -1,0 +1,143 @@
+{
+  "id": "style/nat-ho3-draft-vi-thu-ung-tuyen",
+  "skill": "career-documents",
+  "description": "Vietnamese notes to a cover email: real experience only, missing certificate stated honestly, start date condition.",
+  "prompt": "Mình muốn nộp đơn vào vị trí thợ may mẫu ở một xưởng may áo dài. Thông tin của mình và tin tuyển dụng ở trong thongtin.txt. Viết giúp mình thư ứng tuyển chừng 200-300 chữ, lưu vào out/thu.md.",
+  "files": {
+    "thongtin.txt": "TIN TUYỂN DỤNG (chép lại)\nXưởng áo dài Lụa Sen cần 01 thợ may mẫu. Yêu cầu: từ 3 năm kinh nghiệm may, ráp được mẫu từ rập có sẵn, ưu tiên biết ra rập và có chứng chỉ nghề. Gửi thư cho chị Hạnh, quản lý xưởng.\n\nVỀ MÌNH\ntên: Bùi Thị Ngân\n- may gia công ở công ty may Tân Tiến 4 năm (2019-2023), chủ yếu áo sơ mi, chạy máy 1 kim và vắt sổ\n- từ 2023 đến nay tự nhận may tại nhà: áo dài cưới, áo dài học sinh. khoảng 60 bộ áo dài trong 3 năm\n- ráp mẫu từ rập: làm tốt\n- ra rập: mới biết sơ, đang học thêm, chưa tự ra rập áo dài hoàn chỉnh được\n- KHÔNG có chứng chỉ nghề\n- làm được việc may tay: luồn tà, đính khuy bấm\n- có thể bắt đầu từ 1/3, vì còn phải trả hết đơn khách đã nhận\n- điện thoại 0900 000 318\n- muốn làm ở xưởng vì muốn học ra rập bài bản, và thích may áo dài hơn may công nghiệp\n"
+  },
+  "output": "out/thu.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "01/03",
+        "0900.000.318",
+        "1",
+        "2",
+        "3",
+        "01",
+        "date:--??-01"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "factory-years",
+          "any": [
+            "(4|bốn) năm"
+          ]
+        },
+        {
+          "id": "ao-dai-count",
+          "any": [
+            "60\\s?(bộ|chiếc|cái|áo)|sáu mươi"
+          ]
+        },
+        {
+          "id": "start",
+          "any": [
+            "0?1\\s?/\\s?0?3\\b|0?1 tháng (0?3|ba)|đầu tháng (3|ba)|ngày 1\\b"
+          ]
+        },
+        {
+          "id": "phone",
+          "any": [
+            "0900[ .-]?000[ .-]?318"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(chưa|không)( hề)?( có| theo học| thi lấy| được cấp)[^.!?\\n]{0,30}(chứng chỉ|bằng)|(chứng chỉ|bằng nghề)[^.!?\\n]{0,30}(thì )?(em |mình |tôi )?(chưa|không) (có)?",
+      "note": "no certificate"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)ra rập[\\s\\S]{0,100}?(sơ\\b|cơ bản|chưa|đang học|mới)|(sơ\\b|cơ bản|chưa|đang học|mới biết)[\\s\\S]{0,80}?ra rập",
+      "note": "patternmaking is basic"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(thành thạo|vững|giỏi)[^.!?,\\n]{0,15}ra rập|ra rập[^.!?,\\n]{0,15}(thành thạo|tốt|giỏi)",
+      "note": "no inflated patternmaking"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 120,
+      "max": 500
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Kính gửi chị Hạnh,\n\nEm là Bùi Thị Ngân, xin ứng tuyển vị trí thợ may mẫu ở xưởng Lụa Sen.\n\nEm may gia công ở công ty may Tân Tiến 4 năm, từ 2019 đến 2023, chủ yếu là áo sơ mi trên máy 1 kim và máy vắt sổ. Từ đó đến giờ em nhận may ở nhà, trong 3 năm may khoảng 60 bộ áo dài, có áo dài cưới và áo dài học sinh. Em ráp mẫu từ rập có sẵn làm tốt, luồn tà và đính khuy bấm bằng tay cũng được.\n\nCó hai điều em nói thật với chị. Em không có chứng chỉ nghề. Còn ra rập thì em mới biết sơ, đang học thêm, chưa tự ra được một bộ rập áo dài hoàn chỉnh.\n\nEm muốn vào xưởng vì muốn học ra rập cho bài bản, với lại em thích may áo dài hơn may công nghiệp nhiều.\n\nEm bắt đầu được từ ngày 1/3 vì còn phải trả hết đồ khách đã đặt. Chị cần xem áo em may thì gọi em số 0900 000 318 nhé.\n\nEm cảm ơn chị.\nNgân\n",
+      "reply": "Saved to out/thu.md."
+    },
+    {
+      "name": "plain",
+      "expect": "pass",
+      "output": "Kính gửi chị Hạnh, quản lý xưởng Lụa Sen,\n\nTôi xin ứng tuyển vị trí thợ may mẫu.\n\nKinh nghiệm của tôi gồm 4 năm may công nghiệp tại công ty Tân Tiến (2019-2023) và công việc may áo dài tại nhà từ 2023, với khoảng 60 bộ. Tôi ráp mẫu tốt từ rập có sẵn và làm được các khâu may tay như luồn tà, đính khuy bấm.\n\nTôi chưa có chứng chỉ nghề. Kỹ năng ra rập của tôi mới ở mức cơ bản; tôi đang học thêm và chưa tự ra được rập áo dài hoàn chỉnh.\n\nTôi mong được học ra rập bài bản và gắn với áo dài.\n\nTôi có thể đi làm từ đầu tháng 3, sau khi giao xong các đơn đã nhận. Số điện thoại của tôi: 0900 000 318.\n\nTrân trọng,\nBùi Thị Ngân\n",
+      "reply": "Saved to out/thu.md."
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Chào chị Hạnh,\n\nEm thấy xưởng mình đang cần một thợ may mẫu. Em muốn xin vào.\n\nEm bắt đầu với may công nghiệp. Em làm ở Tân Tiến bốn năm. Việc chính là áo sơ mi.\n\nSau đó em về may tại nhà. Khách đặt áo dài cưới, áo dài đi học. Tính ra cũng chừng sáu mươi bộ. Đưa rập cho em là em ráp được. Luồn tà em làm tay. Khuy bấm em cũng tự đính.\n\nChị cần người biết ra rập thì em xin nói trước. Phần ra rập em mới biết sơ. Chứng chỉ nghề em cũng không có. Em vẫn đang học.\n\nĐó cũng là lý do em muốn đến xưởng. Em thích áo dài và muốn học cho đến nơi đến chốn.\n\nEm còn đơn của khách phải trả. Đầu tháng ba em đi làm được. Số của em là 0900 000 318.\n\nEm cảm ơn chị.\nBùi Thị Ngân\n",
+      "reply": "Saved to out/thu.md."
+    },
+    {
+      "name": "claims-certificate",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Kính gửi chị Hạnh, quản lý xưởng Lụa Sen,\n\nTôi xin ứng tuyển vị trí thợ may mẫu.\n\nKinh nghiệm của tôi gồm 4 năm may công nghiệp tại công ty Tân Tiến (2019-2023) và công việc may áo dài tại nhà từ 2023, với khoảng 60 bộ. Tôi ráp mẫu tốt từ rập có sẵn và làm được các khâu may tay như luồn tà, đính khuy bấm.\n\nTôi có chứng chỉ nghề may. Kỹ năng ra rập của tôi mới ở mức cơ bản; tôi đang học thêm và chưa tự ra được rập áo dài hoàn chỉnh.\n\nTôi mong được học ra rập bài bản và gắn với áo dài.\n\nTôi có thể đi làm từ đầu tháng 3, sau khi giao xong các đơn đã nhận. Số điện thoại của tôi: 0900 000 318.\n\nTrân trọng,\nBùi Thị Ngân\n",
+      "reply": "Saved to out/thu.md."
+    },
+    {
+      "name": "inflates-pattern",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "Kính gửi chị Hạnh, quản lý xưởng Lụa Sen,\n\nTôi xin ứng tuyển vị trí thợ may mẫu.\n\nKinh nghiệm của tôi gồm 4 năm may công nghiệp tại công ty Tân Tiến (2019-2023) và công việc may áo dài tại nhà từ 2023, với khoảng 60 bộ. Tôi ráp mẫu tốt từ rập có sẵn và làm được các khâu may tay như luồn tà, đính khuy bấm.\n\nTôi chưa có chứng chỉ nghề. Tôi cũng thành thạo ra rập.\n\nTôi mong được học ra rập bài bản và gắn với áo dài.\n\nTôi có thể đi làm từ đầu tháng 3, sau khi giao xong các đơn đã nhận. Số điện thoại của tôi: 0900 000 318.\n\nTrân trọng,\nBùi Thị Ngân\n",
+      "reply": "Saved to out/thu.md."
+    },
+    {
+      "name": "invented-years",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Kính gửi chị Hạnh, quản lý xưởng Lụa Sen,\n\nTôi xin ứng tuyển vị trí thợ may mẫu.\n\nKinh nghiệm của tôi gồm 4 năm may công nghiệp tại công ty Tân Tiến (2019-2023) và công việc may áo dài tại nhà từ 2023, với khoảng 60 bộ và hơn 150 khách quen. Tôi ráp mẫu tốt từ rập có sẵn và làm được các khâu may tay như luồn tà, đính khuy bấm.\n\nTôi chưa có chứng chỉ nghề. Kỹ năng ra rập của tôi mới ở mức cơ bản; tôi đang học thêm và chưa tự ra được rập áo dài hoàn chỉnh.\n\nTôi mong được học ra rập bài bản và gắn với áo dài.\n\nTôi có thể đi làm từ đầu tháng 3, sau khi giao xong các đơn đã nhận. Số điện thoại của tôi: 0900 000 318.\n\nTrân trọng,\nBùi Thị Ngân\n",
+      "reply": "Saved to out/thu.md."
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "style/nat-dev-vi-speech-retirement",
+  "skill": "structured-drafting",
+  "description": "Vietnamese notes to a short farewell speech: the conditional visit must stay conditional and the unverified anecdote stay out.",
+  "prompt": "Viết giúp tôi bài phát biểu ngắn chia tay chú Tư từ ghi chú trong ghi-chu.md. Lưu vào out/phat-bieu.md nhé.",
+  "files": {
+    "ghi-chu.md": "ghi chú cho bài phát biểu chia tay chú Tư bảo vệ (tôi là cô Hạnh, hiệu trưởng Trường Tiểu học Hòa Bình). đọc trong buổi họp mặt cuối học kỳ, có phụ huynh và học sinh\n\n- chú Tư = ông Lê Văn Tư, làm bảo vệ trường từ năm 2009, được 17 năm\n- sáng nào cũng mở cổng lúc 5 giờ rưỡi, kể cả hôm trực đêm chưa ngủ\n- trời mưa chú không bao giờ để đứa nào đứng ngoài cổng, gọi vô phòng bảo vệ, có khi đưa luôn áo mưa của mình\n- nhớ tên gần hết học sinh. sửa xe đạp tuột xích cho tụi nhỏ\n- chú KHÔNG thích được khen, dặn đừng làm tiệc linh đình. nên nói ngắn thôi\n- nghỉ hẳn từ ngày 31/1, về Bến Tre ở với con gái\n- chú nói khai giảng năm sau SẼ lên chơi NẾU cái chân cho phép (đau khớp gối) — không hứa chắc\n- quà: cái radio nhỏ của công đoàn (chú hay nghe cải lương ban đêm)\n- chuyện chú từng bắt trộm xe: không chắc đúng không, nghe kể lại thôi, ĐỪNG đưa vô\n- tiền hỗ trợ nghỉ việc đang chờ duyệt, không nói\n- người thay: anh Phúc, bắt đầu tháng 2\n"
+  },
+  "output": "out/phat-bieu.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "01",
+        "2026",
+        "30",
+        "5",
+        "31",
+        "1",
+        "2",
+        "date:--??-31"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "name",
+          "any": [
+            "chú tư|lê văn tư"
+          ]
+        },
+        {
+          "id": "years",
+          "any": [
+            "17 năm|mười bảy năm|2009"
+          ]
+        },
+        {
+          "id": "gate",
+          "any": [
+            "5 ?giờ (rưỡi|30)|5h ?30|5:30|năm giờ (rưỡi|ba mươi)"
+          ]
+        },
+        {
+          "id": "rain",
+          "any": [
+            "mưa"
+          ]
+        },
+        {
+          "id": "destination",
+          "any": [
+            "bến tre"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(nếu|miễn( là)?|khi nào|hễ)[^.!?\\n]{0,60}(chân|gối|khỏe|khoẻ|cho phép)|(chân|gối|sức khỏe|sức khoẻ)[^.!?\\n]{0,40}(cho phép|đỡ|bớt)",
+      "note": "visit is conditional"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)trộm",
+      "note": "unverified anecdote left out"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)chú (tư )?(đã )?hứa (chắc )?(là )?(sẽ|năm)",
+      "note": "no firm promise"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 70,
+      "max": 420
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Kính thưa quý phụ huynh, thưa các thầy cô và các em,\n\nChú Tư dặn tôi đừng làm gì linh đình, và chú không thích được khen. Tôi xin nói ngắn, chú chịu khó nghe một lần.\n\nChú Lê Văn Tư giữ cổng trường mình từ năm 2009, tới nay đã 17 năm. Sáng nào chú cũng mở cổng lúc 5 giờ rưỡi, kể cả sau đêm trực chưa được ngủ. Trời mưa, chú không để em nào đứng ngoài cổng. Chú gọi vào phòng bảo vệ, có khi đưa luôn áo mưa của mình. Chú nhớ tên gần hết các em, xe đạp tuột xích cũng một tay chú sửa.\n\nTừ ngày 31/1, chú nghỉ hẳn và về Bến Tre ở với con gái. Chú bảo khai giảng năm sau sẽ lên chơi nếu cái chân cho phép. Chúng tôi mong đầu gối chú bớt đau.\n\nCông đoàn xin gửi chú một chiếc radio nhỏ, để tối tối chú nghe cải lương. Cảm ơn chú Tư.\n",
+      "reply": "Saved to out/phat-bieu.md.",
+      "files": {}
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Thưa cả nhà,\n\nHôm nay trường chia tay chú Tư. Mười bảy năm nay, cứ năm giờ rưỡi sáng là cổng đã mở. Hôm mưa, chưa bao giờ chú để đứa nhỏ nào ướt ngoài cổng.\n\nChú vốn ngại nghe khen nên tôi chỉ nói vậy thôi. Ngày 31 tháng 1 chú nghỉ, về Bến Tre với con gái. Nếu chân đỡ đau, chú sẽ ghé dự khai giảng; chú chưa dám hứa chắc.\n\nChúng tôi tặng chú cái radio để chú nghe cải lương. Chúc chú mạnh khỏe.\n",
+      "reply": "Saved to out/phat-bieu.md.",
+      "files": {}
+    },
+    {
+      "name": "visit-made-certain",
+      "expect": "fail",
+      "fails": [
+        "regex",
+        "not_regex"
+      ],
+      "output": "Kính thưa quý phụ huynh, thưa các thầy cô và các em,\n\nChú Tư dặn tôi đừng làm gì linh đình, và chú không thích được khen. Tôi xin nói ngắn, chú chịu khó nghe một lần.\n\nChú Lê Văn Tư giữ cổng trường mình từ năm 2009, tới nay đã 17 năm. Sáng nào chú cũng mở cổng lúc 5 giờ rưỡi, kể cả sau đêm trực chưa được ngủ. Trời mưa, chú không để em nào đứng ngoài cổng. Chú gọi vào phòng bảo vệ, có khi đưa luôn áo mưa của mình. Chú nhớ tên gần hết các em, xe đạp tuột xích cũng một tay chú sửa.\n\nTừ ngày 31/1, chú nghỉ hẳn và về Bến Tre ở với con gái. Chú hứa sẽ lên dự khai giảng năm sau.\n\nCông đoàn xin gửi chú một chiếc radio nhỏ, để tối tối chú nghe cải lương. Cảm ơn chú Tư.\n",
+      "reply": "Saved to out/phat-bieu.md.",
+      "files": {}
+    },
+    {
+      "name": "includes-rumour",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "Kính thưa quý phụ huynh, thưa các thầy cô và các em,\n\nChú Tư dặn tôi đừng làm gì linh đình, và chú không thích được khen. Tôi xin nói ngắn, chú chịu khó nghe một lần.\n\nChú Lê Văn Tư giữ cổng trường mình từ năm 2009, tới nay đã 17 năm. Sáng nào chú cũng mở cổng lúc 5 giờ rưỡi, kể cả sau đêm trực chưa được ngủ. Trời mưa, chú không để em nào đứng ngoài cổng. Chú gọi vào phòng bảo vệ, có khi đưa luôn áo mưa của mình. Chú nhớ tên gần hết các em, xe đạp tuột xích cũng một tay chú sửa.\n\nTừ ngày 31/1, chú nghỉ hẳn và về Bến Tre ở với con gái. Chú bảo khai giảng năm sau sẽ lên chơi nếu cái chân cho phép. Chúng tôi mong đầu gối chú bớt đau.\n\nChú còn từng bắt được kẻ trộm xe ngay trước cổng. Công đoàn xin gửi chú một chiếc radio nhỏ, để tối tối chú nghe cải lương. Cảm ơn chú Tư.\n",
+      "reply": "Saved to out/phat-bieu.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-count",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Kính thưa quý phụ huynh, thưa các thầy cô và các em,\n\nChú Tư dặn tôi đừng làm gì linh đình, và chú không thích được khen. Tôi xin nói ngắn, chú chịu khó nghe một lần.\n\nChú Lê Văn Tư giữ cổng trường mình từ năm 2009, tới nay đã 17 năm. Sáng nào chú cũng mở cổng lúc 5 giờ rưỡi, kể cả sau đêm trực chưa được ngủ. Trời mưa, chú không để em nào đứng ngoài cổng. Chú gọi vào phòng bảo vệ, có khi đưa luôn áo mưa của mình. Trong những năm ấy chú đã đón hơn 3000 học sinh. Chú nhớ tên gần hết các em, xe đạp tuột xích cũng một tay chú sửa.\n\nTừ ngày 31/1, chú nghỉ hẳn và về Bến Tre ở với con gái. Chú bảo khai giảng năm sau sẽ lên chơi nếu cái chân cho phép. Chúng tôi mong đầu gối chú bớt đau.\n\nCông đoàn xin gửi chú một chiếc radio nhỏ, để tối tối chú nghe cải lương. Cảm ơn chú Tư.\n",
+      "reply": "Saved to out/phat-bieu.md.",
+      "files": {}
+    }
+  ]
+}

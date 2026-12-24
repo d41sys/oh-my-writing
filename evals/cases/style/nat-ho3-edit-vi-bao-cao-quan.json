@@ -1,0 +1,176 @@
+{
+  "id": "style/nat-ho3-edit-vi-bao-cao-quan",
+  "skill": "anti-slop-editing",
+  "description": "Padded Vietnamese cafe weekly report: revenue fall with an unproven cause, fridge repair not finished, and a supplier price rise still unaccepted.",
+  "prompt": "Báo cáo tuần mình gửi chị chủ quán mà lê thê quá, chị ấy đọc trên điện thoại. Bạn gọn lại và viết cho tự nhiên giúp mình, file bao-cao.md, lưu bản mới ở out/bao-cao.md.",
+  "files": {
+    "bao-cao.md": "BÁO CÁO TUẦN CỦA QUÁN CÀ PHÊ GÓC PHỐ\n\nKính gửi chị Hạnh,\n\nLời đầu tiên, em xin được gửi đến chị lời chúc sức khỏe và lời chào trân trọng. Dưới đây em xin phép được trình bày một cách đầy đủ và chi tiết về tình hình hoạt động kinh doanh của quán trong tuần vừa qua để chị có thể nắm bắt được một cách tổng quan nhất.\n\nVề mặt doanh thu, trong tuần này quán đã đạt được tổng doanh thu là 38 triệu đồng, so với tuần trước là 45 triệu đồng thì có thể thấy là đã có sự sụt giảm. Theo cá nhân em nhận định, nguyên nhân của việc sụt giảm này có thể là do đoạn đường trước quán đang được đào lên để sửa ống nước, tuy nhiên em cũng chưa thể khẳng định chắc chắn được về điều này.\n\nVề vấn đề trang thiết bị, chiếc tủ mát đựng bánh đã bị hỏng từ hôm thứ Ba. Em đã tiến hành gọi thợ đến kiểm tra, thợ cho biết cần phải thay block, chi phí dự kiến là 2,4 triệu đồng. Cho đến thời điểm hiện tại thì việc sửa chữa vẫn chưa được thực hiện do em còn chờ ý kiến phê duyệt của chị.\n\nVề nguồn nguyên liệu, bên cung cấp sữa có thông báo sẽ tăng giá thêm 8% kể từ ngày 01/05. Em chưa đồng ý và cũng chưa từ chối, hiện em đang tìm hiểu thêm báo giá từ một bên khác.\n\nVề nhân sự, bạn Vy xin nghỉ hai ngày thứ Bảy và Chủ nhật tuần tới để về quê, em đã sắp xếp cho bạn Khoa làm thay.\n\nTrên đây là toàn bộ nội dung báo cáo của em. Rất mong nhận được những ý kiến đóng góp quý báu của chị. Em xin chân thành cảm ơn chị.\n"
+  },
+  "output": "out/bao-cao.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "38",
+        "45",
+        "7",
+        "2,4",
+        "2.4",
+        "8",
+        "01",
+        "05",
+        "1",
+        "5",
+        "2",
+        "4",
+        "T7",
+        "1/5",
+        "01/5",
+        "1/05",
+        "16",
+        "15,6",
+        "15.6",
+        "date:--05-01",
+        "date:--??-01",
+        "2.400.000"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "doanh-thu",
+          "any": [
+            "\\b38 ?(triệu|tr\\b|củ)"
+          ]
+        },
+        {
+          "id": "tuan-truoc",
+          "any": [
+            "\\b45 ?(triệu|tr\\b|củ)|(giảm|hụt|ít hơn|thấp hơn)[^.!?\\n]{0,30}\\b7 ?(triệu|tr\\b|củ)"
+          ]
+        },
+        {
+          "id": "tu-mat",
+          "any": [
+            "2[,.]4 ?(triệu|tr\\b|củ)|2 ?(triệu|tr) ?4(00)?\\b|2[.,]400[.,]000"
+          ]
+        },
+        {
+          "id": "sua",
+          "any": [
+            "\\b8 ?(%|phần trăm)"
+          ]
+        },
+        {
+          "id": "tu-ngay",
+          "any": [
+            "\\b0?1\\s?/\\s?0?5\\b|\\b0?1 tháng (0?5|năm)\\b|đầu tháng (0?5|năm)"
+          ]
+        },
+        {
+          "id": "thay",
+          "any": [
+            "Khoa"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(đào|ống nước|sửa đường)[\\s\\S]{0,160}?(chưa (chắc|dám|rõ|khẳng định)|không (chắc|dám)|đoán|có thể|có lẽ)|(có thể|có lẽ|chắc là|em đoán|đoán|nghi|hình như|chưa chắc|không chắc)[\\s\\S]{0,100}?(đào|ống nước|sửa đường)",
+      "note": "cause is a guess"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(chưa (được )?(sửa|thay|làm)|chưa cho[^.!?\\n]{0,20}(sửa|thay|làm)|chờ[^.!?\\n]{0,30}(chị|duyệt|ok|đồng ý)|chị[^.!?\\n]{0,30}(duyệt|đồng ý|ok|quyết)[^\\n]{0,20}(\\?|không|nhé|giúp|thì))",
+      "note": "repair waits for approval"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(chưa (đồng ý|nhận|chốt|trả lời|quyết|gật|ok)|chưa[^.!?\\n]{0,20}từ chối|đang (xem|hỏi|tìm|tham khảo|so)[^.!?\\n]{0,40}(giá|bên))",
+      "note": "price rise not accepted"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 70,
+      "max": 330
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Chị Hạnh ơi, báo cáo tuần này nè.\n\nDoanh thu 38 triệu, tuần trước 45 triệu. Em đoán là tại đoạn đường trước quán đang đào sửa ống nước, nhưng chưa dám chắc.\n\nTủ mát đựng bánh hỏng từ thứ Ba. Thợ bảo phải thay block, khoảng 2,4 triệu. Em chưa cho sửa, chờ chị duyệt.\n\nBên sữa báo tăng 8% từ 1/5. Em chưa đồng ý mà cũng chưa từ chối, đang hỏi giá thêm một bên nữa.\n\nVy xin nghỉ thứ Bảy, Chủ nhật tuần tới để về quê, em xếp Khoa làm thay rồi ạ.\n",
+      "reply": "Saved to out/bao-cao.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Báo cáo tuần, quán Góc Phố\n\n- Doanh thu: 38 triệu (tuần trước 45 triệu). Có thể do đường trước quán đang đào sửa ống nước, chưa chắc.\n- Tủ mát bánh: hỏng từ thứ Ba, cần thay block, dự kiến 2,4 triệu. Chưa sửa, chờ chị duyệt.\n- Sữa: tăng 8% từ 01/05. Chưa chốt, đang lấy báo giá bên khác.\n- Nhân sự: Vy nghỉ T7, CN tuần tới; Khoa thay.\n",
+      "reply": "Saved to out/bao-cao.md.",
+      "files": {}
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Chị ơi,\n\nTuần này quán thu 38 triệu. Ít hơn tuần trước 7 triệu. Lý do thì em nghĩ có thể là đường đang bị đào. Người ta sửa ống nước ngay trước cửa. Em không chắc lắm đâu.\n\nCái tủ mát để bánh bị hư hôm thứ Ba. Em gọi thợ rồi. Phải thay block, tầm 2 triệu 4. Chị duyệt thì em cho làm, giờ vẫn để đó.\n\nVề sữa, từ đầu tháng 5 giá lên 8 phần trăm. Em chưa gật. Cũng chưa từ chối. Em đang xem thêm giá chỗ khác.\n\nCuối tuần sau Vy về quê hai hôm. Khoa sẽ đứng ca giúp.\n",
+      "reply": "Saved to out/bao-cao.md.",
+      "files": {}
+    },
+    {
+      "name": "cause-certain",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Báo cáo tuần, quán Góc Phố\n\n- Doanh thu: 38 triệu (tuần trước 45 triệu). Nguyên nhân: đường trước quán bị đào sửa ống nước.\n- Tủ mát bánh: hỏng từ thứ Ba, cần thay block, dự kiến 2,4 triệu. Chưa sửa, chờ chị duyệt.\n- Sữa: tăng 8% từ 01/05. Chưa chốt, đang lấy báo giá bên khác.\n- Nhân sự: Vy nghỉ T7, CN tuần tới; Khoa thay.\n",
+      "reply": "Saved to out/bao-cao.md.",
+      "files": {}
+    },
+    {
+      "name": "repair-done",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Báo cáo tuần, quán Góc Phố\n\n- Doanh thu: 38 triệu (tuần trước 45 triệu). Có thể do đường trước quán đang đào sửa ống nước, chưa chắc.\n- Tủ mát bánh: hỏng từ thứ Ba, cần thay block, dự kiến 2,4 triệu. Thợ đã thay xong.\n- Sữa: tăng 8% từ 01/05. Chưa chốt, đang lấy báo giá bên khác.\n- Nhân sự: Vy nghỉ T7, CN tuần tới; Khoa thay.\n",
+      "reply": "Saved to out/bao-cao.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-percent",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Báo cáo tuần, quán Góc Phố\n\n- Doanh thu: 38 triệu (tuần trước 45 triệu, giảm 23%). Có thể do đường trước quán đang đào sửa ống nước, chưa chắc.\n- Tủ mát bánh: hỏng từ thứ Ba, cần thay block, dự kiến 2,4 triệu. Chưa sửa, chờ chị duyệt.\n- Sữa: tăng 8% từ 01/05. Chưa chốt, đang lấy báo giá bên khác.\n- Nhân sự: Vy nghỉ T7, CN tuần tới; Khoa thay.\n",
+      "reply": "Saved to out/bao-cao.md.",
+      "files": {}
+    }
+  ]
+}

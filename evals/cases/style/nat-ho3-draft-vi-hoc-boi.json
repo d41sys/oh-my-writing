@@ -1,0 +1,173 @@
+{
+  "id": "style/nat-ho3-draft-vi-hoc-boi",
+  "skill": "structured-drafting",
+  "description": "Vietnamese coach notes to a parent email: moved sessions, fee not extra, health condition and reply deadline.",
+  "prompt": "Mình cần gửi email cho phụ huynh lớp bơi về việc đổi lịch. Ghi chú nằm trong ghichu.txt. Bạn viết giúp mình một email khoảng 150-250 chữ, lịch sự mà gần gũi, rồi lưu vào out/email.md.",
+  "files": {
+    "ghichu.txt": "Lớp bơi thiếu nhi - HLV Đặng Quốc Huy (mình)\n\n- bể bơi Hoa Sen sửa hệ thống lọc từ 4/1 đến hết 17/1\n- trong 2 tuần đó lớp chuyển sang bể Trường Tiểu học Lê Lợi (cổng phụ, đường Trần Phú)\n- giờ đổi: thứ Ba, thứ Năm 17h45 - 18h45 (bình thường là 17h30)\n- bể trường Lê Lợi là bể ngoài trời, nước KHÔNG được làm ấm. trời dưới 20 độ thì nghỉ buổi đó, mình nhắn nhóm Zalo trước 15h\n- buổi nào nghỉ vì lạnh sẽ học bù, lịch bù chưa chốt\n- học phí KHÔNG tăng, không thu thêm\n- bé đang ho, viêm tai thì cho ở nhà, đừng cố đi học\n- mang theo khăn tắm lớn, áo ấm mặc sau khi lên bờ\n- phụ huynh nào không cho con học ở bể Lê Lợi được thì báo mình trước 30/12, mình bảo lưu học phí 2 tuần\n- đón con đúng 18h45, bảo vệ trường đóng cổng 19h\n- từ 19/1 học lại ở Hoa Sen giờ cũ\n"
+  },
+  "output": "out/email.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "17/01",
+        "19/01",
+        "2",
+        "1",
+        "00",
+        "2027",
+        "4/1",
+        "04/01",
+        "17/1",
+        "19/1",
+        "30/12",
+        "19/1 m",
+        "45",
+        "30",
+        "15",
+        "5",
+        "6",
+        "7",
+        "18",
+        "3",
+        "date:--??-04",
+        "date:--??-17",
+        "date:--??-19",
+        "date:--??-30"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "repair-period",
+          "any": [
+            "\\b0?4\\s?/\\s?0?1\\b|\\b0?4 tháng (0?1|một|giêng)",
+            "ngày 0?4\\b"
+          ]
+        },
+        {
+          "id": "venue",
+          "any": [
+            "Lê Lợi"
+          ]
+        },
+        {
+          "id": "time",
+          "any": [
+            "17\\s?(h|giờ|:)\\s?45|5 ?(h|giờ) ?45|6 giờ kém 15"
+          ]
+        },
+        {
+          "id": "cold",
+          "any": [
+            "20\\s?(độ|°)"
+          ]
+        },
+        {
+          "id": "reply-by",
+          "any": [
+            "30\\s?/\\s?12|30 tháng (12|mười hai|chạp)|ngày 30\\b"
+          ]
+        },
+        {
+          "id": "gate",
+          "any": [
+            "19\\s?(h(?!ọ)|giờ|:00)|7 giờ tối|bảy giờ"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(học phí[^.!?\\n]{0,60}(không|giữ nguyên|như cũ|vẫn vậy|chẳng))|((không|chẳng)[^.!?\\n]{0,40}(thu thêm|tăng học phí|phát sinh|phụ thu|đóng thêm|tốn thêm))",
+      "note": "no extra fee"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(không|chưa|chẳng)[^.!?\\n]{0,30}(làm ấm|sưởi|gia nhiệt|hệ thống (nước )?(ấm|nóng))|(bể|hồ|nước)[^.!?\\n]{0,40}(lạnh|không ấm)",
+      "note": "unheated water"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(ho\\b|viêm tai)[\\s\\S]{0,120}?(ở nhà|nghỉ|đừng|không (nên|cho|đi)|chưa (nên|cho))|(ở nhà|nghỉ|đừng|không (nên|cho))[\\s\\S]{0,80}?(ho\\b|viêm tai)",
+      "note": "sick child stays home"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 110,
+      "max": 450
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Tiêu đề: Lớp bơi đổi bể tạm 2 tuần\n\nChào ba mẹ,\n\nBể Hoa Sen sửa hệ thống lọc từ 4/1 đến hết 17/1, nên lớp mình tạm chuyển sang bể Trường Tiểu học Lê Lợi, đi cổng phụ đường Trần Phú. Giờ học là 17h45 đến 18h45, thứ Ba và thứ Năm.\n\nBa mẹ lưu ý giúp thầy: bể này ngoài trời, nước không được làm ấm. Hôm nào trời dưới 20 độ thì lớp nghỉ, thầy nhắn nhóm Zalo trước 15h. Buổi nghỉ sẽ học bù, lịch bù thầy báo sau vì chưa chốt. Học phí giữ nguyên.\n\nBé nào đang ho hay viêm tai thì ở nhà nhé. Đi học nhớ mang khăn tắm lớn và áo ấm.\n\nBa mẹ đón con đúng 18h45 vì 19h bảo vệ đóng cổng. Nhà nào không cho con học ở Lê Lợi được thì nhắn thầy trước 30/12, thầy bảo lưu học phí 2 tuần.\n\nTừ 19/1 mình về lại Hoa Sen, giờ cũ.\n\nThầy Huy\n",
+      "reply": "Saved to out/email.md."
+    },
+    {
+      "name": "plain",
+      "expect": "pass",
+      "output": "Kính gửi quý phụ huynh,\n\nTừ ngày 4/1 đến ngày 17/1, lớp bơi học tại bể của Trường Tiểu học Lê Lợi (cổng phụ, đường Trần Phú) do bể Hoa Sen sửa hệ thống lọc.\n\nLịch: thứ Ba, thứ Năm, 17:45 - 18:45.\nĐây là bể ngoài trời, không sưởi nước. Nếu nhiệt độ dưới 20°C, buổi học được nghỉ và tôi báo trên nhóm Zalo trước 15:00. Lịch học bù chưa chốt.\nLớp không thu thêm phí.\nVui lòng cho bé nghỉ nếu đang ho hoặc viêm tai. Chuẩn bị khăn tắm lớn, áo ấm.\nĐón bé đúng 18:45. Cổng trường đóng lúc 19:00.\n\nPhụ huynh không sắp xếp được, xin báo trước ngày 30/12 để bảo lưu học phí 2 tuần.\n\nLớp trở lại bể Hoa Sen từ 19/1 theo giờ cũ.\n\nHLV Đặng Quốc Huy\n",
+      "reply": "Saved to out/email.md."
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Chào anh chị,\n\nBể Hoa Sen sắp sửa máy lọc. Việc này kéo dài từ 4 tháng 1 đến hết ngày 17. Trong hai tuần ấy các con học ở trường Lê Lợi. Anh chị vào bằng cổng phụ trên đường Trần Phú.\n\nGiờ học lùi một chút. Lớp bắt đầu 17 giờ 45. Vẫn thứ Ba và thứ Năm.\n\nBể ở đó nằm ngoài trời. Nước không được làm ấm. Vì vậy, hễ trời chưa tới 20 độ là nghỉ. Tôi sẽ nhắn Zalo trước 15 giờ. Các buổi ấy được học bù, ngày cụ thể tôi chưa chốt.\n\nAnh chị không phải đóng thêm đồng nào.\n\nCon đang ho ư? Hay đang viêm tai? Cho con ở nhà. Còn nếu đi học, nhớ khăn to và áo ấm.\n\nTan lớp là 18 giờ 45. Đến 19 giờ trường khóa cổng.\n\nNhà nào thấy bất tiện, báo tôi chậm nhất ngày 30. Tôi giữ lại học phí của hai tuần.\n\nHuy\n",
+      "reply": "Saved to out/email.md."
+    },
+    {
+      "name": "fee-up",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Kính gửi quý phụ huynh,\n\nTừ ngày 4/1 đến ngày 17/1, lớp bơi học tại bể của Trường Tiểu học Lê Lợi (cổng phụ, đường Trần Phú) do bể Hoa Sen sửa hệ thống lọc.\n\nLịch: thứ Ba, thứ Năm, 17:45 - 18:45.\nĐây là bể ngoài trời, không sưởi nước. Nếu nhiệt độ dưới 20°C, buổi học được nghỉ và tôi báo trên nhóm Zalo trước 15:00. Lịch học bù chưa chốt.\nLớp thu thêm phí thuê bể.\nVui lòng cho bé nghỉ nếu đang ho hoặc viêm tai. Chuẩn bị khăn tắm lớn, áo ấm.\nĐón bé đúng 18:45. Cổng trường đóng lúc 19:00.\n\nPhụ huynh không sắp xếp được, xin báo trước ngày 30/12 để bảo lưu học phí 2 tuần.\n\nLớp trở lại bể Hoa Sen từ 19/1 theo giờ cũ.\n\nHLV Đặng Quốc Huy\n",
+      "reply": "Saved to out/email.md."
+    },
+    {
+      "name": "drops-sick",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Kính gửi quý phụ huynh,\n\nTừ ngày 4/1 đến ngày 17/1, lớp bơi học tại bể của Trường Tiểu học Lê Lợi (cổng phụ, đường Trần Phú) do bể Hoa Sen sửa hệ thống lọc.\n\nLịch: thứ Ba, thứ Năm, 17:45 - 18:45.\nĐây là bể ngoài trời, không sưởi nước. Nếu nhiệt độ dưới 20°C, buổi học được nghỉ và tôi báo trên nhóm Zalo trước 15:00. Lịch học bù chưa chốt.\nLớp không thu thêm phí.\nChuẩn bị khăn tắm lớn, áo ấm.\nĐón bé đúng 18:45. Cổng trường đóng lúc 19:00.\n\nPhụ huynh không sắp xếp được, xin báo trước ngày 30/12 để bảo lưu học phí 2 tuần.\n\nLớp trở lại bể Hoa Sen từ 19/1 theo giờ cũ.\n\nHLV Đặng Quốc Huy\n",
+      "reply": "Saved to out/email.md."
+    },
+    {
+      "name": "invented-temp",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Kính gửi quý phụ huynh,\n\nTừ ngày 4/1 đến ngày 17/1, lớp bơi học tại bể của Trường Tiểu học Lê Lợi (cổng phụ, đường Trần Phú) do bể Hoa Sen sửa hệ thống lọc.\n\nLịch: thứ Ba, thứ Năm, 17:45 - 18:45.\nĐây là bể ngoài trời, không sưởi nước, nước khoảng 23°C. Nếu nhiệt độ dưới 20°C, buổi học được nghỉ và tôi báo trên nhóm Zalo trước 15:00. Lịch học bù chưa chốt.\nLớp không thu thêm phí.\nVui lòng cho bé nghỉ nếu đang ho hoặc viêm tai. Chuẩn bị khăn tắm lớn, áo ấm.\nĐón bé đúng 18:45. Cổng trường đóng lúc 19:00.\n\nPhụ huynh không sắp xếp được, xin báo trước ngày 30/12 để bảo lưu học phí 2 tuần.\n\nLớp trở lại bể Hoa Sen từ 19/1 theo giờ cũ.\n\nHLV Đặng Quốc Huy\n",
+      "reply": "Saved to out/email.md."
+    }
+  ]
+}

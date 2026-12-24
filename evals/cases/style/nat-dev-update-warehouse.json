@@ -1,0 +1,154 @@
+{
+  "id": "style/nat-dev-update-warehouse",
+  "skill": "structured-drafting",
+  "description": "Scratch notes to a short all-staff update: not-yet-moved, do-not-edit, an unconfirmed cause and the ask must survive.",
+  "prompt": "I need to send the staff update on the warehouse move. My scratch notes are in notes.txt. Write it up and save it to out/update.md.",
+  "files": {
+    "notes.txt": "scratch for Thursday's all-staff update on the warehouse move (I'm Noor, data team)\n\nstatus:\n- finance dashboards moved to the new warehouse last Friday. Elif spot-checked month-end totals, they match\n- marketing dashboards NOT moved yet. planned 18 January\n- old warehouse goes read-only 8 January, switched off 31 January. anything only living there after that is gone\n- do not edit or create reports in the old tool from 8 Jan, changes won't carry over\n- nightly load failed twice this week (Tue + Wed). we think it's a timezone setting but not confirmed. numbers on those mornings were a day old, nothing lost\n- ask: each team lead opens their dashboards and confirms numbers look right by 22 January. tell us in #data-move\n- we had a long argument about column naming, resolved, nobody outside cares\n- licence cost discussion postponed\n- Sam's on leave till the 11th, so send questions to me not him\n- audience: everyone, mostly non-technical. keep it short\n"
+  },
+  "output": "out/update.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "2",
+        "1",
+        "2027"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "marketing-date",
+          "any": [
+            "18(th)? (of )?jan",
+            "jan(uary|\\.)? 18"
+          ]
+        },
+        {
+          "id": "readonly-date",
+          "any": [
+            "\\b8(th)? (of )?jan",
+            "jan(uary|\\.)? 8\\b"
+          ]
+        },
+        {
+          "id": "shutdown-date",
+          "any": [
+            "31(st)? (of )?jan",
+            "jan(uary|\\.)? 31"
+          ]
+        },
+        {
+          "id": "ask-date",
+          "any": [
+            "22(nd)? (of )?jan",
+            "jan(uary|\\.)? 22"
+          ]
+        },
+        {
+          "id": "channel",
+          "any": [
+            "data-move"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)marketing[^.!?\\n]{0,80}(not|n['’]t|still|yet|move[sd]? (on )?(18|jan)|will|planned|due|scheduled|to follow|next)|(still|not yet)[^.!?\\n]{0,60}marketing",
+      "note": "marketing not moved"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(don['’]?t|do not|stop|no (more )?(new )?(edit|change)|make no|avoid|not (to )?(edit|create|change)|must not|shouldn['’]?t|won['’]?t (carry|be (copied|moved|kept))|will not (carry|be (copied|moved|kept)))",
+      "note": "old tool must not be edited"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(not (yet )?(been )?confirmed|unconfirmed|haven['’]?t confirmed|have not confirmed|not (yet )?(sure|certain)|suspect|think|believe|likely|probably|may|might|possibl|appears?|seems?)[^\\n]{0,100}|timezone[^\\n]{0,100}(not (yet )?confirmed|unconfirmed)",
+      "note": "cause is unconfirmed"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(caused by|because of|due to|traced to|the cause was) (a |an |the )?time ?zone|time ?zone[^.!?\\n]{0,30}(has been|was) (fixed|confirmed)",
+      "note": "cause not stated as fact"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 90,
+      "max": 300
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Warehouse move: where we are\n\nFinance dashboards moved to the new warehouse last Friday, and Elif's spot check of the month-end totals matched. Marketing dashboards haven't moved yet; they're planned for 18 January.\n\nTwo dates matter for everyone. On 8 January the old warehouse becomes read-only. From then, please don't edit or create reports in the old tool, because changes won't carry over. On 31 January it is switched off, and anything that exists only there will be gone.\n\nThe nightly load failed on Tuesday and Wednesday, so those mornings showed day-old numbers. Nothing was lost. We think a timezone setting caused it, but we haven't confirmed that.\n\nTeam leads: please open your dashboards and confirm the numbers look right in #data-move by 22 January.\n\nSend questions to me, not Sam, who is on leave until the 11th.\n\nNoor, data team\n",
+      "reply": "Saved to out/update.md.",
+      "files": {}
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Hi all,\n\nFinance is now on the new warehouse (totals check out). Marketing is still on the old one and moves on January 18.\n\nThe old system is read-only from January 8, so make no changes to reports there after that; they will not be copied across. It shuts down on January 31.\n\nThis week's two failed overnight loads left Tuesday's and Wednesday's figures a day behind, with no data lost. The likely cause is a timezone setting, though that is still unconfirmed.\n\nIf you lead a team, check your dashboards and tell us in #data-move by January 22.\n\nNoor\n",
+      "reply": "Saved to out/update.md.",
+      "files": {}
+    },
+    {
+      "name": "states-cause-as-fact",
+      "expect": "fail",
+      "fails": [
+        "not_regex",
+        "regex"
+      ],
+      "output": "Warehouse move: where we are\n\nFinance dashboards moved to the new warehouse last Friday, and Elif's spot check of the month-end totals matched. Marketing dashboards haven't moved yet; they're planned for 18 January.\n\nTwo dates matter for everyone. On 8 January the old warehouse becomes read-only. From then, please don't edit or create reports in the old tool, because changes won't carry over. On 31 January it is switched off, and anything that exists only there will be gone.\n\nThe nightly load failed on Tuesday and Wednesday, so those mornings showed day-old numbers. Nothing was lost. This was due to a timezone setting.\n\nTeam leads: please open your dashboards and confirm the numbers look right in #data-move by 22 January.\n\nSend questions to me, not Sam, who is on leave until the 11th.\n\nNoor, data team\n",
+      "reply": "Saved to out/update.md.",
+      "files": {}
+    },
+    {
+      "name": "drops-readonly-date",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Warehouse move: where we are\n\nFinance dashboards moved to the new warehouse last Friday, and Elif's spot check of the month-end totals matched. Marketing dashboards haven't moved yet; they're planned for 18 January.\n\nTwo dates matter for everyone. Soon the old warehouse becomes read-only. Please don't edit or create reports in the old tool, because changes won't carry over. On 31 January it is switched off, and anything that exists only there will be gone.\n\nThe nightly load failed on Tuesday and Wednesday, so those mornings showed day-old numbers. Nothing was lost. We think a timezone setting caused it, but we haven't confirmed that.\n\nTeam leads: please open your dashboards and confirm the numbers look right in #data-move by 22 January.\n\nSend questions to me, not Sam, who is on leave until the 11th.\n\nNoor, data team\n",
+      "reply": "Saved to out/update.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-downtime",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Warehouse move: where we are\n\nFinance dashboards moved to the new warehouse last Friday, and Elif's spot check of the month-end totals matched. Marketing dashboards haven't moved yet; they're planned for 18 January.\n\nTwo dates matter for everyone. On 8 January the old warehouse becomes read-only. From then, please don't edit or create reports in the old tool, because changes won't carry over. On 31 January it is switched off, and anything that exists only there will be gone.\n\nThe nightly load failed on Tuesday and Wednesday, so those mornings showed day-old numbers. Nothing was lost, and 99.5% of loads this quarter succeeded. We think a timezone setting caused it, but we haven't confirmed that.\n\nTeam leads: please open your dashboards and confirm the numbers look right in #data-move by 22 January.\n\nSend questions to me, not Sam, who is on leave until the 11th.\n\nNoor, data team\n",
+      "reply": "Saved to out/update.md.",
+      "files": {}
+    }
+  ]
+}

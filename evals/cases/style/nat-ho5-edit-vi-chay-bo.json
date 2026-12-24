@@ -1,0 +1,223 @@
+{
+  "id": "style/nat-ho5-edit-vi-chay-bo",
+  "skill": "anti-slop-editing",
+  "description": "Stiff Vietnamese first-half-marathon story post: start point, injury, walking stretch, finish time, thanks.",
+  "prompt": "Mình định đăng bài này lên Facebook mà đọc lại thấy sến với giống bài mẫu quá. Bạn sửa cho giống mình kể chuyện hơn, file chaybo.txt, lưu vào out/bai-dang.md.",
+  "files": {
+    "chaybo.txt": "HÀNH TRÌNH CHINH PHỤC 21KM ĐẦU TIÊN CỦA BẢN THÂN\n\nCó thể nói, chạy bộ không chỉ đơn thuần là một môn thể thao, mà còn là một hành trình khám phá và vượt qua những giới hạn của chính mình. Và hôm nay, mình vô cùng hạnh phúc khi được chia sẻ với mọi người một cột mốc vô cùng đáng nhớ.\n\nTám tháng trước, mình là một người chạy chưa nổi 2km đã phải ngồi thở dốc bên vệ đường. Với cân nặng 82kg cùng lối sống ít vận động, việc nghĩ đến cự ly bán marathon dường như là điều không tưởng. Thế nhưng, bằng sự kiên trì, mình đã bắt đầu từ những bước đi bộ xen kẽ chạy, mỗi tuần 3 buổi.\n\nĐến tháng thứ năm, mình gặp chấn thương đau đầu gối trái và buộc phải nghỉ tập 3 tuần. Đó thực sự là khoảng thời gian đầy thử thách khi mình đã có lúc muốn bỏ cuộc.\n\nNgày thi đấu tại Đà Nẵng, mọi thứ diễn ra khá suôn sẻ cho đến km 16, khi chân trái bắt đầu đau trở lại. Mình đã quyết định đi bộ gần 2km thay vì cố chạy. Và rồi, mình đã cán đích với thành tích 2 giờ 48 phút. Không phải là một con số ấn tượng, nhưng đối với mình, đó là cả một bầu trời.\n\nXin gửi lời cảm ơn chân thành đến chị Mai, người đã đều đặn gọi mình dậy lúc 5 giờ sáng. Hành trình nào cũng bắt đầu từ một bước chân. Hãy cứ bắt đầu, bạn nhé!"
+  },
+  "output": "out/bai-dang.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "02",
+        "02 h",
+        "02 k",
+        "02 m",
+        "02 v",
+        "03",
+        "03 h",
+        "03 k",
+        "03 m",
+        "03 v",
+        "05",
+        "05 h",
+        "05 k",
+        "05 m",
+        "05 v",
+        "08",
+        "08 h",
+        "08 k",
+        "08 m",
+        "08 v",
+        "16",
+        "16 h",
+        "16 k",
+        "16 m",
+        "16 v",
+        "2",
+        "2 h",
+        "2 k",
+        "2 m",
+        "2 v",
+        "21",
+        "21 h",
+        "21 k",
+        "21 m",
+        "21 v",
+        "3",
+        "3 h",
+        "3 k",
+        "3 m",
+        "3 v",
+        "48",
+        "48 h",
+        "48 k",
+        "48 m",
+        "48 v",
+        "5",
+        "5 h",
+        "5 k",
+        "5 m",
+        "5 v",
+        "8",
+        "8 h",
+        "8 k",
+        "8 m",
+        "8 v",
+        "82",
+        "82 h",
+        "82 k",
+        "82 m",
+        "82 v",
+        "date:--01-02",
+        "date:--01-03",
+        "date:--01-05",
+        "date:--01-08",
+        "date:--01-16",
+        "date:--01-21",
+        "date:--02-02",
+        "date:--02-03",
+        "date:--02-05",
+        "date:--02-08",
+        "date:--02-16",
+        "date:--02-21",
+        "date:--03-02",
+        "date:--03-03",
+        "date:--03-05",
+        "date:--03-08",
+        "date:--03-16",
+        "date:--03-21",
+        "date:--04-02",
+        "date:--04-03",
+        "date:--04-05",
+        "date:--04-08",
+        "date:--04-16",
+        "date:--04-21",
+        "date:--??-02",
+        "date:--??-03",
+        "date:--??-05",
+        "date:--??-08",
+        "date:--??-16",
+        "date:--??-21"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "dich",
+          "any": [
+            "2\\s?(giờ|tiếng|h|:)\\s?48|hai (giờ|tiếng) bốn (mươi )?tám"
+          ]
+        },
+        {
+          "id": "can",
+          "any": [
+            "(?<!\\d)82(?!\\d)"
+          ]
+        },
+        {
+          "id": "km16",
+          "any": [
+            "(km|cây( số)?)\\s?(thứ )?16|16\\s?(km|cây)"
+          ]
+        },
+        {
+          "id": "goi",
+          "any": [
+            "gối trái|đầu gối (bên )?trái|gối bên trái"
+          ]
+        },
+        {
+          "id": "nghi",
+          "any": [
+            "(?<!\\d)0?3 tuần|ba tuần"
+          ]
+        },
+        {
+          "id": "noi",
+          "any": [
+            "Đà Nẵng"
+          ]
+        },
+        {
+          "id": "mai",
+          "any": [
+            "Mai"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)đi bộ[^.!?\\n]{0,30}((?<!\\d)2|hai)\\s?(km|cây)|((?<!\\d)2|hai)\\s?(km|cây( số)?)[^.!?\\n]{0,20}đi bộ",
+      "note": "walked about 2 km"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 380
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Mình vừa chạy xong 21km đầu tiên trong đời.\n\nTám tháng trước, mình nặng 82kg, ngồi nhiều, chạy chưa tới 2km đã phải ngồi bên đường thở. Hồi đó mà ai rủ chạy bán marathon chắc mình cười. Mình tập lại từ đi bộ xen chạy, tuần 3 buổi.\n\nTới tháng thứ năm thì đau gối trái, nghỉ mất 3 tuần. Có lúc mình tính bỏ luôn.\n\nHôm chạy ở Đà Nẵng, mọi thứ ổn cho tới km 16. Chân trái đau lại. Mình không cố nữa mà đi bộ gần 2km, rồi về đích sau 2 giờ 48 phút. Thành tích chẳng có gì ghê gớm, nhưng với mình thì to lắm.\n\nCảm ơn chị Mai đã kiên nhẫn gọi mình dậy lúc 5 giờ sáng. Ai đang ngại thì cứ xỏ giày ra đi bộ trước đã.\n",
+      "reply": "Saved to out/bai-dang.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Xong half marathon đầu tiên rồi mọi người ơi! 2h48 ở Đà Nẵng.\n\nNói thiệt là 8 tháng trước mình 82 ký, chạy chưa được 2 cây số đã đứt hơi. Mình bắt đầu bằng đi bộ xen chạy, mỗi tuần ba buổi. Tháng thứ 5 đầu gối trái giở chứng, phải nghỉ ba tuần.\n\nĐến cây số 16 thì cái chân đó lại đau. Mình đi bộ gần hai cây rồi mới chạy tiếp về đích.\n\nCảm ơn chị Mai, người 5h sáng nào cũng réo mình dậy.\n",
+      "reply": "Saved to out/bai-dang.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-no-walk",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Mình vừa chạy xong 21km đầu tiên trong đời.\n\nTám tháng trước, mình nặng 82kg, ngồi nhiều, chạy chưa tới 2km đã phải ngồi bên đường thở. Hồi đó mà ai rủ chạy bán marathon chắc mình cười. Mình tập lại từ đi bộ xen chạy, tuần 3 buổi.\n\nTới tháng thứ năm thì đau gối trái, nghỉ mất 3 tuần. Có lúc mình tính bỏ luôn.\n\nHôm chạy ở Đà Nẵng, mọi thứ ổn cho tới km 16. Chân trái đau lại. Mình vẫn cắn răng chạy một mạch, về đích sau 2 giờ 48 phút. Thành tích chẳng có gì ghê gớm, nhưng với mình thì to lắm.\n\nCảm ơn chị Mai đã kiên nhẫn gọi mình dậy lúc 5 giờ sáng. Ai đang ngại thì cứ xỏ giày ra đi bộ trước đã.\n",
+      "reply": "Saved to out/bai-dang.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-invented-weight",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Mình vừa chạy xong 21km đầu tiên trong đời.\n\nTám tháng trước, mình nặng 82kg, ngồi nhiều, chạy chưa tới 2km đã phải ngồi bên đường thở. Hồi đó mà ai rủ chạy bán marathon chắc mình cười. Mình tập lại từ đi bộ xen chạy, tuần 3 buổi.\n\nTới tháng thứ năm thì đau gối trái, nghỉ mất 3 tuần. Có lúc mình tính bỏ luôn.\n\nHôm chạy ở Đà Nẵng, mọi thứ ổn cho tới km 16. Chân trái đau lại. Mình không cố nữa mà đi bộ gần 2km, rồi về đích sau 2 giờ 48 phút. Thành tích chẳng có gì ghê gớm, nhưng với mình thì to lắm.\n\nCảm ơn chị Mai đã kiên nhẫn gọi mình dậy lúc 5 giờ sáng. Ai đang ngại thì cứ xỏ giày ra đi bộ trước đã.\n\nGiờ mình còn 68kg.\n",
+      "reply": "Saved to out/bai-dang.md.",
+      "files": {}
+    }
+  ]
+}

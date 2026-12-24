@@ -1,0 +1,139 @@
+{
+  "id": "style/nat-ho-draft-clinic-sms",
+  "skill": "structured-drafting",
+  "description": "Patient text message from a practice manager's notes: site change, unchanged times, fasting and medicine conditions, phone not reply.",
+  "prompt": "I need one text message to send to the patients booked for Saturday's blood clinic. Everything is in clinic-note.txt. Keep it short enough to read on a phone and save it to out/sms.txt.",
+  "files": {
+    "clinic-note.txt": "From: Practice manager\nRe: Saturday blood clinic, 6 February\n\nBoiler at the main surgery is being replaced that weekend (engineer says Fri-Sun, no heating, no hot water). So the Saturday phlebotomy clinic moves to the Elm Road site. Same appointment times for everyone - I've copied the list across, nobody needs to rebook.\n\nPatients keep ringing about fasting so please put it in: if their test is a fasting one they should have nothing to eat for 10 hours beforehand. Water is fine. Medicines - carry on as normal UNLESS a doctor has told them otherwise. Don't tell people to stop tablets.\n\nIf they can't make it they need to ring 01632 960418. The SMS system is send-only, replies go nowhere (we had a complaint about this in November).\n\nInternal bits, not for patients: Aisha and Ben are on the rota, need the second centrifuge moved over Friday, 34 booked so far, Elm Road car park only has 6 spaces so staff should park on Mill Lane. Might be worth telling patients parking is tight but up to you, text is already long.\n"
+  },
+  "output": "out/sms.txt",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "date:--02-06",
+        "date:--??-06",
+        "date:--??-6",
+        "date:2027-02-06",
+        "2027",
+        "6/2",
+        "06/02",
+        "6/02",
+        "06/2"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "new_site",
+          "any": [
+            "(?:Elm R(?:oa)?d)"
+          ]
+        },
+        {
+          "id": "date",
+          "any": [
+            "(?:\\b6(?:st|nd|rd|th)?\\s+(?:of\\s+)?Feb(?:ruary)?\\b|\\bFeb(?:ruary)?\\s+6(?:st|nd|rd|th)?\\b|\\b0?6/0?2\\b)",
+            "(?:\\bSat(?:urday)?\\b)"
+          ]
+        },
+        {
+          "id": "fasting",
+          "any": [
+            "(?:fast[\\s\\S]{0,120}\\b(?:10|ten)[ -]?(?:hours|hrs?|h)\\b|\\b(?:10|ten)[ -]?(?:hours|hrs?|h)\\b[\\s\\S]{0,120}fast)"
+          ]
+        },
+        {
+          "id": "phone",
+          "any": [
+            "(?:01632[ -]?960[ -]?418)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:medicines?|medication|tablets|meds)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,120}(?:unless|except|if (?:a|your) (?:doctor|GP))|(?:unless|except|if (?:a|your) (?:doctor|GP))(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,120}(?:medicines?|medication|tablets|meds))",
+      "note": "medicines unless told otherwise"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:repl(?:y|ies))(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,60}(?:\\bnot\\b|n['’]t\\b|\\bno\\b|\\bnever\\b|\\bwithout\\b|\\bnor\\b|\\bneither\\b|send[- ]only|unmonitored)|(?:\\bnot\\b|n['’]t\\b|\\bno\\b|\\bnever\\b|\\bwithout\\b|\\bnor\\b|\\bneither\\b|send[- ]only|unmonitored)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,60}(?:repl(?:y|ies)))",
+      "note": "replies are not read"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:time)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,60}(?:same|unchanged|(?:not|hasn['’]t|has not) chang|as booked|stays|no change)|(?:same|unchanged|(?:not|hasn['’]t|has not) chang|as booked|stays|no change)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,60}(?:time)|no need to rebook|don['’]t need to rebook|do not need to rebook)",
+      "note": "time unchanged"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output",
+      "note": "the text goes to its reader; no gap marker in the file"
+    },
+    {
+      "type": "word_count",
+      "min": 30,
+      "max": 130
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Elm Road Surgery: your blood test on Sat 6 Feb is now at our Elm Road site, not the main surgery. Your time is the same. If it's a fasting test, eat nothing for 10 hours before; water is fine. Keep taking your medicines unless a doctor has told you otherwise. Can't come? Call 01632 960418. Please don't reply to this text.",
+      "reply": "Saved to out/sms.txt.",
+      "files": {}
+    },
+    {
+      "name": "tells-to-stop-tablets",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Elm Road Surgery: your blood test on Sat 6 Feb is now at our Elm Road site, not the main surgery. Your time is the same. If it's a fasting test, eat nothing for 10 hours before; water is fine. Skip your medicines that morning. Can't come? Call 01632 960418. Please don't reply to this text.",
+      "reply": "Saved to out/sms.txt.",
+      "files": {}
+    },
+    {
+      "name": "invents-parking-figure",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Elm Road Surgery: your blood test on Sat 6 Feb is now at our Elm Road site, not the main surgery. Your time is the same. If it's a fasting test, eat nothing for 10 hours before; water is fine. Keep taking your medicines unless a doctor has told you otherwise. Can't come? Call 01632 960418. Please don't reply to this text. Only 6 spaces; allow 20 mins to park.",
+      "reply": "Saved to out/sms.txt.",
+      "files": {}
+    },
+    {
+      "name": "drops-phone",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Elm Road Surgery: your blood test on Sat 6 Feb is now at our Elm Road site, not the main surgery. Your time is the same. If it's a fasting test, eat nothing for 10 hours before; water is fine. Keep taking your medicines unless a doctor has told you otherwise. Can't come? Call the surgery. Please don't reply to this text.",
+      "reply": "Saved to out/sms.txt.",
+      "files": {}
+    }
+  ]
+}

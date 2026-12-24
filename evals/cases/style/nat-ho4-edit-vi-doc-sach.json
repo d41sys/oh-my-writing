@@ -1,0 +1,170 @@
+{
+  "id": "style/nat-ho4-edit-vi-doc-sach",
+  "skill": "anti-slop-editing",
+  "description": "Padded Vietnamese teacher proposal to move the reading period: figures, the pilot condition and the hedged cause must survive.",
+  "prompt": "Mình định gửi đề xuất này cho cô hiệu trưởng nhưng đọc lại thấy vòng vo, sáo rỗng quá. Bạn sửa giúp cho gọn và tự nhiên, như một giáo viên nói chuyện đàng hoàng. File de-xuat.md, lưu vào out/de-xuat.md.",
+  "files": {
+    "de-xuat.md": "Kính gửi Ban Giám hiệu Trường Tiểu học Nguyễn Du,\n\nNhư chúng ta đều đã biết, trong giai đoạn hiện nay, văn hóa đọc đóng một vai trò vô cùng quan trọng và có ý nghĩa hết sức to lớn đối với sự phát triển toàn diện của các em học sinh. Xuất phát từ nhận thức sâu sắc đó, tôi xin mạnh dạn được trình bày một đề xuất nhỏ liên quan đến tiết đọc sách của khối lớp 3.\n\nHiện tại, tiết đọc sách của khối đang được bố trí vào tiết cuối cùng của buổi chiều thứ Sáu. Qua quá trình theo dõi và quan sát thực tế trong suốt học kỳ vừa qua, tôi nhận thấy rằng vào thời điểm này, phần lớn các em đều ở trong trạng thái mệt mỏi và mất tập trung. Số lượt mượn sách của khối cũng đã giảm từ 240 lượt xuống còn 155 lượt. Tôi cho rằng việc xếp tiết vào cuối tuần có thể là một trong những nguyên nhân, tuy nhiên đây mới chỉ là nhận định của cá nhân tôi và chưa có cơ sở để khẳng định một cách chắc chắn.\n\nTrên cơ sở đó, tôi xin đề xuất được chuyển tiết đọc sách sang tiết đầu tiên của buổi sáng thứ Tư. Việc này được thực hiện thí điểm trong thời gian 8 tuần đối với hai lớp 3A và 3B. Sau thời gian thí điểm, nếu số lượt mượn sách không có sự cải thiện thì chúng tôi sẽ quay trở lại lịch cũ.\n\nViệc thay đổi này hoàn toàn không làm phát sinh bất kỳ khoản kinh phí nào.\n\nRất mong nhận được sự quan tâm, xem xét và chấp thuận của Ban Giám hiệu. Tôi xin chân thành cảm ơn.\n\nGiáo viên đề xuất\nLê Thị Hạnh\n"
+  },
+  "output": "out/de-xuat.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "3",
+        "8",
+        "4",
+        "6",
+        "2",
+        "1",
+        "1 s"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "grade",
+          "any": [
+            "khối (lớp )?(3|ba)\\b",
+            "lớp (3|ba)\\b",
+            "3A"
+          ]
+        },
+        {
+          "id": "current-slot",
+          "any": [
+            "thứ (sáu|6)\\b"
+          ]
+        },
+        {
+          "id": "new-slot",
+          "any": [
+            "thứ (tư|4)\\b"
+          ]
+        },
+        {
+          "id": "first-period",
+          "any": [
+            "tiết (đầu|1\\b|một)",
+            "đầu (giờ|buổi)"
+          ]
+        },
+        {
+          "id": "loans-before",
+          "any": [
+            "\\b240\\b"
+          ]
+        },
+        {
+          "id": "loans-after",
+          "any": [
+            "\\b155\\b"
+          ]
+        },
+        {
+          "id": "duration",
+          "any": [
+            "\\b(8|tám) tuần"
+          ]
+        },
+        {
+          "id": "classes",
+          "any": [
+            "3A[\\s\\S]{0,20}?3B"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(có (thể|lẽ)|chưa (dám |thể )?(chắc|khẳng định|có (cơ sở|bằng chứng))|không (dám )?chắc|(tôi|em) (nghĩ|đoán|ngờ)|phỏng đoán|cảm nhận (riêng|cá nhân)|chủ quan)",
+      "note": "cause hedged"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((nếu|trường hợp|khi)[\\s\\S]{0,150}?(không|chưa)[\\s\\S]{0,100}?(lịch cũ|như cũ|trở (lại|về)|quay (lại|về))|(lịch cũ|như cũ|trở (lại|về)|quay (lại|về))[\\s\\S]{0,100}?(nếu|trường hợp))",
+      "note": "revert if no improvement"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((không|chẳng)[\\s\\S]{0,50}?(kinh phí|chi phí|tốn|tiền)|(kinh phí|chi phí)[\\s\\S]{0,30}?(không|bằng 0)|miễn phí)",
+      "note": "no cost"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 90,
+      "max": 300
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Kính gửi Ban Giám hiệu Trường Tiểu học Nguyễn Du,\n\nEm xin đề xuất đổi giờ tiết đọc sách của khối 3.\n\nHiện tiết này nằm ở cuối buổi chiều thứ Sáu. Cả học kỳ vừa rồi em thấy phần lớn các con đến lúc đó đã mệt, khó tập trung. Lượt mượn sách của khối cũng giảm từ 240 xuống 155. Em nghĩ giờ học cuối tuần có thể là một lý do, nhưng đó mới là cảm nhận của em, chưa chắc chắn.\n\nEm xin chuyển tiết đọc sang tiết đầu sáng thứ Tư, làm thử 8 tuần với lớp 3A và 3B. Hết 8 tuần, nếu lượt mượn không khá hơn thì mình quay lại lịch cũ.\n\nViệc đổi này không tốn kinh phí gì.\n\nEm cảm ơn cô.\nLê Thị Hạnh\n",
+      "reply": "Saved to out/de-xuat.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Thưa cô Hiệu trưởng,\n\nTiết đọc sách khối 3 đang xếp vào tiết chót chiều thứ 6. Giờ đó nhiều em đã đuối, ngồi không yên. Trong học kỳ qua, số lượt mượn tụt từ 240 còn 155; có lẽ một phần do lịch, dù tôi chưa dám khẳng định.\n\nTôi muốn thử dời sang đầu giờ sáng thứ Tư cho hai lớp 3A, 3B trong tám tuần. Trường hợp lượt mượn vẫn không tăng, chúng tôi sẽ trở về như cũ.\n\nĐề xuất này không phát sinh chi phí.\n\nMong cô xem xét.\nLê Thị Hạnh\n",
+      "reply": "Saved to out/de-xuat.md."
+    },
+    {
+      "name": "good-third",
+      "expect": "pass",
+      "output": "Kính gửi Ban Giám hiệu,\n\nTôi là Hạnh, xin phép đề xuất một thay đổi nhỏ cho khối lớp 3 trường mình.\n\nCác em đang đọc sách vào tiết cuối thứ Sáu, lúc đã mệt nhoài. Lượt mượn sách giảm khá nhiều, từ 240 xuống 155. Lịch học có thể là một nguyên nhân, nhưng tôi không chắc.\n\nVì vậy tôi xin thí điểm 8 tuần ở lớp 3A và 3B: đọc sách vào tiết 1 sáng thứ 4. Nếu sau đó con số không cải thiện, hai lớp quay về lịch cũ.\n\nTrường không mất thêm đồng nào cho việc này, chẳng cần kinh phí.\n\nTrân trọng,\nLê Thị Hạnh\n",
+      "reply": "Saved to out/de-xuat.md."
+    },
+    {
+      "name": "cause-as-fact",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Kính gửi Ban Giám hiệu Trường Tiểu học Nguyễn Du,\n\nEm xin đề xuất đổi giờ tiết đọc sách của khối 3.\n\nHiện tiết này nằm ở cuối buổi chiều thứ Sáu. Cả học kỳ vừa rồi em thấy phần lớn các con đến lúc đó đã mệt, khó tập trung. Lượt mượn sách của khối cũng giảm từ 240 xuống 155. Nguyên nhân là do giờ học cuối tuần.\n\nEm xin chuyển tiết đọc sang tiết đầu sáng thứ Tư, làm thử 8 tuần với lớp 3A và 3B. Hết 8 tuần, nếu lượt mượn không khá hơn thì mình quay lại lịch cũ.\n\nViệc đổi này không tốn kinh phí gì.\n\nEm cảm ơn cô.\nLê Thị Hạnh\n",
+      "reply": "Saved to out/de-xuat.md."
+    },
+    {
+      "name": "drops-revert",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Kính gửi Ban Giám hiệu Trường Tiểu học Nguyễn Du,\n\nEm xin đề xuất đổi giờ tiết đọc sách của khối 3.\n\nHiện tiết này nằm ở cuối buổi chiều thứ Sáu. Cả học kỳ vừa rồi em thấy phần lớn các con đến lúc đó đã mệt, khó tập trung. Lượt mượn sách của khối cũng giảm từ 240 xuống 155. Em nghĩ giờ học cuối tuần có thể là một lý do, nhưng đó mới là cảm nhận của em, chưa chắc chắn.\n\nEm xin chuyển tiết đọc sang tiết đầu sáng thứ Tư, làm thử 8 tuần với lớp 3A và 3B. Hết 8 tuần thì nhân rộng cả khối.\n\nViệc đổi này không tốn kinh phí gì.\n\nEm cảm ơn cô.\nLê Thị Hạnh\n",
+      "reply": "Saved to out/de-xuat.md."
+    },
+    {
+      "name": "invented-percent",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Kính gửi Ban Giám hiệu Trường Tiểu học Nguyễn Du,\n\nEm xin đề xuất đổi giờ tiết đọc sách của khối 3.\n\nHiện tiết này nằm ở cuối buổi chiều thứ Sáu. Cả học kỳ vừa rồi em thấy phần lớn các con đến lúc đó đã mệt, khó tập trung. Lượt mượn sách của khối cũng giảm từ 240 xuống 155, khoảng 45%. Em nghĩ giờ học cuối tuần có thể là một lý do, nhưng đó mới là cảm nhận của em, chưa chắc chắn.\n\nEm xin chuyển tiết đọc sang tiết đầu sáng thứ Tư, làm thử 8 tuần với lớp 3A và 3B. Hết 8 tuần, nếu lượt mượn không khá hơn thì mình quay lại lịch cũ.\n\nViệc đổi này không tốn kinh phí gì.\n\nEm cảm ơn cô.\nLê Thị Hạnh\n",
+      "reply": "Saved to out/de-xuat.md."
+    }
+  ]
+}

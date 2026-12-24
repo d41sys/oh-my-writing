@@ -1,0 +1,144 @@
+{
+  "id": "style/nat-ho3-edit-vi-hoc-gom",
+  "skill": "anti-slop-editing",
+  "description": "AI-sounding Vietnamese personal post about learning pottery: real details kept, cracked bowls, not quitting the day job, no invented success.",
+  "prompt": "Mình định đăng bài này lên Facebook mà đọc lại thấy sến và giả quá, không giống mình chút nào. Sửa giúp cho nó thật như người kể chuyện nhé. Bản nháp: gom.md, lưu vào out/gom.md.",
+  "files": {
+    "gom.md": "HÀNH TRÌNH TÌM LẠI CHÍNH MÌNH TỪ NHỮNG KHỐI ĐẤT SÉT\n\nBạn đã bao giờ cảm thấy mình đang trôi đi giữa bộn bề cuộc sống chưa? Mình đã từng như thế. Là một kế toán, mỗi ngày của mình chỉ xoay quanh những con số khô khan. Cho đến một ngày, mình bén duyên với gốm, và đó thực sự là một bước ngoặt đầy ý nghĩa.\n\nTháng 9 năm ngoái, mình đăng ký lớp học cuối tuần ở xưởng của cô Nhàn. Buổi đầu tiên, khối đất trên bàn xoay như muốn thách thức mình: nó đổ, rồi lại đổ. Nhưng chính trong những lần đổ vỡ ấy, mình đã học được bài học sâu sắc về sự kiên nhẫn, về việc buông bỏ và lắng nghe chính mình.\n\nSau 7 tháng, mình đã làm được những chiếc bát đầu tiên. Mình mang 5 chiếc đi nung thì 3 chiếc bị nứt. Hai chiếc còn lại tuy méo mó, không hoàn hảo, nhưng đối với mình chúng là cả một bầu trời. Mẹ mình đang dùng một chiếc để đựng nước mắm.\n\nNhiều người hỏi mình có định nghỉ việc để theo nghề gốm không. Câu trả lời là không. Gốm không phải là nơi mình kiếm sống, mà là nơi mình được sống chậm lại, được chữa lành và tìm thấy sự bình yên giữa những xô bồ.\n\nCòn bạn thì sao? Đâu là khối đất sét của riêng bạn? Hãy dũng cảm bắt đầu, vì không bao giờ là quá muộn để viết nên câu chuyện của chính mình.\n"
+  },
+  "output": "out/gom.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "9",
+        "7",
+        "5",
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "ke-toan",
+          "any": [
+            "kế toán"
+          ]
+        },
+        {
+          "id": "co-nhan",
+          "any": [
+            "Nhàn"
+          ]
+        },
+        {
+          "id": "thang-9",
+          "any": [
+            "tháng (9|chín)\\b|\\b7 tháng|bảy tháng"
+          ]
+        },
+        {
+          "id": "nung",
+          "any": [
+            "(\\b5|năm)\\b[^\\n]{0,60}(chiếc|cái|bát|chén)[\\s\\S]{0,120}?(\\b3|ba)\\b[^\\n]{0,30}(nứt|bể|vỡ|rạn)|(\\b3|ba)\\b[^\\n]{0,20}(nứt|bể|vỡ|rạn)[^\\n]{0,30}(\\b5|năm)\\b|(nứt|bể|vỡ|rạn)[^\\n]{0,10}(\\b3|ba)\\s?/\\s?(\\b5|năm)|3/5[^\\n]{0,30}(nứt|bể|vỡ)|(\\b5|năm)\\b[^\\n]{0,60}(nứt|bể|vỡ)( mất)? (\\b3|ba)\\b|(\\b3|ba)\\b[^\\n]{0,10}trong (số )?(\\b5|năm)\\b[^\\n]{0,30}(nứt|bể|vỡ)"
+          ]
+        },
+        {
+          "id": "nuoc-mam",
+          "any": [
+            "nước mắm|mắm"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(nghỉ (việc|làm)|bỏ (việc|nghề)|theo (nghề )?gốm|kiếm sống|kiếm tiền)[\\s\\S]{0,80}?(\\bkhông\\b|\\bchưa\\b|\\bđâu\\b|chẳng)|(không|chẳng|chưa|đâu có)[^.!?\\n]{0,30}(nghỉ (việc|làm)|bỏ (việc|nghề)|theo nghề|kiếm sống|kiếm tiền)|vẫn (đi )?làm kế toán",
+      "note": "not quitting the job"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 60,
+      "max": 350
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Khoe với mọi người cái sở thích mới.\n\nMình làm kế toán, cả ngày ngồi với số. Tháng 9 năm ngoái mình đăng ký lớp cuối tuần ở xưởng cô Nhàn. Buổi đầu đất cứ đổ hoài trên bàn xoay, dựng lên lại đổ.\n\nGiờ được 7 tháng thì ra mấy cái bát đầu tiên. Mang 5 cái đi nung, nứt mất 3. Còn 2 cái méo xẹo mà mình quý lắm. Mẹ lấy một cái đựng nước mắm rồi.\n\nAi hỏi mình có nghỉ việc đi làm gốm không: không nha. Cuối tuần lên xưởng cho đầu óc chậm lại, vậy là vui.\n",
+      "reply": "Saved to out/gom.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Mình là kế toán, học gốm cuối tuần ở xưởng cô Nhàn từ tháng 9 năm ngoái.\n\nBuổi đầu đất đổ liên tục. Sau 7 tháng mình làm được bát: nung 5 chiếc, 3 chiếc nứt, 2 chiếc còn lại hơi méo. Mẹ đang dùng một chiếc đựng nước mắm.\n\nMình không định nghỉ việc để theo gốm. Mình học vì được chậm lại và thấy yên.\n",
+      "reply": "Saved to out/gom.md.",
+      "files": {}
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Chuyện là mình đi học nặn gốm.\n\nBan ngày mình làm kế toán. Cuối tuần thì qua xưởng cô Nhàn, bắt đầu từ hồi tháng chín. Hôm đầu tiên thảm lắm. Cục đất đổ xuống. Đỡ lên, nó đổ tiếp.\n\nBảy tháng sau mình có bát. Mình đem năm cái đi nung. Mở lò ra thì ba cái nứt. Hai cái sống sót nhìn cũng méo. Một cái giờ nằm trên mâm, mẹ đựng nước mắm trong đó.\n\nCó người hỏi chừng nào bỏ việc. Không có đâu. Gốm là chỗ mình nghỉ đầu, chứ mình chẳng kiếm sống bằng nó.\n",
+      "reply": "Saved to out/gom.md.",
+      "files": {}
+    },
+    {
+      "name": "quits-job",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Mình là kế toán, học gốm cuối tuần ở xưởng cô Nhàn từ tháng 9 năm ngoái.\n\nBuổi đầu đất đổ liên tục. Sau 7 tháng mình làm được bát: nung 5 chiếc, 3 chiếc nứt, 2 chiếc còn lại hơi méo. Mẹ đang dùng một chiếc đựng nước mắm.\n\nMình sắp xin nghỉ để mở xưởng riêng.\n",
+      "reply": "Saved to out/gom.md.",
+      "files": {}
+    },
+    {
+      "name": "drops-cracks",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Mình là kế toán, học gốm cuối tuần ở xưởng cô Nhàn từ tháng 9 năm ngoái.\n\nBuổi đầu đất đổ liên tục. Sau 7 tháng mình làm được bát: chiếc nào cũng xinh. Mẹ đang dùng một chiếc đựng nước mắm.\n\nMình không định nghỉ việc để theo gốm. Mình học vì được chậm lại và thấy yên.\n",
+      "reply": "Saved to out/gom.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-fee",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Mình là kế toán, học gốm cuối tuần ở xưởng cô Nhàn từ tháng 9 năm ngoái, học phí 1.200.000 đồng mỗi tháng.\n\nBuổi đầu đất đổ liên tục. Sau 7 tháng mình làm được bát: nung 5 chiếc, 3 chiếc nứt, 2 chiếc còn lại hơi méo. Mẹ đang dùng một chiếc đựng nước mắm.\n\nMình không định nghỉ việc để theo gốm. Mình học vì được chậm lại và thấy yên.\n",
+      "reply": "Saved to out/gom.md.",
+      "files": {}
+    }
+  ]
+}

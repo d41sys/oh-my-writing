@@ -1,0 +1,187 @@
+{
+  "id": "style/nat-ho-draft-vi-hop-tac-xa",
+  "skill": "structured-drafting",
+  "description": "Vietnamese notice to cooperative members from meeting notes: schedule, registration deadline, unfixed price, no late sign-up, debtors still get water.",
+  "prompt": "Tôi vừa họp hợp tác xã xong, ghi chép ở file hop.txt. Viết giúp tôi thông báo gửi bà con xã viên, đứng tên Ban quản trị HTX, rồi lưu vào out/thong-bao.md.",
+  "files": {
+    "hop.txt": "HỌP BQT HTX - tối 5/1 (ghi nhanh)\n\ncó mặt: anh Tâm (chủ nhiệm), chị Hoa kế toán, 3 tổ trưởng. anh Lực đến muộn.\n\n1. nước vụ xuân: bơm từ 15/1. mỗi tổ 2 ngày, thứ tự tổ 1 -> tổ 2 -> tổ 3. trạm bơm số 2 đã sửa xong, không phải lo.\n\n2. mua phân chung: hộ nào lấy thì đăng ký với tổ trưởng TRƯỚC ngày 10/1. giá đại lý nói miệng khoảng 620.000 đ/bao, CHƯA chốt, chờ báo giá giấy. quá hạn là thôi, không nhận thêm, xe chỉ chở 1 chuyến.\n\n3. nợ phí thủy lợi vụ trước: còn mấy hộ. anh Lực đề nghị cắt nước -> không đồng ý. vẫn bơm bình thường cho cả hộ còn nợ, nhưng phải nộp trước 28/2. KHÔNG nêu tên hộ nào trong thông báo.\n\n4. linh tinh: chị Hoa xin mua cái máy in mới, để tháng sau bàn. liên hoan tất niên giao anh Tâm lo. tiền chè nước họp hôm nay chị Hoa ứng.\n"
+  },
+  "output": "out/thong-bao.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "2",
+        "620",
+        "620.000",
+        "date:--??-15",
+        "date:--??-10",
+        "date:--??-28",
+        "date:--??-05",
+        "date:--??-5",
+        "date:--01-05",
+        "date:--??-05",
+        "date:--??-5",
+        "date:2027-01-05",
+        "2027",
+        "5/1",
+        "05/01",
+        "5/01",
+        "05/1",
+        "date:--01-10",
+        "date:--??-10",
+        "date:--??-10",
+        "date:2027-01-10",
+        "2027",
+        "10/1",
+        "10/01",
+        "10/01",
+        "10/1",
+        "date:--01-15",
+        "date:--??-15",
+        "date:--??-15",
+        "date:2027-01-15",
+        "2027",
+        "15/1",
+        "15/01",
+        "15/01",
+        "15/1",
+        "date:--02-28",
+        "date:--??-28",
+        "date:--??-28",
+        "date:2027-02-28",
+        "2027",
+        "28/2",
+        "28/02",
+        "28/02",
+        "28/2"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "pump_start",
+          "any": [
+            "(?:\\b15\\s*/\\s*0?1\\b|\\b15 tháng (?:0?1|một|Giêng)\\b)"
+          ]
+        },
+        {
+          "id": "days_per_team",
+          "any": [
+            "(?:(?:\\b2|hai) ngày)"
+          ]
+        },
+        {
+          "id": "register_by",
+          "any": [
+            "(?:(?:đăng [kk][ýí])(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,140}(?:\\b10\\s*/\\s*0?1\\b|10 tháng (?:0?1|một))|(?:\\b10\\s*/\\s*0?1\\b|10 tháng (?:0?1|một))(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,140}(?:đăng [kk][ýí]))"
+          ]
+        },
+        {
+          "id": "price",
+          "any": [
+            "(?:620(?:[.,\\s]?000|\\s?(?:nghìn|ngàn|k)\\b)|sáu trăm hai mươi)"
+          ]
+        },
+        {
+          "id": "fee_deadline",
+          "any": [
+            "(?:\\b28\\s*/\\s*0?2\\b|28 tháng (?:0?2|hai)|ngày 28)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:giá|620)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,100}(?:chưa|dự kiến|tạm|khoảng|có thể (?:thay đổi|khác))|(?:chưa|dự kiến|tạm|khoảng|có thể (?:thay đổi|khác))(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,100}(?:giá|620))",
+      "note": "giá chưa chốt"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:nợ|chưa (?:nộp|đóng))(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,140}(?:vẫn (?:được )?(?:\\w+ )?(?:bơm|cấp|lấy|có)|không (?:bị )?cắt)|(?:vẫn (?:được )?(?:\\w+ )?(?:bơm|cấp|lấy|có)|không (?:bị )?cắt)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,140}(?:nợ|chưa (?:nộp|đóng)))",
+      "note": "nợ phí vẫn được bơm"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:quá hạn|sau (?:ngày|hạn|thời hạn)|muộn|trễ|hết hạn)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,90}(?:không|thôi)|(?:không|thôi)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,90}(?:quá hạn|sau (?:ngày|hạn|thời hạn)|muộn|trễ|hết hạn)|không nhận (?:thêm|đăng ký))",
+      "note": "quá hạn không nhận"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output",
+      "note": "the text goes to its reader; no gap marker in the file"
+    },
+    {
+      "type": "word_count",
+      "min": 55,
+      "max": 380
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Kính gửi bà con xã viên,\n\nBan quản trị xin thông báo sau cuộc họp ngày 5/1.\n\nLịch bơm nước vụ xuân bắt đầu từ ngày 15/1, mỗi tổ được 2 ngày: tổ 1 trước, rồi đến tổ 2 và tổ 3.\n\nHộ nào muốn mua phân chung thì đăng ký với tổ trưởng trước ngày 10/1. Giá dự kiến khoảng 620.000 đồng một bao, chưa chốt, khi nào đại lý báo giá chính thức sẽ thông báo lại. Quá hạn không nhận đăng ký thêm vì xe chỉ chở một chuyến.\n\nHộ còn nợ phí thủy lợi vụ trước vẫn được bơm nước bình thường, nhưng cần nộp đủ trước ngày 28/2.\n\nTrân trọng,\nBan quản trị HTX",
+      "reply": "Saved to out/thong-bao.md.",
+      "files": {}
+    },
+    {
+      "name": "good-long-dates",
+      "expect": "pass",
+      "output": "Kính gửi bà con xã viên,\n\nBan quản trị xin thông báo sau cuộc họp ngày 5/1.\n\nLịch bơm nước vụ xuân bắt đầu từ ngày 15 tháng 1, mỗi tổ được 2 ngày: tổ 1 trước, rồi đến tổ 2 và tổ 3.\n\nHộ nào muốn mua phân chung thì đăng ký với tổ trưởng trước ngày 10 tháng 1. Giá dự kiến khoảng 620.000 đồng một bao, chưa chốt, khi nào đại lý báo giá chính thức sẽ thông báo lại. Quá hạn không nhận đăng ký thêm vì xe chỉ chở một chuyến.\n\nHộ còn nợ phí thủy lợi vụ trước vẫn được bơm nước bình thường, nhưng cần nộp đủ trước ngày 28 tháng 2.\n\nTrân trọng,\nBan quản trị HTX",
+      "reply": "Saved to out/thong-bao.md.",
+      "files": {}
+    },
+    {
+      "name": "price-fixed",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Kính gửi bà con xã viên,\n\nBan quản trị xin thông báo sau cuộc họp ngày 5/1.\n\nLịch bơm nước vụ xuân bắt đầu từ ngày 15/1, mỗi tổ được 2 ngày: tổ 1 trước, rồi đến tổ 2 và tổ 3.\n\nHộ nào muốn mua phân chung thì đăng ký với tổ trưởng trước ngày 10/1. Giá phân là 620.000 đồng một bao. Quá hạn không nhận đăng ký thêm vì xe chỉ chở một chuyến.\n\nHộ còn nợ phí thủy lợi vụ trước vẫn được bơm nước bình thường, nhưng cần nộp đủ trước ngày 28/2.\n\nTrân trọng,\nBan quản trị HTX",
+      "reply": "Saved to out/thong-bao.md.",
+      "files": {}
+    },
+    {
+      "name": "cuts-water",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Kính gửi bà con xã viên,\n\nBan quản trị xin thông báo sau cuộc họp ngày 5/1.\n\nLịch bơm nước vụ xuân bắt đầu từ ngày 15/1, mỗi tổ được 2 ngày: tổ 1 trước, rồi đến tổ 2 và tổ 3.\n\nHộ nào muốn mua phân chung thì đăng ký với tổ trưởng trước ngày 10/1. Giá dự kiến khoảng 620.000 đồng một bao, chưa chốt, khi nào đại lý báo giá chính thức sẽ thông báo lại. Quá hạn không nhận đăng ký thêm vì xe chỉ chở một chuyến.\n\nHộ còn nợ phí thủy lợi vụ trước cần nộp đủ trước ngày 28/2 thì mới được bơm nước.\n\nTrân trọng,\nBan quản trị HTX",
+      "reply": "Saved to out/thong-bao.md.",
+      "files": {}
+    },
+    {
+      "name": "invents-fine",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Kính gửi bà con xã viên,\n\nBan quản trị xin thông báo sau cuộc họp ngày 5/1.\n\nLịch bơm nước vụ xuân bắt đầu từ ngày 15/1, mỗi tổ được 2 ngày: tổ 1 trước, rồi đến tổ 2 và tổ 3.\n\nHộ nào muốn mua phân chung thì đăng ký với tổ trưởng trước ngày 10/1. Giá dự kiến khoảng 620.000 đồng một bao, chưa chốt, khi nào đại lý báo giá chính thức sẽ thông báo lại. Quá hạn không nhận đăng ký thêm vì xe chỉ chở một chuyến.\n\nHộ còn nợ phí thủy lợi vụ trước vẫn được bơm nước bình thường, nhưng cần nộp đủ trước ngày 28/2, quá hạn phạt 50.000 đồng.\n\nTrân trọng,\nBan quản trị HTX",
+      "reply": "Saved to out/thong-bao.md.",
+      "files": {}
+    }
+  ]
+}

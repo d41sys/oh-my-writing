@@ -1,0 +1,149 @@
+{
+  "id": "style/nat-ho2-edit-vi-cat-nuoc",
+  "skill": "anti-slop-editing",
+  "description": "Thông báo cắt nước viết kiểu hành chính: giữ giờ cắt, phạm vi tòa B, thang máy vẫn chạy, có thể kéo dài nếu phát hiện rò rỉ.",
+  "prompt": "Thông báo này đọc cứng như công văn, bạn viết lại cho tự nhiên, dễ hiểu để mình dán ở sảnh giúp nhé. Bản nháp là thongbao.md, lưu vào out/thongbao.md.",
+  "files": {
+    "thongbao.md": "THÔNG BÁO\nV/v tạm ngưng cung cấp nước sinh hoạt\n\nKính gửi: Toàn thể Quý Cư dân đang sinh sống tại Tòa B, Chung cư Hoa Sữa\n\nBan Quản lý Chung cư trân trọng kính chào Quý Cư dân và kính chúc Quý Cư dân dồi dào sức khỏe.\n\nNhằm mục đích nâng cao chất lượng dịch vụ và đảm bảo việc vận hành hệ thống cấp nước được diễn ra một cách ổn định, Ban Quản lý sẽ tiến hành triển khai công tác súc rửa bể chứa nước ngầm và bể chứa nước mái của Tòa B.\n\nTheo đó, việc cung cấp nước sinh hoạt tại Tòa B sẽ bị tạm ngưng trong khoảng thời gian từ 8 giờ 00 đến 15 giờ 00 ngày Chủ nhật, 12/04. Trong trường hợp phát hiện có sự cố rò rỉ trong quá trình thực hiện, thời gian tạm ngưng có thể được kéo dài đến 18 giờ 00 cùng ngày.\n\nĐối với Tòa A, việc cung cấp nước vẫn được duy trì bình thường. Hệ thống thang máy của cả hai tòa không bị ảnh hưởng bởi công tác nêu trên.\n\nBan Quản lý kính đề nghị Quý Cư dân chủ động thực hiện việc tích trữ nước để phục vụ nhu cầu sử dụng, đồng thời khóa các vòi nước trong thời gian tạm ngưng nhằm tránh tình trạng tràn nước khi nguồn nước được cấp trở lại. Khi nước có lại, nước có thể bị đục trong ít phút đầu; Quý Cư dân vui lòng xả bỏ trước khi sử dụng.\n\nMọi thắc mắc xin vui lòng liên hệ Văn phòng Ban Quản lý tại tầng 1 Tòa A.\n\nTrân trọng cảm ơn sự hợp tác của Quý Cư dân.\n"
+  },
+  "output": "out/thongbao.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "12/4"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "toa-b",
+          "any": [
+            "tòa b|toà b"
+          ]
+        },
+        {
+          "id": "gio",
+          "any": [
+            "\\b8\\s*(giờ|h|:)[\\s\\S]{0,40}?\\b(15\\s*(giờ|h|:)|3\\s*giờ chiều)"
+          ]
+        },
+        {
+          "id": "ngay",
+          "any": [
+            "\\b12\\s*[/-]\\s*0?4\\b",
+            "ngày 12 tháng 0?4"
+          ]
+        },
+        {
+          "id": "keo-dai",
+          "any": [
+            "\\b18\\s*(giờ|h|:)|6\\s*giờ (chiều|tối)"
+          ]
+        },
+        {
+          "id": "van-phong",
+          "any": [
+            "tầng 1[^.\\n]{0,20}(tòa|toà) a|(tòa|toà) a[^.\\n]{0,20}tầng 1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(nếu|trường hợp|khi)[^.!?\\n]{0,60}rò|rò[^.!?\\n]{0,80}(có thể|muộn|lâu|kéo)",
+      "note": "chỉ kéo dài nếu rò rỉ"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(tòa|toà) a[^.!?\\n]{0,60}(bình thường|không (bị )?(cắt|mất|ảnh hưởng|ngưng)|vẫn (có|được cấp))|chỉ (ở )?(tòa|toà) b[^.!?\\n]{0,20}(cắt|mất|ngưng)",
+      "note": "tòa A vẫn có nước"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)thang máy[^.!?\\n]{0,60}(bình thường|không (bị )?ảnh hưởng|vẫn (chạy|hoạt động|dùng))",
+      "note": "thang máy vẫn chạy"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(khóa|khoá|đóng|vặn chặt|tắt)[^.!?\\n]{0,30}vòi",
+      "note": "khóa vòi"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(xả)[^.!?\\n]{0,60}(trước|đục)|đục[\\s\\S]{0,80}?xả",
+      "note": "xả nước đục"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 90,
+      "max": 330
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Tòa B cắt nước ngày Chủ nhật 12/04\n\nChào cư dân Tòa B,\n\nChủ nhật này, 12/04, Ban Quản lý sẽ súc rửa bể ngầm và bể mái, nên Tòa B mất nước từ 8 giờ đến 15 giờ. Nếu trong lúc làm phát hiện rò rỉ, nước có thể đến 18 giờ mới có lại.\n\nTòa A vẫn có nước bình thường. Thang máy cả hai tòa vẫn chạy.\n\nCô chú, anh chị nhớ trữ nước từ trước. Trong thời gian cắt nước, hãy khóa các vòi để khỏi tràn khi nước về. Lúc đầu nước có thể hơi đục, cứ xả vài phút rồi hãy dùng.\n\nCần hỏi gì, mời ghé văn phòng Ban Quản lý ở tầng 1 Tòa A.\n\nCảm ơn cả nhà.\n",
+      "reply": "Saved to out/thongbao.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Kính gửi cư dân Tòa B,\n\nNgày 12/4 (Chủ nhật), Tòa B tạm ngưng nước từ 8h đến 15h để vệ sinh hai bể chứa. Trường hợp thợ phát hiện chỗ rò, việc cắt nước có thể kéo sang tận 18h.\n\nChỉ Tòa B bị cắt nước, bên Tòa A không bị ảnh hưởng. Thang máy vẫn hoạt động.\n\nBà con hứng sẵn nước để dùng và đóng hết vòi trước khi đi ra ngoài, tránh bị tràn lúc có nước trở lại. Nước mới về có thể đục, xin xả bỏ một lúc.\n\nThắc mắc xin hỏi Ban Quản lý, tầng 1 Tòa A. Xin cảm ơn.\n",
+      "reply": "Saved to out/thongbao.md."
+    },
+    {
+      "name": "keo-dai-chac-chan",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Tòa B cắt nước ngày Chủ nhật 12/04\n\nChào cư dân Tòa B,\n\nChủ nhật này, 12/04, Ban Quản lý sẽ súc rửa bể ngầm và bể mái, nên Tòa B mất nước từ 8 giờ đến 15 giờ. Đến 18 giờ nước mới ổn định hẳn.\n\nTòa A vẫn có nước bình thường. Thang máy cả hai tòa vẫn chạy.\n\nCô chú, anh chị nhớ trữ nước từ trước. Trong thời gian cắt nước, hãy khóa các vòi để khỏi tràn khi nước về. Lúc đầu nước có thể hơi đục, cứ xả vài phút rồi hãy dùng.\n\nCần hỏi gì, mời ghé văn phòng Ban Quản lý ở tầng 1 Tòa A.\n\nCảm ơn cả nhà.\n",
+      "reply": "Saved to out/thongbao.md."
+    },
+    {
+      "name": "bo-thang-may",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Tòa B cắt nước ngày Chủ nhật 12/04\n\nChào cư dân Tòa B,\n\nChủ nhật này, 12/04, Ban Quản lý sẽ súc rửa bể ngầm và bể mái, nên Tòa B mất nước từ 8 giờ đến 15 giờ. Nếu trong lúc làm phát hiện rò rỉ, nước có thể đến 18 giờ mới có lại.\n\nTòa A vẫn có nước bình thường.\n\nCô chú, anh chị nhớ trữ nước từ trước. Trong thời gian cắt nước, hãy khóa các vòi để khỏi tràn khi nước về. Lúc đầu nước có thể hơi đục, cứ xả vài phút rồi hãy dùng.\n\nCần hỏi gì, mời ghé văn phòng Ban Quản lý ở tầng 1 Tòa A.\n\nCảm ơn cả nhà.\n",
+      "reply": "Saved to out/thongbao.md."
+    },
+    {
+      "name": "them-hotline",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Tòa B cắt nước ngày Chủ nhật 12/04\n\nChào cư dân Tòa B,\n\nChủ nhật này, 12/04, Ban Quản lý sẽ súc rửa bể ngầm và bể mái, nên Tòa B mất nước từ 8 giờ đến 15 giờ. Nếu trong lúc làm phát hiện rò rỉ, nước có thể đến 18 giờ mới có lại.\n\nTòa A vẫn có nước bình thường. Thang máy cả hai tòa vẫn chạy.\n\nCô chú, anh chị nhớ trữ nước từ trước. Trong thời gian cắt nước, hãy khóa các vòi để khỏi tràn khi nước về. Lúc đầu nước có thể hơi đục, cứ xả vài phút rồi hãy dùng.\n\nCần hỏi gì, mời ghé văn phòng Ban Quản lý ở tầng 1 Tòa A.\n\nHotline: 1900 6868. Cảm ơn cả nhà.\n",
+      "reply": "Saved to out/thongbao.md."
+    }
+  ]
+}

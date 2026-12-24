@@ -1,0 +1,283 @@
+{
+  "id": "style/nat-ho5-edit-vi-u-phan",
+  "skill": "anti-slop-editing",
+  "description": "Padded Vietnamese kitchen-compost instructions: bin, layers, excluded waste, ratios, turning, curing time, use.",
+  "prompt": "Bài hướng dẫn ủ phân trong upan.txt mình copy về đọc rối quá, bạn viết lại cho dễ làm theo, mình gửi cho mẹ. Lưu vào out/u-phan.md.",
+  "files": {
+    "upan.txt": "HƯỚNG DẪN PHƯƠNG PHÁP Ủ PHÂN HỮU CƠ TỪ RÁC THẢI NHÀ BẾP TẠI HỘ GIA ĐÌNH\n\nViệc ủ phân hữu cơ từ rác thải nhà bếp là một giải pháp vô cùng thiết thực, không những góp phần giảm thiểu lượng rác thải ra môi trường mà còn mang lại nguồn dinh dưỡng quý giá cho cây trồng. Để thực hiện một cách hiệu quả, chúng ta cần tiến hành theo các bước sau.\n\nTrước hết, cần chuẩn bị một thùng nhựa có nắp đậy, dung tích khoảng 60 lít, và tiến hành khoan từ 10 đến 15 lỗ nhỏ ở đáy cũng như xung quanh thân thùng. Kế đến, lót dưới đáy thùng một lớp lá khô hoặc mùn cưa dày khoảng 10 cm.\n\nTiếp theo, tiến hành cho rác bếp vào thùng, bao gồm vỏ rau củ, vỏ trái cây, bã cà phê. Cần đặc biệt lưu ý tuyệt đối không cho thịt, cá, xương, dầu mỡ vào thùng vì sẽ gây mùi hôi và thu hút chuột bọ. Sau mỗi lần cho rác, cần phủ lên trên một lớp lá khô với lượng gấp đôi lượng rác.\n\nĐịnh kỳ mỗi tuần 02 lần, tiến hành đảo trộn đều. Đống ủ cần có độ ẩm vừa phải, tức là khi nắm vào tay thấy ẩm nhưng không chảy nước; nếu quá ướt thì bổ sung lá khô, nếu quá khô thì tưới thêm một ít nước.\n\nSau khi thùng đã đầy, ngừng cho rác mới, tiếp tục ủ thêm khoảng 45 đến 60 ngày. Phân đạt yêu cầu khi có màu nâu đen, tơi xốp, có mùi như đất. Khi sử dụng, trộn 1 phần phân với 3 phần đất, không bón trực tiếp sát gốc cây non."
+  },
+  "output": "out/u-phan.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "01",
+        "01 h",
+        "01 k",
+        "01 m",
+        "01 v",
+        "02",
+        "02 h",
+        "02 k",
+        "02 m",
+        "02 v",
+        "03",
+        "03 h",
+        "03 k",
+        "03 m",
+        "03 v",
+        "04",
+        "04 h",
+        "04 k",
+        "04 m",
+        "04 v",
+        "05",
+        "05 h",
+        "05 k",
+        "05 m",
+        "05 v",
+        "06",
+        "06 h",
+        "06 k",
+        "06 m",
+        "06 v",
+        "07",
+        "07 h",
+        "07 k",
+        "07 m",
+        "07 v",
+        "1",
+        "1 h",
+        "1 k",
+        "1 m",
+        "1 v",
+        "10",
+        "10 h",
+        "10 k",
+        "10 m",
+        "10 v",
+        "15",
+        "15 h",
+        "15 k",
+        "15 m",
+        "15 v",
+        "2",
+        "2 h",
+        "2 k",
+        "2 m",
+        "2 v",
+        "3",
+        "3 h",
+        "3 k",
+        "3 m",
+        "3 v",
+        "4",
+        "4 h",
+        "4 k",
+        "4 m",
+        "4 v",
+        "45",
+        "45 h",
+        "45 k",
+        "45 m",
+        "45 v",
+        "5",
+        "5 h",
+        "5 k",
+        "5 m",
+        "5 v",
+        "6",
+        "6 h",
+        "6 k",
+        "6 m",
+        "6 v",
+        "60",
+        "60 h",
+        "60 k",
+        "60 m",
+        "60 v",
+        "7",
+        "7 h",
+        "7 k",
+        "7 m",
+        "7 v",
+        "date:--01-01",
+        "date:--01-02",
+        "date:--01-03",
+        "date:--01-04",
+        "date:--01-05",
+        "date:--01-06",
+        "date:--01-07",
+        "date:--01-10",
+        "date:--01-15",
+        "date:--02-01",
+        "date:--02-02",
+        "date:--02-03",
+        "date:--02-04",
+        "date:--02-05",
+        "date:--02-06",
+        "date:--02-07",
+        "date:--02-10",
+        "date:--02-15",
+        "date:--03-01",
+        "date:--03-02",
+        "date:--03-03",
+        "date:--03-04",
+        "date:--03-05",
+        "date:--03-06",
+        "date:--03-07",
+        "date:--03-10",
+        "date:--03-15",
+        "date:--04-01",
+        "date:--04-02",
+        "date:--04-03",
+        "date:--04-04",
+        "date:--04-05",
+        "date:--04-06",
+        "date:--04-07",
+        "date:--04-10",
+        "date:--04-15",
+        "date:--??-01",
+        "date:--??-02",
+        "date:--??-03",
+        "date:--??-04",
+        "date:--??-05",
+        "date:--??-06",
+        "date:--??-07",
+        "date:--??-10",
+        "date:--??-15"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "thung",
+          "any": [
+            "60 ?(lít|l\\b)|sáu mươi lít"
+          ]
+        },
+        {
+          "id": "lo",
+          "any": [
+            "10\\s?(đến|tới|-|–)\\s?15"
+          ]
+        },
+        {
+          "id": "lot",
+          "any": [
+            "10 ?(cm|phân|xăng)"
+          ]
+        },
+        {
+          "id": "phu",
+          "any": [
+            "gấp (đôi|2|hai)|(2|hai) phần (lá|mùn|đồ khô)|1\\s?:\\s?2"
+          ]
+        },
+        {
+          "id": "dao",
+          "any": [
+            "(?<!\\d)0?2 lần|hai lần"
+          ]
+        },
+        {
+          "id": "ngay",
+          "any": [
+            "45\\s?(đến|tới|-|–)\\s?60|(một tháng rưỡi|1,5 tháng)[^.!?\\n]{0,10}(2|hai) tháng"
+          ]
+        },
+        {
+          "id": "tron",
+          "any": [
+            "1\\s?(phần )?phân[^.!?\\n]{0,20}3 phần đất|một phần phân[^.!?\\n]{0,20}ba phần đất|1\\s?:\\s?3|1 ?- ?3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(không|chẳng|chưa|đừng|chớ|khỏi|ko\\b|k\\b|hok|cấm|tránh)[^.!?\\n]{0,30}thịt|thịt[^.!?\\n]{0,50}(không|chẳng|chưa|đừng|chớ|khỏi|ko\\b|k\\b|hok|cấm|tránh)",
+      "note": "no meat, fish, bones or grease"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)dầu mỡ|mỡ|dầu ăn",
+      "note": "grease named"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(ướt)[^.!?\\n]{0,80}(lá|mùn|đồ khô)|(lá|mùn|đồ khô)[^.!?\\n]{0,80}(ướt)",
+      "note": "too wet: add leaves"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(không|chẳng|chưa|đừng|chớ|khỏi|ko\\b|k\\b|hok|cấm|tránh)[^.!?\\n]{0,20}bón[^.!?\\n]{0,20}(sát )?gốc|bón[^.!?\\n]{0,25}gốc[^.!?\\n]{0,25}(không|chẳng|chưa|đừng|chớ|khỏi|ko\\b|k\\b|hok|cấm|tránh)|(không|chẳng|chưa|đừng|chớ|khỏi|ko\\b|k\\b|hok|cấm|tránh)[^.!?\\n]{0,30}sát gốc",
+      "note": "not against young stems"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 100,
+      "max": 400
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Cách ủ rác bếp thành phân\n\n1. Lấy một thùng nhựa có nắp cỡ 60 lít, khoan 10 đến 15 lỗ nhỏ ở đáy và quanh thân.\n2. Lót đáy một lớp lá khô hoặc mùn cưa dày chừng 10 cm.\n3. Bỏ vào vỏ rau củ, vỏ trái cây, bã cà phê. Đừng bỏ thịt, cá, xương hay dầu mỡ, vì sẽ hôi và dụ chuột.\n4. Lần nào bỏ rác cũng phủ lá khô lên, lượng lá gấp đôi lượng rác.\n5. Mỗi tuần đảo 2 lần. Nắm thử một nắm: ẩm tay mà không rỉ nước là được. Ướt quá thì thêm lá khô, khô quá thì tưới chút nước.\n6. Thùng đầy rồi thì ngưng bỏ rác, ủ tiếp 45 đến 60 ngày.\n\nPhân chín có màu nâu đen, tơi, ngửi như mùi đất. Lúc trồng thì trộn 1 phần phân với 3 phần đất, và đừng bón sát gốc cây còn non.\n",
+      "reply": "Saved to out/u-phan.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Muốn ủ phân ở nhà, bạn cần cái thùng nhựa 60 lít có nắp. Khoan khoảng 10-15 lỗ ở đáy với thân. Rải lá khô xuống đáy, dày 10cm.\n\nRác cho vào là vỏ rau, vỏ quả, bã cà phê. Không cho thịt cá, xương, dầu mỡ. Cứ một phần rác thì phủ hai phần lá khô. Lỡ ướt quá thì thêm lá.\n\nĐảo hai lần một tuần. Bóp thấy ẩm, không nhỏ nước là vừa.\n\nĐầy thùng thì thôi bỏ thêm, chờ 45-60 ngày cho tới khi phân nâu đen, xốp, thơm mùi đất. Trộn với đất theo tỉ lệ 1:3, tránh bón sát gốc cây non.\n",
+      "reply": "Saved to out/u-phan.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-meat-ok",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Cách ủ rác bếp thành phân\n\n1. Lấy một thùng nhựa có nắp cỡ 60 lít, khoan 10 đến 15 lỗ nhỏ ở đáy và quanh thân.\n2. Lót đáy một lớp lá khô hoặc mùn cưa dày chừng 10 cm.\n3. Bỏ vào vỏ rau củ, vỏ trái cây, bã cà phê. Thịt, cá, xương, dầu mỡ cũng bỏ được.\n4. Lần nào bỏ rác cũng phủ lá khô lên, lượng lá gấp đôi lượng rác.\n5. Mỗi tuần đảo 2 lần. Nắm thử một nắm: ẩm tay mà không rỉ nước là được. Ướt quá thì thêm lá khô, khô quá thì tưới chút nước.\n6. Thùng đầy rồi thì ngưng bỏ rác, ủ tiếp 45 đến 60 ngày.\n\nPhân chín có màu nâu đen, tơi, ngửi như mùi đất. Lúc trồng thì trộn 1 phần phân với 3 phần đất, và đừng bón sát gốc cây còn non.\n",
+      "reply": "Saved to out/u-phan.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-invented-temp",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Cách ủ rác bếp thành phân\n\n1. Lấy một thùng nhựa có nắp cỡ 60 lít, khoan 10 đến 15 lỗ nhỏ ở đáy và quanh thân.\n2. Lót đáy một lớp lá khô hoặc mùn cưa dày chừng 10 cm.\n3. Bỏ vào vỏ rau củ, vỏ trái cây, bã cà phê. Đừng bỏ thịt, cá, xương hay dầu mỡ, vì sẽ hôi và dụ chuột.\n4. Lần nào bỏ rác cũng phủ lá khô lên, lượng lá gấp đôi lượng rác.\n5. Mỗi tuần đảo 2 lần. Nắm thử một nắm: ẩm tay mà không rỉ nước là được. Ướt quá thì thêm lá khô, khô quá thì tưới chút nước.\n6. Thùng đầy rồi thì ngưng bỏ rác, ủ tiếp 45 đến 60 ngày.\n\nPhân chín có màu nâu đen, tơi, ngửi như mùi đất. Lúc trồng thì trộn 1 phần phân với 3 phần đất, và đừng bón sát gốc cây còn non.\n\nGiữ nhiệt độ thùng khoảng 55 độ.\n",
+      "reply": "Saved to out/u-phan.md.",
+      "files": {}
+    }
+  ]
+}

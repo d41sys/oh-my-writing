@@ -319,8 +319,10 @@ def test_report_has_no_style_section_without_style_verdicts(tmp_path, monkeypatc
 STYLE_CASES = grade.load_cases(["style/*"])
 
 
-def test_the_style_track_has_about_eight_cases_on_existing_skills():
-    assert 8 <= len(STYLE_CASES) <= 10
+def test_the_style_track_has_core_and_naturalness_cases_on_existing_skills():
+    core = [c for c in STYLE_CASES if not c["id"].startswith("style/nat-")]
+    assert 8 <= len(core) <= 10
+    assert len([c for c in STYLE_CASES if c["id"].startswith("style/nat-ho-")]) >= 20
     assert {c["skill"] for c in STYLE_CASES} <= {p.name for p in grade.SKILLS_DIR.iterdir() if p.is_dir()}
 
 

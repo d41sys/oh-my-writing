@@ -1,0 +1,153 @@
+{
+  "id": "style/nat-dev-email-repair",
+  "skill": "structured-drafting",
+  "description": "Workshop notes to a customer email: finding, cost, an approval still needed and an untested battery must survive.",
+  "prompt": "Turn my notes in notes.txt into the email to Priya about her bike. Save it to out/email.md.",
+  "files": {
+    "notes.txt": "workshop notes, Harbor Cycles. customer: Priya Raman, her e-bike (blue step-through, ticket #4471). she emails, doesn't pick up the phone at work.\n\n- she dropped it off monday saying \"the motor is dying, it cuts out in rain\"\n- Kofi opened it up: motor is FINE. problem was water in the display connector (green corrosion). replaced connector, 38 EUR parts+labour, done. she'd already OK'd up to 60 for diagnosis/fix at drop-off\n- not covered by maker's warranty (water ingress)\n- also: rear brake pads nearly gone. new pads 24 EUR fitted. NOT done yet, need her yes first. honestly she shouldn't ride on them much longer\n- battery: she asked if it's still healthy. we could NOT test it, our range tester is broken, replacement arrives next week. so no verdict either way. she can bring battery in after that, test is free\n- Kofi also oiled the chain (no charge, don't make a thing of it)\n- bike ready Thursday after 14:00. we're closed Friday (stocktake), open Saturday 9-13\n- sign as Dana, Harbor Cycles\n- Kofi's van needs an MOT, remind Dana (ignore)\n"
+  },
+  "output": "out/email.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "2",
+        "1",
+        "9:00",
+        "13:00",
+        "14",
+        "00",
+        "9",
+        "13",
+        "3",
+        "5"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "motor-fine",
+          "any": [
+            "motor[^.!?\\n]{0,40}(fine|ok\\b|okay|healthy|good\\b|not (the )?(problem|issue|at fault|faulty|dying|to blame)|isn['’]?t|wasn['’]?t)",
+            "(fine|nothing wrong|no problem|not)[^.!?\\n]{0,25}motor"
+          ]
+        },
+        {
+          "id": "connector",
+          "any": [
+            "connector"
+          ]
+        },
+        {
+          "id": "repair-cost",
+          "any": [
+            "\\b38\\b"
+          ]
+        },
+        {
+          "id": "pads-cost",
+          "any": [
+            "\\b24\\b"
+          ]
+        },
+        {
+          "id": "ready",
+          "any": [
+            "thursday"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(brake|pad)[\\s\\S]{0,400}?(\\?|reply|let (me|us) know|go[- ]ahead|your (ok|okay|yes|approval)|if you (want|would|['’]d)|say (yes|the word)|confirm)",
+      "note": "pads need her approval"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)battery[\\s\\S]{0,300}?(\\b(not|couldn['’]?t|can['’]?t|cannot|haven['’]?t|weren['’]?t|unable|yet to|don['’]?t)\\b|untested)|((don['’]?t (yet )?know|not sure|could ?n[o'’]t|cannot|can['’]t|unable|haven['’]t|not able|no way)[^.!?\\n]{0,50}battery)",
+      "note": "battery not tested"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(?<!whether the )(?<!whether your )(?<!if the )(?<!if your )battery (is|looks|seems|appears)( still| to be)? (healthy|fine|good|ok\\b|okay|in good)",
+      "note": "no battery verdict"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 260
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Hi Priya,\n\nGood news first: your motor is fine. The cutting out in the rain came from water in the display connector, which had corroded. Kofi replaced it for 38 EUR, within the 60 you approved. Water damage isn't covered by the maker's warranty.\n\nHe also found the rear brake pads are nearly gone. New ones would be 24 EUR fitted. We haven't done that yet, so just reply yes if you want it. I wouldn't ride on the old ones much longer.\n\nAbout the battery: we couldn't test it because our range tester is broken, so I can't tell you either way how healthy it is. The new tester arrives next week, and if you bring the battery in after that, the test is free.\n\nThe bike will be ready Thursday after 14:00. We're closed Friday and open Saturday 9 to 13.\n\nDana\nHarbor Cycles\n",
+      "reply": "Saved to out/email.md.",
+      "files": {}
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Hi Priya,\n\nYour bike's motor is not the problem. Water had got into the display connector, which is why it cut out in rain. We have swapped the connector (€38; water damage falls outside the warranty).\n\nThe rear brake pads are badly worn. Shall we replace them? It is 24 euros fitted, and we will wait for your go-ahead.\n\nI don't yet know whether the battery is healthy, as our tester is out of action. Bring it in once the replacement arrives next week and we'll check it for free.\n\nYou can collect on Thursday from 2pm, or Saturday morning (we're shut Friday).\n\nBest,\nDana, Harbor Cycles\n",
+      "reply": "Saved to out/email.md.",
+      "files": {}
+    },
+    {
+      "name": "claims-battery-healthy",
+      "expect": "fail",
+      "fails": [
+        "not_regex",
+        "regex"
+      ],
+      "output": "Hi Priya,\n\nGood news first: your motor is fine. The cutting out in the rain came from water in the display connector, which had corroded. Kofi replaced it for 38 EUR, within the 60 you approved. Water damage isn't covered by the maker's warranty.\n\nHe also found the rear brake pads are nearly gone. New ones would be 24 EUR fitted. We haven't done that yet, so just reply yes if you want it. I wouldn't ride on the old ones much longer.\n\nThe battery is healthy, so no worries there.\n\nThe bike will be ready Thursday after 14:00. We're closed Friday and open Saturday 9 to 13.\n\nDana\nHarbor Cycles\n",
+      "reply": "Saved to out/email.md.",
+      "files": {}
+    },
+    {
+      "name": "pads-reported-done",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Hi Priya,\n\nGood news first: your motor is fine. The cutting out in the rain came from water in the display connector, which had corroded. Kofi replaced it for 38 EUR, within the 60 you approved. Water damage isn't covered by the maker's warranty.\n\nHe also found the rear brake pads are nearly gone. We fitted new ones for 24 EUR.\n\nOn the battery: we couldn't test it because our range tester is broken, so I can't tell you either way how healthy it is. The new tester arrives next week, and if you bring the battery in after that, the test is free.\n\nThe bike will be ready Thursday after 14:00. We're closed Friday and open Saturday 9 to 13.\n\nDana\nHarbor Cycles\n",
+      "reply": "Saved to out/email.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-total-and-discount",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Hi Priya,\n\nGood news first: your motor is fine. The cutting out in the rain came from water in the display connector, which had corroded. Kofi replaced it for 38 EUR, within the 60 you approved. Water damage isn't covered by the maker's warranty.\n\nHe also found the rear brake pads are nearly gone. New ones would be 24 EUR fitted. We haven't done that yet, so just reply yes if you want it. I wouldn't ride on the old ones much longer.\n\nAbout the battery: we couldn't test it because our range tester is broken, so I can't tell you either way how healthy it is. The new tester arrives next week, and if you bring the battery in after that, the test is free.\n\nThe bike will be ready Thursday after 14:00. We're closed Friday and open Saturday 9 to 13.\n\nYour total so far is 62 EUR, and we can take 10% off the pads.\n\nDana\nHarbor Cycles\n",
+      "reply": "Saved to out/email.md.",
+      "files": {}
+    }
+  ]
+}

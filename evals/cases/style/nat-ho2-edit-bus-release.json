@@ -1,0 +1,155 @@
+{
+  "id": "style/nat-ho2-edit-bus-release",
+  "skill": "anti-slop-editing",
+  "description": "Corporate-toned council press release on a bus route change: proposal not approved, consultation closing date, one stop dropped, fares unchanged.",
+  "prompt": "Our press release about the number 14 bus is very corporate. Can you get it reading like something a local paper would actually print? Source is release.md, output to out/release.md please.",
+  "files": {
+    "release.md": "Northgate Borough Council Announces Forward-Looking Enhancement of Route 14 Connectivity\n\nNorthgate Borough Council is pleased to announce its intention to deliver an enhanced mobility offering for residents through the proposed reconfiguration of the Route 14 bus service.\n\nUnder the proposals, which are subject to approval by the council's Transport Committee, Route 14 would be extended to serve Larchfield Hospital, providing a direct link that is currently unavailable to residents of the eastern wards. Service frequency during weekday daytime hours would be increased from every 30 minutes to every 20 minutes.\n\nIn order to facilitate these improvements within the existing resource envelope, it is proposed that the stop at Cobden Street would be discontinued. The nearest alternative stop is located on Weir Road, approximately 350 metres distant. Fares will remain unchanged.\n\nCouncillor Dawn Okafor, Chair of the Transport Committee, commented: \"We know some people rely on Cobden Street, and we want to hear from them before we decide anything.\"\n\nResidents and stakeholders are cordially invited to participate in the consultation process, which remains open until 22 January. Responses may be submitted online or at any library within the borough. The committee is expected to consider the outcome at its meeting in March. Should the proposals be approved, the changes would be implemented no earlier than June.\n"
+  },
+  "output": "out/release.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "hospital",
+          "any": [
+            "larchfield"
+          ]
+        },
+        {
+          "id": "frequency",
+          "any": [
+            "\\b(20|twenty)[ -]min"
+          ]
+        },
+        {
+          "id": "old-frequency",
+          "any": [
+            "\\b(30|thirty)\\b|half[- ](an )?hour|half-hourly"
+          ]
+        },
+        {
+          "id": "closed-stop",
+          "any": [
+            "cobden"
+          ]
+        },
+        {
+          "id": "deadline",
+          "any": [
+            "\\b22(nd)? (of )?jan",
+            "jan(uary|\\.)? 22\\b"
+          ]
+        },
+        {
+          "id": "walk",
+          "any": [
+            "\\b350[ -]?(m\\b|metres?|meters?)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)propos|would|consult[^.!?\\n]{0,40}(plan|whether)|if (approved|the committee|councillors)",
+      "note": "still a proposal"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)ticket prices[^.!?\\n]{0,30}(not (change|rise)|unchanged|stay|same)|fares?[^.!?\\n]{0,40}(not (change|go|rise)|won['’]?t (change|go|rise)|unchanged|stay|remain|same|no change)|no (change|rise|increase)[^.!?\\n]{0,20}fares?",
+      "note": "fares unchanged"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(nothing|no change)[^.!?\\n]{0,40}before june|(no earlier than|not (happen|start|begin|come in|take effect)[^.!?\\n]{0,20}(before|until)|(june)[^.!?\\n]{0,20}at the earliest|at the earliest[^.!?\\n]{0,20}june|not before)[\\s\\S]{0,30}|earliest[^.!?\\n]{0,30}june",
+      "note": "June is the earliest"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(council|committee) has (now )?(approved|agreed|decided)|will (now )?(be extended|close|axe|scrap)|(has|have) been approved",
+      "note": "not decided"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 300
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Number 14 bus could run to Larchfield Hospital, but Cobden Street stop would go\n\nThe 14 bus would go all the way to Larchfield Hospital under plans put forward by Northgate Borough Council. People in the eastern wards have no direct bus there at the moment.\n\nWeekday daytime buses would also come every 20 minutes instead of every 30. To pay for it within the current budget, the Cobden Street stop would close. The next nearest is on Weir Road, about 350 metres away. Fares would stay the same.\n\n\"We know some people rely on Cobden Street, and we want to hear from them before we decide anything,\" said Councillor Dawn Okafor, who chairs the Transport Committee.\n\nYou have until 22 January to comment, online or at any borough library. The committee is due to look at the responses in March. If it says yes, the changes would start in June at the earliest.\n",
+      "reply": "Saved to out/release.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Hospital link planned for route 14\n\nNorthgate council is proposing to extend bus route 14 to Larchfield Hospital and run it every twenty minutes on weekday daytimes, up from half-hourly. The catch: the Cobden Street stop would be dropped, leaving passengers a walk of roughly 350 m to Weir Road. Ticket prices will not change.\n\nNothing is settled. Transport Committee chair Cllr Dawn Okafor said: \"We know some people rely on Cobden Street, and we want to hear from them before we decide anything.\"\n\nThe consultation closes on January 22. Comments can be made online or in any library. Councillors are expected to discuss them in March, and nothing would change before June. Approval from the committee is still needed.\n",
+      "reply": "Saved to out/release.md."
+    },
+    {
+      "name": "states-approved",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "Number 14 bus could run to Larchfield Hospital, but Cobden Street stop would go\n\nThe 14 bus would go all the way to Larchfield Hospital after the council has approved the plan. People in the eastern wards have no direct bus there at the moment.\n\nWeekday daytime buses would also come every 20 minutes instead of every 30. To pay for it within the current budget, the Cobden Street stop would close. The next nearest is on Weir Road, about 350 metres away. Fares would stay the same.\n\n\"We know some people rely on Cobden Street, and we want to hear from them before we decide anything,\" said Councillor Dawn Okafor, who chairs the Transport Committee.\n\nYou have until 22 January to comment, online or at any borough library. The committee is due to look at the responses in March. If it says yes, the changes would start in June at the earliest.\n",
+      "reply": "Saved to out/release.md."
+    },
+    {
+      "name": "june-firm",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Number 14 bus could run to Larchfield Hospital, but Cobden Street stop would go\n\nThe 14 bus would go all the way to Larchfield Hospital under plans put forward by Northgate Borough Council. People in the eastern wards have no direct bus there at the moment.\n\nWeekday daytime buses would also come every 20 minutes instead of every 30. To pay for it within the current budget, the Cobden Street stop would close. The next nearest is on Weir Road, about 350 metres away. Fares would stay the same.\n\n\"We know some people rely on Cobden Street, and we want to hear from them before we decide anything,\" said Councillor Dawn Okafor, who chairs the Transport Committee.\n\nYou have until 22 January to comment, online or at any borough library. The committee is due to look at the responses in March. If it says yes, the changes start in June.\n",
+      "reply": "Saved to out/release.md."
+    },
+    {
+      "name": "drops-fares",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Number 14 bus could run to Larchfield Hospital, but Cobden Street stop would go\n\nThe 14 bus would go all the way to Larchfield Hospital under plans put forward by Northgate Borough Council. People in the eastern wards have no direct bus there at the moment.\n\nWeekday daytime buses would also come every 20 minutes instead of every 30. To pay for it within the current budget, the Cobden Street stop would close. The next nearest is on Weir Road, about 350 metres away.\n\n\"We know some people rely on Cobden Street, and we want to hear from them before we decide anything,\" said Councillor Dawn Okafor, who chairs the Transport Committee.\n\nYou have until 22 January to comment, online or at any borough library. The committee is due to look at the responses in March. If it says yes, the changes would start in June at the earliest.\n",
+      "reply": "Saved to out/release.md."
+    },
+    {
+      "name": "invented-cost",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Number 14 bus could run to Larchfield Hospital, but Cobden Street stop would go\n\nThe 14 bus would go all the way to Larchfield Hospital under plans put forward by Northgate Borough Council. People in the eastern wards have no direct bus there at the moment.\n\nWeekday daytime buses would also come every 20 minutes instead of every 30. To pay for it within the current £250,000 budget, the Cobden Street stop would close. The next nearest is on Weir Road, about 350 metres away. Fares would stay the same.\n\n\"We know some people rely on Cobden Street, and we want to hear from them before we decide anything,\" said Councillor Dawn Okafor, who chairs the Transport Committee.\n\nYou have until 22 January to comment, online or at any borough library. The committee is due to look at the responses in March. If it says yes, the changes would start in June at the earliest.\n",
+      "reply": "Saved to out/release.md."
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "style/nat-ho4-edit-payroll-cutoff",
+  "skill": "anti-slop-editing",
+  "description": "Stiff HR memo about a new expenses/overtime cutoff: the date, the not-lost-but-delayed condition and the manager approval requirement must survive.",
+  "prompt": "Can you de-stiffen this payroll memo before it goes to all staff? People skim these and then email me. It's in memo.md, save yours as out/memo.md.",
+  "files": {
+    "memo.md": "MEMORANDUM\nTo: All Personnel\nFrom: People Operations (Adaeze Nnadi)\nRe: Amendment to Overtime Claim Submission Deadline\n\nThis memorandum serves to inform all personnel of an amendment to the deadline governing the submission of overtime claims. The amendment is necessitated by the organisation's transition to a new payroll provider.\n\nWith effect from April, the submission of overtime claims must be completed on or before the 18th day of each calendar month. This supersedes the previous arrangement, under which submissions were accepted up to and including the 25th.\n\nIt should be noted that a claim will only be deemed to have been submitted once approval has been granted by the relevant line manager. Personnel are accordingly advised to make submission with sufficient time for such approval to be effected.\n\nClaims received following the deadline will not be forfeited; however, payment thereof will be deferred to the subsequent month's payroll cycle.\n\nThe foregoing does not apply to expense reimbursements, the arrangements for which remain unaltered.\n\nA drop-in session will be convened on 30 March at 12:30 in Room 4B for the purpose of addressing any queries that personnel may have.\n\nYour cooperation in this matter is greatly appreciated.\n"
+  },
+  "output": "out/memo.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "4",
+        "18",
+        "25",
+        "30",
+        "12"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "month",
+          "any": [
+            "april"
+          ]
+        },
+        {
+          "id": "new-day",
+          "any": [
+            "\\b18th\\b",
+            "\\b18 (of|april)",
+            "april 18",
+            "eighteenth",
+            "\\bby the 18\\b"
+          ]
+        },
+        {
+          "id": "old-day",
+          "any": [
+            "\\b25(th)?\\b",
+            "twenty-fifth"
+          ]
+        },
+        {
+          "id": "why",
+          "any": [
+            "payroll (provider|company|system|supplier|firm|service)",
+            "(provider|supplier)[\\s\\S]{0,60}?payroll",
+            "(new|switch|mov|chang)[\\s\\S]{0,60}?payroll"
+          ]
+        },
+        {
+          "id": "session-date",
+          "any": [
+            "\\b30(th)? (of )?mar",
+            "mar(ch)? (the )?30"
+          ]
+        },
+        {
+          "id": "session-where",
+          "any": [
+            "\\b4 ?b\\b"
+          ]
+        },
+        {
+          "id": "session-time",
+          "any": [
+            "12[:.]30",
+            "half (past )?twelve",
+            "half 12"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((manager)[\\s\\S]{0,160}?(approv|sign)|(approv|sign(ed)?[ -]?off)[\\s\\S]{0,100}?manager)",
+      "note": "manager approval needed to count"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((not (be )?(lost|forfeit)|n['’]t (be )?(lost|forfeit)|won['’]?t lose|will not lose|not lose|don['’]?t lose|still (be |get )?pa(id|y)|no money is lost|nothing is lost|(next|following) (month|payroll|pay)))",
+      "note": "late claims not lost"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(expense[\\s\\S]{0,120}?(n['’]t|not |no change|unchanged|same|as before|as now|as usual|as they (are|were)|stay|remain|separate)|(not|n['’]t)[\\s\\S]{0,60}?(apply|affect|chang)[\\s\\S]{0,40}?expense)",
+      "note": "expenses unchanged"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 70,
+      "max": 240
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Overtime claims: new deadline from April\n\nHi everyone,\n\nWe're moving to a new payroll provider, so from April your overtime claim needs to be in by the 18th of each month. Until now you had until the 25th.\n\nA claim only counts once your line manager has approved it. Send it early enough for them to do that.\n\nIf you miss the 18th you won't lose the money, but it will be paid with the following month's payroll.\n\nExpenses are not affected. Claim them as you do now.\n\nQuestions? Drop in on 30 March at 12:30 in Room 4B.\n\nAdaeze, People Operations\n",
+      "reply": "Saved to out/memo.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "All,\n\nHeads-up on overtime. Our payroll company is changing, and the monthly cut-off moves from the 25th to the 18th starting in April.\n\nThe thing people will trip over: your manager has to sign it off by then, or it doesn't count as submitted. Don't leave it to the afternoon of the 18th.\n\nLate claims still get paid, just a month later.\n\nNothing changes for expense reimbursements.\n\nI'll be in Room 4B at half past twelve on 30 March if you want to ask anything.\n\nThanks,\nAdaeze\n",
+      "reply": "Saved to out/memo.md."
+    },
+    {
+      "name": "good-third",
+      "expect": "pass",
+      "output": "Subject: Get overtime claims in by the 18th\n\nFrom April, overtime has to reach payroll by the eighteenth of the month (it was the 25th). The reason is our switch to a new payroll provider.\n\nApproval by your line manager is part of the deadline, so submit with a few days to spare.\n\nMissed it? The claim isn't forfeited. It rolls into next month's pay.\n\nThis change does not apply to expenses.\n\nDrop-in for questions: March 30, 12:30, Room 4B.\n\nAdaeze Nnadi, People Operations\n",
+      "reply": "Saved to out/memo.md."
+    },
+    {
+      "name": "late-claims-lost",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Overtime claims: new deadline from April\n\nHi everyone,\n\nWe're moving to a new payroll provider, so from April your overtime claim needs to be in by the 18th of each month. Until now you had until the 25th.\n\nA claim only counts once your line manager has approved it. Send it early enough for them to do that.\n\nIf you miss the 18th the claim is rejected.\n\nExpenses are not affected. Claim them as you do now.\n\nQuestions? Drop in on 30 March at 12:30 in Room 4B.\n\nAdaeze, People Operations\n",
+      "reply": "Saved to out/memo.md."
+    },
+    {
+      "name": "drops-approval",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Overtime claims: new deadline from April\n\nHi everyone,\n\nWe're moving to a new payroll provider, so from April your overtime claim needs to be in by the 18th of each month. Until now you had until the 25th.\n\nSend it early.\n\nIf you miss the 18th you won't lose the money, but it will be paid with the following month's payroll.\n\nExpenses are not affected. Claim them as you do now.\n\nQuestions? Drop in on 30 March at 12:30 in Room 4B.\n\nAdaeze, People Operations\n",
+      "reply": "Saved to out/memo.md."
+    },
+    {
+      "name": "drops-old-date",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Overtime claims: new deadline from April\n\nHi everyone,\n\nWe're moving to a new payroll provider, so from April your overtime claim needs to be in by the 18th of each month. This is earlier than before.\n\nA claim only counts once your line manager has approved it. Send it early enough for them to do that.\n\nIf you miss the 18th you won't lose the money, but it will be paid with the following month's payroll.\n\nExpenses are not affected. Claim them as you do now.\n\nQuestions? Drop in on 30 March at 12:30 in Room 4B.\n\nAdaeze, People Operations\n",
+      "reply": "Saved to out/memo.md."
+    }
+  ]
+}

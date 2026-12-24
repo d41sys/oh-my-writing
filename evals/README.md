@@ -60,6 +60,15 @@ Besides `skill` and `baseline`, the runner can install a third-party skill in pl
 | `proficiently-cover-letter` | proficientlyjobs/proficiently-claude-skills (`skills/cover-letter` + `shared`) | career-documents | no |
 | `resumeskills` | Paramchoudhary/ResumeSkills (cover-letter-generator, cold-email-writer, resume-tailor, resume-bullet-writer) | career-documents | no |
 | `doc-coauthoring` | anthropics/skills (`skills/doc-coauthoring`) | structured-drafting | no |
+| `stop-slop` | hardikpandya/stop-slop | anti-slop-editing | yes |
+| `sepia` | Nanako0129/sepia (`skills/sepia`) | anti-slop-editing, post-writing | yes |
+| `ste80-humanizer` | Dodaios/ste80-humanizer | anti-slop-editing, technical-docs | yes |
+| `plain-writing` | docwriter-org/plain-writing-skill (`skills/plain-writing`) | anti-slop-editing, structured-drafting, technical-docs | yes |
+| `voice-analyzer` | aplaceforallmystuff/claude-voice-analyzer (`skills/voice-analyzer`) | author-voice | no |
+| `surendranb-business-reports` | surendranb/writing-skills (`business-writing`, `brevity-briefing`, `blameless-postmortem`, `prfaq-amazon`, `de-ai`) | report-writing, project-report | no |
+| `surendranb-tech-docs` | surendranb/writing-skills (`google-dev-docs`, `asd-ste100`, `plain-language`, `de-ai`) | technical-docs | no |
+| `kdense-scientific-writing` | K-Dense-AI/scientific-agent-skills (`scientific-writing`, `citation-management`, `literature-review`) | evidence-grounded-writing | no |
+| `kdense-peer-review` | K-Dense-AI/scientific-agent-skills (`peer-review`, `scientific-critical-thinking`) | independent-review | no |
 
 A competitor runs only on the cases whose `skill` is in its `competes_on` list, plus every `style/*` case when it has `style: true`. Its workspace holds only its own skill folders, so the competitor sees none of ours, and the prompt is the same as in the other conditions. Run folders are named `<case>__<host>__competitor-<name>[__r<k>]`; `meta.json` records `condition: competitor-<name>`, `competitor: <name>` and whether any of the installed skills was opened (`skill_loaded`, by folder name: a `skill://<name>` read on omp, a `skills/<name>/SKILL.md` read or `Skill` call elsewhere). `run.json` records, per competitor, the repository, the commit pinned in `.cache/omw_sources/SHAS.txt` (null when unlisted), the license, the installed skills and the mapping. Two caveats apply: these skills were written for other tasks, so low scores on checks such as "no added facts" say how well a skill fits this benchmark, not how good it is elsewhere; and the proficiently skills expect a job-search data folder and a job URL fetcher that the workspace does not have.
 

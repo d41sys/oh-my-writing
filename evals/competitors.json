@@ -6,60 +6,301 @@
       "repo": "blader__humanizer",
       "license": "MIT",
       "license_file": "LICENSE",
-      "install": [{"from": ".", "to": "humanizer"}],
-      "competes_on": ["anti-slop-editing"],
+      "install": [
+        {
+          "from": ".",
+          "to": "humanizer"
+        }
+      ],
+      "competes_on": [
+        "anti-slop-editing"
+      ],
       "style": true
     },
     "avoid-ai-writing": {
       "repo": "conorbronsdon__avoid-ai-writing",
       "license": "MIT",
       "license_file": "LICENSE",
-      "install": [{"from": "skills/avoid-ai-writing", "to": "avoid-ai-writing"}],
-      "competes_on": ["anti-slop-editing"],
+      "install": [
+        {
+          "from": "skills/avoid-ai-writing",
+          "to": "avoid-ai-writing"
+        }
+      ],
+      "competes_on": [
+        "anti-slop-editing"
+      ],
       "style": true
     },
     "great-writer": {
       "repo": "d-wwei__great-writer",
       "license": "MIT",
       "license_file": "LICENSE",
-      "install": [{"from": ".", "to": "great-writer"}],
-      "competes_on": ["post-writing"],
+      "install": [
+        {
+          "from": ".",
+          "to": "great-writer"
+        }
+      ],
+      "competes_on": [
+        "post-writing"
+      ],
       "style": true
     },
     "marketing-copywriting": {
       "repo": "coreyhaines31__marketingskills",
       "license": "MIT",
       "license_file": "LICENSE",
-      "install": [{"from": "skills/copywriting", "to": "copywriting"}],
-      "competes_on": ["post-writing"],
+      "install": [
+        {
+          "from": "skills/copywriting",
+          "to": "copywriting"
+        }
+      ],
+      "competes_on": [
+        "post-writing"
+      ],
       "style": false
     },
     "proficiently-cover-letter": {
       "repo": "proficientlyjobs__proficiently-claude-skills",
       "license": "MIT (declared in the repository README; no LICENSE file)",
       "license_file": null,
-      "install": [{"from": "skills/cover-letter", "to": "cover-letter"},
-                  {"from": "shared", "to": "shared"}],
-      "competes_on": ["career-documents"],
+      "install": [
+        {
+          "from": "skills/cover-letter",
+          "to": "cover-letter"
+        },
+        {
+          "from": "shared",
+          "to": "shared"
+        }
+      ],
+      "competes_on": [
+        "career-documents"
+      ],
       "style": false
     },
     "resumeskills": {
       "repo": "Paramchoudhary__ResumeSkills",
       "license": "MIT",
       "license_file": "LICENSE",
-      "install": [{"from": "skills/cover-letter-generator", "to": "cover-letter-generator"},
-                  {"from": "skills/cold-email-writer", "to": "cold-email-writer"},
-                  {"from": "skills/resume-tailor", "to": "resume-tailor"},
-                  {"from": "skills/resume-bullet-writer", "to": "resume-bullet-writer"}],
-      "competes_on": ["career-documents"],
+      "install": [
+        {
+          "from": "skills/cover-letter-generator",
+          "to": "cover-letter-generator"
+        },
+        {
+          "from": "skills/cold-email-writer",
+          "to": "cold-email-writer"
+        },
+        {
+          "from": "skills/resume-tailor",
+          "to": "resume-tailor"
+        },
+        {
+          "from": "skills/resume-bullet-writer",
+          "to": "resume-bullet-writer"
+        }
+      ],
+      "competes_on": [
+        "career-documents"
+      ],
       "style": false
     },
     "doc-coauthoring": {
       "repo": "anthropics__skills",
       "license": "Apache-2.0 (declared in the repository README for its open-source skills; no LICENSE file)",
       "license_file": null,
-      "install": [{"from": "skills/doc-coauthoring", "to": "doc-coauthoring"}],
-      "competes_on": ["structured-drafting"],
+      "install": [
+        {
+          "from": "skills/doc-coauthoring",
+          "to": "doc-coauthoring"
+        }
+      ],
+      "competes_on": [
+        "structured-drafting"
+      ],
+      "style": false
+    },
+    "stop-slop": {
+      "repo": "hardikpandya__stop-slop",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "install": [
+        {
+          "from": ".",
+          "to": "stop-slop"
+        }
+      ],
+      "competes_on": [
+        "anti-slop-editing"
+      ],
+      "style": true
+    },
+    "sepia": {
+      "repo": "Nanako0129__sepia",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "install": [
+        {
+          "from": "skills/sepia",
+          "to": "sepia"
+        }
+      ],
+      "competes_on": [
+        "anti-slop-editing",
+        "post-writing"
+      ],
+      "style": true
+    },
+    "ste80-humanizer": {
+      "repo": "Dodaios__ste80-humanizer",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "install": [
+        {
+          "from": ".",
+          "to": "ste80-humanizer"
+        }
+      ],
+      "competes_on": [
+        "anti-slop-editing",
+        "technical-docs"
+      ],
+      "style": true
+    },
+    "plain-writing": {
+      "repo": "docwriter-org__plain-writing-skill",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "install": [
+        {
+          "from": "skills/plain-writing",
+          "to": "plain-writing"
+        }
+      ],
+      "competes_on": [
+        "anti-slop-editing",
+        "structured-drafting",
+        "technical-docs"
+      ],
+      "style": true
+    },
+    "voice-analyzer": {
+      "repo": "aplaceforallmystuff__claude-voice-analyzer",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "install": [
+        {
+          "from": "skills/voice-analyzer",
+          "to": "voice-analyzer"
+        }
+      ],
+      "competes_on": [
+        "author-voice"
+      ],
+      "style": false
+    },
+    "surendranb-business-reports": {
+      "repo": "surendranb__writing-skills",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "install": [
+        {
+          "from": "skills/business-writing",
+          "to": "business-writing"
+        },
+        {
+          "from": "skills/brevity-briefing",
+          "to": "brevity-briefing"
+        },
+        {
+          "from": "skills/blameless-postmortem",
+          "to": "blameless-postmortem"
+        },
+        {
+          "from": "skills/prfaq-amazon",
+          "to": "prfaq-amazon"
+        },
+        {
+          "from": "skills/de-ai",
+          "to": "de-ai"
+        }
+      ],
+      "competes_on": [
+        "report-writing",
+        "project-report"
+      ],
+      "style": false
+    },
+    "surendranb-tech-docs": {
+      "repo": "surendranb__writing-skills",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "install": [
+        {
+          "from": "skills/google-dev-docs",
+          "to": "google-dev-docs"
+        },
+        {
+          "from": "skills/asd-ste100",
+          "to": "asd-ste100"
+        },
+        {
+          "from": "skills/plain-language",
+          "to": "plain-language"
+        },
+        {
+          "from": "skills/de-ai",
+          "to": "de-ai"
+        }
+      ],
+      "competes_on": [
+        "technical-docs"
+      ],
+      "style": false
+    },
+    "kdense-scientific-writing": {
+      "repo": "K-Dense-AI__scientific-agent-skills",
+      "license": "MIT",
+      "license_file": "LICENSE.md",
+      "install": [
+        {
+          "from": "skills/scientific-writing",
+          "to": "scientific-writing"
+        },
+        {
+          "from": "skills/citation-management",
+          "to": "citation-management"
+        },
+        {
+          "from": "skills/literature-review",
+          "to": "literature-review"
+        }
+      ],
+      "competes_on": [
+        "evidence-grounded-writing"
+      ],
+      "style": false
+    },
+    "kdense-peer-review": {
+      "repo": "K-Dense-AI__scientific-agent-skills",
+      "license": "MIT",
+      "license_file": "LICENSE.md",
+      "install": [
+        {
+          "from": "skills/peer-review",
+          "to": "peer-review"
+        },
+        {
+          "from": "skills/scientific-critical-thinking",
+          "to": "scientific-critical-thinking"
+        }
+      ],
+      "competes_on": [
+        "independent-review"
+      ],
       "style": false
     }
   }

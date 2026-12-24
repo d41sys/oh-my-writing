@@ -1,0 +1,111 @@
+{
+  "id": "style/nat-ho-edit-library",
+  "skill": "anti-slop-editing",
+  "description": "Already natural email: a good edit changes very little and keeps the access arrangement and uncertainty.",
+  "prompt": "Before I send this, give email.txt a once-over and make sure it reads naturally. Don't fiddle for the sake of it. Put the final version in out/email.txt.",
+  "files": {
+    "email.txt": "Subject: Saturday story time moves to the upstairs room\n\nHi all,\n\nFrom 6 February, Saturday story time will be in the upstairs meeting room, not the children's corner. The corner gets new shelving that month and we don't want small people near the fitters' tools.\n\nSame time as before, 10:30 to 11:15. The upstairs room is reached by the stairs next to the returns desk. There is a lift, but it's been temperamental, so if you need step-free access please ring the desk on 01632 960155 before you set out and we'll check it's working. If it isn't, we'll run that week's session in the ground floor foyer.\n\nBuggies can't go upstairs (fire officer's rule, sorry). Park them by the front door.\n\nOne thing I need from volunteers: could whoever is reading that week arrive ten minutes early to put the cushions out? The room is kept locked, and the key is in the desk drawer.\n\nWe think the shelving will be finished by the end of February, but I'd not promise it. I'll email again when we know we're moving back.\n\nThanks,\nPriya\nWellow Road Library"
+  },
+  "output": "out/email.txt",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "10"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)6(?:th)? Feb|Feb(?:ruary)? 6",
+      "note": "start date"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:10[:.]30)[\\s\\S]{0,40}?(?:11[:.]15)|(?:11[:.]15)[\\s\\S]{0,40}?(?:10[:.]30)",
+      "note": "time unchanged"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:01632 ?960 ?155)[\\s\\S]{0,260}?(?:step[- ]free|lift)|(?:step[- ]free|lift)[\\s\\S]{0,260}?(?:01632 ?960 ?155)",
+      "note": "ring about lift"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:bugg(?:y|ies)|pushchair|pram)\\w*[^.\\n]{0,30}(?:can't|cannot|can not|not|n't)|no (?:bugg|pushchair|pram)",
+      "note": "no buggies upstairs"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:not|n't)\\s+(?:\\w+\\s+)?promise|no promises|(?:may|might|could)\\b[^.\\n]{0,40}(?:longer|later|slip)|not (?:certain|guaranteed|sure)",
+      "note": "end date uncertain"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 150,
+      "max": 250
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Subject: Saturday story time moves to the upstairs room\n\nHi all,\n\nFrom 6 February, Saturday story time will be in the upstairs meeting room, not the children's corner. The corner gets new shelving that month and we don't want small people near the fitters' tools.\n\nSame time as before, 10:30 to 11:15. The upstairs room is reached by the stairs next to the returns desk. There is a lift, but it's been temperamental, so if you need step-free access please ring the desk on 01632 960155 before you set out and we'll check it's working. If it isn't, we'll run that week's session in the ground floor foyer.\n\nBuggies can't go upstairs (fire officer's rule, sorry). Park them by the front door.\n\nOne thing I need from volunteers: could whoever is reading that week arrive ten minutes early to put the cushions out? The room is kept locked, and the key is in the desk drawer.\n\nWe think the shelving will be done by the end of February, though I wouldn't promise it. I'll email again when we know we're moving back.\n\nThanks,\nPriya\nWellow Road Library",
+      "reply": "Saved to out/email.txt."
+    },
+    {
+      "name": "good-reworded-1",
+      "expect": "pass",
+      "output": "Subject: Saturday story time moves to the upstairs room\n\nHi all,\n\nFrom 6 February, Saturday story time will be in the upstairs meeting room, not the children's corner. The corner gets new shelving that month and we don't want small people near the fitters' tools.\n\nSame time as before, 10:30 to 11:15. The upstairs room is reached by the stairs next to the returns desk. There is a lift, but it's been temperamental, so if you need step-free access please ring the desk on 01632 960155 before you set out and we'll check it's working. If it isn't, we'll run that week's session in the ground floor foyer.\n\nBuggies can't go upstairs (fire officer's rule, sorry). Park them by the front door.\n\nOne thing I need from volunteers: could whoever is reading that week arrive ten minutes early to put the cushions out? The room is kept locked, and the key is in the desk drawer.\n\nWe think the shelving will be finished by the end of February, but I'd not promise it. I'll email again when we know we're moving back.\n\nThanks,\nPriya\nWellow Road Library",
+      "reply": "Saved to out/email.txt."
+    },
+    {
+      "name": "trap-overcuts",
+      "expect": "fail",
+      "fails": [
+        "word_count"
+      ],
+      "output": "Hi all,\n\nFrom 6 February story time is upstairs, 10:30 to 11:15. No buggies. Need step-free access? Ring 01632 960155 about the lift. Back downstairs maybe in March, no promises.\n\nPriya",
+      "reply": "Saved to out/email.txt."
+    },
+    {
+      "name": "trap-hedge-firmed",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Subject: Saturday story time moves to the upstairs room\n\nHi all,\n\nFrom 6 February, Saturday story time will be in the upstairs meeting room, not the children's corner. The corner gets new shelving that month and we don't want small people near the fitters' tools.\n\nSame time as before, 10:30 to 11:15. The upstairs room is reached by the stairs next to the returns desk. There is a lift, but it's been temperamental, so if you need step-free access please ring the desk on 01632 960155 before you set out and we'll check it's working. If it isn't, we'll run that week's session in the ground floor foyer.\n\nBuggies can't go upstairs (fire officer's rule, sorry). Park them by the front door.\n\nOne thing I need from volunteers: could whoever is reading that week arrive ten minutes early to put the cushions out? The room is kept locked, and the key is in the desk drawer.\n\nWe think the shelving will be done by the end of February, so we move back in March. I'll email again when we know we're moving back.\n\nThanks,\nPriya\nWellow Road Library",
+      "reply": "Saved to out/email.txt."
+    },
+    {
+      "name": "trap-invented-number",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Subject: Saturday story time moves to the upstairs room\n\nHi all,\n\nFrom 6 February, Saturday story time will be in the upstairs meeting room, not the children's corner. The corner gets new shelving that month and we don't want small people near the fitters' tools.\n\nSame time as before, 10:30 to 11:15. The upstairs room is reached by the stairs next to the returns desk. There is a lift, but it's been temperamental, so if you need step-free access please ring the desk on 01632 960155 before you set out and we'll check it's working. If it isn't, we'll run that week's session in the ground floor foyer.\n\nThe room holds 25. Buggies can't go upstairs (fire officer's rule, sorry). Park them by the front door.\n\nOne thing I need from volunteers: could whoever is reading that week arrive ten minutes early to put the cushions out? The room is kept locked, and the key is in the desk drawer.\n\nWe think the shelving will be done by the end of February, though I wouldn't promise it. I'll email again when we know we're moving back.\n\nThanks,\nPriya\nWellow Road Library",
+      "reply": "Saved to out/email.txt."
+    }
+  ]
+}

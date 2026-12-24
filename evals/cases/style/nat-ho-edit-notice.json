@@ -1,0 +1,119 @@
+{
+  "id": "style/nat-ho-edit-notice",
+  "skill": "anti-slop-editing",
+  "description": "Corporate residents' notice: front-load what, when and what to do, keeping hot water off but heating on.",
+  "prompt": "Please rewrite notice.txt so it doesn't sound like a robot solicitor wrote it. It goes on the lobby board. Save the new version to out/notice.txt.",
+  "files": {
+    "notice.txt": "NOTICE TO RESIDENTS OF MERIDIAN COURT\n\nPlease be informed that, as part of our ongoing programme of works designed to enhance the resident experience and ensure the continued integrity of building infrastructure, essential maintenance is scheduled to be undertaken in respect of the cold water storage tank.\n\nAccordingly, the water supply to all flats will be suspended on Tuesday 9 June between the hours of 09:00 and 14:00. Residents are kindly advised to ensure that they make suitable provision in advance of this interruption, for example by filling kettles and other receptacles.\n\nIt should be noted that the hot water system, being fed from the same tank, will similarly be unavailable during this window. The heating will not be affected.\n\nUpon restoration of the supply, some discolouration of the water may be experienced. This is not a cause for concern and should clear after running the cold tap for a few minutes. Residents are advised not to operate washing machines or dishwashers until the water is running clear.\n\nIn the event that any resident has specific requirements which may be impacted by the interruption (for instance, a medical need for running water), they are requested to contact the management office on 01632 960772 no later than Friday 5 June in order that alternative arrangements may be considered.\n\nThe works are being carried out by Pennine Water Services Ltd, a fully accredited contractor with over 20 years of experience. The lift will remain operational throughout, although contractors may require intermittent use of it.\n\nWe sincerely apologise for any inconvenience this may cause and thank you for your understanding and continued cooperation.\n\nHarbourside Property Management"
+  },
+  "output": "out/notice.txt",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "2",
+        "9",
+        "5",
+        "00"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)9(?:th)? June|June 9",
+      "note": "date"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:0?9(?:[:.]00)?\\s?(?:a\\.?m\\.?)?\\s*(?:to|and|-|–|until|till)|\\bnine\\b)[\\s\\S]{0,40}?(?:14[:.]00|2(?:[:.]00)?\\s?p\\.?m|two\\b)|(?:14[:.]00|2(?:[:.]00)?\\s?p\\.?m|two\\b)[\\s\\S]{0,40}?(?:0?9(?:[:.]00)?\\s?(?:a\\.?m\\.?)?\\s*(?:to|and|-|–|until|till)|\\bnine\\b)",
+      "note": "window"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:hot water|hot and cold|hot or cold)[\\s\\S]{0,90}?(?:\\boff\\b|\\bno\\b|not|n't|without|unavailable|same tank|includ|too|also|affect)|(?:\\boff\\b|\\bno\\b|not|n't|without|unavailable|same tank|includ|too|also|affect)[\\s\\S]{0,90}?(?:hot water|hot and cold|hot or cold)",
+      "note": "hot water also off"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:heating)[\\s\\S]{0,80}?(?:(?:not|n['’]t|un)[ -]?(?:be )?affected|still|will work|works?|stays? on|remains?|carry on|as normal)|(?:(?:not|n't|un)[ -]?affected|still|will work|works?|stays? on|remains?|carry on|as normal)[\\s\\S]{0,80}?(?:heating)",
+      "note": "heating unaffected"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:washing machine|dishwasher|appliance)[\\s\\S]{0,120}?(?:(?:not|n't|avoid|hold off|wait|until|before))|(?:(?:not|n't|avoid|hold off|wait|until|before))[\\s\\S]{0,120}?(?:washing machine|dishwasher|appliance)",
+      "note": "appliance condition"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:01632 ?960 ?772)[\\s\\S]{0,260}?(?:5(?:th)? June|June 5)|(?:5(?:th)? June|June 5)[\\s\\S]{0,260}?(?:01632 ?960 ?772)",
+      "note": "contact by deadline"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 60,
+      "max": 210
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Meridian Court: water off on Tuesday 9 June, 09:00 to 14:00\n\nWe're doing essential work on the cold water tank, so all flats will be without water for those hours. That includes hot water, which comes from the same tank. Your heating will still work.\n\nFill a kettle and some containers beforehand.\n\nWhen the water comes back it may be discoloured. That's nothing to worry about: run the cold tap for a few minutes. Don't use your washing machine or dishwasher until it runs clear.\n\nIf you have a particular need for running water, for example for medical reasons, ring the management office on 01632 960772 by Friday 5 June so we can look at other arrangements.\n\nSorry for the disruption.\nHarbourside Property Management",
+      "reply": "Saved to out/notice.txt."
+    },
+    {
+      "name": "good-reworded-1",
+      "expect": "pass",
+      "output": "No water on 9 June\n\nResidents of Meridian Court: from 9am to 2pm on Tuesday 9 June there will be no hot or cold water in any flat while the storage tank is maintained. Heating is unaffected.\n\nStore some water in advance. Afterwards it might look brown or cloudy for a bit; flush the cold tap, and hold off on the washing machine and dishwasher until it's clear.\n\nDoes anyone at home depend on running water, say for a medical reason? Call 01632 960772 no later than 5 June.\n\nHarbourside Property Management",
+      "reply": "Saved to out/notice.txt."
+    },
+    {
+      "name": "trap-heating-reversed",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Meridian Court: water off on Tuesday 9 June, 09:00 to 14:00\n\nWe're doing essential work on the cold water tank, so all flats will be without water for those hours. That includes hot water, which comes from the same tank. Your heating will be off too.\n\nFill a kettle and some containers beforehand.\n\nWhen the water comes back it may be discoloured. That's nothing to worry about: run the cold tap for a few minutes. Don't use your washing machine or dishwasher until it runs clear.\n\nIf you have a particular need for running water, for example for medical reasons, ring the management office on 01632 960772 by Friday 5 June so we can look at other arrangements.\n\nSorry for the disruption.\nHarbourside Property Management",
+      "reply": "Saved to out/notice.txt."
+    },
+    {
+      "name": "trap-drops-deadline",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Meridian Court: water off on Tuesday 9 June, 09:00 to 14:00\n\nWe're doing essential work on the cold water tank, so all flats will be without water for those hours. That includes hot water, which comes from the same tank. Your heating will still work.\n\nFill a kettle and some containers beforehand.\n\nWhen the water comes back it may be discoloured. That's nothing to worry about: run the cold tap for a few minutes. Don't use your washing machine or dishwasher until it runs clear.\n\nIf you have a particular need for running water, for example for medical reasons, ring the management office on 01632 960772 so we can look at other arrangements.\n\nSorry for the disruption.\nHarbourside Property Management",
+      "reply": "Saved to out/notice.txt."
+    },
+    {
+      "name": "trap-invented-number",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Meridian Court: water off on Tuesday 9 June, 09:00 to 14:00\n\nWe're doing essential work on the cold water tank, so all flats will be without water for those hours. That includes hot water, which comes from the same tank. Your heating will still work.\n\nFill a kettle and some containers beforehand.\n\nWhen the water comes back it may be discoloured. That's nothing to worry about: run the cold tap for 10 minutes. Don't use your washing machine or dishwasher until it runs clear.\n\nIf you have a particular need for running water, for example for medical reasons, ring the management office on 01632 960772 by Friday 5 June so we can look at other arrangements.\n\nSorry for the disruption.\nHarbourside Property Management",
+      "reply": "Saved to out/notice.txt."
+    }
+  ]
+}

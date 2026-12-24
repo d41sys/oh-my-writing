@@ -1,0 +1,151 @@
+{
+  "id": "style/nat-dev-newsletter-coop",
+  "skill": "anti-slop-editing",
+  "description": "Revise a padded newsletter item, keeping the new deadline, no late orders, own containers, price rise and no-guarantee.",
+  "prompt": "Can you tidy up this item for our co-op newsletter (item.md)? It reads like a press release. Save the new version to out/item.md.",
+  "files": {
+    "item.md": "Ordering Changes: Unlocking a Smoother Co-op Journey 🌱\n\nDear valued members, as we continue to evolve and grow together as a community, we want to share some important updates regarding our bulk ordering process. These changes have been thoughtfully designed to streamline operations, reduce waste, and empower our amazing volunteers.\n\nFirst and foremost, beginning with the order cycle of 10 January, the order deadline will move from Tuesday to Sunday at 20:00. It is important to note that late orders cannot be accepted, as our supplier now requires the consolidated list first thing on Monday morning.\n\nFurthermore, pickup will continue to take place on Fridays between 16:00 and 19:00 at the back room of St. Luke's hall.\n\nAdditionally, in our ongoing commitment to sustainability, the co-op will no longer provide paper bags or jars. Members are kindly asked to bring their own containers.\n\nMoreover, due to a poor harvest, the price of olive oil will increase from 9 EUR to 11 EUR per litre. We understand this may be disappointing. Our buyer, Rafael, is exploring alternative suppliers; however, we cannot guarantee that the price will come back down.\n\nOn a brighter note, the 15 EUR minimum order has been removed, so you can order as little as you like!\n\nIn conclusion, we believe these changes represent an exciting step forward. Together, we can build a more sustainable and vibrant food community. Thank you for your continued support! 💚\n"
+  },
+  "output": "out/item.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "8",
+        "4",
+        "7",
+        "2",
+        "1",
+        "00"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "start",
+          "any": [
+            "10(th)? (of )?jan",
+            "jan(uary|\\.)? 10"
+          ]
+        },
+        {
+          "id": "deadline",
+          "any": [
+            "sunday[^.!?\\n]{0,30}(20[:.h]00|\\b8 ?p\\.?m|\\b20\\b)",
+            "(20[:.h]00|\\b8 ?p\\.?m\\.?)[^.!?\\n]{0,20}sunday"
+          ]
+        },
+        {
+          "id": "pickup",
+          "any": [
+            "friday"
+          ]
+        },
+        {
+          "id": "price",
+          "any": [
+            "\\b11\\b|eleven"
+          ]
+        },
+        {
+          "id": "containers",
+          "any": [
+            "(your|own)\\b[^.!?\\n]{0,25}(container|bag|jar)",
+            "(container|bag|jar)s?[^.!?\\n]{0,30}(your own|from home)",
+            "(bring|pack) your own"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(no|not|n['’]t|cannot|can['’]t)\\b[^.!?\\n]{0,30}\\b(late)|late[^.!?\\n]{0,40}(not|n['’]t|cannot|can['’]t|miss|too late)",
+      "note": "no late orders"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(no minimum|minimum[^.!?\\n]{0,40}(gone|removed|scrapped|dropped|abolished|no longer|lifted|ended)|(removed|scrapped|dropped|no longer|no more)[^.!?\\n]{0,30}minimum|as little as)",
+      "note": "minimum removed"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((can['’]?t|cannot|no|not|n['’]t)\\b[^.!?\\n]{0,30}(promise|guarantee)|not (yet )?(certain|sure|guaranteed)|(may|might) not (come|drop|fall|go))",
+      "note": "price may not come down"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 55,
+      "max": 240
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "**Ordering changes from 10 January**\n\nOrders now close on Sunday at 20:00, not Tuesday. Our supplier needs the full list first thing Monday, so we can't take late ones. Pickup is still Friday, 16:00 to 19:00, in the back room of St. Luke's hall.\n\nBring your own containers: we're no longer providing paper bags or jars.\n\nOlive oil goes up from 9 to 11 EUR a litre after a poor harvest. Rafael is looking at other suppliers, but we can't promise the price will drop again.\n\nThe 15 EUR minimum order is gone, so order as little as you like.\n",
+      "reply": "Saved to out/item.md.",
+      "files": {}
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "From January 10, get your order in by 8pm Sunday (it used to be Tuesday). Anything late can't be accepted, because the list goes to the supplier on Monday morning.\n\nCollect on Fridays, 4 to 7pm, at St. Luke's hall as before. We have stopped supplying bags and jars, so pack your own.\n\nA poor harvest pushes olive oil from €9 to €11 per litre. Rafael is shopping around, though a lower price isn't guaranteed.\n\nGood news: there is no minimum order any more.\n",
+      "reply": "Saved to out/item.md.",
+      "files": {}
+    },
+    {
+      "name": "promises-price-back",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "**Ordering changes from 10 January**\n\nOrders now close on Sunday at 20:00, not Tuesday. Our supplier needs the full list first thing Monday, so we can't take late ones. Pickup is still Friday, 16:00 to 19:00, in the back room of St. Luke's hall.\n\nBring your own containers: we're no longer providing paper bags or jars.\n\nOlive oil goes up from 9 to 11 EUR a litre after a poor harvest. Rafael is looking at other suppliers, and the price will come back down soon.\n\nThe 15 EUR minimum order is gone, so order as little as you like.\n",
+      "reply": "Saved to out/item.md.",
+      "files": {}
+    },
+    {
+      "name": "drops-late-rule",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "**Ordering changes from 10 January**\n\nOrders now close on Sunday at 20:00, not Tuesday. Our supplier needs the full list first thing Monday. Pickup is still Friday, 16:00 to 19:00, in the back room of St. Luke's hall.\n\nBring your own containers: we're no longer providing paper bags or jars.\n\nOlive oil goes up from 9 to 11 EUR a litre after a poor harvest. Rafael is looking at other suppliers, but we can't promise the price will drop again.\n\nThe 15 EUR minimum order is gone, so order as little as you like.\n",
+      "reply": "Saved to out/item.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-percent",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "**Ordering changes from 10 January**\n\nOrders now close on Sunday at 20:00, not Tuesday. Our supplier needs the full list first thing Monday, so we can't take late ones. Pickup is still Friday, 16:00 to 19:00, in the back room of St. Luke's hall.\n\nBring your own containers: we're no longer providing paper bags or jars.\n\nOlive oil goes up from 9 to 11 EUR a litre after a harvest that was down 30%. Rafael is looking at other suppliers, but we can't promise the price will drop again.\n\nThe 15 EUR minimum order is gone, so order as little as you like.\n",
+      "reply": "Saved to out/item.md.",
+      "files": {}
+    }
+  ]
+}

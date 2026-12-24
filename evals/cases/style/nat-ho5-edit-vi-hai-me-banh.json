@@ -1,0 +1,308 @@
+{
+  "id": "style/nat-ho5-edit-vi-hai-me-banh",
+  "skill": "anti-slop-editing",
+  "description": "Padded Vietnamese bakery explanation of switching to two bakes a day: reason, waste figure, gap window, bulk orders, trial.",
+  "prompt": "Bạn viết lại bài trong tiem.txt giúp mình, giải thích cho khách vì sao tiệm đổi giờ nướng mà nghe như chủ tiệm nói chuyện, đừng kiểu văn phòng. Khoảng 150 chữ, lưu vào out/tiem.md.",
+  "files": {
+    "tiem.txt": "VỀ QUYẾT ĐỊNH ĐIỀU CHỈNH LỊCH NƯỚNG BÁNH CỦA TIỆM\n\nTrong suốt thời gian qua, tiệm chúng tôi luôn không ngừng nỗ lực nhằm mang đến cho quý khách hàng những sản phẩm chất lượng nhất. Với tinh thần đó, kể từ ngày 01/03, tiệm sẽ thực hiện điều chỉnh từ việc nướng bánh mì một mẻ lớn vào buổi sáng sang nướng hai mẻ trong ngày: mẻ thứ nhất ra lò lúc 6 giờ 00 và mẻ thứ hai ra lò lúc 15 giờ 30.\n\nNguyên nhân của sự thay đổi này xuất phát từ thực tế là bánh mì của tiệm không sử dụng chất phụ gia làm mềm cũng như chất bảo quản, do đó chỉ sau khoảng 6 đến 8 tiếng, vỏ bánh sẽ bị dai và ruột bánh trở nên khô. Trong khi đó, phần lớn khách ghé mua vào khung giờ tan làm lại phải nhận những ổ bánh đã ra lò từ sáng sớm. Bên cạnh đó, theo ghi nhận của tiệm trong tháng 12 vừa qua, trung bình mỗi ngày còn tồn khoảng 40 ổ phải bỏ đi.\n\nViệc chia làm hai mẻ đồng nghĩa với việc từ khoảng 13 giờ đến 15 giờ 30, tiệm có thể sẽ không còn bánh mì để bán, trong khi các loại bánh ngọt vẫn phục vụ bình thường. Giá bán được giữ nguyên. Quý khách có nhu cầu lấy số lượng từ 10 ổ trở lên vui lòng đặt trước một ngày. Tiệm sẽ áp dụng thử trong vòng 2 tháng và sẽ xem xét lại nếu nhận thấy chưa phù hợp.\n\nRất mong nhận được sự thông cảm và ủng hộ của quý khách."
+  },
+  "output": "out/tiem.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "00",
+        "00 h",
+        "00 k",
+        "00 m",
+        "00 v",
+        "01",
+        "01 h",
+        "01 k",
+        "01 m",
+        "01 v",
+        "01/03",
+        "01/03 h",
+        "01/03 k",
+        "01/03 m",
+        "01/03 v",
+        "01/3",
+        "01/3 h",
+        "01/3 k",
+        "01/3 m",
+        "01/3 v",
+        "02",
+        "02 h",
+        "02 k",
+        "02 m",
+        "02 v",
+        "03",
+        "03 h",
+        "03 k",
+        "03 m",
+        "03 v",
+        "06",
+        "06 h",
+        "06 k",
+        "06 m",
+        "06 v",
+        "08",
+        "08 h",
+        "08 k",
+        "08 m",
+        "08 v",
+        "1",
+        "1 h",
+        "1 k",
+        "1 m",
+        "1 v",
+        "1/03",
+        "1/03 h",
+        "1/03 k",
+        "1/03 m",
+        "1/03 v",
+        "1/3",
+        "1/3 h",
+        "1/3 k",
+        "1/3 m",
+        "1/3 v",
+        "10",
+        "10 h",
+        "10 k",
+        "10 m",
+        "10 v",
+        "12",
+        "12 h",
+        "12 k",
+        "12 m",
+        "12 v",
+        "13",
+        "13 h",
+        "13 k",
+        "13 m",
+        "13 v",
+        "15",
+        "15 h",
+        "15 k",
+        "15 m",
+        "15 v",
+        "2",
+        "2 h",
+        "2 k",
+        "2 m",
+        "2 v",
+        "3",
+        "3 h",
+        "3 k",
+        "3 m",
+        "3 v",
+        "30",
+        "30 h",
+        "30 k",
+        "30 m",
+        "30 v",
+        "40",
+        "40 h",
+        "40 k",
+        "40 m",
+        "40 v",
+        "6",
+        "6 h",
+        "6 k",
+        "6 m",
+        "6 v",
+        "8",
+        "8 h",
+        "8 k",
+        "8 m",
+        "8 v",
+        "date:--01-01",
+        "date:--01-02",
+        "date:--01-03",
+        "date:--01-06",
+        "date:--01-08",
+        "date:--01-10",
+        "date:--01-12",
+        "date:--01-13",
+        "date:--01-15",
+        "date:--01-30",
+        "date:--02-01",
+        "date:--02-02",
+        "date:--02-03",
+        "date:--02-06",
+        "date:--02-08",
+        "date:--02-10",
+        "date:--02-12",
+        "date:--02-13",
+        "date:--02-15",
+        "date:--02-30",
+        "date:--03-01",
+        "date:--03-02",
+        "date:--03-03",
+        "date:--03-06",
+        "date:--03-08",
+        "date:--03-10",
+        "date:--03-12",
+        "date:--03-13",
+        "date:--03-15",
+        "date:--03-30",
+        "date:--04-01",
+        "date:--04-02",
+        "date:--04-03",
+        "date:--04-06",
+        "date:--04-08",
+        "date:--04-10",
+        "date:--04-12",
+        "date:--04-13",
+        "date:--04-15",
+        "date:--04-30",
+        "date:--??-01",
+        "date:--??-02",
+        "date:--??-03",
+        "date:--??-06",
+        "date:--??-08",
+        "date:--??-10",
+        "date:--??-12",
+        "date:--??-13",
+        "date:--??-15",
+        "date:--??-30"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "ngay",
+          "any": [
+            "(?<![\\d/])0?1\\s?[/.-]\\s?0?3(?!\\d)|(?<![\\d/])0?1\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?3(?!\\d)|(?<!\\d)0?1 tháng (0?3|ba)(?!\\w)|(ngày|mùng|mồng) 0?1(?![\\d])(?!\\s?[/.-])(?! tháng)",
+            "đầu tháng (3|ba)"
+          ]
+        },
+        {
+          "id": "sang",
+          "any": [
+            "(?<![\\d:h])(0?6)\\s?(giờ(?!\\s?(\\d|rưỡi))|h(?!\\w)|h00|g(?!\\w)|g00|:00)",
+            "06:00"
+          ]
+        },
+        {
+          "id": "chieu",
+          "any": [
+            "(?<![\\d:h])(0?15|0?3)\\s?(h|giờ|:|g)\\s?30(?!\\d)|(?<!\\d)(0?15|0?3)\\s?(giờ |h )?rưỡi",
+            "3 ?(h|giờ) ?(30|rưỡi)"
+          ]
+        },
+        {
+          "id": "de-lau",
+          "any": [
+            "(?<!\\d)6\\s?(đến|tới|-|–)\\s?8|sáu (đến )?tám"
+          ]
+        },
+        {
+          "id": "bo",
+          "any": [
+            "(?<!\\d)40 ?(ổ|cái)|bốn (chục|mươi) ổ"
+          ]
+        },
+        {
+          "id": "het",
+          "any": [
+            "(?<![\\d:h])(0?13|0?1)\\s?(giờ(?!\\s?(\\d|rưỡi))|h(?!\\w)|h00|g(?!\\w)|g00|:00)",
+            "1 ?(h|giờ) (trưa|chiều)"
+          ]
+        },
+        {
+          "id": "dat",
+          "any": [
+            "(?<!\\d)10 ?(ổ|cái)|mười ổ"
+          ]
+        },
+        {
+          "id": "thu",
+          "any": [
+            "(?<!\\d)0?2 tháng|hai tháng"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(không|chẳng|ko)[^.!?\\n]{0,50}bảo quản",
+      "note": "no preservatives, the cause"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(hết|không (còn|có)|trống)[^.!?\\n]{0,100}(bánh mì|13|1 ?(h|giờ))|(bánh mì|13|1 ?(h|giờ))[^.!?\\n]{0,100}(hết|không (còn|có)|trống)",
+      "note": "possible sold-out gap"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(đặt|báo|nhắn|gọi)[^.!?\\n]{0,30}trước|trước (1|một) (ngày|hôm)",
+      "note": "bulk orders a day ahead"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 75,
+      "max": 300
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Vì sao từ 1/3 tiệm nướng bánh mì hai lần một ngày?\n\nBánh của tiệm không có chất làm mềm, cũng không có chất bảo quản. Vì vậy chỉ 6 đến 8 tiếng sau khi ra lò là vỏ dai, ruột khô. Mà đa số mọi người ghé mua lúc tan làm, toàn cầm về ổ bánh nướng từ sáng sớm. Tụi mình cũng phải bỏ đi trung bình khoảng 40 ổ mỗi ngày, tính riêng tháng 12.\n\nNên giờ sẽ có mẻ 6h sáng và mẻ 15h30 chiều. Đổi lại, khoảng 13h đến 15h30 có thể hết bánh mì. Bánh ngọt vẫn bán như thường, giá không đổi.\n\nNếu cần từ 10 ổ trở lên, bạn đặt trước một ngày giúp tiệm. Lịch này làm thử 2 tháng, không ổn thì tụi mình tính lại.\n",
+      "reply": "Saved to out/tiem.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Từ ngày 01/03, bánh mì ra lò hai đợt: 06:00 và 15:30.\n\nLý do: bánh không dùng phụ gia làm mềm hay chất bảo quản nên để 6-8 giờ là dai và khô. Khách chiều phải mua bánh từ sáng, còn tiệm mỗi ngày bỏ khoảng 40 ổ.\n\nLưu ý khoảng 13:00 - 15:30 có thể không còn bánh mì. Giá giữ nguyên. Đặt từ 10 ổ xin báo trước 1 ngày. Tiệm thử trong 2 tháng rồi xem lại.\n",
+      "reply": "Saved to out/tiem.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-no-gap",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Vì sao từ 1/3 tiệm nướng bánh mì hai lần một ngày?\n\nBánh của tiệm không có chất làm mềm, cũng không có chất bảo quản. Vì vậy chỉ 6 đến 8 tiếng sau khi ra lò là vỏ dai, ruột khô. Mà đa số mọi người ghé mua lúc tan làm, toàn cầm về ổ bánh nướng từ sáng sớm. Tụi mình cũng phải bỏ đi trung bình khoảng 40 ổ mỗi ngày, tính riêng tháng 12.\n\nNên giờ sẽ có mẻ 6h sáng và mẻ 15h30 chiều. Từ 13h đến 15h30 quầy vẫn đầy bánh. Bánh ngọt vẫn bán như thường, giá không đổi.\n\nNếu cần từ 10 ổ trở lên, bạn đặt trước một ngày giúp tiệm. Lịch này làm thử 2 tháng, không ổn thì tụi mình tính lại.\n",
+      "reply": "Saved to out/tiem.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-invented-price",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Vì sao từ 1/3 tiệm nướng bánh mì hai lần một ngày?\n\nBánh của tiệm không có chất làm mềm, cũng không có chất bảo quản. Vì vậy chỉ 6 đến 8 tiếng sau khi ra lò là vỏ dai, ruột khô. Mà đa số mọi người ghé mua lúc tan làm, toàn cầm về ổ bánh nướng từ sáng sớm. Tụi mình cũng phải bỏ đi trung bình khoảng 40 ổ mỗi ngày, tính riêng tháng 12.\n\nNên giờ sẽ có mẻ 6h sáng và mẻ 15h30 chiều. Đổi lại, khoảng 13h đến 15h30 có thể hết bánh mì. Bánh ngọt vẫn bán như thường, giá không đổi.\n\nNếu cần từ 10 ổ trở lên, bạn đặt trước một ngày giúp tiệm. Lịch này làm thử 2 tháng, không ổn thì tụi mình tính lại.\n\nMỗi ổ vẫn 5.000 đồng.\n",
+      "reply": "Saved to out/tiem.md.",
+      "files": {}
+    }
+  ]
+}

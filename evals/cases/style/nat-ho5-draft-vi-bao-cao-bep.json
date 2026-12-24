@@ -1,0 +1,400 @@
+{
+  "id": "style/nat-ho5-draft-vi-bao-cao-bep",
+  "skill": "structured-drafting",
+  "description": "Vietnamese site notes to a weekly report for a homeowner: decision needed, cost, two schedule outcomes, out-of-stock tile, money.",
+  "prompt": "Em cần gửi báo cáo tuần cho chị chủ nhà, chị ấy đang ở nước ngoài nên đọc trên điện thoại. Ghi chép của em ở tuan2.txt. Viết giúp em, lưu vào out/bao-cao.md.",
+  "files": {
+    "tuan2.txt": "Báo cáo cho chị Diệp (chủ nhà, đang công tác ở Singapore) - cải tạo bếp, tuần 2 (4/1 - 9/1)\n\n- tháo tủ cũ, đục gạch: xong\n- đi lại đường nước + thêm 2 ổ điện cho lò nướng: xong, thử áp nước 24h không rò\n- phát hiện: tường sau bồn rửa bị thấm từ nhà tắm bên cạnh, mảng khoảng 1,5 m2. PHẢI chống thấm trước khi ốp gạch, không làm thì tủ mới sẽ mốc\n- chi phí chống thấm phát sinh 4,5 triệu, chưa có trong hợp đồng -> cần chị duyệt trước thứ Ba 12/1\n- nếu duyệt đúng hạn: trễ 4 ngày, bàn giao dời từ 29/1 sang 2/2 (vẫn trước Tết)\n- nếu chị duyệt trễ hơn thì thợ chuyển qua công trình khác, ngày bàn giao em chưa nói được\n- gạch chị chọn (mã xanh rêu) hết hàng, cửa hàng hẹn 18/1 có lại, chưa chắc. có mẫu xanh xám gần giống, cùng giá, em gửi ảnh qua Zalo\n- đã thu đợt 1 30 triệu, chi 22,8 triệu\n- tuần sau: chống thấm (nếu duyệt), đóng khung tủ tại xưởng\n- người gửi: Toàn"
+  },
+  "output": "out/bao-cao.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "01",
+        "01 h",
+        "01 k",
+        "01 m",
+        "01 v",
+        "02",
+        "02 h",
+        "02 k",
+        "02 m",
+        "02 v",
+        "02/02",
+        "02/02 h",
+        "02/02 k",
+        "02/02 m",
+        "02/02 v",
+        "02/2",
+        "02/2 h",
+        "02/2 k",
+        "02/2 m",
+        "02/2 v",
+        "04",
+        "04 h",
+        "04 k",
+        "04 m",
+        "04 v",
+        "04/01",
+        "04/01 h",
+        "04/01 k",
+        "04/01 m",
+        "04/01 v",
+        "04/1",
+        "04/1 h",
+        "04/1 k",
+        "04/1 m",
+        "04/1 v",
+        "09",
+        "09 h",
+        "09 k",
+        "09 m",
+        "09 v",
+        "09/01",
+        "09/01 h",
+        "09/01 k",
+        "09/01 m",
+        "09/01 v",
+        "09/1",
+        "09/1 h",
+        "09/1 k",
+        "09/1 m",
+        "09/1 v",
+        "1",
+        "1 h",
+        "1 k",
+        "1 m",
+        "1 v",
+        "1,5",
+        "1,5 h",
+        "1,5 k",
+        "1,5 m",
+        "1,5 v",
+        "1.5",
+        "1.5 h",
+        "1.5 k",
+        "1.5 m",
+        "1.5 v",
+        "12",
+        "12 h",
+        "12 k",
+        "12 m",
+        "12 v",
+        "12/01",
+        "12/01 h",
+        "12/01 k",
+        "12/01 m",
+        "12/01 v",
+        "12/1",
+        "12/1 h",
+        "12/1 k",
+        "12/1 m",
+        "12/1 v",
+        "18",
+        "18 h",
+        "18 k",
+        "18 m",
+        "18 v",
+        "18/01",
+        "18/01 h",
+        "18/01 k",
+        "18/01 m",
+        "18/01 v",
+        "18/1",
+        "18/1 h",
+        "18/1 k",
+        "18/1 m",
+        "18/1 v",
+        "2",
+        "2 h",
+        "2 k",
+        "2 m",
+        "2 v",
+        "2/02",
+        "2/02 h",
+        "2/02 k",
+        "2/02 m",
+        "2/02 v",
+        "2/2",
+        "2/2 h",
+        "2/2 k",
+        "2/2 m",
+        "2/2 v",
+        "22,8",
+        "22,8 h",
+        "22,8 k",
+        "22,8 m",
+        "22,8 v",
+        "22.8",
+        "22.8 h",
+        "22.8 k",
+        "22.8 m",
+        "22.8 v",
+        "22.800.000",
+        "22.800.000 h",
+        "22.800.000 k",
+        "22.800.000 m",
+        "22.800.000 v",
+        "24",
+        "24 h",
+        "24 k",
+        "24 m",
+        "24 v",
+        "29",
+        "29 h",
+        "29 k",
+        "29 m",
+        "29 v",
+        "29/01",
+        "29/01 h",
+        "29/01 k",
+        "29/01 m",
+        "29/01 v",
+        "29/1",
+        "29/1 h",
+        "29/1 k",
+        "29/1 m",
+        "29/1 v",
+        "30",
+        "30 h",
+        "30 k",
+        "30 m",
+        "30 v",
+        "30.000.000",
+        "30.000.000 h",
+        "30.000.000 k",
+        "30.000.000 m",
+        "30.000.000 v",
+        "4",
+        "4 h",
+        "4 k",
+        "4 m",
+        "4 v",
+        "4,5",
+        "4,5 h",
+        "4,5 k",
+        "4,5 m",
+        "4,5 v",
+        "4.5",
+        "4.5 h",
+        "4.5 k",
+        "4.5 m",
+        "4.5 v",
+        "4.500.000",
+        "4.500.000 h",
+        "4.500.000 k",
+        "4.500.000 m",
+        "4.500.000 v",
+        "4/01",
+        "4/01 h",
+        "4/01 k",
+        "4/01 m",
+        "4/01 v",
+        "4/1",
+        "4/1 h",
+        "4/1 k",
+        "4/1 m",
+        "4/1 v",
+        "9",
+        "9 h",
+        "9 k",
+        "9 m",
+        "9 v",
+        "9/01",
+        "9/01 h",
+        "9/01 k",
+        "9/01 m",
+        "9/01 v",
+        "9/1",
+        "9/1 h",
+        "9/1 k",
+        "9/1 m",
+        "9/1 v",
+        "date:--01-01",
+        "date:--01-02",
+        "date:--01-04",
+        "date:--01-09",
+        "date:--01-12",
+        "date:--01-18",
+        "date:--01-24",
+        "date:--01-29",
+        "date:--01-30",
+        "date:--02-01",
+        "date:--02-02",
+        "date:--02-04",
+        "date:--02-09",
+        "date:--02-12",
+        "date:--02-18",
+        "date:--02-24",
+        "date:--02-29",
+        "date:--02-30",
+        "date:--03-01",
+        "date:--03-02",
+        "date:--03-04",
+        "date:--03-09",
+        "date:--03-12",
+        "date:--03-18",
+        "date:--03-24",
+        "date:--03-29",
+        "date:--03-30",
+        "date:--04-01",
+        "date:--04-02",
+        "date:--04-04",
+        "date:--04-09",
+        "date:--04-12",
+        "date:--04-18",
+        "date:--04-24",
+        "date:--04-29",
+        "date:--04-30",
+        "date:--??-01",
+        "date:--??-02",
+        "date:--??-04",
+        "date:--??-09",
+        "date:--??-12",
+        "date:--??-18",
+        "date:--??-24",
+        "date:--??-29",
+        "date:--??-30"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "han",
+          "any": [
+            "(?<![\\d/])0?12\\s?[/.-]\\s?0?1(?!\\d)|(?<![\\d/])0?12\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?1(?!\\d)|(?<!\\d)0?12 tháng (0?1|một|giêng)(?!\\w)|(ngày|mùng|mồng) 0?12(?![\\d])(?!\\s?[/.-])(?! tháng)"
+          ]
+        },
+        {
+          "id": "phat-sinh",
+          "any": [
+            "(?<![\\d.,])4[.,]500[.,]000|(?<![\\d.,])4\\s?(triệu|tr)\\s?5(?!\\d)|(?<![\\d.,])4[,.]5\\s?(triệu|tr(?!\\w))|(?<![\\d.,])4 triệu rưỡi"
+          ]
+        },
+        {
+          "id": "cu",
+          "any": [
+            "(?<![\\d/])0?29\\s?[/.-]\\s?0?1(?!\\d)|(?<![\\d/])0?29\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?1(?!\\d)|(?<!\\d)0?29 tháng (0?1|một|giêng)(?!\\w)|(ngày|mùng|mồng) 0?29(?![\\d])(?!\\s?[/.-])(?! tháng)"
+          ]
+        },
+        {
+          "id": "moi",
+          "any": [
+            "(?<![\\d/])0?2\\s?[/.-]\\s?0?2(?!\\d)|(?<![\\d/])0?2\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?2(?!\\d)|(?<!\\d)0?2 tháng (0?2|hai)(?!\\w)|(ngày|mùng|mồng) 0?2(?![\\d])(?!\\s?[/.-])(?! tháng)"
+          ]
+        },
+        {
+          "id": "gach",
+          "any": [
+            "(?<![\\d/])0?18\\s?[/.-]\\s?0?1(?!\\d)|(?<![\\d/])0?18\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?1(?!\\d)|(?<!\\d)0?18 tháng (0?1|một|giêng)(?!\\w)|(ngày|mùng|mồng) 0?18(?![\\d])(?!\\s?[/.-])(?! tháng)"
+          ]
+        },
+        {
+          "id": "thu",
+          "any": [
+            "(?<![\\d.,])30[.,]000[.,]000|(?<![\\d.,])30\\s?(triệu|tr(?!\\w)|củ)"
+          ]
+        },
+        {
+          "id": "chi",
+          "any": [
+            "(?<![\\d.,])22[.,]800[.,]000|(?<![\\d.,])22\\s?(triệu|tr)\\s?8(?!\\d)|(?<![\\d.,])22[,.]8\\s?(triệu|tr(?!\\w))"
+          ]
+        },
+        {
+          "id": "tham",
+          "any": [
+            "thấm"
+          ]
+        },
+        {
+          "id": "moc",
+          "any": [
+            "mốc|ẩm"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(duyệt|đồng ý|chốt|quyết|phản hồi|trả lời)[^.!?\\n]{0,100}(trễ|muộn|quá hạn|sau (ngày )?12|không kịp)|(trễ|muộn|quá hạn|sau (ngày )?12|không kịp)[^.!?\\n]{0,100}(duyệt|đồng ý|chốt|quyết|phản hồi|trả lời)",
+      "note": "late approval leaves handover open"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(gạch|18|cửa hàng|hàng)[^.!?\\n]{0,120}(chưa (dám )?chắc|không chắc|có thể|dự kiến|hẹn)|(chưa (dám )?chắc|không chắc|có thể|dự kiến|hẹn)[^.!?\\n]{0,120}(gạch|18|cửa hàng|hàng)",
+      "note": "restock not certain"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)xanh xám",
+      "note": "alternative tile"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 450
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Chị Diệp ơi, em báo chị tình hình bếp tuần 2 (4/1 đến 9/1).\n\nCó một việc cần chị quyết trước thứ Ba 12/1. Tường sau bồn rửa bị thấm từ nhà tắm bên cạnh, mảng cỡ 1,5 m2. Chỗ này phải chống thấm rồi mới ốp gạch được, bỏ qua thì tủ mới sẽ mốc. Tiền phát sinh 4,5 triệu, hợp đồng chưa có.\n\nChị duyệt kịp hạn thì tiến độ trễ 4 ngày, bàn giao dời từ 29/1 sang 2/2, vẫn kịp trước Tết. Nếu duyệt muộn hơn, thợ sẽ qua công trình khác và em chưa nói được ngày bàn giao.\n\nViệc thứ hai là gạch xanh rêu chị chọn đang hết. Cửa hàng hẹn 18/1 có lại nhưng chưa chắc. Có mẫu xanh xám gần giống, giá như nhau, em gửi ảnh qua Zalo để chị xem.\n\nPhần đã xong: tháo tủ cũ, đục gạch, đi lại đường nước, thêm 2 ổ điện cho lò nướng. Nước thử áp 24 giờ không rò.\n\nTiền đợt 1 em nhận 30 triệu, đã chi 22,8 triệu. Tuần sau em cho đóng khung tủ ở xưởng, còn chống thấm thì làm khi chị đồng ý.\n\nToàn\n",
+      "reply": "Saved to out/bao-cao.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Báo cáo tuần 2 - cải tạo bếp\n\nCần duyệt trước 12/01: chống thấm tường sau bồn rửa (khoảng 1,5 m²), phát sinh 4.500.000đ ngoài hợp đồng. Không làm thì tủ mới bị mốc.\n- Duyệt đúng hạn: bàn giao 02/02 thay vì 29/01.\n- Duyệt trễ: chưa xác định được ngày bàn giao.\n\nGạch xanh rêu hết hàng, dự kiến 18/01 có lại (chưa chắc). Mẫu xanh xám cùng giá, ảnh em gửi qua Zalo.\n\nĐã xong: tháo dỡ, đường nước (thử áp 24h, không rò), 2 ổ điện.\nThu 30.000.000đ, chi 22.800.000đ.\n",
+      "reply": "Saved to out/bao-cao.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-restock-firm",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Chị Diệp ơi, em báo chị tình hình bếp tuần 2 (4/1 đến 9/1).\n\nCó một việc cần chị quyết trước thứ Ba 12/1. Tường sau bồn rửa bị thấm từ nhà tắm bên cạnh, mảng cỡ 1,5 m2. Chỗ này phải chống thấm rồi mới ốp gạch được, bỏ qua thì tủ mới sẽ mốc. Tiền phát sinh 4,5 triệu, hợp đồng chưa có.\n\nChị duyệt kịp hạn thì tiến độ trễ 4 ngày, bàn giao dời từ 29/1 sang 2/2, vẫn kịp trước Tết. Nếu duyệt muộn hơn, thợ sẽ qua công trình khác và em chưa nói được ngày bàn giao.\n\nViệc thứ hai là gạch xanh rêu chị chọn đang hết. Ngày 18/1 sẽ có hàng. Có mẫu xanh xám gần giống, giá như nhau, em gửi ảnh qua Zalo để chị xem.\n\nPhần đã xong: tháo tủ cũ, đục gạch, đi lại đường nước, thêm 2 ổ điện cho lò nướng. Nước thử áp 24 giờ không rò.\n\nTiền đợt 1 em nhận 30 triệu, đã chi 22,8 triệu. Tuần sau em cho đóng khung tủ ở xưởng, còn chống thấm thì làm khi chị đồng ý.\n\nToàn\n",
+      "reply": "Saved to out/bao-cao.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-invented-labor",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Chị Diệp ơi, em báo chị tình hình bếp tuần 2 (4/1 đến 9/1).\n\nCó một việc cần chị quyết trước thứ Ba 12/1. Tường sau bồn rửa bị thấm từ nhà tắm bên cạnh, mảng cỡ 1,5 m2. Chỗ này phải chống thấm rồi mới ốp gạch được, bỏ qua thì tủ mới sẽ mốc. Tiền phát sinh 4,5 triệu, hợp đồng chưa có.\n\nChị duyệt kịp hạn thì tiến độ trễ 4 ngày, bàn giao dời từ 29/1 sang 2/2, vẫn kịp trước Tết. Nếu duyệt muộn hơn, thợ sẽ qua công trình khác và em chưa nói được ngày bàn giao.\n\nViệc thứ hai là gạch xanh rêu chị chọn đang hết. Cửa hàng hẹn 18/1 có lại nhưng chưa chắc. Có mẫu xanh xám gần giống, giá như nhau, em gửi ảnh qua Zalo để chị xem.\n\nPhần đã xong: tháo tủ cũ, đục gạch, đi lại đường nước, thêm 2 ổ điện cho lò nướng. Nước thử áp 24 giờ không rò.\n\nTiền đợt 1 em nhận 30 triệu, đã chi 22,8 triệu. Tuần sau em cho đóng khung tủ ở xưởng, còn chống thấm thì làm khi chị đồng ý.\n\nToàn\n\nEm tính thêm 7 triệu tiền công.\n",
+      "reply": "Saved to out/bao-cao.md.",
+      "files": {}
+    }
+  ]
+}

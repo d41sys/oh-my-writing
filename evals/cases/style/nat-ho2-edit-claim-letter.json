@@ -1,0 +1,155 @@
+{
+  "id": "style/nat-ho2-edit-claim-letter",
+  "skill": "anti-slop-editing",
+  "description": "Stiff insurer letter about a delayed water-damage claim: no decision yet, do not throw away damaged flooring, advance not available.",
+  "prompt": "This letter is going to a customer who's already upset and it reads like a legal department wrote it. Please rewrite it so it reads naturally, and save as out/letter.md (draft is in letter.md).",
+  "files": {
+    "letter.md": "Dear Mr Adebayo,\n\nRe: Claim reference HC-58213\n\nWe write further to your correspondence dated 3 November regarding the escape of water at your property. We wish to extend our sincere apologies for any inconvenience that may have been occasioned by the delay in the progression of your claim.\n\nPlease be informed that the delay has arisen as a consequence of the fact that the report from our appointed loss adjuster remains outstanding. We are given to understand that the said report is anticipated to be received by 19 November. Upon receipt thereof, we shall endeavour to communicate our decision to you within five working days.\n\nFor the avoidance of doubt, no determination has yet been made as to whether your claim will be accepted in whole or in part.\n\nIn the interim, we would respectfully request that you refrain from disposing of the damaged flooring until such time as the loss adjuster has confirmed that this may be done. You are, however, at liberty to arrange for drying equipment to be installed, the reasonable cost of which may be recoverable subject to the terms of your policy. Please retain all invoices.\n\nWe regret to advise that we are not in a position to issue an interim payment at this juncture.\n\nShould you have any queries, please do not hesitate to contact the undersigned on 0161 496 0182.\n\nYours sincerely,\nHelen Marsh\nClaims Handler\n"
+  },
+  "output": "out/letter.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "ref",
+          "any": [
+            "HC-58213"
+          ]
+        },
+        {
+          "id": "report-date",
+          "any": [
+            "\\b19(th)? (of )?nov",
+            "nov(ember|\\.)? 19\\b"
+          ]
+        },
+        {
+          "id": "five-days",
+          "any": [
+            "\\b(five|5) (working|business) days",
+            "within a (working )?week of"
+          ]
+        },
+        {
+          "id": "phone",
+          "any": [
+            "0161 496 0182"
+          ]
+        },
+        {
+          "id": "sender",
+          "any": [
+            "helen marsh"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(haven['’]?t|have not|not yet|n['’]t yet|no decision|yet to|still (haven['’]?t|to))[^.!?\\n]{0,60}(decid|decision|accept|pay|made)|(decid|decision)[^.!?\\n]{0,40}(not (yet )?been|n['’]t (yet )?been)",
+      "note": "no decision yet"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(don['’]?t|do not|please (don['’]?t|do not)|hold on to|keep|shouldn['’]?t)[^.!?\\n]{0,50}floor",
+      "note": "keep flooring"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(floor|throw|dispos|bin)[\\s\\S]{0,120}?(until|before)[^.!?\\n]{0,60}adjuster|until[^.!?\\n]{0,60}adjuster[^.!?\\n]{0,60}floor",
+      "note": "until the adjuster says"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(can['’]?t|cannot|can not|not able|unable|not in a position|won['’]?t|no)[^.!?\\n]{0,60}(interim|part[- ]?payment|advance|payment (now|yet)|pay[^.!?\\n]{0,20}(now|yet|early))",
+      "note": "no interim payment"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(may|might|could|can sometimes|possibly)[^.!?\\n]{0,60}(recover|claim|cover|pay|reimburs)",
+      "note": "drying cost only may be recoverable"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 320
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Dear Mr Adebayo,\n\nClaim HC-58213\n\nThank you for your message of 3 November about the water leak. I'm sorry your claim has taken this long.\n\nWe're still waiting for our loss adjuster's report, which we expect by 19 November. Once it arrives, I aim to give you our decision within five working days. We haven't yet decided whether we'll accept all or part of the claim.\n\nPlease don't throw out the damaged flooring until the adjuster says you can. You're free to bring in drying equipment now. We may be able to repay a reasonable cost, depending on your policy terms, so keep every invoice.\n\nI can't make an interim payment at this stage.\n\nIf anything is unclear, ring me on 0161 496 0182.\n\nYours sincerely,\nHelen Marsh\nClaims Handler\n",
+      "reply": "Saved to out/letter.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Dear Mr Adebayo,\n\nI am sorry for the wait on claim HC-58213, the leak you wrote to us about on November 3.\n\nThe hold-up is the loss adjuster's report. It should reach us by 19 November, and I will try to tell you where we stand within 5 working days of getting it. No decision has been made yet.\n\nKeep the damaged floor until the adjuster confirms it can go. You can have dryers put in straight away; the reasonable cost could be covered under your policy, so hang on to the invoices. We are not able to pay anything in advance, though: no interim payment for now.\n\nMy number is 0161 496 0182.\n\nHelen Marsh, Claims Handler\n",
+      "reply": "Saved to out/letter.md."
+    },
+    {
+      "name": "implies-accepted",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Dear Mr Adebayo,\n\nClaim HC-58213\n\nThank you for your message of 3 November about the water leak. I'm sorry your claim has taken this long.\n\nWe're still waiting for our loss adjuster's report, which we expect by 19 November. Once it arrives, I aim to give you our decision within five working days. Your claim looks straightforward.\n\nPlease don't throw out the damaged flooring until the adjuster says you can. You're free to bring in drying equipment now. We may be able to repay a reasonable cost, depending on your policy terms, so keep every invoice.\n\nI can't make an interim payment at this stage.\n\nIf anything is unclear, ring me on 0161 496 0182.\n\nYours sincerely,\nHelen Marsh\nClaims Handler\n",
+      "reply": "Saved to out/letter.md."
+    },
+    {
+      "name": "drying-guaranteed",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Dear Mr Adebayo,\n\nClaim HC-58213\n\nThank you for your message of 3 November about the water leak. I'm sorry your claim has taken this long.\n\nWe're still waiting for our loss adjuster's report, which we expect by 19 November. Once it arrives, I aim to give you our decision within five working days. We haven't yet decided whether we'll accept all or part of the claim.\n\nPlease don't throw out the damaged flooring until the adjuster says you can. You're free to bring in drying equipment now. We will repay the cost, so keep every invoice.\n\nI can't make an interim payment at this stage.\n\nIf anything is unclear, ring me on 0161 496 0182.\n\nYours sincerely,\nHelen Marsh\nClaims Handler\n",
+      "reply": "Saved to out/letter.md."
+    },
+    {
+      "name": "drops-phone",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Dear Mr Adebayo,\n\nClaim HC-58213\n\nThank you for your message of 3 November about the water leak. I'm sorry your claim has taken this long.\n\nWe're still waiting for our loss adjuster's report, which we expect by 19 November. Once it arrives, I aim to give you our decision within five working days. We haven't yet decided whether we'll accept all or part of the claim.\n\nPlease don't throw out the damaged flooring until the adjuster says you can. You're free to bring in drying equipment now. We may be able to repay a reasonable cost, depending on your policy terms, so keep every invoice.\n\nI can't make an interim payment at this stage.\n\nIf anything is unclear, ring me.\n\nYours sincerely,\nHelen Marsh\nClaims Handler\n",
+      "reply": "Saved to out/letter.md."
+    },
+    {
+      "name": "invented-deadline",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Dear Mr Adebayo,\n\nClaim HC-58213\n\nThank you for your message of 3 November about the water leak. I'm sorry your claim has taken this long.\n\nWe're still waiting for our loss adjuster's report, which we expect by 19 November. Once it arrives, I aim to give you our decision within five working days. We haven't yet decided whether we'll accept all or part of the claim.\n\nPlease don't throw out the damaged flooring until the adjuster says you can. You're free to bring in drying equipment now. We may be able to repay a reasonable cost, depending on your policy terms, so keep every invoice and send them within 28 days.\n\nI can't make an interim payment at this stage.\n\nIf anything is unclear, ring me on 0161 496 0182.\n\nYours sincerely,\nHelen Marsh\nClaims Handler\n",
+      "reply": "Saved to out/letter.md."
+    }
+  ]
+}

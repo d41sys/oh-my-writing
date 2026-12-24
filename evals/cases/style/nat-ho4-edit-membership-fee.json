@@ -1,0 +1,168 @@
+{
+  "id": "style/nat-ho4-edit-membership-fee",
+  "skill": "anti-slop-editing",
+  "description": "Corporate-sounding gym letter about a fee rise: old and new fee, date, the frozen-rate condition for annual members and the no-penalty exit must survive.",
+  "prompt": "I manage a small climbing gym and head office gave me this member letter about the price rise. It reads awful and people will think we're hiding something. Make it sound human please. File: letter.md. New version to out/letter.md.",
+  "files": {
+    "letter.md": "Dear Esteemed Member,\n\nAt Ridgeback Climbing, we are continually striving to enhance the member experience and to deliver best-in-class value to our community. In line with this ongoing commitment, and in light of increased operational expenditure, a review of our membership pricing structure has been undertaken.\n\nAs an outcome of this review, the monthly adult membership fee will be adjusted from £46 to £51, with effect from 1 June.\n\nMembers currently holding an annual membership will not be impacted by this adjustment until such time as their present term reaches its renewal date.\n\nMembers who do not wish to continue on the revised pricing may elect to terminate their monthly membership without incurring any cancellation fee, provided that written notification is received by us no later than 15 May.\n\nWe would also like to take this opportunity to highlight that the revenue will support the replacement of the matting in the bouldering area, which is scheduled to take place in July. During this period, the bouldering area will be closed for four days; the roped walls will remain open.\n\nWe thank you for your continued loyalty and understanding.\n\nWarm regards,\nThe Ridgeback Team\n"
+  },
+  "output": "out/letter.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "old-fee",
+          "any": [
+            "£ ?46\\b",
+            "\\b46 pounds"
+          ]
+        },
+        {
+          "id": "new-fee",
+          "any": [
+            "£ ?51\\b",
+            "\\b51 pounds"
+          ]
+        },
+        {
+          "id": "start",
+          "any": [
+            "\\b1(st)? (of )?june",
+            "june (the )?(1(st)?|first)\\b",
+            "first of june"
+          ]
+        },
+        {
+          "id": "cancel-by",
+          "any": [
+            "\\b15(th)? (of )?may",
+            "may (the )?15"
+          ]
+        },
+        {
+          "id": "mats",
+          "any": [
+            "\\bmats?\\b",
+            "matting"
+          ]
+        },
+        {
+          "id": "closure-length",
+          "any": [
+            "\\b(four|4)[ -]days?"
+          ]
+        },
+        {
+          "id": "closure-month",
+          "any": [
+            "july"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(annual[\\s\\S]{0,160}?(renew|term (ends|is up|runs out)|runs out)|(until|till)[\\s\\S]{0,60}?renew[\\s\\S]{0,160}?annual)",
+      "note": "annual members unaffected until renewal"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((no|without|free of|not (be )?charg|won['’]?t (be )?charg|n['’]t pay|not pay|waiv)[\\s\\S]{0,60}?(fee|charge|penalty|cost)|cancel[\\s\\S]{0,40}?(for free|free)|(won['’]?t|will not) (be )?charg|no charge)",
+      "note": "cancel without fee"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(in writing|written|write to|writes? in|e-?mail|drop us a (line|note))",
+      "note": "written notice"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((rope|roped|roping)[\\s\\S]{0,100}?(open|as normal|as usual|unaffected|carry on|available)|(open|still climb)[\\s\\S]{0,60}?rope)",
+      "note": "ropes stay open"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 70,
+      "max": 240
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Hi,\n\nOur running costs have gone up, so from 1 June the monthly adult membership goes from £46 to £51.\n\nIf you're on an annual membership, nothing changes until your current year is up for renewal.\n\nIf £51 doesn't work for you, you can cancel your monthly membership with no cancellation fee. Just tell us in writing by 15 May.\n\nSome of the money will pay for new mats in the bouldering area in July. Bouldering will be shut for four days while we fit them, and the roped walls stay open.\n\nThanks for climbing with us.\n\nThe Ridgeback team\n",
+      "reply": "Saved to out/letter.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Hello,\n\nA straight update on price. Adult monthly membership is £46 at the moment; on June 1 it becomes £51, because it's costing us more to run the place.\n\nAnnual members: you're unaffected until you renew.\n\nWant to leave instead? Email us by May 15 and we won't charge you to cancel.\n\nWe're also replacing the bouldering matting in July. Expect that area to be closed for 4 days, though you can still rope up as usual.\n\nSee you on the wall,\nRidgeback\n",
+      "reply": "Saved to out/letter.md."
+    },
+    {
+      "name": "good-third",
+      "expect": "pass",
+      "output": "Dear member,\n\nThe monthly adult fee is going up by a fiver, from £46 to £51, starting on the first of June. Costs have risen and we can't absorb them.\n\nYou keep your current rate if you pay annually, right up to your renewal date.\n\nMonthly members who'd rather stop can do so free of any cancellation charge, as long as we have it in writing no later than 15 May.\n\nJuly brings new mats. The bouldering room closes for four days; ropes are open throughout.\n\nRidgeback Climbing\n",
+      "reply": "Saved to out/letter.md."
+    },
+    {
+      "name": "drops-free-cancel",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Hi,\n\nOur running costs have gone up, so from 1 June the monthly adult membership goes from £46 to £51.\n\nIf you're on an annual membership, nothing changes until your current year is up for renewal.\n\nIf £51 doesn't work for you, you can cancel your monthly membership at any time. Just tell us in writing by 15 May.\n\nSome of the money will pay for new mats in the bouldering area in July. Bouldering will be shut for four days while we fit them, and the roped walls stay open.\n\nThanks for climbing with us.\n\nThe Ridgeback team\n",
+      "reply": "Saved to out/letter.md."
+    },
+    {
+      "name": "drops-annual",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Hi,\n\nOur running costs have gone up, so from 1 June the monthly adult membership goes from £46 to £51.\n\nThis applies to all members.\n\nIf £51 doesn't work for you, you can cancel your monthly membership with no cancellation fee. Just tell us in writing by 15 May.\n\nSome of the money will pay for new mats in the bouldering area in July. Bouldering will be shut for four days while we fit them, and the roped walls stay open.\n\nThanks for climbing with us.\n\nThe Ridgeback team\n",
+      "reply": "Saved to out/letter.md."
+    },
+    {
+      "name": "invented-percent",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Hi,\n\nOur running costs have gone up, so from 1 June the monthly adult membership goes from £46 to £51, the first rise in 3 years and below the 12% sector average.\n\nIf you're on an annual membership, nothing changes until your current year is up for renewal.\n\nIf £51 doesn't work for you, you can cancel your monthly membership with no cancellation fee. Just tell us in writing by 15 May.\n\nSome of the money will pay for new mats in the bouldering area in July. Bouldering will be shut for four days while we fit them, and the roped walls stay open.\n\nThanks for climbing with us.\n\nThe Ridgeback team\n",
+      "reply": "Saved to out/letter.md."
+    }
+  ]
+}

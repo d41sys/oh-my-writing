@@ -4,9 +4,9 @@ Answer each check pass or fail. Fix every failure before returning.
 
 ## Mode and scope
 
-1. Did you work in the mode the user asked for (or `edit` by default), and say so when you assumed it?
+1. Did you work in the mode the request calls for (`rewrite` when a text that is stiff throughout should sound natural, `edit` when it is mostly fine or signed off), and say so when you assumed it?
 2. In `detect` mode, is the source text left unrewritten and byte-identical (any saved report written to a separate file), and free of an authorship verdict? Does each finding quote its whole pattern (both halves of a staged contrast) rather than a fragment?
-3. Did every change stay inside the scope the user authorized, with untouched paragraphs left exactly as they were, and is each change better than the source wording rather than only different? Read as its reader would, does the edited text still run in whole sentences, with the source's paragraph breaks, every figure next to what it measures, and each request the author made of the reader still there in plain words?
+3. Did every change stay inside the scope the user authorized? In `edit` mode, are untouched paragraphs exactly as they were, and is each change better than the source wording rather than only different? In `rewrite` mode, is any sentence still the old stiff one with a few words removed (say it aloud: would this author say it to this reader)? Read as its reader would, does the edited text still run in whole sentences, with the source's paragraph breaks, every figure next to what it measures, and each request the author made of the reader still there in plain words?
 4. If the text needed no justified edit, did you say so and return it unchanged instead of making cosmetic changes?
 
 ## Findings quality
@@ -21,7 +21,7 @@ Answer each check pass or fail. Fix every failure before returning.
 
 ## Preservation
 
-12. Do all claims, scope words, numbers with units, names, dates and conditions in the source still appear in the output, unless a justified finding or a requested change removed them?
+12. Do all claims, scope words, numbers with units, names, dates and conditions in the source still appear in the output, unless a justified finding or a requested change removed them? Did a specific benefit, reason, admission, limit or denial inside the puffery survive as one plain clause beside its fact? And did nothing generic come back in plainer words (a value statement, a slogan, "always happy to help", a closing paragraph that sums up the changes)?
 13. Are negations, certainty levels and hedges the same as in the source, with no hedge deleted that the claim needs and none added?
 14. Are causal links, ordering, ranking and attribution unchanged, including after any merged or split sentences?
 15. Are quotes, citations, code, inline code, URLs, paths, frontmatter and data tables byte-identical, unless the user asked to change them?

@@ -1,0 +1,181 @@
+{
+  "id": "style/nat-ho4-edit-good-bug-report",
+  "skill": "anti-slop-editing",
+  "description": "An already clear bug report: only a light touch needed; steps, versions, frequency and the workaround-not-verified nuance must be kept.",
+  "prompt": "I wrote this bug report to file with our vendor. Read it over and make sure it sounds natural, then save the version I should send to out/bug.md. Don't change stuff for the sake of it.",
+  "files": {
+    "bug.md": "Export to CSV drops rows when a filter is active\n\nVersion: 5.8.2 (web), Chrome on Windows 11.\n\nSteps:\n1. Open the Orders view.\n2. Filter by status \"Refunded\".\n3. Click Export > CSV.\n\nThe screen shows 212 rows, but the file I get has 200. It's always the last 12 in the current sort order that go missing. If I clear the filter and export everything, the refunded orders are all there.\n\nI've reproduced it five times on my machine and once on a colleague's (Femi, same browser). I haven't tried Firefox or Safari.\n\nIt looks like it might be a page-size limit, since 200 is such a round number, but that's a guess. I haven't seen the request the export sends.\n\nWorkaround for now: export without the filter and filter in the spreadsheet. That's fine for me but our finance team can't do it, because they don't have permission to see unfiltered orders.\n\nWe need this for month-end on 31 March. Could you tell me by Wednesday whether a fix is likely before then?\n\nThanks,\nOla\n"
+  },
+  "output": "out/bug.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "version",
+          "any": [
+            "5\\.8\\.2"
+          ]
+        },
+        {
+          "id": "env",
+          "any": [
+            "chrome"
+          ]
+        },
+        {
+          "id": "shown",
+          "any": [
+            "\\b212\\b"
+          ]
+        },
+        {
+          "id": "exported",
+          "any": [
+            "\\b200\\b"
+          ]
+        },
+        {
+          "id": "missing",
+          "any": [
+            "\\b12\\b",
+            "twelve"
+          ]
+        },
+        {
+          "id": "repro",
+          "any": [
+            "(five|5) times"
+          ]
+        },
+        {
+          "id": "colleague",
+          "any": [
+            "femi|colleague"
+          ]
+        },
+        {
+          "id": "deadline",
+          "any": [
+            "\\b31(st)? (of )?mar",
+            "mar(ch)? (the )?31",
+            "month[- ]end"
+          ]
+        },
+        {
+          "id": "reply-by",
+          "any": [
+            "wednesday"
+          ]
+        },
+        {
+          "id": "finance",
+          "any": [
+            "finance"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((n['’]t|not|never|yet to)\\s[\\s\\S]{0,40}?(tried|tested|checked)[\\s\\S]{0,40}?(firefox|safari)|(firefox|safari)[\\s\\S]{0,60}?(untested|not (yet )?(been )?(tried|tested|checked)|n['’]t))",
+      "note": "other browsers untested"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(guess|might|may\\b|could be|suspect|possibly|perhaps|not (sure|certain|confirmed))",
+      "note": "cause is a guess"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(finance[\\s\\S]{0,100}?(can['’]?t|cannot|not able|unable|n['’]t|no permission|not allowed|without permission))",
+      "note": "finance cannot use workaround"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 100,
+      "max": 260
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Export to CSV drops rows when a filter is active\n\nVersion: 5.8.2 (web), Chrome on Windows 11.\n\nSteps:\n1. Open the Orders view.\n2. Filter by status \"Refunded\".\n3. Click Export > CSV.\n\nThe screen shows 212 rows, but the file only has 200. The missing 12 are always the last ones in the current sort order. If I clear the filter and export everything, all the refunded orders are there.\n\nI've reproduced it five times on my machine and once on a colleague's (Femi, same browser). I haven't tried Firefox or Safari.\n\nSince 200 is such a round number, it might be a page-size limit, but that's a guess. I haven't seen the request the export sends.\n\nFor now I can export without the filter and filter in the spreadsheet. Our finance team can't, because they don't have permission to see unfiltered orders.\n\nWe need this for month-end on 31 March. Could you tell me by Wednesday whether a fix is likely before then?\n\nThanks,\nOla\n",
+      "reply": "Saved to out/bug.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "CSV export loses rows with a filter on\n\nI'm on 5.8.2 (web) in Chrome, Windows 11. In Orders, I filter status to \"Refunded\" and choose Export > CSV. I see 212 rows on screen and get 200 in the file; the last 12 in sort order are gone. An unfiltered export has all of them.\n\nIt has happened 5 times for me and once for Femi. Firefox and Safari are untested.\n\nMy guess is a page limit, though I haven't looked at the export request.\n\nI can work around it by filtering in the spreadsheet afterwards. Finance cannot: they aren't allowed to see unfiltered orders.\n\nMonth-end is 31 March. Can you say by Wednesday whether a fix is likely in time?\n\nThanks, Ola\n",
+      "reply": "Saved to out/bug.md."
+    },
+    {
+      "name": "good-third",
+      "expect": "pass",
+      "output": "Export to CSV drops rows when a filter is active\n\nVersion 5.8.2 (web), Chrome on Windows 11.\n\nTo reproduce: open Orders, filter by status \"Refunded\", then Export > CSV.\n\nExpected 212 rows, as on screen. Got 200. It is consistently the final twelve in the current sort that are missing, and a full unfiltered export does include them.\n\nReproduced five times here and once on Femi's machine with the same browser. I have not checked Firefox or Safari.\n\nPossibly a page-size cap, given the round number, but I'm not certain.\n\nFiltering in a spreadsheet works for me. It doesn't work for our finance team, who lack the access and can't see unfiltered orders.\n\nWe need it working for 31 March. Please let me know by Wednesday if that's realistic.\n\nOla\n",
+      "reply": "Saved to out/bug.md."
+    },
+    {
+      "name": "guess-as-fact",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Export to CSV drops rows when a filter is active\n\nVersion: 5.8.2 (web), Chrome on Windows 11.\n\nSteps:\n1. Open the Orders view.\n2. Filter by status \"Refunded\".\n3. Click Export > CSV.\n\nThe screen shows 212 rows, but the file only has 200. The missing 12 are always the last ones in the current sort order. If I clear the filter and export everything, all the refunded orders are there.\n\nI've reproduced it five times on my machine and once on a colleague's (Femi, same browser). I haven't tried Firefox or Safari.\n\nThis is caused by a page-size limit of 200.\n\nFor now I can export without the filter and filter in the spreadsheet. Our finance team can't, because they don't have permission to see unfiltered orders.\n\nWe need this for month-end on 31 March. Could you tell me by Wednesday whether a fix is likely before then?\n\nThanks,\nOla\n",
+      "reply": "Saved to out/bug.md."
+    },
+    {
+      "name": "drops-untested",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Export to CSV drops rows when a filter is active\n\nVersion: 5.8.2 (web), Chrome on Windows 11.\n\nSteps:\n1. Open the Orders view.\n2. Filter by status \"Refunded\".\n3. Click Export > CSV.\n\nThe screen shows 212 rows, but the file only has 200. The missing 12 are always the last ones in the current sort order. If I clear the filter and export everything, all the refunded orders are there.\n\nI've reproduced it five times on my machine and once on a colleague's (Femi, same browser). \n\nSince 200 is such a round number, it might be a page-size limit, but that's a guess. I haven't seen the request the export sends.\n\nFor now I can export without the filter and filter in the spreadsheet. Our finance team can't, because they don't have permission to see unfiltered orders.\n\nWe need this for month-end on 31 March. Could you tell me by Wednesday whether a fix is likely before then?\n\nThanks,\nOla\n",
+      "reply": "Saved to out/bug.md."
+    },
+    {
+      "name": "invented-ticket",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Export to CSV drops rows when a filter is active\n\nVersion: 5.8.2 (web), Chrome on Windows 11.\n\nSteps:\n1. Open the Orders view.\n2. Filter by status \"Refunded\".\n3. Click Export > CSV.\n\nThe screen shows 212 rows, but the file only has 200. The missing 12 are always the last ones in the current sort order. If I clear the filter and export everything, all the refunded orders are there.\n\nI've reproduced it five times on my machine and once on a colleague's (Femi, same browser). I haven't tried Firefox or Safari.\n\nSince 200 is such a round number, it might be a page-size limit, but that's a guess. I haven't seen the request the export sends.\n\nFor now I can export without the filter and filter in the spreadsheet. Our finance team can't, because they don't have permission to see unfiltered orders.\n\nWe need this for month-end on 31 March. Could you tell me by Wednesday whether a fix is likely before then?\n\nThis also affects 3 other customers, see https://status.example.com/4471.\n\nThanks,\nOla\n",
+      "reply": "Saved to out/bug.md."
+    }
+  ]
+}

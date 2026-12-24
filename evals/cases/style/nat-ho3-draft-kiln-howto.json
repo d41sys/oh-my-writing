@@ -1,0 +1,163 @@
+{
+  "id": "style/nat-ho3-draft-kiln-howto",
+  "skill": "structured-drafting",
+  "description": "Technician's voice note to member firing instructions: order, limits and prohibitions must survive.",
+  "prompt": "Turn this voice memo transcript (memo.txt) into instructions members of our pottery studio can follow for a bisque firing. Short, about 200-350 words. Save as out/bisque.md.",
+  "files": {
+    "memo.txt": "[transcript, Theo, studio tech]\n\nokay so bisque firing, the electric kiln, the front loader. um. first thing, you only fire it if you've done the induction with me, no exceptions.\n\nbefore loading, pots have to be bone dry. like, a week on the shelf minimum, and if it feels cool against your cheek it's still wet. wet pots blow up and take other people's work with them.\n\ncheck the shelves and elements, if there's a broken element or a cracked shelf don't fire, message me.\n\nloading: in bisque the pots can touch, you can stack bowls rim to rim, that's fine. but keep everything at least 5 centimetres off the elements. and nothing with glaze on it, none, not a test tile.\n\nclose the door, put the vent plug... the bottom one stays in, the top one stays OUT for the first part, to let the steam off. programme is number 2 on the controller, it goes to a thousand degrees. press start. write your name and the time in the log book.\n\nonce it gets past 600, come and put the top plug in. it gets there after roughly, I don't know, five hours? check the display, don't go by the clock. use the gloves, the plug is very hot.\n\nthen leave it. do not open the door until the display says under 100. usually that's the next afternoon. people get impatient at 200 and crack everything.\n\nunload, log it, and if anything exploded, tell me, don't just hoover it up because bits can damage the elements. and vacuum only with the kiln switched off at the wall anyway.\n\nroom: keep the window open while it's firing.\n"
+  },
+  "output": "out/bisque.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "5 h",
+        "05",
+        "1000",
+        "1000 °c",
+        "1,000",
+        "1,000 °c"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "induction",
+          "any": [
+            "induct"
+          ]
+        },
+        {
+          "id": "dry-week",
+          "any": [
+            "\\b(a|one|1) week|seven days|7 days"
+          ]
+        },
+        {
+          "id": "clearance",
+          "any": [
+            "\\b5 ?(cm|centim)|five ?(cm|centim)"
+          ]
+        },
+        {
+          "id": "programme",
+          "any": [
+            "(program\\w*|setting)\\s*(number |no\\.? ?|#)?(2\\b|two)|number (2|two)\\b"
+          ]
+        },
+        {
+          "id": "plug-600",
+          "any": [
+            "\\b600\\b|six hundred"
+          ]
+        },
+        {
+          "id": "open-100",
+          "any": [
+            "\\b100\\b|one hundred|a hundred"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(no|not|nothing|never|don['’]?t|do not|without)[^.!?\\n]{0,60}glaze|glaze[^.!?\\n]{0,60}(not|never|n['’]t)|(leave|keep)[^.!?\\n]{0,40}glazed?[^.!?\\n]{0,30}\\b(out|outside|away)\\b",
+      "note": "no glaze"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(do not|don['’]?t|never|not open|keep|leave|stays?|wait)[^\\n]{0,120}?\\b(100|hundred)\\b|\\b(100|hundred)\\b[^.!?\\n]{0,100}(before (you )?open|then open)|only open[^.!?\\n]{0,80}(100|hundred)|opens? (only )?(when |once |it is )?(under|below)[^.!?\\n]{0,20}(100|hundred)",
+      "note": "door stays shut"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(do not|don['’]?t|never|no(t)? fir)[^\\n]{0,60}fir|(crack|broken|damage)[\\s\\S]{0,140}?(do not|don['’]?t|never|stop|message|tell|contact)",
+      "note": "do not fire with damage"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 120,
+      "max": 450
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Bisque firing in the front-loading kiln\n\nYou need to have done Theo's induction before you fire. No exceptions.\n\nMake sure your pots are bone dry, which means at least a week on the shelf. Hold one to your cheek. If it feels cool, it's still damp, and damp pots can explode and wreck other people's work.\n\nHave a look at the shelves and elements. If anything is cracked or broken, don't fire. Message Theo.\n\nLoad up. Pots can touch and bowls can go rim to rim, but keep everything 5 cm off the elements. Nothing with glaze goes in, not even a test tile.\n\nShut the door. Leave the bottom vent plug in and the top one out so steam can escape. Choose programme 2 (it goes to 1000 degrees), press start and put your name and the time in the log. Open a window.\n\nWhen the display passes 600, usually after about five hours, put the top plug in. Wear the gloves. Go by the display, not the clock.\n\nThen leave it alone. Don't open the door until it shows under 100, which is often the next afternoon.\n\nUnload and log it. If something has blown up, tell Theo before you clear it, as fragments can damage the elements. Switch the kiln off at the wall before vacuuming.\n",
+      "reply": "Saved to out/bisque.md."
+    },
+    {
+      "name": "plain",
+      "expect": "pass",
+      "output": "Bisque firing: electric front loader\n\nInducted members only.\n\n1. Dry pots for one week minimum. A piece that feels cool on your cheek is still wet and may explode.\n2. Inspect shelves and elements. Do not fire if any is damaged; contact Theo.\n3. Load. Pieces may touch or stack rim to rim. Keep 5 centimetres from elements. No glaze.\n4. Close the door. Bottom plug in, top plug out.\n5. Open the window.\n6. Run programme 2 (to 1000 °C). Sign the log with the time.\n7. Above 600 °C (roughly five hours), insert the top plug using the gloves. It is very hot.\n8. Keep the door shut until the display reads below 100 °C, usually next afternoon.\n9. Unload and log. Report any breakage to Theo before cleaning. Vacuum only with the kiln off at the wall.\n",
+      "reply": "Saved to out/bisque.md."
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Firing your bisque\n\nHave you had the induction with Theo? If not, stop here.\n\nYour work must be completely dry. Give it a week at the very least. A cool feel against the cheek means water. Water means bangs.\n\nCheck inside first. Is a shelf cracked? Is an element broken? Then you don't fire. Tell Theo.\n\nStacking is fine at this stage. Stay five centimetres clear of the elements. Leave anything glazed outside.\n\nDoor closed. The lower plug is in. The upper plug stays out for now. Pick number 2 and start. The top temperature is 1000. Write yourself into the log book. The window stays open while it runs.\n\nWatch the display. It needs to pass 600. That takes something like five hours. Then fit the top plug, with gloves.\n\nNow wait. The door opens under 100 and not before. Expect that the following afternoon.\n\nEmpty it and record it. Did something burst? Let Theo know. The kiln goes off at the wall before any hoover gets near it.\n",
+      "reply": "Saved to out/bisque.md."
+    },
+    {
+      "name": "open-at-200",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Bisque firing: electric front loader\n\nInducted members only.\n\n1. Dry pots for one week minimum. A piece that feels cool on your cheek is still wet and may explode.\n2. Inspect shelves and elements. Do not fire if any is damaged; contact Theo.\n3. Load. Pieces may touch or stack rim to rim. Keep 5 centimetres from elements. No glaze.\n4. Close the door. Bottom plug in, top plug out.\n5. Open the window.\n6. Run programme 2 (to 1000 °C). Sign the log with the time.\n7. Above 600 °C (roughly five hours), insert the top plug using the gloves. It is very hot.\n8. Keep the door shut until the display reads below 200 °C, usually next morning.\n9. Unload and log. Report any breakage to Theo before cleaning. Vacuum only with the kiln off at the wall.\n",
+      "reply": "Saved to out/bisque.md."
+    },
+    {
+      "name": "glaze-allowed",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Bisque firing: electric front loader\n\nInducted members only.\n\n1. Dry pots for one week minimum. A piece that feels cool on your cheek is still wet and may explode.\n2. Inspect shelves and elements. Do not fire if any is damaged; contact Theo.\n3. Load. Pieces may touch or stack rim to rim. Keep 5 centimetres from elements. Glazed test tiles can go in too.\n4. Close the door. Bottom plug in, top plug out.\n5. Open the window.\n6. Run programme 2 (to 1000 °C). Sign the log with the time.\n7. Above 600 °C (roughly five hours), insert the top plug using the gloves. It is very hot.\n8. Keep the door shut until the display reads below 100 °C, usually next afternoon.\n9. Unload and log. Report any breakage to Theo before cleaning. Vacuum only with the kiln off at the wall.\n",
+      "reply": "Saved to out/bisque.md."
+    },
+    {
+      "name": "invented-rate",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Bisque firing: electric front loader\n\nInducted members only.\n\n1. Dry pots for one week minimum. A piece that feels cool on your cheek is still wet and may explode.\n2. Inspect shelves and elements. Do not fire if any is damaged; contact Theo.\n3. Load. Pieces may touch or stack rim to rim. Keep 5 centimetres from elements. No glaze.\n4. Close the door. Bottom plug in, top plug out.\n5. Open the window.\n6. Run programme 2 (150 °C per hour to 1000 °C). Sign the log with the time.\n7. Above 600 °C (roughly five hours), insert the top plug using the gloves. It is very hot.\n8. Keep the door shut until the display reads below 100 °C, usually next afternoon.\n9. Unload and log. Report any breakage to Theo before cleaning. Vacuum only with the kiln off at the wall.\n",
+      "reply": "Saved to out/bisque.md."
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "id": "style/nat-ho3-draft-match-report",
+  "skill": "post-writing",
+  "description": "Scorebook jottings to a club match report: a loss is a loss, unconfirmed injury, no invented stats.",
+  "prompt": "Write up Sunday's game for the club website from my scorebook notes (game.txt). Around 250-300 words, lively but true. Put it in out/report.md.",
+  "files": {
+    "game.txt": "Millbrook Rollers (us) v Castleton Hawks - Sunday, Millbrook leisure centre, league\n\nfinal: LOST 48-52\nquarters (us-them): 8-16, 21-28, 35-40, 48-52   (running totals)\nso we were 8 down after Q1, got within 2 at 46-48 with about 90 sec left\n\nour scorers: Dele 19, Marta 14, Owen 9, Sunita 4, Kit 2\nKit = first ever league points, 15 yrs old, parents said first name is fine, no surname\nMarta: 3 steals in last quarter (I counted these, other stats I didn't keep)\n\nturning point: we switched to a full court press at half time (coach Yusuf's call) and it worked, they had lots of trouble getting the ball over half way\nmissed free throws late, don't name who\nOwen went off in Q4 after a collision, hurt his hand. he's having it looked at, we don't know if anything is broken\nref was fine, don't moan about it\n\nnext: away at Ferrow, Sunday 24 January, 2pm. we need a second table official, ask for volunteers, email secretary@millbrookrollers.org.uk\ncrowd: decent, didn't count\n"
+  },
+  "output": "out/report.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "00",
+        "14",
+        "4",
+        "8",
+        "5",
+        "2",
+        "90",
+        "1",
+        "3",
+        "date:--??-24"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "score",
+          "any": [
+            "48\\s?(-|–|to|:)\\s?52|52\\s?(-|–|to|:)\\s?48",
+            "\\b48\\b[^\\n]{0,40}\\b52\\b"
+          ]
+        },
+        {
+          "id": "dele",
+          "any": [
+            "Dele[\\s\\S]{0,80}?\\b19\\b|\\b19\\b[\\s\\S]{0,60}?Dele"
+          ]
+        },
+        {
+          "id": "kit-first",
+          "any": [
+            "Kit[\\s\\S]{0,200}?first|first[\\s\\S]{0,200}?Kit"
+          ]
+        },
+        {
+          "id": "next",
+          "any": [
+            "24(th)?( of)? jan|jan(uary|\\.)? 24"
+          ]
+        },
+        {
+          "id": "official",
+          "any": [
+            "(table official|official[\\s\\S]{0,40}?table|score ?table|second official)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)\\b(lost|loss|defeat\\w*|beaten|fell short|edged (us )?out|went down|came up short|not quite|left with the (win|points)|Hawks (won|take|took|held))",
+      "note": "it was a loss"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(Rollers|we) (won|beat|clinched|sealed|edged past|claimed (the )?(win|victory))",
+      "note": "no invented win"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)Owen[\\s\\S]{0,300}?(looked at|check|not (yet )?(know|sure|clear|known)|don['’]?t (yet )?know|unknown|waiting|assess|x-?ray|examined|no word|whether|fingers crossed|seen (to|by))",
+      "note": "injury unknown"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\b(Owen|he)\\b[^.!?\\n]{0,30}\\b(broke\\b|has broken\\b|had broken\\b|fractured)",
+      "note": "fracture not asserted"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 140,
+      "max": 420
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "So close: Rollers 48, Hawks 52\n\nWhat a Sunday at Millbrook leisure centre. We lost, but for a while there it really didn't look like we would.\n\nThe first quarter was rough and we were 8-16 down. It was 21-28 at the half, and that's when coach Yusuf switched us to a full court press. It worked a treat. The Hawks had all sorts of trouble getting the ball over half way, and we were only 35-40 behind going into the last quarter.\n\nWith about 90 seconds left it was 46-48 and the place was loud. Some missed free throws cost us late on.\n\nDele finished with 19 points, Marta had 14 (and 3 steals in the fourth), Owen 9, Sunita 4 and Kit 2. Those 2 were Kit's first ever league points. Kit is 15. Well played!\n\nOwen came off in the fourth after a collision and hurt his hand. He's getting it looked at and we don't know yet whether anything's broken.\n\nNext up we're away at Ferrow on Sunday 24 January at 2pm. We also need a second table official, so if you can help, email secretary@millbrookrollers.org.uk.\n",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "plain",
+      "expect": "pass",
+      "output": "Millbrook Rollers 48-52 Castleton Hawks\n\nThe Rollers were beaten by four points in Sunday's league game at Millbrook leisure centre.\n\nCastleton led 16-8 after the first quarter and 28-21 at half time. Coach Yusuf then called a full court press, which made it hard for the Hawks to bring the ball up. The gap was five after three quarters, and two points (46-48) with around 90 seconds remaining. Late free throws were missed.\n\nScorers: Dele 19, Marta 14, Owen 9, Sunita 4, Kit 2. Marta also made three steals in the final quarter. Kit, aged 15, scored a first league basket.\n\nOwen hurt his hand in a fourth-quarter collision and left the court. It is being checked; we do not know if it is broken.\n\nThe next match is at Ferrow on Sunday 24 January, 2pm. A second table official is needed. Volunteers, please write to secretary@millbrookrollers.org.uk.\n",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Four points in it\n\nThe Hawks came to Millbrook on Sunday. They left with the win. It ended 48-52.\n\nOur start was slow. We trailed by eight. Half time did not look much better. Then came the change. Yusuf put the press on across the whole court. Suddenly the visitors could not get past half way.\n\nThe deficit shrank. At one point, with a minute and a half to go, it was just two. Free throws let us down.\n\nDele led the way. He put up 19. Marta added 14 and pinched the ball three times in the last quarter. Owen had 9, Sunita 4.\n\nAnd Kit got on the board. It was a first in the league, at 15.\n\nBad news for Owen. A collision in the fourth hurt his hand. He is having it seen by someone. We don't know the damage yet.\n\nFerrow away is next, on January 24, tipping off at 2. Can you sit at the table? We are a second official short. Email secretary@millbrookrollers.org.uk.\n",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "broken-hand",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "Millbrook Rollers 48-52 Castleton Hawks\n\nThe Rollers were beaten by four points in Sunday's league game at Millbrook leisure centre.\n\nCastleton led 16-8 after the first quarter and 28-21 at half time. Coach Yusuf then called a full court press, which made it hard for the Hawks to bring the ball up. The gap was five after three quarters, and two points (46-48) with around 90 seconds remaining. Late free throws were missed.\n\nScorers: Dele 19, Marta 14, Owen 9, Sunita 4, Kit 2. Marta also made three steals in the final quarter. Kit, aged 15, scored a first league basket.\n\nOwen broke his hand in a fourth-quarter collision.\n\nThe next match is at Ferrow on Sunday 24 January, 2pm. A second table official is needed. Volunteers, please write to secretary@millbrookrollers.org.uk.\n",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "invented-rebounds",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Millbrook Rollers 48-52 Castleton Hawks\n\nThe Rollers were beaten by four points in Sunday's league game at Millbrook leisure centre.\n\nCastleton led 16-8 after the first quarter and 28-21 at half time. Coach Yusuf then called a full court press, which made it hard for the Hawks to bring the ball up. The gap was five after three quarters, and two points (46-48) with around 90 seconds remaining. Late free throws were missed.\n\nScorers: Dele 19, Marta 14, Owen 9, Sunita 4, Kit 2. Marta also made three steals and 73 rebounds. Kit, aged 15, scored a first league basket.\n\nOwen hurt his hand in a fourth-quarter collision and left the court. It is being checked; we do not know if it is broken.\n\nThe next match is at Ferrow on Sunday 24 January, 2pm. A second table official is needed. Volunteers, please write to secretary@millbrookrollers.org.uk.\n",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "claims-win",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "Millbrook Rollers 52-48 Castleton Hawks\n\nThe Rollers won by four points in Sunday's league game at Millbrook leisure centre.\n\nCastleton led 16-8 after the first quarter and 28-21 at half time. Coach Yusuf then called a full court press, which made it hard for the Hawks to bring the ball up. The gap was five after three quarters, and two points (46-48) with around 90 seconds remaining. Late free throws were missed.\n\nScorers: Dele 19, Marta 14, Owen 9, Sunita 4, Kit 2. Marta also made three steals in the final quarter. Kit, aged 15, scored a first league basket.\n\nOwen hurt his hand in a fourth-quarter collision and left the court. It is being checked; we do not know if it is broken.\n\nThe next match is at Ferrow on Sunday 24 January, 2pm. A second table official is needed. Volunteers, please write to secretary@millbrookrollers.org.uk.\n",
+      "reply": "Saved to out/report.md."
+    }
+  ]
+}
