@@ -286,7 +286,11 @@ Sepia loaded in 46 of 48 runs and humanizer in 40 of 48. Counting only those pai
 
 The candidate pair in the same run (1.29.0 and 1.18.0) read more human than the repo versions, 22-11, but lost on faithful, 13-18, past the limit of 3. **Not shipped.** The loss was in drafting (5-13).
 
-[`v-opus-edit-heldout4`](../evals/prereg/v-opus-edit-heldout4.md): `anti-slop-editing` 1.29.0 alone against 1.27.0, on 16 new editing cases run three times. Reads human 20-15, faithful 11-14, checks passed 37/48 against 39/48. **It failed rule 1 and was not shipped.** Two flaws in this run:
+[`v-opus-edit-heldout4`](../evals/prereg/v-opus-edit-heldout4.md): `anti-slop-editing` 1.29.0 alone against 1.27.0, on 16 new editing cases run three times. Reads human 20-15, faithful 11-14, checks passed 37/48 against 39/48. **It failed rule 1 and was not shipped.** Against no skills 1.29.0 scored 21-17 on reads human and 25-1 on faithful; against sepia, 25-14 and 15-11.
+
+The 21-17 is much closer than the 15-5 that 1.27.0 scored in editing in `v-opus-heldout3`. 1.27.0 was not judged against no skills on these 16 cases, so its lead on reading human in editing is not settled. What held in both runs is the lead on faithful.
+
+Two flaws in this run:
 
 - The judge model reached its usage limit, so 36 of the 45 pairs against humanizer have no verdict. No humanizer result is reported. The other three comparisons were judged in full, and the ship decision does not depend on the missing one.
 - `nat-ho4-edit-good-choir-note` allows leaving the draft alone and saving nothing, but its checks require an output file. It failed for every condition and gave no pairs, which leaves 45 of 48.
