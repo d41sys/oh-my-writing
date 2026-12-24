@@ -89,6 +89,174 @@ def test_chat_residue_inside_quotes_and_code_is_also_skipped(tmp_path):
     assert scan_json(path)["findings"] == []
 
 
+def test_inline_triple_backtick_at_line_start_does_not_open_fence(tmp_path):
+    text = "```foo``` is an example.\n\nWe delve into the pivotal tapestry.\n"
+    result = scan_json(write(tmp_path, "inline_fence.md", text))
+    by_pat = {f["pattern"]: f for f in result["findings"]}
+    assert {"delve", "tapestry"} <= set(by_pat)
+    assert by_pat["delve"]["line"] == 3 and by_pat["tapestry"]["line"] == 3
+
+    same_line = "```delve``` is an example. We delve here.\n"
+    hits = [f for f in scan_json(write(tmp_path, "same_line.md", same_line))["findings"] if f["pattern"] == "delve"]
+    assert len(hits) == 1 and hits[0]["line"] == 1 and hits[0]["col"] > 12
+
+    multi = "Keep ``a `delve` b`` and ```c ``tapestry`` d``` clean, then delve.\n"
+    found = scan_json(write(tmp_path, "multi_bt.md", multi))["findings"]
+    assert [(f["pattern"], f["line"]) for f in found] == [("delve", 1)]
+
+    unmatched = "Stray ` here.\n\nWe delve into the tapestry.\n\nAnother ` here.\n"
+    assert {"delve", "tapestry"} <= patterns(scan_json(write(tmp_path, "unmatched_bt.md", unmatched)))
+
+
+def test_nested_four_backtick_fence_and_commonmark_fence_rules(tmp_path):
+    nested = (
+        "````markdown\n"
+        "```python\n"
+        "# We delve into the pivotal tapestry.\n"
+        "```\n"
+        "````still-open\n"
+        "# Another game-changer here.\n"
+        "~~~~\n"
+        "    ````\n"
+        "# Still inside outer fence: delve.\n"
+        "````   \n"
+        "We delve outside.\n"
+    )
+    found = scan_json(write(tmp_path, "nested.md", nested))["findings"]
+    assert [(f["pattern"], f["line"]) for f in found] == [("delve", 11)]
+
+    tilde = (
+        "~~~python\n"
+        "```\n"
+        "# We delve into the pivotal tapestry.\n"
+        "~~~still-open\n"
+        "# Another game-changer.\n"
+        "~~~~\n"
+        "We delve outside.\n"
+    )
+    found_tilde = scan_json(write(tmp_path, "tilde.md", tilde))["findings"]
+    assert [(f["pattern"], f["line"]) for f in found_tilde] == [("delve", 7)]
+
+    indented_top = "    ```\n\nWe delve here.\n"
+    found_top = scan_json(write(tmp_path, "indented_top.md", indented_top))["findings"]
+    assert [(f["pattern"], f["line"]) for f in found_top] == [("delve", 3)]
+
+    list_fence = (
+        "1. Run:\n\n"
+        "    ```python\n"
+        "    # We delve into the pivotal tapestry.\n"
+        "    ```\n\n"
+        "2. We delve here.\n"
+    )
+    found_list = scan_json(write(tmp_path, "list_fence.md", list_fence))["findings"]
+    assert [(f["pattern"], f["line"]) for f in found_list] == [("delve", 7)]
+
+
+def test_top_of_file_horizontal_rules_vs_yaml_frontmatter(tmp_path):
+    rules_prose = "---\n\nWe delve into the pivotal tapestry.\n\n---\n\nPlain closing sentence.\n"
+    found = scan_json(write(tmp_path, "rules.md", rules_prose))["findings"]
+    by_pat = {f["pattern"]: f for f in found}
+    assert {"delve", "tapestry"} <= set(by_pat)
+    assert by_pat["delve"]["line"] == 3
+
+    rules_colon = "---\nHere's the thing: we delve into the tapestry.\n---\n"
+    assert {"staged-reveal", "delve", "tapestry"} <= patterns(scan_json(write(tmp_path, "rules_colon.md", rules_colon)))
+
+    rules_heading = "---\n\n# Section one\n\nNote: we delve into the tapestry.\n---\n"
+    assert {"delve", "tapestry"} <= patterns(scan_json(write(tmp_path, "rules_heading.md", rules_heading)))
+
+    empty_rules = "---\n---\nWe delve here.\n"
+    assert [(f["pattern"], f["line"]) for f in scan_json(write(tmp_path, "empty_rules.md", empty_rules))["findings"]] == [
+        ("delve", 3)
+    ]
+
+    real_fm = (
+        "---\n"
+        "# leading comment\n"
+        'title: "delve"\n'
+        "description: |\n"
+        "  pivotal tapestry\n"
+        "  ---\n"
+        "tags:\n"
+        "  - delve\n"
+        "- game-changer\n"
+        "---\n\n"
+        "We delve outside.\n"
+    )
+    assert [(f["pattern"], f["line"]) for f in scan_json(write(tmp_path, "real_fm.md", real_fm))["findings"]] == [
+        ("delve", 12)
+    ]
+
+    dots_fm = "---\nauthor: delve\n...\n\nWe delve outside.\n"
+    assert [(f["pattern"], f["line"]) for f in scan_json(write(tmp_path, "dots_fm.md", dots_fm))["findings"]] == [
+        ("delve", 5)
+    ]
+
+    long_fm = "\n".join(["---"] + [f"field_{i}: delve" for i in range(110)] + ["---", "", "We delve outside.", ""])
+    assert [(f["pattern"], f["line"]) for f in scan_json(write(tmp_path, "long_fm.md", long_fm))["findings"]] == [
+        ("delve", 114)
+    ]
+
+
+def test_inline_code_html_comment_delimiters_and_real_html_comments(tmp_path):
+    backticked = (
+        "Use `<!--` to open a comment.\n\n"
+        "We delve into the pivotal tapestry.\n\n"
+        "Use `-->` to close it.\n"
+    )
+    found = scan_json(write(tmp_path, "bt_comment.md", backticked))["findings"]
+    by_pat = {f["pattern"]: f for f in found}
+    assert {"delve", "tapestry"} <= set(by_pat)
+    assert by_pat["delve"]["line"] == 3 and by_pat["tapestry"]["line"] == 3
+
+    multi_bt = "Use ``<!--`` and `` `<!--` `` then delve into ``-->`` and `` `-->` ``.\n"
+    assert [(f["pattern"], f["line"]) for f in scan_json(write(tmp_path, "multi_bt_comment.md", multi_bt))["findings"]] == [
+        ("delve", 1)
+    ]
+
+    real_comment = "<!-- delve into the pivotal tapestry -->\nWe delve here.\n"
+    assert [(f["pattern"], f["line"]) for f in scan_json(write(tmp_path, "real_comment.md", real_comment))["findings"]] == [
+        ("delve", 2)
+    ]
+
+    multiline_comment = "<!--\ndelve into the tapestry\n\ngame-changer\n-->\nWe delve here.\n"
+    assert [(f["pattern"], f["line"]) for f in scan_json(write(tmp_path, "ml_comment.md", multiline_comment))["findings"]] == [
+        ("delve", 6)
+    ]
+
+    tick_in_comment = "<!-- note with unmatched ` backtick -->\nWe delve here.\nUse `tapestry`.\n"
+    assert [(f["pattern"], f["line"]) for f in scan_json(write(tmp_path, "tick_in_comment.md", tick_in_comment))["findings"]] == [
+        ("delve", 2)
+    ]
+
+    tick_before_comment = "A stray ` before <!-- hidden delve --> visible tapestry.\n"
+    assert [(f["pattern"], f["line"]) for f in scan_json(write(tmp_path, "tick_before_comment.md", tick_before_comment))["findings"]] == [
+        ("tapestry", 1)
+    ]
+
+    fence_comment_mix = (
+        "<!--\n"
+        "```python\n"
+        "-->\n"
+        "```html\n"
+        "<!--\n"
+        "```\n"
+        "We delve here.\n"
+    )
+    assert [(f["pattern"], f["line"]) for f in scan_json(write(tmp_path, "mix.md", fence_comment_mix))["findings"]] == [
+        ("delve", 7)
+    ]
+
+    multiline_bt = (
+        "Use `delve\n"
+        "<!--` here.\n\n"
+        "We delve into the tapestry.\n\n"
+        "Use `-->`.\n"
+    )
+    found_ml = scan_json(write(tmp_path, "ml_bt.md", multiline_bt))["findings"]
+    assert [(f["pattern"], f["line"]) for f in found_ml] == [("delve", 4), ("tapestry", 4)]
+
+
 def test_clean_text_is_a_no_op():
     proc = run(SCAN, str(FIX / "clean.md"))
     assert proc.returncode == 0

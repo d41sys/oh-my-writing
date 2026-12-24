@@ -86,6 +86,12 @@ EMPTY_CELL_DASH_RE = re.compile(r"(?<=\|)\s*\u2014\s*(?=\|)")
 SPACED_DOUBLE_HYPHEN_RE = re.compile(r"(?<=\s)--(?=\s)")
 ABBREV = {"e.g", "i.e", "etc", "vs", "dr", "mr", "mrs", "ms", "fig", "al", "approx", "cf", "inc", "ltd", "prof"}
 BOUNDARY_RE = re.compile(r"[.!?]+[\"'\u201d\u2019)\]]*\s+(?=[\"'\u201c\u2018(\[]?[A-Z0-9])")
+FENCE_OPEN_RE = re.compile(r"^([ \t]*)(`{3,}|~{3,})(.*)$")
+FENCE_CLOSE_RE = re.compile(r"^([ \t]*)(`{3,}|~{3,})[ \t\r]*$")
+LIST_MARKER_RE = re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+(?:\[[ xX]\][ \t]+)?")
+BACKTICK_RUN_RE = re.compile(r"`+")
+YAML_KEY_RE = re.compile(r"^(?:[A-Za-z_][A-Za-z0-9_.-]*|\"[^\"\n]+\"|'[^'\n]+')\s*:(?:\s|$)")
+HEADING_OR_RULE_RE = re.compile(r"^ {0,3}(?:#{1,6}(?:[ \t\r]|$)|([-*_])(?:[ \t]*\1){2,}[ \t]*\r?$)")
 
 
 @dataclass(frozen=True)
@@ -400,6 +406,85 @@ def _blank(chars: list[str], start: int, end: int) -> None:
             chars[i] = " "
 
 
+def _indent(prefix: str) -> int:
+    return len(prefix.expandtabs(4))
+
+
+def _frontmatter_end(lines: list[str]) -> int | None:
+    if not lines or lines[0].rstrip() != "---":
+        return None
+    has_key = False
+    saw_blank = False
+    for i in range(1, len(lines)):
+        line = lines[i]
+        stripped = line.strip()
+        if line.rstrip() in ("---", "..."):
+            return i if has_key else None
+        if not stripped:
+            saw_blank = True
+            continue
+        if stripped.startswith("#"):
+            if not has_key and saw_blank:
+                return None
+            continue
+        if YAML_KEY_RE.match(line):
+            has_key = True
+            continue
+        if has_key and (line[0] in (" ", "\t") or line.startswith("- ") or stripped == "-"):
+            continue
+        return None
+    return None
+
+
+def _match_fence_open(line: str, list_base: int) -> tuple[str, int, int] | None:
+    m = FENCE_OPEN_RE.match(line)
+    if not m:
+        return None
+    indent = _indent(m.group(1))
+    if indent > 3 and not (list_base and list_base <= indent <= list_base + 3):
+        return None
+    seq, info = m.group(2), m.group(3)
+    if seq[0] == "`" and "`" in info:
+        return None
+    return seq[0], len(seq), list_base + 3
+
+
+def _is_fence_close(line: str, fence: tuple[str, int, int]) -> bool:
+    m = FENCE_CLOSE_RE.match(line)
+    if not m or _indent(m.group(1)) > fence[2]:
+        return False
+    seq = m.group(2)
+    return seq[0] == fence[0] and len(seq) >= fence[1]
+
+
+def _find_backtick_close(
+    text: str,
+    lines: list[str],
+    offsets: list[int],
+    line_idx: int,
+    start: int,
+    width: int,
+    list_base: int,
+) -> int | None:
+    line_end = offsets[line_idx] + len(lines[line_idx])
+    for m in BACKTICK_RUN_RE.finditer(text, start, line_end):
+        if m.end() - m.start() == width:
+            return m.end()
+    for j in range(line_idx + 1, len(lines)):
+        nxt = lines[j]
+        nxt_stripped = nxt.lstrip()
+        if not nxt_stripped or nxt_stripped.startswith(">") or HEADING_OR_RULE_RE.match(nxt):
+            return None
+        if _match_fence_open(nxt, list_base) is not None:
+            return None
+        j_start = offsets[j]
+        j_end = j_start + len(nxt)
+        for m in BACKTICK_RUN_RE.finditer(text, j_start, j_end):
+            if m.end() - m.start() == width:
+                return m.end()
+    return None
+
+
 def mask_protected(text: str) -> str:
     """Return text of equal length with protected regions replaced by spaces."""
     chars = list(text)
@@ -411,35 +496,99 @@ def mask_protected(text: str) -> str:
         offset += len(line) + 1
 
     first_prose = 0
-    if lines and lines[0].strip() == "---":
-        for i in range(1, min(len(lines), 100)):
-            if lines[i].strip() in ("---", "..."):
-                _blank(chars, 0, offsets[i] + len(lines[i]))
-                first_prose = i + 1
-                break
+    end_fm = _frontmatter_end(lines)
+    if end_fm is not None:
+        _blank(chars, 0, offsets[end_fm] + len(lines[end_fm]))
+        first_prose = end_fm + 1
 
-    fence = None
+    fence: tuple[str, int, int] | None = None
+    in_comment = False
+    code_span_end = 0
+    list_base = 0
     for i in range(first_prose, len(lines)):
         line = lines[i]
-        stripped = line.lstrip()
         start, end = offsets[i], offsets[i] + len(line)
-        if fence is None:
-            m = re.match(r"(`{3,}|~{3,})", stripped)
-            if m:
-                fence = m.group(1)[0]
-                _blank(chars, start, end)
-            elif stripped.startswith(">"):
-                _blank(chars, start, end)
-        else:
+        if fence is not None:
             _blank(chars, start, end)
-            if stripped.startswith(fence * 3):
+            if _is_fence_close(line, fence):
                 fence = None
+            continue
+
+        pos = start
+        if code_span_end > start:
+            stop = min(code_span_end, end)
+            _blank(chars, start, stop)
+            if code_span_end > end:
+                continue
+            pos = stop
+            code_span_end = 0
+
+        if pos == start and not in_comment:
+            stripped = line.lstrip()
+            if stripped:
+                indent = _indent(line[: len(line) - len(stripped)])
+                if list_base and indent < list_base:
+                    list_base = 0
+                opened = _match_fence_open(line, list_base)
+                if opened is not None:
+                    fence = opened
+                    _blank(chars, start, end)
+                    continue
+                if stripped.startswith(">"):
+                    _blank(chars, start, end)
+                    continue
+                marker = LIST_MARKER_RE.match(line)
+                if marker:
+                    list_base = _indent(marker.group(0))
+
+        while pos < end:
+            if in_comment:
+                close = text.find("-->", pos, end)
+                if close == -1:
+                    _blank(chars, pos, end)
+                    break
+                _blank(chars, pos, close + 3)
+                in_comment = False
+                pos = close + 3
+                continue
+
+            tick = text.find("`", pos, end)
+            comment = text.find("<!--", pos, end)
+            if tick == -1 and comment == -1:
+                break
+            if comment != -1 and (tick == -1 or comment < tick):
+                close_global = text.find("-->", comment + 4)
+                if close_global == -1:
+                    pos = comment + 4
+                    continue
+                if close_global < end:
+                    _blank(chars, comment, close_global + 3)
+                    pos = close_global + 3
+                else:
+                    _blank(chars, comment, end)
+                    in_comment = True
+                    break
+            else:
+                tick_end = tick + 1
+                while tick_end < end and text[tick_end] == "`":
+                    tick_end += 1
+                close_end = _find_backtick_close(
+                    text, lines, offsets, i, tick_end, tick_end - tick, list_base
+                )
+                if close_end is None:
+                    pos = tick_end
+                    continue
+                stop = min(close_end, end)
+                _blank(chars, tick, stop)
+                if close_end > end:
+                    code_span_end = close_end
+                    break
+                pos = close_end
 
     work = "".join(chars)
-    for rx in (re.compile(r"<!--.*?-->", re.S), re.compile(r"(?<!`)(`+)(?!`).+?(?<!`)\1(?!`)"), URL_RE):
-        for m in rx.finditer(work):
-            _blank(chars, m.start(), m.end())
-        work = "".join(chars)
+    for m in URL_RE.finditer(work):
+        _blank(chars, m.start(), m.end())
+    work = "".join(chars)
 
     def blank_quotes(rx):
         nonlocal work
