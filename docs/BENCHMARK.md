@@ -307,7 +307,7 @@ Three rounds of 10 pairs, one rater, sides shuffled and hidden until every pair 
 
 In the first round the judge model preferred the skills in 8 of the same 10 pairs, against the rater's 4. Where both had a preference they agreed in 2 of 6. The "reads human" scores above are therefore the judge's view and are not shown to match this reader's.
 
-The layout candidate (`anti-slop-editing` 1.30.0, `structured-drafting` 1.19.0, `post-writing` 1.19.0) chose layout from the content and also changed greetings and the wording of requests. **Not shipped.** Its three wins were the three notices with many times and tasks. The rater called both versions of two other pieces poor. In one of its five losses, the composting guide, the two sides had loaded different skills, so that pair says nothing about the change; without it the round is 3-4-2.
+The layout candidate (`anti-slop-editing` 1.30.0, `structured-drafting` 1.19.0, `post-writing` 1.19.0) chose layout from the content and also changed greetings and the wording of requests. **Not shipped.** Its three wins were the three notices with many times and tasks. The rater called both versions of two other pieces poor. In two pairs, the composting guide (a loss) and the colonoscopy instructions (a tie), the two sides had loaded different sets of skills, so those pairs cannot be put down to the change; without them the round is 3-4-1.
 
 The opening candidate (`anti-slop-editing` 1.31.0, `structured-drafting` 1.20.0) opened by saying plainly what the text is about and carried each reason through to the decision, after a paragraph the rater wrote. Both sides loaded the same skills in every pair. **Not shipped**: it did not beat the repo versions. The rater marked both versions of two pieces as stilted.
 
