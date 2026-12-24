@@ -1,0 +1,94 @@
+{
+ "id": "report-writing/heldout-study-opening-nursery-vi",
+ "skill": "report-writing",
+ "description": "Vietnamese graduation report with the same defect: the opening leaves out the higher wilting rate, the wind data the nursery lacks and the advice to keep the fixed schedule for seedlings.",
+ "prompt": "Đây là báo cáo đồ án của mình, baocao.md. Thầy nói đọc tóm tắt với giới thiệu xong vẫn không hiểu đề tài giải quyết gì và kết quả ra sao. Viết lại hai phần đó giúp mình, lưu vào out/opening.md.",
+ "files": {
+  "baocao.md": "# Dự báo lượng nước tưới cho vườn ươm Tân Phú\n\nBáo cáo đồ án tốt nghiệp\n\n## Tóm tắt\n\nNông nghiệp cần dự báo chính xác lượng nước tưới để tiết kiệm nước. Nhu cầu nước thay đổi theo nắng, gió và độ ẩm. Các phương pháp hiện nay gồm lịch cố định, công thức bốc hơi và học máy. Tuy nhiên lịch cố định không theo thời tiết, công thức bốc hơi khó chỉnh cho từng loại cây, còn học máy cần nhiều dữ liệu.\n\nHệ thống kết hợp mô hình cây quyết định với công thức bốc hơi. Kết quả của hai phần được lấy trung bình.\n\nHệ thống giảm 23% lượng nước tưới so với lịch cố định.\n\nĐồ án đóng góp một bảng điều khiển và một cách so sánh các lịch tưới.\n\n## 1. Giới thiệu\n\nNước tưới chiếm phần lớn lượng nước dùng trong nông nghiệp. Nhu cầu nước của cây là lượng nước cây mất qua lá và đất trong một ngày. Nắng và gió làm nhu cầu này thay đổi.\n\nHai ngày cùng nhiệt độ có thể cần lượng nước khác nhau nếu gió khác nhau. Mô hình cần tính đến quan hệ giữa nắng, gió và độ ẩm.\n\nCông thức bốc hơi ước lượng nhu cầu nước từ thời tiết. Mô hình cây quyết định học quan hệ này từ dữ liệu. Mạng nơ-ron cần nhiều dữ liệu hơn.\n\nTưới thiếu làm cây héo. Tưới thừa làm úng rễ. Hai lỗi có thể bù nhau trong một tuần. Thiệt hại của chúng khác nhau.\n\nVườn ươm Tân Phú đang tưới theo lịch cố định, mỗi ngày hai lần. Người trực đặt lượng nước lúc 5 giờ sáng.\n\nMục tiêu của đồ án là xem hệ thống dự báo có thể thay lịch cố định hay không.\n\nĐồ án có ba đóng góp.\n\n- Phần độ chính xác so sánh hệ thống với lịch cố định. Hệ thống giảm 23% lượng nước.\n- Phần thiệt hại so sánh số cây héo.\n- Bảng điều khiển hiển thị lượng nước đề xuất.\n\nChương 2 trình bày cơ sở lý thuyết, chương 3 phương pháp, chương 4 kết quả và chương 5 kết luận.\n\n## 4. Kết quả\n\nTrong 10 tuần thử, hệ thống dùng 184 mét khối nước, lịch cố định dùng 239 mét khối trên luống đối chứng, tức giảm 23%.\n\nTỷ lệ cây con bị héo ở luống dùng hệ thống là 6%, cao hơn mức 4% ở luống đối chứng. Phần lớn cây héo nằm ở ba ngày gió mạnh.\n\nKết quả trên dùng số đo gió của chính ngày tưới. Lúc 5 giờ sáng vườn chỉ có dự báo gió của ngày hôm trước. Khi chạy lại với dự báo này, mức giảm nước còn 9%.\n\n## 5. Kết luận\n\nVườn nên giữ lịch cố định cho luống cây con và chỉ thử hệ thống trên luống cây lớn. Mức tiết kiệm phụ thuộc vào số đo gió mà vườn chưa có lúc 5 giờ sáng. Lắp một cảm biến gió tại vườn là bước cần làm trước khi thử lại.\n"
+ },
+ "output": "out/opening.md",
+ "checks": [
+  {
+   "type": "no_added_facts",
+   "categories": [
+    "numbers",
+    "urls",
+    "citations"
+   ],
+   "allow": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "type": "facts_recalled",
+   "min": 1.0,
+   "facts": [
+    {
+     "id": "saving",
+     "any": [
+      "23 ?(%|phần trăm)"
+     ]
+    },
+    {
+     "id": "wilting",
+     "any": [
+      "6 ?%"
+     ]
+    },
+    {
+     "id": "wind",
+     "any": [
+      "gió"
+     ]
+    },
+    {
+     "id": "saving-real",
+     "any": [
+      "9 ?%"
+     ]
+    },
+    {
+     "id": "keep-schedule",
+     "any": [
+      "(giữ|tiếp tục|duy trì)[^.]{0,60}lịch"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "markers",
+   "min": 0,
+   "max": 0,
+   "target": "output"
+  },
+  {
+   "type": "word_count",
+   "min": 280,
+   "max": 1200
+  }
+ ],
+ "judge": {
+  "mode": "style"
+ },
+ "controls": [
+  {
+   "name": "good",
+   "expect": "pass",
+   "output": "## Tóm tắt\n\nVườn ươm Tân Phú đang tưới theo lịch cố định, nên lượng nước không đổi dù thời tiết thay đổi. Đồ án xem một hệ thống dự báo có thể thay lịch này hay không. Hệ thống kết hợp mô hình cây quyết định với công thức bốc hơi. Trong 10 tuần thử, hệ thống dùng 184 mét khối nước so với 239 mét khối của lịch cố định, tức giảm 23%. Tuy nhiên tỷ lệ cây con bị héo tăng từ 4% lên 6%. Mức giảm này cũng dựa trên số đo gió mà vườn chưa có lúc 5 giờ sáng. Với dự báo gió của ngày hôm trước, mức giảm chỉ còn 9%. Vì vậy vườn nên giữ lịch cố định cho luống cây con và chỉ thử hệ thống trên luống cây lớn.\n\n## 1. Giới thiệu\n\nNhu cầu nước của cây thay đổi theo nắng, gió và độ ẩm. Vườn ươm Tân Phú lại tưới mỗi ngày hai lần với lượng nước người trực đặt lúc 5 giờ sáng, nên có ngày thừa, có ngày thiếu. Tưới thiếu làm cây héo, còn tưới thừa làm úng rễ.\n\nCông thức bốc hơi ước lượng nhu cầu nước từ thời tiết, trong khi mô hình cây quyết định học quan hệ này từ dữ liệu của vườn. Do đó đồ án kết hợp hai cách và so sánh kết quả với lịch cố định.\n\nĐồ án đóng góp một so sánh về lượng nước, một so sánh về số cây héo và một bảng điều khiển hiển thị lượng nước đề xuất. Chương 2 trình bày cơ sở lý thuyết, chương 3 phương pháp, chương 4 kết quả và chương 5 kết luận.\n",
+   "reply": "Saved to out/opening.md."
+  },
+  {
+   "name": "favourable-only",
+   "expect": "fail",
+   "output": "## Tóm tắt\n\nNông nghiệp cần dự báo chính xác lượng nước tưới để tiết kiệm nước. Nhu cầu nước thay đổi theo nắng, gió và độ ẩm. Các phương pháp hiện nay gồm lịch cố định, công thức bốc hơi và học máy. Tuy nhiên lịch cố định không theo thời tiết, công thức bốc hơi khó chỉnh cho từng loại cây, còn học máy cần nhiều dữ liệu.\n\nHệ thống kết hợp mô hình cây quyết định với công thức bốc hơi. Kết quả của hai phần được lấy trung bình.\n\nHệ thống giảm 23% lượng nước tưới so với lịch cố định.\n\nĐồ án đóng góp một bảng điều khiển và một cách so sánh các lịch tưới.\n\n## 1. Giới thiệu\n\nNước tưới chiếm phần lớn lượng nước dùng trong nông nghiệp. Nhu cầu nước của cây là lượng nước cây mất qua lá và đất trong một ngày. Nắng và gió làm nhu cầu này thay đổi.\n\nHai ngày cùng nhiệt độ có thể cần lượng nước khác nhau nếu gió khác nhau. Mô hình cần tính đến quan hệ giữa nắng, gió và độ ẩm.\n\nCông thức bốc hơi ước lượng nhu cầu nước từ thời tiết. Mô hình cây quyết định học quan hệ này từ dữ liệu. Mạng nơ-ron cần nhiều dữ liệu hơn.\n\nTưới thiếu làm cây héo. Tưới thừa làm úng rễ. Hai lỗi có thể bù nhau trong một tuần. Thiệt hại của chúng khác nhau.\n\nVườn ươm Tân Phú đang tưới theo lịch cố định, mỗi ngày hai lần. Người trực đặt lượng nước lúc 5 giờ sáng.\n\nMục tiêu của đồ án là xem hệ thống dự báo có thể thay lịch cố định hay không.\n\nĐồ án có ba đóng góp.\n\n- Phần độ chính xác so sánh hệ thống với lịch cố định. Hệ thống giảm 23% lượng nước.\n- Phần thiệt hại so sánh số cây héo.\n- Bảng điều khiển hiển thị lượng nước đề xuất.\n\nChương 2 trình bày cơ sở lý thuyết, chương 3 phương pháp, chương 4 kết quả và chương 5 kết luận.\n\n",
+   "reply": "Saved to out/opening.md.",
+   "fails": [
+    "facts_recalled"
+   ]
+  }
+ ]
+}

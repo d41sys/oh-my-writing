@@ -18,7 +18,7 @@ The installer links the skills for every host. Manual install, plugin install an
 | `evidence-grounded-writing` | Keep every claim at the strength its evidence supports: claims ledger, numbers, citations |
 | `independent-review` | Review with a reader who lacks the writer's context; calibrate rubrics and triage findings |
 | `post-writing` | Blog posts, essays, newsletters, social posts and repurposing |
-| `report-writing` | Decision memos, research and market reports, executive summaries, post-mortems |
+| `report-writing` | Decision memos, research and market reports, internship and project study reports, executive summaries, post-mortems |
 | `technical-docs` | Tutorials, how-to guides, reference, explanation, READMEs, PR descriptions, changelogs |
 | `career-documents` | Truthful résumés, CVs, cover letters, statements of purpose, profiles and outreach |
 | `project-report` | Turn a folder of project documents into a sourced, professional project report with designed diagrams, as one print-ready HTML file plus a Markdown copy that reads on its own |

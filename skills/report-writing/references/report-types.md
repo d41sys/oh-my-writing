@@ -27,6 +27,7 @@ Pick the type here, take its card, then load the detail file named on the card o
 | Check something against a standard | Audit report | [records](report-types-records.md) |
 | Judge what a programme achieved | Evaluation report | [records](report-types-records.md) |
 | Close a project or account for a year | Final report, annual report | [records](report-types-records.md) |
+| Assess or use a study or project the author carried out | Study or project report (internship, graduation, thesis project) | [study](report-types-study.md) |
 | Understand a topic well enough to act | Research or analysis report | [analysis](report-types-analysis.md) |
 | Understand a market, segment, or rivals | Market or competitive report | [analysis](report-types-analysis.md) |
 | Be persuaded by an argument from outside the author's organisation | White paper | [analysis](report-types-analysis.md) |
@@ -109,6 +110,12 @@ Each card: reader and question, order of sections, usual length, usual failures.
 - Order: executive summary; question and scope; method and limits; findings with baseline and so-what; analysis; implications; confidence and gaps; appendix.
 - Length: roughly 1,500-6,000 words (habit).
 - Fails: fact catalogue without thesis; findings with no so-what; background longer than findings; unsourced predictions.
+
+### Study or project report
+- Reader and question: an examiner, supervisor or host; "what was the problem, what did you do, what came out, and what should we do with it?"
+- Order: abstract; introduction (context, problem, current work, approach, contributions, close); background; problem and data; method; results; conclusions and recommendations; reflection if the programme asks (habit; the programme guide wins).
+- Length: set by the programme.
+- Fails: abstract holds only the favourable result; the host's problem arrives after the literature; shortcomings of earlier work that the study never responds to; paragraphs that could be swapped without loss.
 
 ### Market report
 - Reader and question: strategy or investment reader; "how big, how fast, how sure are the numbers?"

@@ -78,7 +78,7 @@ Every skill follows four rules:
 
 ### report-writing: memos and reports
 
-- **Ask:** decision memo, executive summary, research or market report, vendor comparison, post-mortem.
+- **Ask:** decision memo, executive summary, research or market report, vendor comparison, post-mortem, internship or graduation report (abstract, introduction or whole).
 - **You get:** the conclusion first, with comparisons only on like-for-like terms. If the material makes no recommendation, the report says so and does not invent one. Post-mortems are blameless.
 
 ### technical-docs: documentation

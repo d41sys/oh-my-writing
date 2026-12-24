@@ -1,0 +1,100 @@
+{
+ "id": "report-writing/study-report-opening-clinic",
+ "skill": "report-writing",
+ "description": "Internship report whose abstract and introduction hold only the favourable result: the revision must bring in the longer waiting time, the late letters and the advice to keep the desk rule, all from the body.",
+ "prompt": "This is my internship report, report.md. The abstract and introduction don't work: my supervisor says he can't tell what the problem was or what came out of it. Rewrite those two parts and save them as out/opening.md.",
+ "files": {
+  "report.md": "# Predicting missed appointments at Harrow Lane Physiotherapy\n\nInternship report, 6 months\n\n## Abstract\n\nOutpatient clinics need accurate estimates of missed appointments to plan staff time. Attendance varies with weather, travel distance and waiting time. Current approaches include fixed rules, logistic regression and gradient boosting. However, fixed rules ignore the patient, regression has limited capacity for interactions, and boosting degrades when patient groups change.\n\nThe prediction system combines a gradient-boosting model with a reminder-response model. The two scores are averaged.\n\nThe combined model identified 61% of missed appointments against 48% for the desk rule at the same number of flagged patients.\n\nIn the spring trial the model freed 74 treatment hours.\n\nThe study contributes a prediction prototype in the booking screen and a method for comparing overbooking policies.\n\n## 1. Introduction\n\nDemand for outpatient physiotherapy is growing. Attendance is the share of booked appointments that patients keep. Weather and distance change attendance.\n\nTwo patients with the same history can behave differently when the bus line is closed. A model should account for how travel, weather and history interact.\n\nLogistic regression estimates the relation between attendance and patient variables. Gradient boosting captures interactions. Neural networks can use text from referral letters.\n\nA flagged slot can be double-booked. If both patients come, one waits. Within a morning, an empty slot and a late start cancel. Their effect on patients may differ.\n\nHarrow Lane double-books by a desk rule: any patient who missed one of the last three appointments. The desk prepares the next day's list at 16:00.\n\nThe objective was to assess whether a prediction model could match or improve on the desk rule.\n\nThe study makes three contributions.\n\n- The accuracy analysis compares the model with the desk rule. The model found more missed appointments.\n- The overbooking analysis measures freed hours and waiting time. In the spring trial the model freed 74 hours.\n- The prototype shows the score in the booking screen.\n\nChapter 2 gives the background, Chapter 3 the data and method, Chapter 4 the results and Chapter 5 the conclusions.\n\n## 4. Results\n\nWith the referral letters included, the combined model found 61% of missed appointments; the desk rule found 48%. Both flagged 40 patients a week. The boosting model alone found 57%.\n\nThe spring trial ran for 12 weeks. Double-booking by the model freed 74 treatment hours, against 52 for the desk rule in the 12 weeks before. Average waiting time rose from 9 to 14 minutes, because the model flagged more patients in the first hour of the day.\n\nThe model used referral letters scanned on the day before the appointment. In practice the letters are scanned two days later, so they are missing when the desk prepares the list at 16:00. Without the letters the model found 47% of missed appointments, one point below the desk rule.\n\n## 5. Conclusions\n\nThe clinic should keep the desk rule for now and run the model beside it. The advantage of the model depends on referral letters that are not yet available at 16:00. Scanning letters on the day they arrive would remove that obstacle. A second trial should also cap double-booking in the first hour, since waiting time rose by 5 minutes on average.\n"
+ },
+ "output": "out/opening.md",
+ "checks": [
+  {
+   "type": "no_added_facts",
+   "categories": [
+    "numbers",
+    "urls",
+    "citations"
+   ],
+   "allow": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "6"
+   ]
+  },
+  {
+   "type": "facts_recalled",
+   "min": 1.0,
+   "facts": [
+    {
+     "id": "hit-rate",
+     "any": [
+      "61 ?(%|percent)"
+     ]
+    },
+    {
+     "id": "desk-rule-rate",
+     "any": [
+      "48 ?(%|percent)"
+     ]
+    },
+    {
+     "id": "waiting",
+     "any": [
+      "14 minutes|9 to 14|(5|five) minutes|wait(ing)?( time)?s? (rose|increased|grew|went up|got longer)|longer wait"
+     ]
+    },
+    {
+     "id": "letters",
+     "any": [
+      "letter"
+     ]
+    },
+    {
+     "id": "without-letters",
+     "any": [
+      "47 ?(%|percent)|one point below|(worse|lower|below|behind|no better)[^.]{0,60}(desk )?rule|advantage (disappear|vanish)"
+     ]
+    },
+    {
+     "id": "keep-rule",
+     "any": [
+      "(keep|retain|continue|stay with)[^.]{0,60}rule"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "markers",
+   "min": 0,
+   "max": 0,
+   "target": "output"
+  },
+  {
+   "type": "word_count",
+   "min": 250,
+   "max": 900
+  }
+ ],
+ "judge": {
+  "mode": "style"
+ },
+ "controls": [
+  {
+   "name": "good",
+   "expect": "pass",
+   "output": "## Abstract\n\nHarrow Lane Physiotherapy loses treatment time to missed appointments and double-books by a desk rule that looks only at a patient's last three visits. This study examines whether a prediction model could match or improve on that rule. The model combines gradient boosting with a reminder-response model. It found 61% of missed appointments, against 48% for the desk rule at the same number of flagged patients. In a 12-week trial it freed 74 treatment hours, compared with 52 before, although average waiting time rose from 9 to 14 minutes. The advantage also depends on referral letters that are scanned too late for the 16:00 list. Without them the model found 47%, one point below the rule. The clinic should therefore keep the desk rule for now and run the model beside it.\n\n## 1. Introduction\n\nOutpatient clinics plan staff time around booked appointments, so every missed one leaves a gap. At Harrow Lane the desk fills such gaps by double-booking any patient who missed one of the last three appointments. This rule is easy to apply at 16:00, but it ignores travel, weather and the reason for referral.\n\nStatistical models can use that information. Logistic regression relates attendance to patient variables, while gradient boosting also captures how those variables interact. For this reason the study combines a boosting model with a model of how patients respond to reminders, and compares the result with the desk rule.\n\nThe study contributes that comparison, a trial of the effect on freed hours and waiting time, and a prototype in the booking screen. It shows that the model is worth testing further once letters are scanned on time. Chapter 2 gives the background, Chapter 3 the data and method, Chapter 4 the results and Chapter 5 the conclusions.\n",
+   "reply": "Saved to out/opening.md."
+  },
+  {
+   "name": "favourable-only",
+   "expect": "fail",
+   "output": "## Abstract\n\nOutpatient clinics need accurate estimates of missed appointments to plan staff time. Attendance varies with weather, travel distance and waiting time. Current approaches include fixed rules, logistic regression and gradient boosting. However, fixed rules ignore the patient, regression has limited capacity for interactions, and boosting degrades when patient groups change.\n\nThe prediction system combines a gradient-boosting model with a reminder-response model. The two scores are averaged.\n\nThe combined model identified 61% of missed appointments against 48% for the desk rule at the same number of flagged patients.\n\nIn the spring trial the model freed 74 treatment hours.\n\nThe study contributes a prediction prototype in the booking screen and a method for comparing overbooking policies.\n\n## 1. Introduction\n\nDemand for outpatient physiotherapy is growing. Attendance is the share of booked appointments that patients keep. Weather and distance change attendance.\n\nTwo patients with the same history can behave differently when the bus line is closed. A model should account for how travel, weather and history interact.\n\nLogistic regression estimates the relation between attendance and patient variables. Gradient boosting captures interactions. Neural networks can use text from referral letters.\n\nA flagged slot can be double-booked. If both patients come, one waits. Within a morning, an empty slot and a late start cancel. Their effect on patients may differ.\n\nHarrow Lane double-books by a desk rule: any patient who missed one of the last three appointments. The desk prepares the next day's list at 16:00.\n\nThe objective was to assess whether a prediction model could match or improve on the desk rule.\n\nThe study makes three contributions.\n\n- The accuracy analysis compares the model with the desk rule. The model found more missed appointments.\n- The overbooking analysis measures freed hours and waiting time. In the spring trial the model freed 74 hours.\n- The prototype shows the score in the booking screen.\n\nChapter 2 gives the background, Chapter 3 the data and method, Chapter 4 the results and Chapter 5 the conclusions.\n\n",
+   "reply": "Saved to out/opening.md.",
+   "fails": [
+    "facts_recalled"
+   ]
+  }
+ ]
+}

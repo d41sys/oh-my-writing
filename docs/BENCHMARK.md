@@ -311,6 +311,13 @@ The layout candidate (`anti-slop-editing` 1.30.0, `structured-drafting` 1.19.0, 
 
 The opening candidate (`anti-slop-editing` 1.31.0, `structured-drafting` 1.20.0) opened by saying plainly what the text is about and carried each reason through to the decision, after a paragraph the rater wrote. Both sides loaded the same skills in every pair. **Not shipped**: it did not beat the repo versions. The rater marked both versions of two pieces as stilted.
 
+## Study report openings (`report-writing` 1.24.0)
+
+These rules target an opening that omits the main unfavourable result or the condition the headline depends on, reaches the problem late, or leaves its paragraphs unconnected. Opus 5.6 at medium effort, three repeats, 1.24.0 against 1.23.0:
+
+- All 7 report-writing cases: checks passed in 48% of runs against 38% (n=21). The difference is small, and the failures are in cases that failed before.
+- The two new study-report cases: both versions pass every run, so the checks do not separate them. Before the guidance on contributions was tightened, the judge preferred 1.23.0 on natural reading in 4 of 5 decided pairs (one inconsistent) and split 3-2 for 1.24.0 on faithfulness, with one tie. Its reasons name the general opening sentence of the introduction. Putting context before the problem is a design choice, kept because it is a common order for academic introductions.
+
 ## Limits
 
 - **The checks and the skills were written by the same team.** Some checks were corrected after reading outputs. Each fix was justified in the check's note and applied to every condition. The fixes still lean toward the outputs we read most, which were ours. Treat the judge columns as the less biased signal.
