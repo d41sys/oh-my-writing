@@ -1,0 +1,85 @@
+Load when: writing or revising a report on a study or project the author carried out (internship, graduation, thesis project, research assignment, technical study for a host organisation), above all its abstract, introduction and conclusions.
+
+# Report types: study and project reports
+
+The author did the work and an examiner, supervisor or host reads about it. This reader opens the abstract first and the conclusions second, and expects the two to agree. A programme guide or an accepted example outranks everything here.
+
+## Contents
+
+- Read the conclusions first
+- The abstract
+- The introduction
+- How sentences and paragraphs connect
+- Voice
+- Check the opening against the body
+- Sentences
+
+## Read the conclusions first
+
+Write or revise the opening last, from the conclusions chapter and the main result tables. Before touching a sentence, write down in the reply or in your own notes:
+
+1. Whose problem it is, and what they do today.
+2. The question the study answers.
+3. The answer as the conclusions chapter gives it, including any recommendation.
+4. The result that supports the answer most, and the result that counts against it.
+5. The condition the headline result depends on (the data that had to be available, the period, the setting).
+
+If one of the five is missing from the body, ask the author; do not supply it.
+
+## The abstract
+
+An abstract is the study in miniature. Someone who reads nothing else should be able to say what the problem was, what was done, what came out and what follows from it.
+
+| Move | What it carries | Common failure |
+|---|---|---|
+| Problem | The organisation, what it does today, and why that is a problem | Opens on the field in general; the organisation appears halfway |
+| Aim | The question or goal, and the setting of the project in a clause | No sentence says what the study set out to do |
+| Approach | What was built or compared, against what, on which data and period | A list of components with no reason for them |
+| Results | The main figure, its comparison and its uncertainty; then the main result against it | Only the favourable figure |
+| Answer | What the conclusions recommend or leave open | Ends on a list of deliverables |
+
+- Introduce every party and benchmark before a result uses it. A name that first appears inside a result sentence tells the reader nothing.
+- **Report the result that counts against the study with the same precision as the one that supports it.** If the method was more accurate and cost more, the abstract says both. If a saving holds only with data the organisation does not have in time, that condition sits in the sentence with the saving. Dropping it makes the abstract disagree with the conclusions, and an examiner notices.
+- A general survey of methods takes one sentence at most, and only for the gap the study works on.
+- One short paragraph per move or one paragraph in all, as the programme asks. A lone sentence holding a figure belongs with the result it qualifies.
+
+## The introduction
+
+Take the reader from a situation they recognise to the reason this study was needed, then to what it did. The default order:
+
+1. **Context.** The part of the field the problem sits in, in one paragraph.
+2. **Problem.** The host's or user's situation: what they do now, what it costs or risks, what they cannot yet tell. It comes by the second or third paragraph, before the literature.
+3. **Current work.** The families of approaches, what each does well, and what each leaves open **for this problem**. Name a shortcoming only if the study responds to it and the literature chapter or a source supports it. Two or three families are enough; the rest belongs in the background chapter.
+4. **Approach.** What the study does and why this choice follows from the shortcomings just named.
+5. **Contributions.** What exists or is known now that was not before, in one or two sentences each. Say in words what was found, for and against; the figures already stand in the abstract and come back with their tables. A bullet that needs three figures is a results paragraph in the wrong chapter.
+6. **Close.** One or two sentences on what the study shows or leaves open, and a one-sentence map of the chapters if the programme expects one.
+
+Each step answers the question the step before raises, so keep the steps together: the approach comes directly after the shortcomings it responds to. State the aim once, as soon as the reader knows the problem. If the study belongs to a larger project or programme, say how in one sentence, going from the largest to the smallest part, and get the nesting right: ask when the notes are unclear.
+
+Definitions, formulas, settlement or legal rules and data descriptions belong in the chapter that uses them. The introduction keeps only what the problem cannot be understood without.
+
+## How sentences and paragraphs connect
+
+A string of correct statements is not yet an argument. The reader needs to see why each one follows.
+
+- **Say the relation.** When one sentence limits, causes, contrasts with or follows from the one before, say so with a word that fits: "however", "because", "therefore", "as a result", "in contrast", "for this reason", "although". "The new rota filled every shift. Overtime went up." leaves the reader to find the link; "The new rota filled every shift, although overtime went up" gives it.
+- **Start from what the reader just read.** The first sentence of a paragraph picks up something from the previous one, then moves on. Test: swap two neighbouring paragraphs of the introduction. If nothing breaks, neither was connected.
+- **Join what belongs together.** Two or three short statements about one thing become one sentence with a clear main clause.
+- **No link word without a link.** "Moreover" and "furthermore" between two items that are only next to each other add nothing. One link word per sentence is plenty, and many sentences need none because the subject carries over.
+
+## Voice
+
+Follow the programme or the example on first person. Where the convention is impersonal, make the study, the model or the comparison the subject ("the study compares", "the ensemble averages") before reaching for the passive. Use the present for what the report does and what holds, the past for what was done and found. The host reads it too, so spell out each abbreviation at first use in the abstract and again in the introduction.
+
+## Check the opening against the body
+
+- Put each result in the abstract and introduction beside its table and its line in the conclusions. Same figure, same period, same condition?
+- Put each conclusion beside the abstract. Is the answer there? Is anything that weakens it missing?
+- Each shortcoming of earlier work named in the opening: where does the report support it, and which part of the study responds to it?
+- Read only the abstract as the host. Could they say what they should do next?
+
+A mismatch is the author's to know about: fix the wording from the body and list it in the reply, naming the result that had been left out. If the body itself disagrees between chapters, ask which is right.
+
+## Sentences
+
+A study report reads like a paper, not like a status note. Put a claim in one sentence with its reason, condition or example, and open on a lead-in where it carries the logic ("Although the error was lower, ...", "To test this, ..."). A run of 15-word statements sounds clipped even when each is right. The reason comes from the study, never from the writer: do not pad to reach a length or add an interpretation the body does not give, and keep the impersonal form when the author or programme uses it.

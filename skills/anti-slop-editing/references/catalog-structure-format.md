@@ -25,6 +25,13 @@ Entries follow the layout in the [pattern catalog](pattern-catalog.md): Looks li
 - Fine when: instructions, dialogue, poetry, parallel structure the author chose. A run is not a sign of model origin: on the HAP-E corpus (human texts and 2024-model continuations of the same openings), human prose had more same-opener runs than GPT-4o and fewer than Llama 3, and staccato fragments were more common in 2026 human forum replies than in model replies, so report a run only for what it does to the reader.
 - Fix: combine related sentences, or reorder so each starts from what it adds.
 
+### Unlinked statements (found by reading)
+- Looks like: "The new boiler uses less gas. It costs more to service. The fuel bill also leaves out servicing. A landlord must compare total costs." Each sentence is whole and true; none says what it does to the one before.
+- Cost: the reader has to rebuild the reasoning, and the paragraph sounds clipped.
+- Fine when: steps, reference entries, a deliberate pair of short sentences, or facts related only by order.
+- Fix: say the relation the text already implies: "The new boiler uses less gas, but it costs more to service. The fuel bill does not show this, because it leaves servicing out, so a landlord must compare total costs." Add no cause the text lacks; vary the joins, and leave some sentences short.
+- Evidence: opinion.
+
 ### Uniform sentence length (`uniform-length-run`)
 - Looks like: four or more consecutive sentences within a fifth of the same length.
 - Cost: monotone cadence tires the ear.
