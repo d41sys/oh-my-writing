@@ -4,7 +4,7 @@ description: Use when the user's message contains /paper or $paper, or asks by n
 license: MIT
 compatibility: Needs the other Oh My Writing skills installed beside it. Uses web access for the literature search and LaTeX for the PDF; without either, the step is reported as not done.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   skill-author: d41sys
   kind: command
 ---
@@ -74,6 +74,7 @@ Story:
 Prose:
 
 - **State each claim once, at its true scope, then write plainly.** The setting and conditions go in the sentence that makes the claim ("for ResNet-50 on ImageNet, the schedule cuts training time by a third"). After that, do not re-qualify it. Stock qualifiers repeated through the text ("it should be noted", "may potentially", "further study is needed") read as doubt about your own data and bury the finding.
+- **A paragraph is an argument, not a list of findings.** Say how each sentence bears on the one before: the gap follows from what the cited work leaves out, the design choice answers a stated difficulty, the result is read against its baseline. Use "however", "because", "therefore" where that relation is real, and neither a link word on every sentence nor a run of short statements with none.
 - **Limits live in one section and are shorter than the results.** A limit that changes how one number should be read (three seeds, one dataset) also sits beside that number, once.
 - **Do not defend against claims nobody made.** Replace "we do not claim X" with what the paper does show.
 - **Method is design, not a code walk.** Explain each choice and why it was made. Function names, loader calls and library defaults belong in an implementation paragraph or the appendix.
