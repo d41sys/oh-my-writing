@@ -297,16 +297,19 @@ Two flaws in this run:
 
 ## Blind ratings by the pack's owner (Opus 5.6)
 
-Two rounds of 10 pairs, one rater, sides shuffled and hidden until every pair was rated. No rule was registered, and 10 pairs are too few for a claim about quality.
+Three rounds of 10 pairs, one rater, sides shuffled and hidden until every pair was rated. No rule was registered, and 10 pairs are too few for a claim about quality.
 
 | Round | First side | Second side | Same |
 |---|---|---|---|
 | Repo versions against no skills (6 Vietnamese, 4 English) | 4 | 3 | 3 |
-| Candidate against repo versions (10 Vietnamese) | 3 | 5 | 2 |
+| Layout candidate against repo versions (10 Vietnamese) | 3 | 5 | 2 |
+| Opening candidate against repo versions (10 Vietnamese) | 4 | 4 | 2 |
 
 In the first round the judge model preferred the skills in 8 of the same 10 pairs, against the rater's 4. Where both had a preference they agreed in 2 of 6. The "reads human" scores above are therefore the judge's view and are not shown to match this reader's.
 
-The candidate (`anti-slop-editing` 1.30.0, `structured-drafting` 1.19.0, `post-writing` 1.19.0) chose layout from the content and also changed greetings and the wording of requests. **Not shipped.** Its three wins were the three notices with many times and tasks. The rater called both versions of two other pieces poor.
+The layout candidate (`anti-slop-editing` 1.30.0, `structured-drafting` 1.19.0, `post-writing` 1.19.0) chose layout from the content and also changed greetings and the wording of requests. **Not shipped.** Its three wins were the three notices with many times and tasks. The rater called both versions of two other pieces poor. In one of its five losses, the composting guide, the two sides had loaded different skills, so that pair says nothing about the change; without it the round is 3-4-2.
+
+The opening candidate (`anti-slop-editing` 1.31.0, `structured-drafting` 1.20.0) opened by saying plainly what the text is about and carried each reason through to the decision, after a paragraph the rater wrote. Both sides loaded the same skills in every pair. **Not shipped**: it did not beat the repo versions. The rater marked both versions of two pieces as stilted.
 
 ## Limits
 
