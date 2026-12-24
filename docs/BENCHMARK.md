@@ -248,7 +248,14 @@ First run, [`v-natural-draft-heldout`](../evals/prereg/v-natural-draft-heldout.m
 | sepia | 27-7 | 19-10 | 15-3 | 12-4 | 29/40 |
 | humanizer | 24-5 | 23-6 | 14-2 | 10-3 | 27/40 |
 
-The gain in reading human is in drafting; in editing it is a draw with no skills and with the previous version. Sepia loaded in 20 of 40 runs and humanizer in 14 of 40, ours in 33 of 40.
+The gain in reading human is in drafting; in editing it is a draw with no skills and with the previous version. The 40 pairs are 20 cases run twice, so they are not 40 independent samples. Rule 3 held at its limit: 75% of runs passed against 80% for the previous version, and 5 points was the most allowed.
+
+Sepia loaded in 20 of 40 runs and humanizer in 14 of 40, ours in 33 of 40. Counting only the pairs where the competitor loaded (ours loaded in all of them; a post hoc split):
+
+| Against | Pairs | Reads human | Faithful |
+|---|---|---|---|
+| sepia, loaded | 20 | 13-5 | 10-5 |
+| humanizer, loaded | 14 | 8-1 | 8-4 |
 
 Second run, [`v-natural-edit-heldout2`](../evals/prereg/v-natural-edit-heldout2.md): `anti-slop-editing` 1.28.0, tuned to fix that draw, on 14 new editing cases, 42 pairs per row. **It failed rule 3 and was not shipped**: 31/42 checks passed, against 33/42 without skills and 36/42 for the previous version.
 
