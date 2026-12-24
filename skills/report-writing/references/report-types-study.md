@@ -12,6 +12,7 @@ The author did the work and an examiner, supervisor or host reads about it. This
 - How sentences and paragraphs connect
 - Voice
 - Check the opening against the body
+- Sentences
 
 ## Read the conclusions first
 
@@ -78,3 +79,7 @@ Follow the programme or the example on first person. Where the convention is imp
 - Read only the abstract as the host. Could they say what they should do next?
 
 A mismatch is the author's to know about: fix the wording from the body and list it in the reply, naming the result that had been left out. If the body itself disagrees between chapters, ask which is right.
+
+## Sentences
+
+A study report reads like a paper, not like a status note. Put a claim in one sentence with its reason, condition or example, and open on a lead-in where it carries the logic ("Although the error was lower, ...", "To test this, ..."). A run of 15-word statements sounds clipped even when each is right. Do not pad to reach a length, and keep the impersonal form when the author or programme uses it.
