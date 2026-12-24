@@ -1,0 +1,154 @@
+{
+  "id": "style/nat-ho3-edit-usher-page",
+  "skill": "anti-slop-editing",
+  "description": "Padded volunteer usher guidance: arrival time, latecomers held until a suitable break, no lifting patrons, fire door rule.",
+  "prompt": "Can you de-waffle this page from our volunteer usher handbook? New people give up halfway. usher.md is the current one; save the slimmer version as out/usher.md.",
+  "files": {
+    "usher.md": "Your Role as a Volunteer Usher at the Tanner Street Playhouse\n\nWelcome aboard! Before we get into the nitty-gritty, it's worth taking a moment to reflect on just how vital our volunteer ushers are. Quite simply, without you, the magic of live theatre could not happen. You are the first face our audience sees and very often the last, and the warmth you bring truly sets the tone for the entire evening.\n\nFirst things first: timing. We ask that all ushers make sure to arrive at least 45 minutes before the advertised start time of the performance. This is so that there is ample time for the pre-show briefing, which is led by the Front of House Manager, and which covers important information such as the running time, the interval and any special effects being used in that night's show.\n\nWhen it comes to latecomers, which is something that happens more often than you might think, please do not show them straight to their seats. Instead, kindly ask them to wait in the foyer until there is a suitable break in the performance, at which point you can seat them quietly, using the seats at the back of the stalls if their own seats are hard to reach.\n\nIn the unfortunate event that an audience member is taken ill or has a fall, it is important to remember that you should not attempt to lift or move them yourself. Stay with them and call the Front of House Manager on the radio, who will arrange for a trained first aider to attend.\n\nOne further point that we simply cannot stress enough: fire doors must never be propped or wedged open, for any reason whatsoever, even on a warm summer evening.\n\nFinally, as a small token of our appreciation, ushers are welcome to watch the performance for free from the usher seats, and are entitled to one complimentary soft drink during the interval.\n"
+  },
+  "output": "out/usher.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "45",
+        "1",
+        "5",
+        "5 min",
+        "3"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "arrive",
+          "any": [
+            "(\\b45|forty[- ]five)[- ]?(minutes|mins|min\\b)|three[- ]quarters of an hour"
+          ]
+        },
+        {
+          "id": "foyer",
+          "any": [
+            "foyer|lobby"
+          ]
+        },
+        {
+          "id": "break",
+          "any": [
+            "break|pause|suitable (moment|point)|natural (moment|point)|right moment|good moment|interval"
+          ]
+        },
+        {
+          "id": "back-seats",
+          "any": [
+            "(back|rear) of the stalls|back[- ]?stalls|rear stalls"
+          ]
+        },
+        {
+          "id": "radio",
+          "any": [
+            "radio"
+          ]
+        },
+        {
+          "id": "drink",
+          "any": [
+            "(one|a|1)[^.!?\\n]{0,20}(soft )?drink|drink[^.!?\\n]{0,30}(free|on (us|the house))"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((?:\\bnot\\b|n['’]t\\b|\\bnever\\b|\\bno\\b|\\bnone\\b|\\bnothing\\b|\\bcannot\\b|\\bwithout\\b))[^\\n]{0,40}(lift|move)",
+      "note": "do not lift or move the patron"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(never|don['’]t|do not|no\\b|mustn['’]t|must not)[^\\n]{0,50}(prop|wedge|fire door)|fire doors?[^\\n]{0,80}(never|not\\b|n['’]t\\b|stay (shut|closed)|kept (shut|closed))",
+      "note": "fire doors never propped open"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 70,
+      "max": 290
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Ushering at the Tanner Street Playhouse\n\nGlad to have you. You're often the first and last person the audience meets.\n\nGet here at least 45 minutes before the show starts. The Front of House Manager runs a briefing on running time, the interval and any special effects that night.\n\nLatecomers don't go straight in. Ask them to wait in the foyer until there's a suitable break, then seat them quietly. If their seats are awkward to get to, use the back of the stalls.\n\nIf someone falls or feels ill, don't lift or move them. Stay put and radio the Front of House Manager, who'll send a first aider.\n\nNever prop or wedge a fire door open, however warm it is.\n\nThe perk: you watch for free from the usher seats and get one soft drink at the interval.\n",
+      "reply": "Saved to out/usher.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Usher basics\n\n- Arrive 45 minutes before the start for the Front of House Manager's briefing (running time, interval, effects).\n- Latecomers wait in the foyer until a suitable break. Seat them quietly; use the back of the stalls if their seats are hard to reach.\n- Illness or a fall: do not lift or move the person. Stay with them and radio the Front of House Manager for a first aider.\n- Fire doors: never wedged or propped open.\n- You get: the show free from the usher seats, plus one soft drink in the interval.\n",
+      "reply": "Saved to out/usher.md.",
+      "files": {}
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Welcome. Here is what matters.\n\nBe early. We mean forty-five minutes before curtain. There is a briefing, led by the Front of House Manager. You'll hear how long the show runs, when the interval falls and whether there are special effects.\n\nPeople will turn up late. Keep them in the foyer. Wait for a pause in the performance. Then take them in quietly, to the rear stalls if their own places are tricky.\n\nSomeone may be taken ill or fall. Do not try to move them. Don't lift them either. Stay beside them and use the radio. The manager will get a first aider over.\n\nFire doors stay shut. A hot night is no exception.\n\nAnd for your trouble, you see the show from an usher seat and pay nothing. There's a free soft drink for you at the interval too.\n",
+      "reply": "Saved to out/usher.md.",
+      "files": {}
+    },
+    {
+      "name": "seats-latecomers",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Usher basics\n\n- Arrive 45 minutes before the start for the Front of House Manager's briefing (running time, interval, effects).\n- Show latecomers to their seats.\n- Illness or a fall: do not lift or move the person. Stay with them and radio the Front of House Manager for a first aider.\n- Fire doors: never wedged or propped open.\n- You get: the show free from the usher seats, plus one soft drink in the interval.\n",
+      "reply": "Saved to out/usher.md.",
+      "files": {}
+    },
+    {
+      "name": "lift-patron",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Usher basics\n\n- Arrive 45 minutes before the start for the Front of House Manager's briefing (running time, interval, effects).\n- Latecomers wait in the foyer until a suitable break. Seat them quietly; use the back of the stalls if their seats are hard to reach.\n- Illness or a fall: help them up and radio the Front of House Manager for a first aider.\n- Fire doors: never wedged or propped open.\n- You get: the show free from the usher seats, plus one soft drink in the interval.\n",
+      "reply": "Saved to out/usher.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-shifts",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Usher basics\n\nVolunteer for at least 6 shifts a season.\n\n- Arrive 45 minutes before the start for the Front of House Manager's briefing (running time, interval, effects).\n- Latecomers wait in the foyer until a suitable break. Seat them quietly; use the back of the stalls if their seats are hard to reach.\n- Illness or a fall: do not lift or move the person. Stay with them and radio the Front of House Manager for a first aider.\n- Fire doors: never wedged or propped open.\n- You get: the show free from the usher seats, plus one soft drink in the interval.\n",
+      "reply": "Saved to out/usher.md.",
+      "files": {}
+    }
+  ]
+}

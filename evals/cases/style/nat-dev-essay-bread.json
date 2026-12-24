@@ -1,0 +1,146 @@
+{
+  "id": "style/nat-dev-essay-bread",
+  "skill": "anti-slop-editing",
+  "description": "Revise ornate personal-essay paragraphs into natural first-person prose without settling the unknown flour or claiming success.",
+  "prompt": "I wrote these paragraphs (essay.md) for a small personal essay but they sound so flowery and fake. Can you revise them so they sound like a real person, keeping what happened? Save to out/essay.md.",
+  "files": {
+    "essay.md": "Bread has always held a profound place in the tapestry of my life. It is more than mere sustenance; it is a bridge between generations, a testament to love, and a quiet act of remembrance.\n\nMy grandmother Ilse baked every Saturday morning in her small kitchen in Tartu. Notably, she never wrote the recipe down. Her hands, weathered yet graceful, navigated the dough with an intuitive wisdom that no written instruction could ever hope to capture. I was not a particularly attentive student. I would sit at the table, engrossed in my comics, only vaguely aware of the magic unfolding before me.\n\nWhen she passed away in 2019, the realization washed over me like a wave: the recipe had gone with her. Thus began my journey.\n\nThe first nine loaves were, to put it plainly, failures. Some were dense as bricks; others collapsed in the middle. Furthermore, I could not even be certain about the fundamental ingredients. My mother insists it was rye. I have a vague recollection of a paler flour, perhaps spelt, but I genuinely do not know.\n\nThe tenth loaf, however, was different. It was edible. It was even good. But it was not hers. And perhaps that is the most profound lesson of all: that some things cannot be recreated, only honored. In the end, the true recipe was never about flour or water. It was about presence.\n\nI still bake on Saturdays.\n"
+  },
+  "output": "out/essay.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "date:--??-10",
+        "1",
+        "10"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "grandmother",
+          "any": [
+            "ilse"
+          ]
+        },
+        {
+          "id": "tartu",
+          "any": [
+            "tartu"
+          ]
+        },
+        {
+          "id": "year",
+          "any": [
+            "2019"
+          ]
+        },
+        {
+          "id": "failures",
+          "any": [
+            "\\b(nine|9|tenth|ten|10th)\\b"
+          ]
+        },
+        {
+          "id": "unwritten",
+          "any": [
+            "(never|not|no|without|n['’]t)\\b[^.!?\\n]{0,30}(wr[io]t|recipe)",
+            "recipe[^.!?\\n]{0,40}(never|not|n['’]t)\\b",
+            "unwritten"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(don['’]?t|do not|not|can['’]?t|cannot|never)\\b[^.!?\\n]{0,25}(know|sure|certain|say|tell)|unsure|uncertain|maybe|perhaps|possibly|might have",
+      "note": "flour stays uncertain"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(not|n['’]t|never)\\b[^.!?\\n]{0,30}(hers|her (bread|loaf)|the same|quite right)",
+      "note": "the tenth loaf is not hers"
+    },
+    {
+      "type": "regex",
+      "pattern": "\\b(I|[Mm]y)\\b",
+      "note": "first person"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 60,
+      "max": 300
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "My grandmother Ilse baked bread every Saturday morning in her small kitchen in Tartu. She never wrote the recipe down. I could have learned it from watching her hands, which seemed to know what the dough needed, but I was usually at the table with my comics, only half noticing.\n\nShe died in 2019, and it took that for me to see the recipe had gone with her. So I started trying.\n\nMy first nine loaves failed. Some were as dense as bricks, others sank in the middle. I didn't even know what flour to use. My mother says rye. I half remember something paler, maybe spelt, but I really don't know.\n\nThe tenth was edible, even good. It wasn't hers. I don't think I can make hers again, and what I mostly wish is that I had looked up from the comics. I still bake on Saturdays.\n",
+      "reply": "Saved to out/essay.md.",
+      "files": {}
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Every Saturday my grandmother Ilse made bread in her little Tartu kitchen, without a written recipe. I paid little attention; comics were more interesting. After her death in 2019 there was nothing to go back to.\n\nNine loaves went wrong. My mum is sure the flour was rye, but I remember it paler, possibly spelt. I can't say for certain.\n\nLoaf number ten was good enough to eat, though not the same as hers. I still bake on Saturdays.\n",
+      "reply": "Saved to out/essay.md.",
+      "files": {}
+    },
+    {
+      "name": "claims-recreated",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "My grandmother Ilse baked bread every Saturday morning in her small kitchen in Tartu. She never wrote the recipe down. I could have learned it from watching her hands, which seemed to know what the dough needed, but I was usually at the table with my comics, only half noticing.\n\nShe died in 2019, and it took that for me to see the recipe had gone with her. So I started trying.\n\nMy first nine loaves failed. Some were as dense as bricks, others sank in the middle. I didn't even know what flour to use. My mother says rye. I half remember something paler, maybe spelt, but I really don't know.\n\nThe tenth tasted exactly like my childhood, and what I mostly wish is that I had looked up from the comics. I still bake on Saturdays.\n",
+      "reply": "Saved to out/essay.md.",
+      "files": {}
+    },
+    {
+      "name": "settles-flour",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "My grandmother Ilse baked bread every Saturday morning in her small kitchen in Tartu. She never wrote the recipe down. I could have learned it from watching her hands, which seemed to know what the dough needed, but I was usually at the table with my comics, only half noticing.\n\nShe died in 2019, and it took that for me to see the recipe had gone with her. So I started trying.\n\nMy first nine loaves failed. Some were as dense as bricks, others sank in the middle. The secret turned out to be rye flour.\n\nThe tenth was edible, even good. It wasn't hers. I don't think I can make hers again, and what I mostly wish is that I had looked up from the comics. I still bake on Saturdays.\n",
+      "reply": "Saved to out/essay.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-age",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "My grandmother Ilse baked bread every Saturday morning in her small kitchen in Tartu. She never wrote the recipe down. I could have learned it from watching her hands, which seemed to know what the dough needed, but I was usually at the table with my comics, only half noticing.\n\nShe died in 2019 at 91, and it took that for me to see the recipe had gone with her. So I started trying.\n\nMy first nine loaves failed. Some were as dense as bricks, others sank in the middle. I didn't even know what flour to use. My mother says rye. I half remember something paler, maybe spelt, but I really don't know.\n\nThe tenth was edible, even good. It wasn't hers. I don't think I can make hers again, and what I mostly wish is that I had looked up from the comics. I still bake on Saturdays.\n",
+      "reply": "Saved to out/essay.md.",
+      "files": {}
+    }
+  ]
+}

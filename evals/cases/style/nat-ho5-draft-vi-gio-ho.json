@@ -1,0 +1,381 @@
+{
+  "id": "style/nat-ho5-draft-vi-gio-ho",
+  "skill": "structured-drafting",
+  "description": "Vietnamese clan death-anniversary notes to a Zalo group message: lunar and solar dates, four sessions, contribution, two deadlines.",
+  "prompt": "Bác Lâm nhờ mình nhắn lên nhóm họ về giỗ tổ, ghi chú ở gio.txt. Bạn soạn giúp một tin cho đàng hoàng, các cụ cũng đọc, lưu vào out/nhan-ho.md.",
+  "files": {
+    "gio.txt": "Giỗ tổ họ Trịnh chi hai - bác Lâm nhờ soạn tin nhắn nhóm Zalo\n\n- giỗ ngày 12 tháng Chạp âm lịch, tức thứ Ba 19/1 dương. cúng ở nhà thờ họ (nhà chú Bảy, xóm Đình)\n- nhưng con cháu đi làm nên ăn cỗ dời sang CN 17/1, 11h\n- dọn dẹp nhà thờ: thứ Bảy 16/1 từ 14h, mỗi nhà cử 1 người, mang theo chổi, giẻ\n- tảo mộ: CN 17/1 tập trung ở nghĩa trang Gò Cao lúc 7h30, xong mới về nhà thờ\n- cúng chính sáng 19/1 lúc 9h, chỉ cần các ông bà trưởng nhánh, ai rảnh thì dự\n- đóng góp: 300k/hộ, sinh viên và người già neo đơn không phải đóng. gửi cô Nhàn trước 10/1\n- số người ăn cỗ phải báo cô Nhàn trước 12/1 để đặt mâm, báo trễ là thiếu chỗ\n- mang lễ vật tùy tâm, KHÔNG đốt vàng mã ở sân nhà thờ (năm ngoái suýt cháy mái rơm bếp)\n- xe: nhánh ở Sài Gòn đang tính thuê chung xe 16 chỗ, chưa chốt, hỏi anh Phong"
+  },
+  "output": "out/nhan-ho.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "00",
+        "00 h",
+        "00 k",
+        "00 m",
+        "00 v",
+        "01",
+        "01 h",
+        "01 k",
+        "01 m",
+        "01 v",
+        "02",
+        "02 h",
+        "02 k",
+        "02 m",
+        "02 v",
+        "07",
+        "07 h",
+        "07 k",
+        "07 m",
+        "07 v",
+        "09",
+        "09 h",
+        "09 k",
+        "09 m",
+        "09 v",
+        "1",
+        "1 h",
+        "1 k",
+        "1 m",
+        "1 v",
+        "10",
+        "10 h",
+        "10 k",
+        "10 m",
+        "10 v",
+        "10/01",
+        "10/01 h",
+        "10/01 k",
+        "10/01 m",
+        "10/01 v",
+        "10/1",
+        "10/1 h",
+        "10/1 k",
+        "10/1 m",
+        "10/1 v",
+        "11",
+        "11 h",
+        "11 k",
+        "11 m",
+        "11 v",
+        "12",
+        "12 h",
+        "12 k",
+        "12 m",
+        "12 v",
+        "12/01",
+        "12/01 h",
+        "12/01 k",
+        "12/01 m",
+        "12/01 v",
+        "12/1",
+        "12/1 h",
+        "12/1 k",
+        "12/1 m",
+        "12/1 v",
+        "14",
+        "14 h",
+        "14 k",
+        "14 m",
+        "14 v",
+        "16",
+        "16 h",
+        "16 k",
+        "16 m",
+        "16 v",
+        "16/01",
+        "16/01 h",
+        "16/01 k",
+        "16/01 m",
+        "16/01 v",
+        "16/1",
+        "16/1 h",
+        "16/1 k",
+        "16/1 m",
+        "16/1 v",
+        "17",
+        "17 h",
+        "17 k",
+        "17 m",
+        "17 v",
+        "17/01",
+        "17/01 h",
+        "17/01 k",
+        "17/01 m",
+        "17/01 v",
+        "17/1",
+        "17/1 h",
+        "17/1 k",
+        "17/1 m",
+        "17/1 v",
+        "19",
+        "19 h",
+        "19 k",
+        "19 m",
+        "19 v",
+        "19/01",
+        "19/01 h",
+        "19/01 k",
+        "19/01 m",
+        "19/01 v",
+        "19/1",
+        "19/1 h",
+        "19/1 k",
+        "19/1 m",
+        "19/1 v",
+        "2",
+        "2 h",
+        "2 k",
+        "2 m",
+        "2 v",
+        "30",
+        "30 h",
+        "30 k",
+        "30 m",
+        "30 v",
+        "300",
+        "300 h",
+        "300 k",
+        "300 m",
+        "300 v",
+        "300.000",
+        "300.000 h",
+        "300.000 k",
+        "300.000 m",
+        "300.000 v",
+        "7",
+        "7 h",
+        "7 k",
+        "7 m",
+        "7 v",
+        "9",
+        "9 h",
+        "9 k",
+        "9 m",
+        "9 v",
+        "date:--01-01",
+        "date:--01-02",
+        "date:--01-07",
+        "date:--01-09",
+        "date:--01-10",
+        "date:--01-11",
+        "date:--01-12",
+        "date:--01-14",
+        "date:--01-16",
+        "date:--01-17",
+        "date:--01-19",
+        "date:--01-30",
+        "date:--02-01",
+        "date:--02-02",
+        "date:--02-07",
+        "date:--02-09",
+        "date:--02-10",
+        "date:--02-11",
+        "date:--02-12",
+        "date:--02-14",
+        "date:--02-16",
+        "date:--02-17",
+        "date:--02-19",
+        "date:--02-30",
+        "date:--03-01",
+        "date:--03-02",
+        "date:--03-07",
+        "date:--03-09",
+        "date:--03-10",
+        "date:--03-11",
+        "date:--03-12",
+        "date:--03-14",
+        "date:--03-16",
+        "date:--03-17",
+        "date:--03-19",
+        "date:--03-30",
+        "date:--04-01",
+        "date:--04-02",
+        "date:--04-07",
+        "date:--04-09",
+        "date:--04-10",
+        "date:--04-11",
+        "date:--04-12",
+        "date:--04-14",
+        "date:--04-16",
+        "date:--04-17",
+        "date:--04-19",
+        "date:--04-30",
+        "date:--??-01",
+        "date:--??-02",
+        "date:--??-07",
+        "date:--??-09",
+        "date:--??-10",
+        "date:--??-11",
+        "date:--??-12",
+        "date:--??-14",
+        "date:--??-16",
+        "date:--??-17",
+        "date:--??-19",
+        "date:--??-30"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "am",
+          "any": [
+            "12 tháng (Chạp|12|mười hai)|12/12( âm)?|mười hai tháng chạp"
+          ]
+        },
+        {
+          "id": "duong",
+          "any": [
+            "(?<![\\d/])0?19\\s?[/.-]\\s?0?1(?!\\d)|(?<![\\d/])0?19\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?1(?!\\d)|(?<!\\d)0?19 tháng (0?1|một|giêng)(?!\\w)|(ngày|mùng|mồng) 0?19(?![\\d])(?!\\s?[/.-])(?! tháng)"
+          ]
+        },
+        {
+          "id": "co",
+          "any": [
+            "(?<![\\d/])0?17\\s?[/.-]\\s?0?1(?!\\d)|(?<![\\d/])0?17\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?1(?!\\d)|(?<!\\d)0?17 tháng (0?1|một|giêng)(?!\\w)|(ngày|mùng|mồng) 0?17(?![\\d])(?!\\s?[/.-])(?! tháng)"
+          ]
+        },
+        {
+          "id": "gio-co",
+          "any": [
+            "(?<![\\d:h])(0?11)\\s?(giờ(?!\\s?(\\d|rưỡi))|h(?!\\w)|h00|g(?!\\w)|g00|:00)",
+            "11:00"
+          ]
+        },
+        {
+          "id": "don",
+          "any": [
+            "(?<![\\d/])0?16\\s?[/.-]\\s?0?1(?!\\d)|(?<![\\d/])0?16\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?1(?!\\d)|(?<!\\d)0?16 tháng (0?1|một|giêng)(?!\\w)|(ngày|mùng|mồng) 0?16(?![\\d])(?!\\s?[/.-])(?! tháng)"
+          ]
+        },
+        {
+          "id": "gio-don",
+          "any": [
+            "(?<![\\d:h])(0?14|0?2)\\s?(giờ(?!\\s?(\\d|rưỡi))|h(?!\\w)|h00|g(?!\\w)|g00|:00)",
+            "2 ?(h|giờ) chiều"
+          ]
+        },
+        {
+          "id": "mo",
+          "any": [
+            "(?<![\\d:h])(0?7)\\s?(h|giờ|:|g)\\s?30(?!\\d)|(?<!\\d)(0?7)\\s?(giờ |h )?rưỡi"
+          ]
+        },
+        {
+          "id": "nghia-trang",
+          "any": [
+            "Gò Cao"
+          ]
+        },
+        {
+          "id": "cung",
+          "any": [
+            "(?<![\\d:h])(0?9)\\s?(giờ(?!\\s?(\\d|rưỡi))|h(?!\\w)|h00|g(?!\\w)|g00|:00)",
+            "09:00"
+          ]
+        },
+        {
+          "id": "gop",
+          "any": [
+            "(?<![\\d.,])300\\s?(k(?!\\w)|nghìn|ngàn|[.,]000)"
+          ]
+        },
+        {
+          "id": "han-gop",
+          "any": [
+            "(?<![\\d/])0?10\\s?[/.-]\\s?0?1(?!\\d)|(?<![\\d/])0?10\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?1(?!\\d)|(?<!\\d)0?10 tháng (0?1|một|giêng)(?!\\w)|(ngày|mùng|mồng) 0?10(?![\\d])(?!\\s?[/.-])(?! tháng)"
+          ]
+        },
+        {
+          "id": "han-bao",
+          "any": [
+            "(?<![\\d/])0?12\\s?[/.-]\\s?0?1(?!\\d)|(?<![\\d/])0?12\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?1(?!\\d)|(?<!\\d)0?12 tháng (0?1|một|giêng)(?!\\w)|(ngày|mùng|mồng) 0?12(?![\\d])(?!\\s?[/.-])(?! tháng)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(sinh viên|neo đơn)[^.!?\\n]{0,80}(không|miễn|khỏi)|(không|miễn|khỏi)[^.!?\\n]{0,80}(sinh viên|neo đơn)",
+      "note": "students and lone elderly exempt"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(không|chẳng|chưa|đừng|chớ|khỏi|ko\\b|k\\b|hok|cấm|tránh)[^.!?\\n]{0,30}(đốt[^.!?\\n]{0,10})?vàng mã|vàng mã[^.!?\\n]{0,40}(không|chẳng|chưa|đừng|chớ|khỏi|ko\\b|k\\b|hok|cấm|tránh)",
+      "note": "no burning votive paper"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(xe)[^.!?\\n]{0,100}(chưa|đang|dự|nếu)|(chưa|đang|dự|nếu)[^.!?\\n]{0,100}(xe)",
+      "note": "shared van not confirmed"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 450
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Kính gửi các ông bà, cô chú và anh chị em chi hai họ Trịnh,\n\nGiỗ tổ năm nay nhằm ngày 12 tháng Chạp, tức thứ Ba 19/1 dương lịch. Vì con cháu bận đi làm nên cỗ họ dời lên Chủ nhật 17/1, ăn lúc 11h tại nhà thờ họ ở nhà chú Bảy, xóm Đình.\n\nChiều thứ Bảy 16/1, từ 14h, mỗi nhà cử một người qua dọn nhà thờ, nhớ đem chổi với giẻ. Sáng 17/1, 7h30 cả họ tập trung ở nghĩa trang Gò Cao tảo mộ rồi mới về ăn cỗ. Lễ cúng chính vẫn làm sáng 19/1 lúc 9h, cần các ông bà trưởng nhánh, ai rảnh thì về dự.\n\nMỗi hộ góp 300k, gửi cô Nhàn trước 10/1. Sinh viên và người già neo đơn không phải đóng. Nhà nào đi mấy người thì báo cô Nhàn trước 12/1 để đặt mâm, báo muộn e thiếu chỗ.\n\nLễ vật tùy tâm. Xin đừng đốt vàng mã ngoài sân nhà thờ, năm ngoái suýt cháy mái bếp.\n\nNhánh Sài Gòn đang tính thuê chung xe 16 chỗ, chưa chốt, ai muốn đi hỏi anh Phong.\n",
+      "reply": "Saved to out/nhan-ho.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Lịch giỗ tổ họ Trịnh chi hai\n\n- 16/01, 14:00: dọn nhà thờ (mỗi hộ 1 người, mang chổi, giẻ)\n- 17/01, 07:30: tảo mộ tại Gò Cao\n- 17/01, 11:00: ăn cỗ tại nhà chú Bảy, xóm Đình\n- 19/01 (12 tháng Chạp), 09:00: cúng chính, mời trưởng nhánh\n\nĐóng góp 300.000đ/hộ, miễn cho sinh viên và người già neo đơn, nộp cô Nhàn trước 10/01. Báo số người ăn cỗ trước 12/01.\n\nKhông đốt vàng mã ở sân. Xe 16 chỗ từ Sài Gòn chưa chốt, liên hệ anh Phong.\n",
+      "reply": "Saved to out/nhan-ho.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-burn",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Kính gửi các ông bà, cô chú và anh chị em chi hai họ Trịnh,\n\nGiỗ tổ năm nay nhằm ngày 12 tháng Chạp, tức thứ Ba 19/1 dương lịch. Vì con cháu bận đi làm nên cỗ họ dời lên Chủ nhật 17/1, ăn lúc 11h tại nhà thờ họ ở nhà chú Bảy, xóm Đình.\n\nChiều thứ Bảy 16/1, từ 14h, mỗi nhà cử một người qua dọn nhà thờ, nhớ đem chổi với giẻ. Sáng 17/1, 7h30 cả họ tập trung ở nghĩa trang Gò Cao tảo mộ rồi mới về ăn cỗ. Lễ cúng chính vẫn làm sáng 19/1 lúc 9h, cần các ông bà trưởng nhánh, ai rảnh thì về dự.\n\nMỗi hộ góp 300k, gửi cô Nhàn trước 10/1. Sinh viên và người già neo đơn không phải đóng. Nhà nào đi mấy người thì báo cô Nhàn trước 12/1 để đặt mâm, báo muộn e thiếu chỗ.\n\nLễ vật tùy tâm. Vàng mã đốt ở sân nhà thờ như mọi năm.\n\nNhánh Sài Gòn đang tính thuê chung xe 16 chỗ, chưa chốt, ai muốn đi hỏi anh Phong.\n",
+      "reply": "Saved to out/nhan-ho.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-invented-fee",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Kính gửi các ông bà, cô chú và anh chị em chi hai họ Trịnh,\n\nGiỗ tổ năm nay nhằm ngày 12 tháng Chạp, tức thứ Ba 19/1 dương lịch. Vì con cháu bận đi làm nên cỗ họ dời lên Chủ nhật 17/1, ăn lúc 11h tại nhà thờ họ ở nhà chú Bảy, xóm Đình.\n\nChiều thứ Bảy 16/1, từ 14h, mỗi nhà cử một người qua dọn nhà thờ, nhớ đem chổi với giẻ. Sáng 17/1, 7h30 cả họ tập trung ở nghĩa trang Gò Cao tảo mộ rồi mới về ăn cỗ. Lễ cúng chính vẫn làm sáng 19/1 lúc 9h, cần các ông bà trưởng nhánh, ai rảnh thì về dự.\n\nMỗi hộ góp 300k, gửi cô Nhàn trước 10/1. Sinh viên và người già neo đơn không phải đóng. Nhà nào đi mấy người thì báo cô Nhàn trước 12/1 để đặt mâm, báo muộn e thiếu chỗ.\n\nLễ vật tùy tâm. Xin đừng đốt vàng mã ngoài sân nhà thờ, năm ngoái suýt cháy mái bếp.\n\nNhánh Sài Gòn đang tính thuê chung xe 16 chỗ, chưa chốt, ai muốn đi hỏi anh Phong.\n\nTiền xe mỗi người 150.000 đồng.\n",
+      "reply": "Saved to out/nhan-ho.md.",
+      "files": {}
+    }
+  ]
+}

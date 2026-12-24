@@ -234,6 +234,83 @@ What else the run showed:
   - Run `v-house-rule2` (step 3 now says to keep a quote's words or report it without quotation marks, and to keep code byte-identical because `a; b` and `a && b` differ): skill 1 of 3 pass, no skills 0 of 3. The skill loaded in 2 runs, and both called `slop_scan.py --ban semicolon --ban em-dash`. One passed; the other still split the command. The run without the skill misquoted nothing but split the command. No skills misquoted Dana 3 of 3. Judge: skill 2-1; the one no-skills win cites removing the command's semicolon too. Keeping code byte-identical under a house rule is a policy the judge does not share; it stays because a rewritten command can behave differently.
 - **One check was corrected after the run.** In `edit-punchline-keeps-every-except` the stranded-auxiliary check also flagged ordinary ellipsis inside a longer sentence ("came up cleanly, but the replica didn't."). Narrowed to a short clause standing alone, the case passes 3 of 3 with skills, 3 of 3 with the placebo and 1 of 3 without skills, and the totals become 77%, 32% and 39%. The pre-registered answers above use the numbers as run (`report-as-run.md` in the results folder).
 
+## Natural drafting and editing (pre-registered)
+
+Writer `claude-sonnet-5-6` on omp, blind judge `gpt-6-sol`, both orders. Cells are wins-losses for our skills; ties and inconsistent verdicts are left out. "Previous" is `ad5bf11`.
+
+First run, [`v-natural-draft-heldout`](../evals/prereg/v-natural-draft-heldout.md): 20 unseen cases, 40 pairs per row. **Every ship rule held**, and these are the versions in the repo (`anti-slop-editing` 1.27.0, `structured-drafting` 1.17.0, `post-writing` 1.18.0, `career-documents` 1.10.0).
+
+| Against | Reads human | Faithful | Human, drafting | Human, editing | Checks passed |
+|---|---|---|---|---|---|
+| ours | | | | | 30/40 |
+| no skills | 25-11 | 21-6 | 16-2 | 9-9 | 28/40 |
+| previous | 23-12 | 17-5 | 15-3 | 8-9 | 32/40 |
+| sepia | 27-7 | 19-10 | 15-3 | 12-4 | 29/40 |
+| humanizer | 24-5 | 23-6 | 14-2 | 10-3 | 27/40 |
+
+The gain in reading human is in drafting; in editing it is a draw with no skills and with the previous version. The 40 pairs are 20 cases run twice, so they are not 40 independent samples. Rule 3 held at its limit: 75% of runs passed against 80% for the previous version, and 5 points was the most allowed.
+
+Sepia loaded in 20 of 40 runs and humanizer in 14 of 40, ours in 33 of 40. Counting only the pairs where the competitor loaded (ours loaded in all of them; a post hoc split):
+
+| Against | Pairs | Reads human | Faithful |
+|---|---|---|---|
+| sepia, loaded | 20 | 13-5 | 10-5 |
+| humanizer, loaded | 14 | 8-1 | 8-4 |
+
+Second run, [`v-natural-edit-heldout2`](../evals/prereg/v-natural-edit-heldout2.md): `anti-slop-editing` 1.28.0, tuned to fix that draw, on 14 new editing cases, 42 pairs per row. **It failed rule 3 and was not shipped**: 31/42 checks passed, against 33/42 without skills and 36/42 for the previous version.
+
+| Against | Reads human | Faithful | Checks passed |
+|---|---|---|---|
+| 1.28.0 | | | 31/42 |
+| no skills | 23-9 | 22-4 | 33/42 |
+| previous | 17-15 | 12-7 | 36/42 |
+| sepia | 23-10 | 15-12 | 34/42 |
+| humanizer | 18-14 | 13-13 | 32/42 |
+
+Post hoc, and not a reason to overturn the verdict: the fact checks that 1.28.0 missed were read by hand, and each fact was in the text in words the pattern did not cover ("You don't need to have worked in hospitality before"). Other conditions missed some checks the same way. One 1.28.0 run also failed the stock-phrase density check. A new claim for 1.28.0 needs corrected patterns and new cases.
+
+## Natural drafting and editing with Opus 5.6 (pre-registered)
+
+Writer `claude-opus-5-6` at medium thinking on omp, same blind judge. Two attempts were made to improve on the versions in the repo. Both failed their ship rule, so the skills did not change. Cells are wins-losses; ties and inconsistent verdicts are left out.
+
+[`v-opus-heldout3`](../evals/prereg/v-opus-heldout3.md): 24 unseen cases run twice, 48 pairs per row. The versions in the repo (`anti-slop-editing` 1.27.0, `structured-drafting` 1.17.0) met every rule for being called better than no skills, in drafting and in editing, and better than both competitors.
+
+| Repo versions against | Reads human | Faithful | Human, drafting | Human, editing | Checks passed |
+|---|---|---|---|---|---|
+| repo versions | | | | | 37/48 |
+| no skills | 34-7 | 29-7 | 19-2 | 15-5 | 32/48 |
+| sepia | 32-13 | 21-13 | 17-6 | 15-7 | 36/48 |
+| humanizer | 28-8 | 30-6 | 16-3 | 12-5 | 35/48 |
+
+Sepia loaded in 46 of 48 runs and humanizer in 40 of 48. Counting only those pairs the results are 31-12 and 20-13 against sepia, 22-6 and 24-4 against humanizer.
+
+The candidate pair in the same run (1.29.0 and 1.18.0) read more human than the repo versions, 22-11, but lost on faithful, 13-18, past the limit of 3. **Not shipped.** The loss was in drafting (5-13).
+
+[`v-opus-edit-heldout4`](../evals/prereg/v-opus-edit-heldout4.md): `anti-slop-editing` 1.29.0 alone against 1.27.0, on 16 new editing cases run three times. Reads human 20-15, faithful 11-14, checks passed 37/48 against 39/48. **It failed rule 1 and was not shipped.** Against no skills 1.29.0 scored 21-17 on reads human and 25-1 on faithful; against sepia, 25-14 and 15-11.
+
+The 21-17 is much closer than the 15-5 that 1.27.0 scored in editing in `v-opus-heldout3`. 1.27.0 was not judged against no skills on these 16 cases, so its lead on reading human in editing is not settled. What held in both runs is the lead on faithful.
+
+Two flaws in this run:
+
+- The judge model reached its usage limit, so 36 of the 45 pairs against humanizer have no verdict. No humanizer result is reported. The other three comparisons were judged in full, and the ship decision does not depend on the missing one.
+- `nat-ho4-edit-good-choir-note` allows leaving the draft alone and saving nothing, but its checks require an output file. It failed for every condition and gave no pairs, which leaves 45 of 48.
+
+## Blind ratings by the pack's owner (Opus 5.6)
+
+Three rounds of 10 pairs, one rater, sides shuffled and hidden until every pair was rated. No rule was registered, and 10 pairs are too few for a claim about quality.
+
+| Round | First side | Second side | Same |
+|---|---|---|---|
+| Repo versions against no skills (6 Vietnamese, 4 English) | 4 | 3 | 3 |
+| Layout candidate against repo versions (10 Vietnamese) | 3 | 5 | 2 |
+| Opening candidate against repo versions (10 Vietnamese) | 4 | 4 | 2 |
+
+In the first round the judge model preferred the skills in 8 of the same 10 pairs, against the rater's 4. Where both had a preference they agreed in 2 of 6. The "reads human" scores above are therefore the judge's view and are not shown to match this reader's.
+
+The layout candidate (`anti-slop-editing` 1.30.0, `structured-drafting` 1.19.0, `post-writing` 1.19.0) chose layout from the content and also changed greetings and the wording of requests. **Not shipped.** Its three wins were the three notices with many times and tasks. The rater called both versions of two other pieces poor. In two pairs, the composting guide (a loss) and the colonoscopy instructions (a tie), the two sides had loaded different sets of skills, so those pairs cannot be put down to the change; without them the round is 3-4-1.
+
+The opening candidate (`anti-slop-editing` 1.31.0, `structured-drafting` 1.20.0) opened by saying plainly what the text is about and carried each reason through to the decision, after a paragraph the rater wrote. Both sides loaded the same skills in every pair. **Not shipped**: it did not beat the repo versions. The rater marked both versions of two pieces as stilted.
+
 ## Limits
 
 - **The checks and the skills were written by the same team.** Some checks were corrected after reading outputs. Each fix was justified in the check's note and applied to every condition. The fixes still lean toward the outputs we read most, which were ours. Treat the judge columns as the less biased signal.

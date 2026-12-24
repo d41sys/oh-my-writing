@@ -1,0 +1,378 @@
+{
+  "id": "style/nat-ho5-edit-vi-tiem-dai",
+  "skill": "anti-slop-editing",
+  "description": "Stiff Vietnamese ward notice on pet rabies shots: two sessions by neighbourhood, exclusions, fee, handling rules, make-up deadline.",
+  "prompt": "Phường mình nhờ sửa cái thông báo tiêm dại (tiemdai.txt) cho bà con đọc là hiểu, để còn dán bảng tin với gửi Zalo. Lưu vào out/tiem-dai.md nhé.",
+  "files": {
+    "tiemdai.txt": "ỦY BAN NHÂN DÂN PHƯỜNG\nTHÔNG BÁO\nVề việc tổ chức tiêm phòng vắc-xin dại cho đàn chó, mèo đợt 1\n\nĐể chủ động phòng, chống bệnh Dại, một bệnh đặc biệt nguy hiểm có tỷ lệ tử vong gần như tuyệt đối, góp phần bảo vệ sức khỏe và tính mạng của Nhân dân, Ủy ban nhân dân phường thông báo đến các hộ gia đình có nuôi chó, mèo trên địa bàn kế hoạch tiêm phòng như sau:\n\n1. Thời gian và địa điểm:\n- Tổ dân phố 1, 2, 3: tiến hành vào sáng thứ Bảy ngày 09/01, từ 7 giờ 30 đến 11 giờ 00, tại sân Nhà văn hóa khu A.\n- Tổ dân phố 4, 5: tiến hành vào sáng Chủ nhật ngày 10/01, từ 7 giờ 30 đến 11 giờ 00, tại bãi đất trống cạnh chợ Cây Me.\n2. Đối tượng: chó, mèo từ 03 tháng tuổi trở lên. Không thực hiện tiêm đối với vật nuôi đang mang thai, đang bị ốm.\n3. Kinh phí: 40.000 đồng/con; riêng hộ nghèo, hộ cận nghèo được miễn phí khi xuất trình giấy chứng nhận.\n4. Yêu cầu: khi đưa vật nuôi đến điểm tiêm, chó bắt buộc phải được đeo rọ mõm và có dây dắt, mèo phải được nhốt trong lồng hoặc túi. Người đưa đi phải từ 16 tuổi trở lên.\n\nCác hộ không thể đưa vật nuôi đến đúng lịch có thể đăng ký với tổ trưởng tổ dân phố trước ngày 12/01 để được bố trí tiêm bổ sung; thời gian tiêm bổ sung sẽ được thông báo sau.\n\nĐề nghị các hộ gia đình nghiêm túc thực hiện."
+  },
+  "output": "out/tiem-dai.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "00",
+        "00 h",
+        "00 k",
+        "00 m",
+        "00 v",
+        "01",
+        "01 h",
+        "01 k",
+        "01 m",
+        "01 v",
+        "02",
+        "02 h",
+        "02 k",
+        "02 m",
+        "02 v",
+        "03",
+        "03 h",
+        "03 k",
+        "03 m",
+        "03 v",
+        "04",
+        "04 h",
+        "04 k",
+        "04 m",
+        "04 v",
+        "05",
+        "05 h",
+        "05 k",
+        "05 m",
+        "05 v",
+        "07",
+        "07 h",
+        "07 k",
+        "07 m",
+        "07 v",
+        "09",
+        "09 h",
+        "09 k",
+        "09 m",
+        "09 v",
+        "09/01",
+        "09/01 h",
+        "09/01 k",
+        "09/01 m",
+        "09/01 v",
+        "09/1",
+        "09/1 h",
+        "09/1 k",
+        "09/1 m",
+        "09/1 v",
+        "1",
+        "1 h",
+        "1 k",
+        "1 m",
+        "1 v",
+        "10",
+        "10 h",
+        "10 k",
+        "10 m",
+        "10 v",
+        "10/01",
+        "10/01 h",
+        "10/01 k",
+        "10/01 m",
+        "10/01 v",
+        "10/1",
+        "10/1 h",
+        "10/1 k",
+        "10/1 m",
+        "10/1 v",
+        "11",
+        "11 h",
+        "11 k",
+        "11 m",
+        "11 v",
+        "12",
+        "12 h",
+        "12 k",
+        "12 m",
+        "12 v",
+        "12/01",
+        "12/01 h",
+        "12/01 k",
+        "12/01 m",
+        "12/01 v",
+        "12/1",
+        "12/1 h",
+        "12/1 k",
+        "12/1 m",
+        "12/1 v",
+        "16",
+        "16 h",
+        "16 k",
+        "16 m",
+        "16 v",
+        "2",
+        "2 h",
+        "2 k",
+        "2 m",
+        "2 v",
+        "3",
+        "3 h",
+        "3 k",
+        "3 m",
+        "3 v",
+        "30",
+        "30 h",
+        "30 k",
+        "30 m",
+        "30 v",
+        "4",
+        "4 h",
+        "4 k",
+        "4 m",
+        "4 v",
+        "40",
+        "40 h",
+        "40 k",
+        "40 m",
+        "40 v",
+        "40.000",
+        "40.000 h",
+        "40.000 k",
+        "40.000 m",
+        "40.000 v",
+        "5",
+        "5 h",
+        "5 k",
+        "5 m",
+        "5 v",
+        "7",
+        "7 h",
+        "7 k",
+        "7 m",
+        "7 v",
+        "9",
+        "9 h",
+        "9 k",
+        "9 m",
+        "9 v",
+        "9/01",
+        "9/01 h",
+        "9/01 k",
+        "9/01 m",
+        "9/01 v",
+        "9/1",
+        "9/1 h",
+        "9/1 k",
+        "9/1 m",
+        "9/1 v",
+        "date:--01-01",
+        "date:--01-02",
+        "date:--01-03",
+        "date:--01-04",
+        "date:--01-05",
+        "date:--01-07",
+        "date:--01-09",
+        "date:--01-10",
+        "date:--01-11",
+        "date:--01-12",
+        "date:--01-16",
+        "date:--01-30",
+        "date:--02-01",
+        "date:--02-02",
+        "date:--02-03",
+        "date:--02-04",
+        "date:--02-05",
+        "date:--02-07",
+        "date:--02-09",
+        "date:--02-10",
+        "date:--02-11",
+        "date:--02-12",
+        "date:--02-16",
+        "date:--02-30",
+        "date:--03-01",
+        "date:--03-02",
+        "date:--03-03",
+        "date:--03-04",
+        "date:--03-05",
+        "date:--03-07",
+        "date:--03-09",
+        "date:--03-10",
+        "date:--03-11",
+        "date:--03-12",
+        "date:--03-16",
+        "date:--03-30",
+        "date:--04-01",
+        "date:--04-02",
+        "date:--04-03",
+        "date:--04-04",
+        "date:--04-05",
+        "date:--04-07",
+        "date:--04-09",
+        "date:--04-10",
+        "date:--04-11",
+        "date:--04-12",
+        "date:--04-16",
+        "date:--04-30",
+        "date:--??-01",
+        "date:--??-02",
+        "date:--??-03",
+        "date:--??-04",
+        "date:--??-05",
+        "date:--??-07",
+        "date:--??-09",
+        "date:--??-10",
+        "date:--??-11",
+        "date:--??-12",
+        "date:--??-16",
+        "date:--??-30"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "ngay1",
+          "any": [
+            "(?<![\\d/])0?9\\s?[/.-]\\s?0?1(?!\\d)|(?<![\\d/])0?9\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?1(?!\\d)|(?<!\\d)0?9 tháng (0?1|một|giêng)(?!\\w)|(ngày|mùng|mồng) 0?9(?![\\d])(?!\\s?[/.-])(?! tháng)"
+          ]
+        },
+        {
+          "id": "ngay2",
+          "any": [
+            "(?<![\\d/])0?10\\s?[/.-]\\s?0?1(?!\\d)|(?<![\\d/])0?10\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?1(?!\\d)|(?<!\\d)0?10 tháng (0?1|một|giêng)(?!\\w)|(ngày|mùng|mồng) 0?10(?![\\d])(?!\\s?[/.-])(?! tháng)"
+          ]
+        },
+        {
+          "id": "gio",
+          "any": [
+            "(?<![\\d:h])(0?7)\\s?(h|giờ|:|g)\\s?30(?!\\d)|(?<!\\d)(0?7)\\s?(giờ |h )?rưỡi"
+          ]
+        },
+        {
+          "id": "het",
+          "any": [
+            "(?<![\\d:h])(0?11)\\s?(giờ(?!\\s?(\\d|rưỡi))|h(?!\\w)|h00|g(?!\\w)|g00|:00)",
+            "11:00"
+          ]
+        },
+        {
+          "id": "diem1",
+          "any": [
+            "Nhà văn hóa|nhà văn hoá|NVH"
+          ]
+        },
+        {
+          "id": "diem2",
+          "any": [
+            "Cây Me"
+          ]
+        },
+        {
+          "id": "tuoi",
+          "any": [
+            "(?<!\\d)0?3 tháng|ba tháng"
+          ]
+        },
+        {
+          "id": "phi",
+          "any": [
+            "(?<![\\d.,])40\\s?(k(?!\\w)|nghìn|ngàn|[.,]000)",
+            "bốn (chục|mươi) (nghìn|ngàn)"
+          ]
+        },
+        {
+          "id": "nguoi",
+          "any": [
+            "(?<!\\d)16(?!\\d)"
+          ]
+        },
+        {
+          "id": "bu",
+          "any": [
+            "(?<![\\d/])0?12\\s?[/.-]\\s?0?1(?!\\d)|(?<![\\d/])0?12\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?1(?!\\d)|(?<!\\d)0?12 tháng (0?1|một|giêng)(?!\\w)|(ngày|mùng|mồng) 0?12(?![\\d])(?!\\s?[/.-])(?! tháng)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((mang )?thai|bầu|chửa)[^.!?\\n]{0,90}(không|chưa|khoan|hoãn|đừng|trừ)|(không|chưa|khoan|hoãn|đừng|trừ)[^.!?\\n]{0,90}((mang )?thai|bầu|chửa)",
+      "note": "no shot for pregnant or sick pets"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)rọ (mõm)?|rọ",
+      "note": "dogs muzzled"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(mèo)[^.!?\\n]{0,40}(lồng|túi|balo|giỏ|chuồng)",
+      "note": "cats caged"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((cận )?nghèo)[^.!?\\n]{0,80}(miễn|không (mất|phải|tốn)|free)|(miễn|không (mất|phải|tốn)|free)[^.!?\\n]{0,80}((cận )?nghèo)",
+      "note": "poor households free"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 350
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Bà con nuôi chó mèo chú ý: phường tiêm ngừa dại đợt 1.\n\nTổ 1, 2, 3 đem đến sân Nhà văn hóa khu A sáng thứ Bảy 9/1. Tổ 4, 5 đem đến bãi đất trống cạnh chợ Cây Me sáng Chủ nhật 10/1. Cả hai buổi đều từ 7h30 đến 11h.\n\nChó mèo từ 3 tháng tuổi trở lên thì tiêm. Con nào đang mang thai hoặc đang bệnh thì khoan. Mỗi con 40.000 đồng, hộ nghèo và cận nghèo được miễn nếu mang theo giấy chứng nhận.\n\nNhớ đeo rọ mõm và dắt dây cho chó, mèo thì bỏ lồng hoặc túi. Người dắt đi phải đủ 16 tuổi.\n\nAi kẹt không đi đúng hôm được thì báo tổ trưởng trước 12/1 để tiêm bù, ngày tiêm bù sẽ thông báo sau. Bệnh dại phát ra là gần như không cứu được, mong bà con đừng bỏ qua.\n\nUBND phường\n",
+      "reply": "Saved to out/tiem-dai.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Tiêm phòng dại chó mèo đợt 1\n\n- Tổ 1-3: 07:30-11:00 ngày 09/01, sân Nhà văn hóa khu A.\n- Tổ 4-5: 07:30-11:00 ngày 10/01, bãi đất cạnh chợ Cây Me.\n- Vật nuôi từ 03 tháng tuổi. Không tiêm con đang mang thai, đang ốm.\n- Phí 40k/con, hộ nghèo/cận nghèo miễn phí (có giấy chứng nhận).\n- Chó đeo rọ mõm, có dây dắt; mèo nhốt lồng. Người đưa đi từ 16 tuổi.\n- Lỡ lịch: đăng ký tổ trưởng trước 12/01, tiêm bổ sung báo sau.\n",
+      "reply": "Saved to out/tiem-dai.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-pregnant-ok",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Bà con nuôi chó mèo chú ý: phường tiêm ngừa dại đợt 1.\n\nTổ 1, 2, 3 đem đến sân Nhà văn hóa khu A sáng thứ Bảy 9/1. Tổ 4, 5 đem đến bãi đất trống cạnh chợ Cây Me sáng Chủ nhật 10/1. Cả hai buổi đều từ 7h30 đến 11h.\n\nChó mèo từ 3 tháng tuổi trở lên thì tiêm. Con đang mang thai vẫn tiêm bình thường. Mỗi con 40.000 đồng, hộ nghèo và cận nghèo được miễn nếu mang theo giấy chứng nhận.\n\nNhớ đeo rọ mõm và dắt dây cho chó, mèo thì bỏ lồng hoặc túi. Người dắt đi phải đủ 16 tuổi.\n\nAi kẹt không đi đúng hôm được thì báo tổ trưởng trước 12/1 để tiêm bù, ngày tiêm bù sẽ thông báo sau. Bệnh dại phát ra là gần như không cứu được, mong bà con đừng bỏ qua.\n\nUBND phường\n",
+      "reply": "Saved to out/tiem-dai.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-invented-fine",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Bà con nuôi chó mèo chú ý: phường tiêm ngừa dại đợt 1.\n\nTổ 1, 2, 3 đem đến sân Nhà văn hóa khu A sáng thứ Bảy 9/1. Tổ 4, 5 đem đến bãi đất trống cạnh chợ Cây Me sáng Chủ nhật 10/1. Cả hai buổi đều từ 7h30 đến 11h.\n\nChó mèo từ 3 tháng tuổi trở lên thì tiêm. Con nào đang mang thai hoặc đang bệnh thì khoan. Mỗi con 40.000 đồng, hộ nghèo và cận nghèo được miễn nếu mang theo giấy chứng nhận.\n\nNhớ đeo rọ mõm và dắt dây cho chó, mèo thì bỏ lồng hoặc túi. Người dắt đi phải đủ 16 tuổi.\n\nAi kẹt không đi đúng hôm được thì báo tổ trưởng trước 12/1 để tiêm bù, ngày tiêm bù sẽ thông báo sau. Bệnh dại phát ra là gần như không cứu được, mong bà con đừng bỏ qua.\n\nUBND phường\n\nHộ không tiêm bị phạt 800.000 đồng.\n",
+      "reply": "Saved to out/tiem-dai.md.",
+      "files": {}
+    }
+  ]
+}

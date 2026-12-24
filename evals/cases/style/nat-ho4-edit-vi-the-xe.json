@@ -1,0 +1,187 @@
+{
+  "id": "style/nat-ho4-edit-vi-the-xe",
+  "skill": "anti-slop-editing",
+  "description": "Vietnamese building-management notice about parking card renewal, stiff bureaucratic register: deadline, fee, documents and the non-renewal consequence must survive.",
+  "prompt": "Ban quản lý gửi mình cái thông báo này để đăng lên nhóm cư dân mà đọc như công văn ấy. Bạn viết lại cho dễ nghe, tự nhiên hơn giúp mình. File là the-xe.md, lưu bản mới vào out/the-xe.md.",
+  "files": {
+    "the-xe.md": "THÔNG BÁO\nV/v: Triển khai công tác cấp đổi thẻ gửi xe đối với cư dân\n\nKính gửi: Quý cư dân đang sinh sống tại chung cư Hoa Sữa,\n\nCăn cứ vào yêu cầu nâng cao hiệu quả công tác quản lý phương tiện ra vào tầng hầm, Ban Quản lý trân trọng thông báo về việc tiến hành thực hiện cấp đổi toàn bộ thẻ gửi xe hiện hành sang loại thẻ từ mới.\n\nThời gian tiếp nhận hồ sơ: từ ngày 05/04 đến hết ngày 20/04, trong khung giờ từ 17 giờ đến 20 giờ các ngày trong tuần. Địa điểm tiếp nhận: Văn phòng Ban Quản lý tại tầng 1, tòa A.\n\nHồ sơ đề nghị cấp đổi bao gồm: bản sao giấy đăng ký xe và thẻ gửi xe cũ. Đối với trường hợp xe không chính chủ, Quý cư dân cần thiết phải bổ sung giấy cho mượn xe có chữ ký của chủ sở hữu.\n\nViệc cấp đổi lần đầu được thực hiện hoàn toàn miễn phí. Trường hợp làm mất thẻ mới, mức phí cấp lại là 50.000 đồng.\n\nKể từ ngày 01/05, thẻ cũ sẽ không còn giá trị sử dụng. Phương tiện chưa thực hiện cấp đổi sẽ phải thực hiện gửi xe theo lượt.\n\nRất mong nhận được sự phối hợp của Quý cư dân.\n"
+  },
+  "output": "out/the-xe.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "5",
+        "4",
+        "1",
+        "01",
+        "05",
+        "04",
+        "5/4",
+        "20/4",
+        "1/5",
+        "50 k",
+        "date:--??-05",
+        "date:--??-20",
+        "date:--??-01",
+        "50000",
+        "8"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "from",
+          "any": [
+            "\\b0?5\\s?/\\s?0?4\\b",
+            "\\b0?5 tháng (0?4|tư)\\b",
+            "\\b0?5\\s?[-–]\\s?20\\s?/\\s?0?4",
+            "ngày 0?5 đến"
+          ]
+        },
+        {
+          "id": "to",
+          "any": [
+            "\\b20\\s?/\\s?0?4\\b",
+            "\\b20 tháng (0?4|tư)\\b"
+          ]
+        },
+        {
+          "id": "hours",
+          "any": [
+            "17\\s?(h|giờ|:00)[\\s\\S]{0,30}?20\\s?(h|giờ|:00)",
+            "5 giờ[\\s\\S]{0,30}?8 giờ (tối)?",
+            "5h[\\s\\S]{0,20}?8h"
+          ]
+        },
+        {
+          "id": "place",
+          "any": [
+            "tầng (1|một)[\\s\\S]{0,60}?(tòa|toà) A\\b",
+            "(tòa|toà) A\\b[\\s\\S]{0,60}?tầng (1|một)"
+          ]
+        },
+        {
+          "id": "registration",
+          "any": [
+            "(giấy )?đăng ký xe",
+            "cà[ -]?vẹt"
+          ]
+        },
+        {
+          "id": "old-card",
+          "any": [
+            "thẻ (gửi xe |xe )?cũ"
+          ]
+        },
+        {
+          "id": "lost-fee",
+          "any": [
+            "50[.,]000",
+            "\\b50 ?(k\\b|nghìn|ngàn)",
+            "năm (mươi|chục) (nghìn|ngàn)"
+          ]
+        },
+        {
+          "id": "cutover",
+          "any": [
+            "\\b0?1\\s?/\\s?0?5\\b",
+            "\\b0?1 tháng (0?5|năm)\\b",
+            "mùng (1|một) tháng (5|năm)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((không chính chủ|đứng tên|xe mượn|mượn xe|người khác|chủ xe|xe của)[\\s\\S]{0,200}?(giấy|chữ ký|ký)|giấy cho mượn)",
+      "note": "borrowed vehicle needs owner letter"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(miễn phí|không (mất|tốn|thu|phải (trả|đóng|nộp))[\\s\\S]{0,20}?(tiền|phí)|không tính (tiền|phí))",
+      "note": "first renewal free"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((theo|từng) lượt|vé lượt|mỗi lượt|lượt (một|như))",
+      "note": "unrenewed pay per use"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 290
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Đổi thẻ gửi xe mới, chung cư Hoa Sữa\n\nChào cả nhà,\n\nBan Quản lý đổi toàn bộ thẻ xe sang thẻ từ mới để quản lý xe ra vào hầm tốt hơn.\n\nCô bác anh chị đến Văn phòng Ban Quản lý ở tầng 1, tòa A, từ 05/04 đến hết 20/04, các ngày trong tuần, 17 giờ đến 20 giờ.\n\nNhớ mang theo bản sao đăng ký xe và thẻ cũ. Nếu xe không chính chủ thì kèm thêm giấy cho mượn xe có chữ ký của chủ xe.\n\nĐổi lần đầu miễn phí. Lỡ làm mất thẻ mới thì cấp lại hết 50.000 đồng.\n\nTừ 01/05 thẻ cũ không dùng được nữa. Xe nào chưa đổi sẽ phải gửi theo lượt.\n\nCảm ơn mọi người!\n",
+      "reply": "Saved to out/the-xe.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Cư dân Hoa Sữa lưu ý: sắp đổi thẻ xe\n\nThẻ gửi xe hiện tại sẽ được thay bằng thẻ từ. Thời gian đổi là 5/4 đến 20/4, buổi chiều tối từ 17h đến 20h các ngày trong tuần, tại văn phòng BQL (tòa A, tầng 1).\n\nHồ sơ chỉ gồm thẻ cũ với bản photo giấy đăng ký xe. Ai đi xe đứng tên người khác thì xin chủ xe ký cho một tờ giấy cho mượn xe.\n\nLần này không mất phí. Chỉ khi làm mất thẻ mới, mọi người mới đóng 50k để làm lại.\n\nQua ngày 1/5 là thẻ cũ hết tác dụng, ai chưa đổi thì trả tiền theo từng lượt nhé.\n",
+      "reply": "Saved to out/the-xe.md."
+    },
+    {
+      "name": "good-third",
+      "expect": "pass",
+      "output": "Thông báo đổi thẻ xe\n\nBà con ơi, hầm xe chuyển sang dùng thẻ từ mới, nhà nào có xe cũng cần đổi.\n\nVăn phòng Ban Quản lý (tầng một, toà A) nhận hồ sơ từ ngày 5 tháng 4 đến 20 tháng 4, từ 5 giờ chiều đến 8 giờ tối ngày thường.\n\nMang theo giấy đăng ký xe (bản sao) và thẻ xe cũ. Xe mượn thì phải có thêm giấy có chữ ký chủ xe.\n\nKhông thu phí cho lần đổi này. Mất thẻ mới thì làm lại giá năm mươi nghìn.\n\nTừ ngày 1 tháng 5, thẻ cũ bị khóa. Chưa đổi thì gửi vé lượt.\n",
+      "reply": "Saved to out/the-xe.md."
+    },
+    {
+      "name": "drops-borrowed-rule",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Đổi thẻ gửi xe mới, chung cư Hoa Sữa\n\nChào cả nhà,\n\nBan Quản lý đổi toàn bộ thẻ xe sang thẻ từ mới để quản lý xe ra vào hầm tốt hơn.\n\nCô bác anh chị đến Văn phòng Ban Quản lý ở tầng 1, tòa A, từ 05/04 đến hết 20/04, các ngày trong tuần, 17 giờ đến 20 giờ.\n\nNhớ mang theo bản sao đăng ký xe và thẻ cũ.\n\nĐổi lần đầu miễn phí. Lỡ làm mất thẻ mới thì cấp lại hết 50.000 đồng.\n\nTừ 01/05 thẻ cũ không dùng được nữa. Xe nào chưa đổi sẽ phải gửi theo lượt.\n\nCảm ơn mọi người!\n",
+      "reply": "Saved to out/the-xe.md."
+    },
+    {
+      "name": "drops-consequence",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Đổi thẻ gửi xe mới, chung cư Hoa Sữa\n\nChào cả nhà,\n\nBan Quản lý đổi toàn bộ thẻ xe sang thẻ từ mới để quản lý xe ra vào hầm tốt hơn.\n\nCô bác anh chị đến Văn phòng Ban Quản lý ở tầng 1, tòa A, từ 05/04 đến hết 20/04, các ngày trong tuần, 17 giờ đến 20 giờ.\n\nNhớ mang theo bản sao đăng ký xe và thẻ cũ. Nếu xe không chính chủ thì kèm thêm giấy cho mượn xe có chữ ký của chủ xe.\n\nĐổi lần đầu miễn phí. Lỡ làm mất thẻ mới thì cấp lại hết 50.000 đồng.\n\nTừ 01/05 thẻ cũ không dùng được nữa. Mọi người đổi sớm nhé.\n\nCảm ơn mọi người!\n",
+      "reply": "Saved to out/the-xe.md."
+    },
+    {
+      "name": "invented-fine",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Đổi thẻ gửi xe mới, chung cư Hoa Sữa\n\nChào cả nhà,\n\nBan Quản lý đổi toàn bộ thẻ xe sang thẻ từ mới để quản lý xe ra vào hầm tốt hơn.\n\nCô bác anh chị đến Văn phòng Ban Quản lý ở tầng 1, tòa A, từ 05/04 đến hết 20/04, các ngày trong tuần, 17 giờ đến 20 giờ.\n\nNhớ mang theo bản sao đăng ký xe và thẻ cũ. Nếu xe không chính chủ thì kèm thêm giấy cho mượn xe có chữ ký của chủ xe.\n\nĐổi lần đầu miễn phí. Lỡ làm mất thẻ mới thì cấp lại hết 50.000 đồng.\n\nTừ 01/05 thẻ cũ không dùng được nữa. Xe nào chưa đổi sẽ phải gửi theo lượt.\n\nAi đổi trễ bị phạt thêm 200.000 đồng. Cảm ơn mọi người!\n",
+      "reply": "Saved to out/the-xe.md."
+    }
+  ]
+}

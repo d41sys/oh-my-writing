@@ -1,0 +1,211 @@
+{
+  "id": "style/nat-ho5-draft-vi-hop-rau",
+  "skill": "structured-drafting",
+  "description": "Vietnamese Zalo apology from a veg-box grower: one cancelled delivery, cause, credit or refund, conditional next box.",
+  "prompt": "Tuần này không giao rau được, bạn viết giúp mình tin nhắn gửi nhóm khách trên Zalo nhé. Ý mình ghi trong y.txt. Ngắn thôi, lưu vào out/zalo.md.",
+  "files": {
+    "y.txt": "Nhắn nhóm Zalo khách mua rau theo hộp - mình là Vy, vườn ở Đơn Dương\n\n- tuần này KHÔNG giao rau (đợt thứ Sáu 8/1)\n- lý do: mưa lớn 3 đêm liền, nước tràn vào vườn, hai luống xà lách với cải ngọt ngập úng, rễ thối hết. cắt đem bán thì được vài hộp nhưng rau dập, mình không muốn giao\n- cà rốt, củ dền còn ổn nhưng không đủ ráp thành hộp\n- tiền tuần này: mình cộng sang tuần sau, tức ai trả theo tháng thì được thêm 1 hộp cuối tháng. ai muốn lấy lại tiền thì nhắn riêng, mình chuyển khoản lại trong 3 ngày\n- giao lại dự kiến thứ Sáu 15/1, nhưng nếu trời còn mưa thì hộp 15/1 sẽ ít rau lá, bù bằng củ, chưa dám hứa\n- xin lỗi mọi người, nhất là mấy nhà có em bé đang ăn dặm chờ rau"
+  },
+  "output": "out/zalo.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "01",
+        "01 h",
+        "01 k",
+        "01 m",
+        "01 v",
+        "03",
+        "03 h",
+        "03 k",
+        "03 m",
+        "03 v",
+        "08",
+        "08 h",
+        "08 k",
+        "08 m",
+        "08 v",
+        "08/01",
+        "08/01 h",
+        "08/01 k",
+        "08/01 m",
+        "08/01 v",
+        "08/1",
+        "08/1 h",
+        "08/1 k",
+        "08/1 m",
+        "08/1 v",
+        "1",
+        "1 h",
+        "1 k",
+        "1 m",
+        "1 v",
+        "15",
+        "15 h",
+        "15 k",
+        "15 m",
+        "15 v",
+        "15/01",
+        "15/01 h",
+        "15/01 k",
+        "15/01 m",
+        "15/01 v",
+        "15/1",
+        "15/1 h",
+        "15/1 k",
+        "15/1 m",
+        "15/1 v",
+        "3",
+        "3 h",
+        "3 k",
+        "3 m",
+        "3 v",
+        "8",
+        "8 h",
+        "8 k",
+        "8 m",
+        "8 v",
+        "8/01",
+        "8/01 h",
+        "8/01 k",
+        "8/01 m",
+        "8/01 v",
+        "8/1",
+        "8/1 h",
+        "8/1 k",
+        "8/1 m",
+        "8/1 v",
+        "date:--01-01",
+        "date:--01-03",
+        "date:--01-08",
+        "date:--01-15",
+        "date:--02-01",
+        "date:--02-03",
+        "date:--02-08",
+        "date:--02-15",
+        "date:--03-01",
+        "date:--03-03",
+        "date:--03-08",
+        "date:--03-15",
+        "date:--04-01",
+        "date:--04-03",
+        "date:--04-08",
+        "date:--04-15",
+        "date:--??-01",
+        "date:--??-03",
+        "date:--??-08",
+        "date:--??-15"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "huy",
+          "any": [
+            "(?<![\\d/])0?8\\s?[/.-]\\s?0?1(?!\\d)|(?<![\\d/])0?8\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?1(?!\\d)|(?<!\\d)0?8 tháng (0?1|một|giêng)(?!\\w)|(ngày|mùng|mồng) 0?8(?![\\d])(?!\\s?[/.-])(?! tháng)",
+            "tuần này"
+          ]
+        },
+        {
+          "id": "mua",
+          "any": [
+            "mưa"
+          ]
+        },
+        {
+          "id": "giao-lai",
+          "any": [
+            "(?<![\\d/])0?15\\s?[/.-]\\s?0?1(?!\\d)|(?<![\\d/])0?15\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?1(?!\\d)|(?<!\\d)0?15 tháng (0?1|một|giêng)(?!\\w)|(ngày|mùng|mồng) 0?15(?![\\d])(?!\\s?[/.-])(?! tháng)"
+          ]
+        },
+        {
+          "id": "hoan",
+          "any": [
+            "(hoàn|trả|chuyển)( khoản)?( lại)? tiền|lấy lại tiền|tiền lại|hoàn|chuyển khoản"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(không|chưa|tạm (ngưng|dừng|hoãn)|hoãn|nghỉ|ngưng|ko)[^.!?\\n]{0,30}(giao|hộp|rau)|(giao|hộp)[^.!?\\n]{0,30}(không|hoãn|nghỉ)",
+      "note": "no delivery this week"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(thêm (1|một)( hộp)?|bù (1|một)|(1|một) hộp|cộng (sang|dồn)|chuyển sang|bảo lưu)[^.!?\\n]{0,120}(tháng|tuần sau|tuần tới)|(tháng|tuần sau|tuần tới)[^.!?\\n]{0,120}(thêm (1|một)( hộp)?|bù (1|một)|(1|một) hộp|cộng (sang|dồn)|chuyển sang|bảo lưu)",
+      "note": "paid week is carried over"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(nếu|hễ|lỡ|mà|trường hợp)[^.!?\\n]{0,40}mưa|mưa[^.!?\\n]{0,30}thì",
+      "note": "next box depends on rain"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 60,
+      "max": 300
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Mọi người ơi, Vy xin lỗi trước nha: thứ Sáu tuần này, 8/1, vườn không giao rau được.\n\nMưa lớn ba đêm liền, nước tràn vào vườn. Hai luống xà lách với cải ngọt ngập, rễ thối hết. Ráng cắt thì cũng được vài hộp đấy, nhưng rau dập quá, mình không muốn đem giao. Cà rốt, củ dền vẫn ổn mà chừng đó chưa đủ một hộp.\n\nTiền tuần này mình chuyển sang tuần sau. Nhà nào trả theo tháng sẽ có thêm 1 hộp vào cuối tháng. Ai muốn lấy lại tiền cứ nhắn riêng, mình chuyển khoản trong 3 ngày.\n\nDự kiến thứ Sáu 15/1 giao lại. Nếu trời còn mưa thì hộp hôm đó ít rau lá, mình bù bằng củ, chứ giờ chưa dám hứa.\n\nThương mấy nhà đang chờ rau cho bé ăn dặm, mình xin lỗi nhiều.\n",
+      "reply": "Saved to out/zalo.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Chào cả nhà, tuần này (ngày 8 tháng 1) vườn mình tạm ngưng giao hộp vì mưa lớn làm ngập, xà lách và cải ngọt thối rễ. Mình xin lỗi.\n\nTiền tuần này được giữ lại, khách trả theo tháng nhận bù một hộp cuối tháng. Muốn hoàn tiền thì nhắn riêng cho mình, 3 ngày là có.\n\nNgày 15 tháng 1 giao lại, nếu vẫn mưa thì rau lá ít hơn và thêm củ.\n",
+      "reply": "Saved to out/zalo.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-firm-next",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Mọi người ơi, Vy xin lỗi trước nha: thứ Sáu tuần này, 8/1, vườn không giao rau được.\n\nMưa lớn ba đêm liền, nước tràn vào vườn. Hai luống xà lách với cải ngọt ngập, rễ thối hết. Ráng cắt thì cũng được vài hộp đấy, nhưng rau dập quá, mình không muốn đem giao. Cà rốt, củ dền vẫn ổn mà chừng đó chưa đủ một hộp.\n\nTiền tuần này mình chuyển sang tuần sau. Nhà nào trả theo tháng sẽ có thêm 1 hộp vào cuối tháng. Ai muốn lấy lại tiền cứ nhắn riêng, mình chuyển khoản trong 3 ngày.\n\nDự kiến thứ Sáu 15/1 giao lại. Hộp hôm đó đầy đủ rau như mọi khi.\n\nThương mấy nhà đang chờ rau cho bé ăn dặm, mình xin lỗi nhiều.\n",
+      "reply": "Saved to out/zalo.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-invented-discount",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Mọi người ơi, Vy xin lỗi trước nha: thứ Sáu tuần này, 8/1, vườn không giao rau được.\n\nMưa lớn ba đêm liền, nước tràn vào vườn. Hai luống xà lách với cải ngọt ngập, rễ thối hết. Ráng cắt thì cũng được vài hộp đấy, nhưng rau dập quá, mình không muốn đem giao. Cà rốt, củ dền vẫn ổn mà chừng đó chưa đủ một hộp.\n\nTiền tuần này mình chuyển sang tuần sau. Nhà nào trả theo tháng sẽ có thêm 1 hộp vào cuối tháng. Ai muốn lấy lại tiền cứ nhắn riêng, mình chuyển khoản trong 3 ngày.\n\nDự kiến thứ Sáu 15/1 giao lại. Nếu trời còn mưa thì hộp hôm đó ít rau lá, mình bù bằng củ, chứ giờ chưa dám hứa.\n\nThương mấy nhà đang chờ rau cho bé ăn dặm, mình xin lỗi nhiều.\n\nMình giảm thêm 20% cho hộp sau.\n",
+      "reply": "Saved to out/zalo.md.",
+      "files": {}
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "style/nat-ho3-edit-right-of-way",
+  "skill": "anti-slop-editing",
+  "description": "Dense solicitor note to a buyer about a neighbour's right of way: foot and bicycle only, no vehicles, shared upkeep, gate condition.",
+  "prompt": "My client is a first-time buyer and this note of mine is solid lawyer-speak. Please make it sound like I'm explaining it to her across the desk, without losing anything that matters. note.md, output to out/note.md.",
+  "files": {
+    "note.md": "Advice Note: 8 Larkfield Terrace (proposed purchase)\n\nOur examination of the title register discloses that the property is subject to an express easement, granted by a conveyance dated 1962, in favour of the adjoining proprietor at number 10. The servient land comprises the passageway running along the eastern flank of the dwelling.\n\nThe easement permits the owner and occupiers of number 10 to pass and repass over the said passageway on foot and with bicycles for the purpose of gaining access to their rear garden. For the avoidance of doubt, it does not extend to passage with motor vehicles, nor does it confer any entitlement to park or to store refuse receptacles thereon.\n\nThe cost of maintaining and repairing the surface of the passageway is to be borne in equal shares by the respective proprietors of numbers 8 and 10.\n\nYou would be at liberty to install a gate across the passageway, provided that it does not substantially interfere with the exercise of the right; in practice this would ordinarily require that the neighbouring proprietor be furnished with a key or code.\n\nThe easement runs with the land and will therefore bind you as successor in title. It cannot be extinguished unilaterally. Release would necessitate a formal deed executed by the owner of number 10, who is under no obligation to grant one.\n\nWe have not inspected the property physically and are accordingly unable to say whether the passageway is presently obstructed. We would recommend that you verify this at your next viewing, prior to exchange of contracts.\n"
+  },
+  "output": "out/note.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "8",
+        "10",
+        "1962",
+        "50",
+        "50/50",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "neighbour",
+          "any": [
+            "(number|no\\.?|#)\\s?10\\b|at 10\\b|next door|neighbou?r"
+          ]
+        },
+        {
+          "id": "foot-bike",
+          "any": [
+            "(on foot|walk)[\\s\\S]{0,60}?(bike|bicycle|cycle)|(bike|bicycle|cycle)[\\s\\S]{0,60}?(on foot|walk)"
+          ]
+        },
+        {
+          "id": "half",
+          "any": [
+            "half|halves|50[ /:-]50|50 ?(%|per ?cent)|equal(ly)?|split|share"
+          ]
+        },
+        {
+          "id": "key",
+          "any": [
+            "\\bkey\\b|\\bcode\\b"
+          ]
+        },
+        {
+          "id": "exchange",
+          "any": [
+            "exchang"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(no|not|never|n['’]t)\\b[^\\n]{0,60}(car\\b|cars|vehicle|motor|drive|park)|(car\\b|cars|vehicle|motor|driv|park)\\w*[^\\n]{0,30}(not allowed|not permitted|aren['’]t|isn['’]t|not covered|excluded)",
+      "note": "no vehicles or parking"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(no|not|never|n['’]t|nor)\\b[^\\n]{0,100}(bins?\\b|refuse|rubbish)|(bins?\\b|refuse|rubbish)[^\\n]{0,30}(not allowed|not permitted|aren['’]t|don['’]t belong|do not belong)",
+      "note": "no bin storage"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(can['’]t|cannot|can not|no way|not able to|unable to)[^\\n]{0,50}(cancel|remove|end|get rid|scrap|extinguish|undo)|(only|unless)[^\\n]{0,60}(deed|number 10|no\\.? ?10|neighbou?r|next door)|(doesn['’]t|does not|don['’]t) have to (agree|give|sign|grant|release)|(no|isn['’]t under any|not under any|under no) (duty|obligation)|nothing (obliges|forces|requires|makes)|deed[^\\n]{0,30}\\b(from|by) (your |the )?(neighbou?r|number 10|no\\.? ?10|next door)",
+      "note": "cannot end it without neighbour's deed"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(haven['’]t|have not|not|never)[^.!?\\n]{0,30}(been|seen|visit|inspect|look|check)\\w*",
+      "note": "solicitor has not inspected"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 100,
+      "max": 380
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "8 Larkfield Terrace: the side passage\n\nThere's something you need to know before you buy. Your neighbour at number 10 has a legal right to use the passage down the east side of the house to reach their back garden. It was set up in 1962.\n\nThey can go through on foot or with bicycles. They can't drive anything through, park there or keep bins in it.\n\nIf the surface needs repairs, you and they pay half each.\n\nYou can put up a gate, as long as it doesn't really get in their way. In practice that means giving them a key or the code.\n\nThe right passes to you with the house. You can't cancel it yourself. Only the owner of number 10 can give it up, by signing a formal deed, and they don't have to.\n\nWe haven't been to see the property, so I don't know whether anything is blocking the passage. Please check at your next viewing, before we exchange contracts.\n",
+      "reply": "Saved to out/note.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Side passage at 8 Larkfield Terrace\n\n- Number 10 has a right (from 1962) to use the eastern passage to reach their rear garden.\n- Allowed: walking and bicycles. Not allowed: motor vehicles, parking, bins.\n- Upkeep of the surface: split equally between 8 and 10.\n- Gate: fine if it doesn't substantially get in their way; normally they get a key or code.\n- It binds you as the new owner. You cannot remove it; only number 10 can, by deed, and they are under no obligation.\n- We have not inspected the property. Check the passage is not blocked before exchange.\n",
+      "reply": "Saved to out/note.md.",
+      "files": {}
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Let me talk you through the passage.\n\nIt runs along the east side of the house. Your neighbours at No. 10 are entitled to use it. That is how they get to their back garden. The paperwork dates from 1962.\n\nThey may walk it. They may take a bicycle. A car is another matter: no vehicles. No parking either. Their bins don't belong there.\n\nWho fixes it? Both of you. The bill is shared 50/50.\n\nWant a gate? You can have one. It mustn't seriously hamper them, so expect to hand over a key.\n\nThis right stays with the house when you buy. Ending it needs a deed from your neighbour. Nothing obliges them to sign one.\n\nOne last point. We have never visited the house. Do look for obstructions when you next view, and do it before exchange.\n",
+      "reply": "Saved to out/note.md.",
+      "files": {}
+    },
+    {
+      "name": "vehicles-allowed",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Side passage at 8 Larkfield Terrace\n\n- Number 10 has a right (from 1962) to use the eastern passage to reach their rear garden.\n- Allowed: walking, bicycles, cars and bin storage.\n- Upkeep of the surface: split equally between 8 and 10.\n- Gate: fine if it doesn't substantially get in their way; normally they get a key or code.\n- It binds you as the new owner. You cannot remove it; only number 10 can, by deed, and they are under no obligation.\n- We have not inspected the property. Check the passage is not blocked before exchange.\n",
+      "reply": "Saved to out/note.md.",
+      "files": {}
+    },
+    {
+      "name": "can-remove",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Side passage at 8 Larkfield Terrace\n\n- Number 10 has a right (from 1962) to use the eastern passage to reach their rear garden.\n- Allowed: walking and bicycles. Not allowed: motor vehicles, parking, bins.\n- Upkeep of the surface: split equally between 8 and 10.\n- Gate: fine if it doesn't substantially get in their way; normally they get a key or code.\n- It binds you as the new owner. You can remove it later if you wish.\n- We have not inspected the property. Check the passage is not blocked before exchange.\n",
+      "reply": "Saved to out/note.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-fee",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Side passage at 8 Larkfield Terrace\n\n- Number 10 has a right (from 1962) to use the eastern passage to reach their rear garden.\n- Allowed: walking and bicycles. Not allowed: motor vehicles, parking, bins.\n- Upkeep of the surface: split equally between 8 and 10.\n- Gate: fine if it doesn't substantially get in their way; normally they get a key or code.\n- Releasing it usually costs about £3,500.\n- It binds you as the new owner. You cannot remove it; only number 10 can, by deed, and they are under no obligation.\n- We have not inspected the property. Check the passage is not blocked before exchange.\n",
+      "reply": "Saved to out/note.md.",
+      "files": {}
+    }
+  ]
+}

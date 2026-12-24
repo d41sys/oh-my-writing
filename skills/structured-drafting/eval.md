@@ -63,7 +63,8 @@ Answer each check pass or fail. Fix every failure before returning.
 ## Hand-off
 
 34. Does the final note say what was not verified and which sibling skill to run next (`evidence-grounded-writing`, `anti-slop-editing`, `author-voice`, `independent-review`)?
-35. Does the draft read as the author wrote it: no headings in a text under about 400 words or in an email, letter or post, plain transitions with no signposting or analysis labels, prose for fewer than about four items, the author's own person and register, and each caveat or limit stated once at the claim it limits?
+35. Read the draft aloud. Does any paragraph go fact, fact, fact in sentences of one length, with no word saying how they relate? Join what the material joins. Is any limit worded like a contract clause? Is every date, weekday, year, deadline and request to the reader in the notes as written, none worked out or added?
+36. Does the draft read as the author wrote it: no headings in a text under about 400 words or in an email, letter or post, plain transitions with no signposting or analysis labels, prose for fewer than about four items, the author's own person and register, and each caveat or limit stated once at the claim it limits?
 
 ## Final read
 

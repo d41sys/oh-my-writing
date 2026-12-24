@@ -48,7 +48,7 @@ SLOP_PROFILES = {"casual", "professional", "technical", "academic"}
 JUDGE_MODES = {"visual", "style", "reader"}
 
 FACT_CATEGORIES = {"numbers", "negations", "certainty", "scope", "names", "urls", "code", "code_blocks",
-                   "quotes", "citations"}
+                   "quotes", "citations", "cli_flags"}
 COUNTED = {"negations", "certainty", "scope"}
 MARKER_KINDS = ["ASK AUTHOR", "VERIFY", "UNTESTED"]
 CHECK_FIELDS = {

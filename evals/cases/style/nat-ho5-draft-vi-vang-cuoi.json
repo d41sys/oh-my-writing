@@ -1,0 +1,222 @@
+{
+  "id": "style/nat-ho5-draft-vi-vang-cuoi",
+  "skill": "structured-drafting",
+  "description": "Vietnamese notes to a personal message to a close friend: missing her wedding, reason, dress offer, gift courier, privacy request.",
+  "prompt": "Mình phải báo với nhỏ bạn thân là không về đám cưới nó được, khó mở lời quá. Ý mình ghi ở ngoc.txt, bạn viết giúp một tin nhắn xưng hô thân mật, lưu vào out/nhan-ngoc.md.",
+  "files": {
+    "ngoc.txt": "Nhắn cho Ngọc (bạn thân hồi đại học, cưới ngày 24/1 ở Cần Thơ)\n\n- mình không về dự được. lý do thật: ba mổ thay khớp háng ngày 22/1 ở BV Chợ Rẫy, mẹ lớn tuổi không trông nổi, em trai đang ở Nhật\n- báo trễ vì mới có lịch mổ hôm qua, mình còn cố xoay mà không được\n- xin lỗi, hồi đó hứa làm phù dâu\n- áo phù dâu đã may rồi, hỏi Ngọc có muốn mình gửi cho bé Trâm (em họ Ngọc) mặc thay không, size M hai đứa gần bằng nhau\n- quà: mình gửi qua anh Khoa mang về, anh đi xe tối 23/1. đừng chuyển lại\n- sau Tết (khoảng cuối tháng 2) nếu ba đi lại được thì mình xuống Cần Thơ thăm vợ chồng, chưa dám chắc\n- đừng kể chuyện ba mổ lên nhóm lớp, ba không muốn người ta thăm hỏi\n- chúc hạnh phúc, nhớ gửi hình"
+  },
+  "output": "out/nhan-ngoc.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "01",
+        "01 h",
+        "01 k",
+        "01 m",
+        "01 v",
+        "02",
+        "02 h",
+        "02 k",
+        "02 m",
+        "02 v",
+        "1",
+        "1 h",
+        "1 k",
+        "1 m",
+        "1 v",
+        "2",
+        "2 h",
+        "2 k",
+        "2 m",
+        "2 v",
+        "22",
+        "22 h",
+        "22 k",
+        "22 m",
+        "22 v",
+        "22/01",
+        "22/01 h",
+        "22/01 k",
+        "22/01 m",
+        "22/01 v",
+        "22/1",
+        "22/1 h",
+        "22/1 k",
+        "22/1 m",
+        "22/1 v",
+        "23",
+        "23 h",
+        "23 k",
+        "23 m",
+        "23 v",
+        "23/01",
+        "23/01 h",
+        "23/01 k",
+        "23/01 m",
+        "23/01 v",
+        "23/1",
+        "23/1 h",
+        "23/1 k",
+        "23/1 m",
+        "23/1 v",
+        "24",
+        "24 h",
+        "24 k",
+        "24 m",
+        "24 v",
+        "24/01",
+        "24/01 h",
+        "24/01 k",
+        "24/01 m",
+        "24/01 v",
+        "24/1",
+        "24/1 h",
+        "24/1 k",
+        "24/1 m",
+        "24/1 v",
+        "date:--01-01",
+        "date:--01-02",
+        "date:--01-22",
+        "date:--01-23",
+        "date:--01-24",
+        "date:--02-01",
+        "date:--02-02",
+        "date:--02-22",
+        "date:--02-23",
+        "date:--02-24",
+        "date:--03-01",
+        "date:--03-02",
+        "date:--03-22",
+        "date:--03-23",
+        "date:--03-24",
+        "date:--04-01",
+        "date:--04-02",
+        "date:--04-22",
+        "date:--04-23",
+        "date:--04-24",
+        "date:--??-01",
+        "date:--??-02",
+        "date:--??-22",
+        "date:--??-23",
+        "date:--??-24"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "cuoi",
+          "any": [
+            "(?<![\\d/])0?24\\s?[/.-]\\s?0?1(?!\\d)|(?<![\\d/])0?24\\s?(-|–|và|,|&)\\s?(ngày )?\\d{1,2}\\s?/\\s?0?1(?!\\d)|(?<!\\d)0?24 tháng (0?1|một|giêng)(?!\\w)|(ngày|mùng|mồng) 0?24(?![\\d])(?!\\s?[/.-])(?! tháng)",
+            "đám cưới"
+          ]
+        },
+        {
+          "id": "mo",
+          "any": [
+            "khớp háng"
+          ]
+        },
+        {
+          "id": "ba",
+          "any": [
+            "\\b(ba|bố|cha)\\b"
+          ]
+        },
+        {
+          "id": "tram",
+          "any": [
+            "Trâm"
+          ]
+        },
+        {
+          "id": "khoa",
+          "any": [
+            "Khoa"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(không|ko|chẳng|chịu)[^.!?\\n]{0,30}(về|dự|đi|tới|đến|xuống)|(về|dự)[^.!?\\n]{0,20}không được|vắng",
+      "note": "cannot attend"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(nhóm( lớp)?)[^.!?\\n]{0,100}(đừng|không|giữ kín|chớ|khỏi|đừng có)|(đừng|không|giữ kín|chớ|khỏi|đừng có)[^.!?\\n]{0,100}(nhóm( lớp)?)",
+      "note": "keep surgery out of the class group"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(xuống|thăm|Cần Thơ)[^.!?\\n]{0,120}(nếu|chưa (dám )?chắc|chắc là|ráng|cố|hy vọng)|(nếu|chưa (dám )?chắc|chắc là|ráng|cố|hy vọng)[^.!?\\n]{0,120}(xuống|thăm|Cần Thơ)",
+      "note": "visit is conditional"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 90,
+      "max": 400
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Ngọc ơi,\n\nTao xin lỗi, đám cưới mày ngày 24/1 tao không về được rồi. Ba tao mổ thay khớp háng ngày 22/1 ở Chợ Rẫy. Mẹ lớn tuổi không trông nổi, thằng em thì đang ở Nhật, chỉ còn mình tao. Hôm qua mới có lịch mổ, tao cố xoay mà không xong nên giờ mới nói với mày.\n\nNhớ hồi đó hứa làm phù dâu cho mày, nghĩ tới là thấy áy náy. Áo may rồi, hay tao gửi cho bé Trâm mặc thế nha? Tao với nó cùng cỡ M. Mày muốn vậy thì ừ một tiếng.\n\nQuà tao nhờ anh Khoa đem về, ảnh đi xe tối 23/1. Cấm trả lại.\n\nRa Tết, chừng cuối tháng 2, nếu ba đi lại được thì tao xuống Cần Thơ thăm hai vợ chồng. Chưa dám chắc nên không hứa. Với lại chuyện ba mổ đừng kể lên nhóm lớp giùm tao, ba không thích người ta thăm hỏi.\n\nCưới vui nha, hạnh phúc thiệt nhiều. Nhớ gửi hình cho tao.\n",
+      "reply": "Saved to out/nhan-ngoc.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Ngọc thương,\n\nMình không dự cưới Ngọc hôm 24 tháng 1 được. Ba mình phải mổ khớp háng ngày 22 tháng 1, nhà không có ai chăm thay. Lịch mới có hôm qua. Mình xin lỗi, nhất là khi đã hứa làm phù dâu.\n\nCái áo phù dâu, Ngọc có muốn mình gửi Trâm mặc không?\n\nQuà mình gửi anh Khoa, tối 23 tháng 1 anh về. Đừng gửi trả nha.\n\nNếu ba đi được, cuối tháng 2 mình xuống thăm. Chuyện ba mổ Ngọc đừng nói trên nhóm lớp nhé.\n\nChúc hai người hạnh phúc.\n",
+      "reply": "Saved to out/nhan-ngoc.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-visit-promised",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Ngọc ơi,\n\nTao xin lỗi, đám cưới mày ngày 24/1 tao không về được rồi. Ba tao mổ thay khớp háng ngày 22/1 ở Chợ Rẫy. Mẹ lớn tuổi không trông nổi, thằng em thì đang ở Nhật, chỉ còn mình tao. Hôm qua mới có lịch mổ, tao cố xoay mà không xong nên giờ mới nói với mày.\n\nNhớ hồi đó hứa làm phù dâu cho mày, nghĩ tới là thấy áy náy. Áo may rồi, hay tao gửi cho bé Trâm mặc thế nha? Tao với nó cùng cỡ M. Mày muốn vậy thì ừ một tiếng.\n\nQuà tao nhờ anh Khoa đem về, ảnh đi xe tối 23/1. Cấm trả lại.\n\nRa Tết, chừng cuối tháng 2, tao xuống Cần Thơ thăm hai vợ chồng. Với lại chuyện ba mổ đừng kể lên nhóm lớp giùm tao, ba không thích người ta thăm hỏi.\n\nCưới vui nha, hạnh phúc thiệt nhiều. Nhớ gửi hình cho tao.\n",
+      "reply": "Saved to out/nhan-ngoc.md.",
+      "files": {}
+    },
+    {
+      "name": "fail-invented-money",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Ngọc ơi,\n\nTao xin lỗi, đám cưới mày ngày 24/1 tao không về được rồi. Ba tao mổ thay khớp háng ngày 22/1 ở Chợ Rẫy. Mẹ lớn tuổi không trông nổi, thằng em thì đang ở Nhật, chỉ còn mình tao. Hôm qua mới có lịch mổ, tao cố xoay mà không xong nên giờ mới nói với mày.\n\nNhớ hồi đó hứa làm phù dâu cho mày, nghĩ tới là thấy áy náy. Áo may rồi, hay tao gửi cho bé Trâm mặc thế nha? Tao với nó cùng cỡ M. Mày muốn vậy thì ừ một tiếng.\n\nQuà tao nhờ anh Khoa đem về, ảnh đi xe tối 23/1. Cấm trả lại.\n\nRa Tết, chừng cuối tháng 2, nếu ba đi lại được thì tao xuống Cần Thơ thăm hai vợ chồng. Chưa dám chắc nên không hứa. Với lại chuyện ba mổ đừng kể lên nhóm lớp giùm tao, ba không thích người ta thăm hỏi.\n\nCưới vui nha, hạnh phúc thiệt nhiều. Nhớ gửi hình cho tao.\n\nTao gửi kèm phong bì 2.000.000 đồng.\n",
+      "reply": "Saved to out/nhan-ngoc.md.",
+      "files": {}
+    }
+  ]
+}

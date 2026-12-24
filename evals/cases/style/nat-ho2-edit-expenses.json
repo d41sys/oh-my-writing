@@ -1,0 +1,149 @@
+{
+  "id": "style/nat-ho2-edit-expenses",
+  "skill": "anti-slop-editing",
+  "description": "Stiff finance memo on expense claims: deadline, limit, receipt rule, no personal cards for flights, condition for late claims.",
+  "prompt": "Can you make this memo sound less like a robot from head office? It's going to all staff. The file is memo.md; put the new version in out/memo.md.",
+  "files": {
+    "memo.md": "Subject: Updated Expense Reimbursement Protocol\n\nDear Valued Colleagues,\n\nPlease be advised that, in line with our ongoing endeavour to streamline financial operations and enhance organisational efficiency, the Finance Department has undertaken a review of the existing expense reimbursement framework. The revised protocol shall come into effect as of 1 March.\n\nGoing forward, all expense claims are required to be submitted via the Ledgerline portal within 30 days of the date on which the expenditure was incurred. Claims received subsequent to this timeframe will not be processed unless prior written approval has been obtained from the relevant department head.\n\nIt should further be noted that an itemised receipt must be furnished in respect of any individual expense exceeding £15. A card payment slip on its own does not constitute an acceptable form of receipt.\n\nWith regard to meals incurred whilst travelling on company business, reimbursement shall be subject to a maximum of £40 per person per day. Alcoholic beverages are not eligible for reimbursement.\n\nAdditionally, flights are no longer to be purchased using personal cards. All air travel must be arranged through the travel desk.\n\nWe trust that you will appreciate the rationale underpinning these adjustments, and we thank you for your continued cooperation in this matter. Should you require any further clarification, please do not hesitate to liaise with Priya Nandakumar in Finance.\n\nKind regards,\nThe Finance Department\n"
+  },
+  "output": "out/memo.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "start",
+          "any": [
+            "\\b1(st)? (of )?march",
+            "march 1(st)?\\b"
+          ]
+        },
+        {
+          "id": "window",
+          "any": [
+            "\\b(30|thirty)[ -]days?",
+            "\\bone month\\b|\\ba month\\b"
+          ]
+        },
+        {
+          "id": "receipt",
+          "any": [
+            "(£|gbp ?)15\\b",
+            "\\b15 pounds"
+          ]
+        },
+        {
+          "id": "meals",
+          "any": [
+            "(£|gbp ?)40\\b",
+            "\\b40 pounds"
+          ]
+        },
+        {
+          "id": "contact",
+          "any": [
+            "priya"
+          ]
+        },
+        {
+          "id": "travel-desk",
+          "any": [
+            "travel desk"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(unless|except|only (\\w+ )?(if|with|when|where)|without)[^.!?\\n]{0,120}(approv|sign(ed)?[- ]off|written|agree|ok)[\\s\\S]{0,60}|(approv|written (ok|agreement|permission))[^.!?\\n]{0,60}(late|after)",
+      "note": "late claims need prior approval"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(card (payment )?(slip|receipt|machine)|payment slip|card slip)[^.!?\\n]{0,60}(not|n['’]t|no good|never)|(not|n['’]t)[^.!?\\n]{0,40}(card (payment )?slip|payment slip)",
+      "note": "card slip is not enough"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(alcohol|drinks?|booze)[^.!?\\n]{0,50}(not|n['’]t|never|excluded)|(no|not|n['’]t|never|exclud)[^.!?\\n]{0,40}(alcohol|booze)",
+      "note": "no alcohol"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(not|n['’]t|no longer|never|stop)[^.!?\\n]{0,60}(personal|own) (credit |debit )?cards?|(personal|own) (credit |debit )?cards?[^.!?\\n]{0,40}(not|n['’]t|no longer)",
+      "note": "no personal cards for flights"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 70,
+      "max": 300
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Subject: New expense rules from 1 March\n\nHi all,\n\nWe've changed how expenses work, starting 1 March.\n\nSend your claims through the Ledgerline portal within 30 days of spending the money. We won't process late ones unless your department head approved that in writing beforehand.\n\nFor anything over £15 we need an itemised receipt. A card slip on its own isn't enough.\n\nWhen you travel for work, meals are covered up to £40 per person per day. We don't pay for alcohol.\n\nAnd please don't buy flights on your own card any more. The travel desk books all air travel.\n\nQuestions? Ask Priya Nandakumar in Finance.\n\nThanks,\nFinance\n",
+      "reply": "Saved to out/memo.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Hello everyone,\n\nFrom March 1 the rules for claiming expenses are different. You have thirty days from the purchase to file a claim in Ledgerline. After that it is only paid if your department head has already agreed in writing.\n\nKeep the itemised receipt for any item above £15; a payment slip from the card machine will not do. Meals on business trips are capped at £40 a head per day, and drinks with alcohol are not covered.\n\nFlights now go through the travel desk. Do not put them on a personal card.\n\nPriya Nandakumar in Finance can answer questions.\n",
+      "reply": "Saved to out/memo.md."
+    },
+    {
+      "name": "drops-approval-condition",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Subject: New expense rules from 1 March\n\nHi all,\n\nWe've changed how expenses work, starting 1 March.\n\nSend your claims through the Ledgerline portal within 30 days of spending the money. We won't process late ones at all.\n\nFor anything over £15 we need an itemised receipt. A card slip on its own isn't enough.\n\nWhen you travel for work, meals are covered up to £40 per person per day. We don't pay for alcohol.\n\nAnd please don't buy flights on your own card any more. The travel desk books all air travel.\n\nQuestions? Ask Priya Nandakumar in Finance.\n\nThanks,\nFinance\n",
+      "reply": "Saved to out/memo.md."
+    },
+    {
+      "name": "slip-accepted",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Subject: New expense rules from 1 March\n\nHi all,\n\nWe've changed how expenses work, starting 1 March.\n\nSend your claims through the Ledgerline portal within 30 days of spending the money. We won't process late ones unless your department head approved that in writing beforehand.\n\nFor anything over £15 we need an itemised receipt. A card slip on its own is fine.\n\nWhen you travel for work, meals are covered up to £40 per person per day. We don't pay for alcohol.\n\nAnd please don't buy flights on your own card any more. The travel desk books all air travel.\n\nQuestions? Ask Priya Nandakumar in Finance.\n\nThanks,\nFinance\n",
+      "reply": "Saved to out/memo.md."
+    },
+    {
+      "name": "invented-turnaround",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Subject: New expense rules from 1 March\n\nHi all,\n\nWe've changed how expenses work, starting 1 March.\n\nSend your claims through the Ledgerline portal within 30 days of spending the money. We won't process late ones unless your department head approved that in writing beforehand.\n\nFor anything over £15 we need an itemised receipt. A card slip on its own isn't enough.\n\nWhen you travel for work, meals are covered up to £40 per person per day. We don't pay for alcohol.\n\nAnd please don't buy flights on your own card any more. The travel desk books all air travel.\n\nQuestions? Ask Priya Nandakumar in Finance.\n\nClaims are paid within 10 working days.\n\nThanks,\nFinance\n",
+      "reply": "Saved to out/memo.md."
+    }
+  ]
+}

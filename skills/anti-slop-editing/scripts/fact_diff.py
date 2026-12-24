@@ -8,7 +8,10 @@ lost and items that were added. Categories:
                  equals "5%"; "6 minutes" equals "six minutes" and "6-minute";
                  24/7 is one number; the words two..twelve count as 2..12)
     negations    not, no, never, without, neither, nor, none, nothing, nobody,
-                 nowhere (contractions such as isn't count as "not")
+                 nowhere (contractions such as isn't count as "not"; polarity-
+                 preserving rewrites such as "did not change" <-> "is unchanged",
+                 "will not need" <-> "needs no", and habitual "do not" <-> "never"
+                 are reconciled so natural active prose is not falsely flagged)
     certainty    may, might, could, must, should, likely, probably, always, ...
     scope        all, every, most, some, only, often, at least, up to, ...
     names        capitalized names and acronyms (a sentence-initial capital
@@ -22,6 +25,7 @@ lost and items that were added. Categories:
     code_blocks  fenced code blocks
     quotes       double-quoted strings
     citations    [12], [1, 3], (Author, 2020), Author (2020), \\cite{key}, [@key]
+    cli_flags    command-line flags (--check-only, --timeout=30, -v) outside URLs
 
 A clean result is "no mechanical preservation errors found". It does NOT show that
 meaning, causality, attribution or certainty survived. Read both texts for that.
@@ -46,7 +50,10 @@ import re
 import sys
 from collections import Counter
 
-CATEGORIES = ("numbers", "negations", "certainty", "scope", "names", "urls", "code", "code_blocks", "quotes", "citations")
+CATEGORIES = ("numbers", "negations", "certainty", "scope", "names", "urls", "code", "code_blocks", "quotes", "citations", "cli_flags")
+
+CLI_LONG_FLAG_RE = re.compile(r"(?<![\w\-!])--[A-Za-z][A-Za-z0-9_-]*(?<=[A-Za-z0-9])(?:=[^\s`'\"\)\],;]+)?")
+CLI_SHORT_FLAG_RE = re.compile(r"(?:(?<=^)|(?<=[\s`(\[\"'“]))-[A-Za-z](?=$|[\s`),;:.!?\]\"'”=])")
 
 URL_RE = re.compile(r"(?:https?://|www\.)[^\s<>\"')\]]+")
 MD_LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
@@ -194,6 +201,20 @@ WORD_NUM_RE = re.compile(r"\b(?P<word>" + "|".join(NUMBER_WORDS) + r")\b(?:[\s-]
                          + _WORD_UNITS + r")\b))?", re.I)
 
 NEGATIONS = {"not", "no", "never", "without", "neither", "nor", "none", "nothing", "nobody", "nowhere"}
+POLARITY_EQUIV_NEGATIONS = {"not", "no", "none", "nothing", "nobody", "nowhere", "without"}
+HABITUAL_NOT_RE = re.compile(r"\b(?:do|does)\s+not\b|\b(?:don|doesn)['\u2019]t\b", re.I)
+LEXICAL_NEG_EQUIV = (
+    (re.compile(r"\b(?:unchanged|unmodified|untouched)\b", re.I),
+     re.compile(r"\b(?:not|n['\u2019]t)\s+(?:been\s+)?(?:chang(?:e|ed|ing)|modif(?:y|ied)|touch(?:ed)?|alter(?:ed)?)\b|\bno\s+changes?\b", re.I)),
+    (re.compile(r"\bunaffected\b", re.I),
+     re.compile(r"\b(?:not|n['\u2019]t)\s+(?:be\s+)?(?:affect(?:ed|ing)?|impact(?:ed|ing)?)\b", re.I)),
+    (re.compile(r"\bunavailable\b", re.I),
+     re.compile(r"\b(?:not|n['\u2019]t|cannot)\s+(?:be\s+able\s+to\s+)?(?:be\s+)?(?:available|offer(?:ed)?|suppl(?:y|ied)|provid(?:e|ed))\b|\bno\s+(?:longer\s+)?available\b", re.I)),
+    (re.compile(r"\b(?:unnecessary|unneeded)\b", re.I),
+     re.compile(r"\b(?:not|n['\u2019]t)\s+(?:be\s+)?(?:need(?:ed)?|necessary|requir(?:e|ed))\b|\bno\s+(?:need|edits?\s+needed)\b", re.I)),
+    (re.compile(r"\b(?:exclud(?:e|es|ed|ing)|omit(?:s|ted|ting)?|lack(?:s|ed|ing)?)\b", re.I),
+     re.compile(r"\b(?:not|n['\u2019]t)\s+(?:includ(?:e|ed|ing)|contain(?:ed|ing)?|have|carry)\b", re.I)),
+)
 CERTAINTY = {"may", "might", "could", "must", "should", "shall", "would", "likely", "unlikely", "probably", "possibly",
              "perhaps", "potentially", "apparently", "seems", "seem", "appears", "appear", "suggests", "suggest",
              "indicates", "indicate", "allegedly", "reportedly", "definitely", "certainly", "undoubtedly", "clearly",
@@ -309,8 +330,33 @@ class Extraction:
         self._numbers(facts)
         self._words(facts)
         self._names(facts)
+        self._cli_flags(text)
+
+    def _cli_flags(self, text: str) -> None:
+        """Extract CLI flags (--check-only, --timeout=30, -v) across prose and code, skipping markers and URLs."""
+        clean = mask(text, [(m.start(), m.end()) for m in MARKER_RE.finditer(text)])
+        url_spans = [(m.start(), m.end()) for m in URL_RE.finditer(clean)]
+        url_spans.extend((m.start(1), m.end(1)) for m in MD_LINK_RE.finditer(clean))
+        clean = mask(clean, url_spans)
+        long_spans = []
+        for m in CLI_LONG_FLAG_RE.finditer(clean):
+            flag = m.group(0).rstrip(".,;:!?")
+            if flag.endswith("="):
+                flag = flag[:-1]
+            self.add("cli_flags", flag, m.start())
+            long_spans.append((m.start(), m.end()))
+        clean = mask(clean, long_spans)
+        for m in CLI_SHORT_FLAG_RE.finditer(clean):
+            self.add("cli_flags", m.group(0), m.start())
 
     def _numbers(self, work: str) -> None:
+        # Exclude CLI --flag=N and --flag-N tokens from numbers because cli_flags verifies them verbatim across prose and code.
+        flag_spans = []
+        for m in CLI_LONG_FLAG_RE.finditer(work):
+            flag = m.group(0).rstrip(".,;:!?")
+            flag_spans.append((m.start(), m.start() + len(flag)))
+        if flag_spans:
+            work = mask(work, flag_spans)
         spans = []
         for m in DATE_RE.finditer(work):
             date_items = _date_items(m)
@@ -431,9 +477,106 @@ def new_name_words(phrase: str, known: set[str]) -> list[str]:
     return new
 
 
+def _reconcile_negations(lost: list, added: list, before_facts: str, after_facts: str) -> tuple[list, list, int]:
+    """Pair polarity-preserving equivalent negation rewrites so natural active prose does not false-flag.
+
+    Handles:
+      1. Cross-token equivalents within {not, no, none, nothing, nobody, nowhere, without}
+         (e.g. "will not need" <-> "needs no", "will not cut anyone's hours" <-> "nobody is losing hours").
+      2. Habitual "do/does not" <-> "never" (leaving past-tense "did not" -> "never" flagged).
+      3. Lexical negative equivalents (e.g. "did not change" <-> "is unchanged", "not available" <-> "unavailable",
+         "does not include" <-> "excludes").
+
+    Returns (lost, added, never_paired_delta) where never_paired_delta is positive when added "never" was paired
+    with lost habitual "not" and negative in the reverse direction.
+    """
+    lost = [dict(e) for e in lost]
+    added = [dict(e) for e in added]
+
+    def prune() -> None:
+        lost[:] = [e for e in lost if e["before"] > e["after"]]
+        added[:] = [e for e in added if e["after"] > e["before"]]
+
+    def consume_lost(allowed: set[str], budget: int) -> None:
+        for l in lost:
+            if budget <= 0:
+                break
+            if l["item"] not in allowed:
+                continue
+            take = min(l["before"] - l["after"], budget)
+            if take > 0:
+                l["after"] += take
+                budget -= take
+        prune()
+
+    def consume_added(allowed: set[str], budget: int) -> None:
+        for a in added:
+            if budget <= 0:
+                break
+            if a["item"] not in allowed:
+                continue
+            take = min(a["after"] - a["before"], budget)
+            if take > 0:
+                a["before"] += take
+                budget -= take
+        prune()
+
+    # 1. Cross-token polarity equivalents (1-to-1)
+    for l in lost:
+        if l["item"] not in POLARITY_EQUIV_NEGATIONS:
+            continue
+        for a in added:
+            if a["item"] not in POLARITY_EQUIV_NEGATIONS:
+                continue
+            pair = min(l["before"] - l["after"], a["after"] - a["before"])
+            if pair > 0:
+                l["after"] += pair
+                a["before"] += pair
+    prune()
+
+    # 2. Habitual "do/does not" <-> "never"
+    never_delta = 0
+    hab_b = len(HABITUAL_NOT_RE.findall(before_facts))
+    hab_a = len(HABITUAL_NOT_RE.findall(after_facts))
+    if hab_b > hab_a:
+        l_not = next((e for e in lost if e["item"] == "not"), None)
+        a_nev = next((e for e in added if e["item"] == "never"), None)
+        if l_not and a_nev:
+            pair = min(l_not["before"] - l_not["after"], a_nev["after"] - a_nev["before"], hab_b - hab_a)
+            if pair > 0:
+                l_not["after"] += pair
+                a_nev["before"] += pair
+                never_delta += pair
+                prune()
+    elif hab_a > hab_b:
+        l_nev = next((e for e in lost if e["item"] == "never"), None)
+        a_not = next((e for e in added if e["item"] == "not"), None)
+        if l_nev and a_not:
+            pair = min(l_nev["before"] - l_nev["after"], a_not["after"] - a_not["before"], hab_a - hab_b)
+            if pair > 0:
+                l_nev["after"] += pair
+                a_not["before"] += pair
+                never_delta -= pair
+                prune()
+
+    # 3. Lexical negative equivalents ("did not change" <-> "is unchanged", etc.)
+    for lex_re, exp_re in LEXICAL_NEG_EQUIV:
+        lex_b = len(lex_re.findall(before_facts))
+        lex_a = len(lex_re.findall(after_facts))
+        exp_b = len(exp_re.findall(before_facts))
+        exp_a = len(exp_re.findall(after_facts))
+        if lex_a > lex_b and exp_b > exp_a:
+            consume_lost({"not", "no"}, min(lex_a - lex_b, exp_b - exp_a))
+        elif lex_b > lex_a and exp_a > exp_b:
+            consume_added({"not", "no"}, min(lex_b - lex_a, exp_a - exp_b))
+
+    return lost, added, never_delta
+
+
 def compare(before: Extraction, after: Extraction, ignore: set[str]) -> dict:
     cats = {}
     before_words, after_words = word_set(before.text), word_set(after.text)
+    never_delta = 0
     for cat in CATEGORIES:
         if cat in ignore:
             continue
@@ -456,10 +599,24 @@ def compare(before: Extraction, after: Extraction, ignore: set[str]) -> dict:
             lost, added = _match_dates(lost, added, b, a)
             added = _drop_unit_echoes(added, b, before.facts)
             added, derived = _split_derived(added, b, after.text, after.num_positions)
+        elif cat == "negations":
+            lost, added, never_delta = _reconcile_negations(lost, added, before.facts, after.facts)
         cats[cat] = {"before_count": sum(v[0] for v in b.values()), "after_count": sum(v[0] for v in a.values()),
                      "lost": lost, "added": added}
         if derived:
             cats[cat]["derived"] = derived
+    if never_delta and "certainty" in cats:
+        cert = cats["certainty"]
+        if never_delta > 0:
+            for e in cert["added"]:
+                if e["item"] == "never":
+                    e["before"] += min(e["after"] - e["before"], never_delta)
+            cert["added"] = [e for e in cert["added"] if e["after"] > e["before"]]
+        else:
+            for e in cert["lost"]:
+                if e["item"] == "never":
+                    e["after"] += min(e["before"] - e["after"], -never_delta)
+            cert["lost"] = [e for e in cert["lost"] if e["before"] > e["after"]]
     return cats
 
 

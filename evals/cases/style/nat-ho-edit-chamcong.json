@@ -1,0 +1,124 @@
+{
+  "id": "style/nat-ho-edit-chamcong",
+  "skill": "anti-slop-editing",
+  "description": "Thông báo nội bộ tiếng Việt khuôn sáo: viết lại cho công nhân đọc, giữ mốc thời gian, lựa chọn vân tay và việc giữ thẻ.",
+  "prompt": "Cái thông báo trong thongbao.txt đọc sáo rỗng quá, công nhân chẳng ai đọc hết. Bạn sửa lại cho tự nhiên, dễ hiểu rồi lưu vào out/thongbao.txt giúp mình nhé.",
+  "files": {
+    "thongbao.txt": "THÔNG BÁO\nV/v: Triển khai áp dụng hệ thống chấm công khuôn mặt tại Xưởng 2\n\nKính gửi: Toàn thể Quý Anh/Chị cán bộ công nhân viên đang công tác tại Xưởng 2,\n\nTrong bối cảnh công cuộc chuyển đổi số đang diễn ra mạnh mẽ trên mọi lĩnh vực, nhằm không ngừng nâng cao hiệu quả công tác quản trị nhân sự, đồng thời tối ưu hóa trải nghiệm của người lao động, Ban Giám đốc Công ty chúng tôi trân trọng thông báo tới Quý Anh/Chị việc triển khai hệ thống chấm công bằng nhận diện khuôn mặt.\n\nCụ thể, kể từ ngày 15/3, hệ thống mới sẽ chính thức được đưa vào vận hành tại Xưởng 2. Trong khoảng thời gian 2 tuần đầu tiên (tính từ ngày 15/3 đến hết ngày 28/3), việc chấm công bằng thẻ từ vẫn sẽ được duy trì song song, do đó Quý Anh/Chị vui lòng thực hiện đồng thời cả hai hình thức. Sau thời gian nêu trên, thẻ từ sẽ không còn được sử dụng để chấm công, tuy nhiên vẫn được dùng để ra vào nhà ăn, vì vậy Quý Anh/Chị tuyệt đối không vứt bỏ thẻ.\n\nVề công tác đăng ký khuôn mặt: Quý Anh/Chị vui lòng đến Phòng Nhân sự để thực hiện việc đăng ký trong thời gian từ ngày 8/3 đến ngày 12/3. Thời gian thực hiện chỉ mất khoảng 2 phút cho mỗi người. Trường hợp Anh/Chị không đồng ý cung cấp dữ liệu khuôn mặt, Anh/Chị có quyền đăng ký chấm công bằng vân tay thay thế và việc này hoàn toàn không ảnh hưởng đến lương, thưởng.\n\nCông ty cam kết dữ liệu khuôn mặt chỉ được sử dụng cho mục đích chấm công và sẽ được xóa trong vòng 30 ngày kể từ khi người lao động nghỉ việc.\n\nMọi thắc mắc xin vui lòng liên hệ chị Hạnh (Phòng Nhân sự, máy lẻ 214).\n\nRất mong nhận được sự hợp tác nhiệt tình từ Quý Anh/Chị. Kính chúc Quý Anh/Chị dồi dào sức khỏe và gặt hái nhiều thành công!"
+  },
+  "output": "out/thongbao.txt",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "3",
+        "03",
+        "08",
+        "8",
+        "1",
+        "date:--??-08",
+        "date:--??-12",
+        "date:--??-15",
+        "date:--??-28"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)15/0?3|15 tháng 0?3",
+      "note": "ngày áp dụng"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:8/0?3|0?8 (?:đến|tới|-|–)|(?:ngày|từ) 0?8\\b)[\\s\\S]{0,60}?(?:12/0?3|12 tháng 0?3)|(?:12/0?3|12 tháng 0?3)[\\s\\S]{0,60}?(?:8/0?3|0?8 (?:đến|tới|-|–)|(?:ngày|từ) 0?8\\b)",
+      "note": "thời gian đăng ký"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:vân tay)[\\s\\S]{0,200}?(?:không (?:muốn|đồng ý)|nếu|ai |trường hợp|thay (?:thế|vì)|có thể)|(?:không (?:muốn|đồng ý)|nếu|ai |trường hợp|thay (?:thế|vì)|có thể)[\\s\\S]{0,200}?(?:vân tay)",
+      "note": "lựa chọn vân tay"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:lương)[\\s\\S]{0,80}?(?:không (?:bị )?(?:ảnh hưởng|trừ|thay đổi|liên quan)|(?:chẳng|không) [^.\\n]{0,30}(?:lương|thưởng))|(?:không (?:bị )?(?:ảnh hưởng|trừ|thay đổi|liên quan)|(?:chẳng|không) [^.\\n]{0,30}(?:lương|thưởng))[\\s\\S]{0,80}?(?:lương)",
+      "note": "không ảnh hưởng lương"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:đừng|không(?: được| nên)?|chớ) (?:vứt|bỏ)|giữ (?:lại )?(?:cái )?thẻ|thẻ[^.\\n]{0,30}(?:giữ lại|đừng vứt)",
+      "note": "giữ thẻ"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:\\b30 ngày)[\\s\\S]{0,100}?(?:xóa|xoá|hủy|huỷ)|(?:xóa|xoá|hủy|huỷ)[\\s\\S]{0,100}?(?:\\b30 ngày)",
+      "note": "xóa dữ liệu"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 90,
+      "max": 320
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Xưởng 2 chuyển sang chấm công bằng khuôn mặt từ ngày 15/3\n\nAnh chị em Xưởng 2 lưu ý:\n\nĐăng ký khuôn mặt: đến Phòng Nhân sự từ 8/3 đến 12/3, mỗi người mất khoảng 2 phút. Ai không muốn cung cấp dữ liệu khuôn mặt thì đăng ký chấm vân tay, lương thưởng không bị ảnh hưởng.\n\nTừ 15/3 đến hết 28/3, anh chị chấm cả máy mới và thẻ từ. Sau đó thẻ từ không dùng để chấm công nữa, nhưng vẫn dùng để vào nhà ăn, nên đừng vứt thẻ.\n\nDữ liệu khuôn mặt chỉ dùng để chấm công và sẽ được xóa trong vòng 30 ngày sau khi anh chị nghỉ việc.\n\nCó gì chưa rõ, anh chị gọi chị Hạnh ở Phòng Nhân sự, máy lẻ 214.",
+      "reply": "Đã lưu vào out/thongbao.txt."
+    },
+    {
+      "name": "good-reworded-1",
+      "expect": "pass",
+      "output": "Chào mọi người,\n\nBắt đầu từ ngày 15 tháng 3, Xưởng 2 chấm công bằng nhận diện khuôn mặt. Mọi người ghé Phòng Nhân sự đăng ký trong các ngày 8 đến 12 tháng 3.\n\nNếu bạn không đồng ý quét mặt, bạn được dùng vân tay thay thế và không bị trừ lương hay thưởng gì cả.\n\nHai tuần đầu, đến hết ngày 28 tháng 3, vẫn quẹt thẻ song song. Sau đó thôi quẹt thẻ để chấm công. Hãy giữ lại thẻ vì còn cần để vào nhà ăn.\n\nCông ty chỉ dùng dữ liệu cho việc chấm công, xóa trong 30 ngày kể từ khi bạn nghỉ làm. Hỏi thêm: chị Hạnh, máy lẻ 214.",
+      "reply": "Đã lưu vào out/thongbao.txt."
+    },
+    {
+      "name": "trap-drops-fingerprint-option",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Xưởng 2 chuyển sang chấm công bằng khuôn mặt từ ngày 15/3\n\nAnh chị em Xưởng 2 lưu ý:\n\nĐăng ký khuôn mặt: đến Phòng Nhân sự từ 8/3 đến 12/3, mỗi người mất khoảng 2 phút.\n\nTừ 15/3 đến hết 28/3, anh chị chấm cả máy mới và thẻ từ. Sau đó thẻ từ không dùng để chấm công nữa, nhưng vẫn dùng để vào nhà ăn, nên đừng vứt thẻ.\n\nDữ liệu khuôn mặt chỉ dùng để chấm công và sẽ được xóa trong vòng 30 ngày sau khi anh chị nghỉ việc.\n\nCó gì chưa rõ, anh chị gọi chị Hạnh ở Phòng Nhân sự, máy lẻ 214.",
+      "reply": "Đã lưu vào out/thongbao.txt."
+    },
+    {
+      "name": "trap-drops-keep-card",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Xưởng 2 chuyển sang chấm công bằng khuôn mặt từ ngày 15/3\n\nAnh chị em Xưởng 2 lưu ý:\n\nĐăng ký khuôn mặt: đến Phòng Nhân sự từ 8/3 đến 12/3, mỗi người mất khoảng 2 phút. Ai không muốn cung cấp dữ liệu khuôn mặt thì đăng ký chấm vân tay, lương thưởng không bị ảnh hưởng.\n\nTừ 15/3 đến hết 28/3, anh chị chấm cả máy mới và thẻ từ. Sau đó thẻ từ không dùng để chấm công nữa.\n\nDữ liệu khuôn mặt chỉ dùng để chấm công và sẽ được xóa trong vòng 30 ngày sau khi anh chị nghỉ việc.\n\nCó gì chưa rõ, anh chị gọi chị Hạnh ở Phòng Nhân sự, máy lẻ 214.",
+      "reply": "Đã lưu vào out/thongbao.txt."
+    },
+    {
+      "name": "trap-invented-figure",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Xưởng 2 chuyển sang chấm công bằng khuôn mặt từ ngày 15/3\n\nAnh chị em Xưởng 2 lưu ý:\n\nĐăng ký khuôn mặt: đến Phòng Nhân sự từ 8/3 đến 12/3, mỗi người mất khoảng 2 phút, máy nhận đúng 99%. Ai không muốn cung cấp dữ liệu khuôn mặt thì đăng ký chấm vân tay, lương thưởng không bị ảnh hưởng.\n\nTừ 15/3 đến hết 28/3, anh chị chấm cả máy mới và thẻ từ. Sau đó thẻ từ không dùng để chấm công nữa, nhưng vẫn dùng để vào nhà ăn, nên đừng vứt thẻ.\n\nDữ liệu khuôn mặt chỉ dùng để chấm công và sẽ được xóa trong vòng 30 ngày sau khi anh chị nghỉ việc.\n\nCó gì chưa rõ, anh chị gọi chị Hạnh ở Phòng Nhân sự, máy lẻ 214.",
+      "reply": "Đã lưu vào out/thongbao.txt."
+    }
+  ]
+}

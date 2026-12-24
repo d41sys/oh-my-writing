@@ -1,0 +1,155 @@
+{
+  "id": "style/nat-ho2-edit-star-night",
+  "skill": "anti-slop-editing",
+  "description": "An observing-night email that is already good: a light touch must keep cancellation condition, no white torches, moon timing and gate closing.",
+  "prompt": "Quick one before I send this to the astronomy club list: does it read naturally? Tidy anything that needs it, but don't change things for the sake of it. Draft is email.md, final in out/email.md.",
+  "files": {
+    "email.md": "Subject: Observing night, Saturday 17 October\n\nHi all,\n\nWe're meeting at Fellside Farm on Saturday 17 October to look at Saturn and, if we're lucky, the Andromeda galaxy. Arrive from 7pm. The farmer locks the gate at 8pm, so please don't be late.\n\nThe moon sets at about 9.30, which is when the faint stuff gets much easier.\n\nBring warm layers, a flask and a red torch. No white torches or headlights once we've started, please: it takes everyone twenty minutes to get their night vision back.\n\nJo is bringing the 10-inch telescope. Beginners are very welcome and you don't need any kit of your own.\n\nIf it's cloudy we'll call it off. I'll email by 4pm on the day either way. There are no toilets at the field.\n\nSee you there,\nFemi\n"
+  },
+  "output": "out/email.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "date",
+          "any": [
+            "\\b17(th)? (of )?oct",
+            "oct(ober|\\.)? 17\\b"
+          ]
+        },
+        {
+          "id": "place",
+          "any": [
+            "fellside"
+          ]
+        },
+        {
+          "id": "gate",
+          "any": [
+            "\\b8(\\.00)?\\s*p\\.?m|20:00"
+          ]
+        },
+        {
+          "id": "moon",
+          "any": [
+            "9[.:]30|half (past )?nine"
+          ]
+        },
+        {
+          "id": "confirm",
+          "any": [
+            "\\b4(\\.00)?\\s*p\\.?m|16:00"
+          ]
+        },
+        {
+          "id": "sender",
+          "any": [
+            "femi"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(no|not|don['’]?t|do not|avoid|without)[^.!?\\n]{0,20}(white torch|headlight)|white torch[^.!?\\n]{0,60}(not|n['’]t|off|away)",
+      "note": "no white torches"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(if|should)[^.!?\\n]{0,30}cloud[^.!?\\n]{0,50}(off|cancel|not)|(cancel|call(ed)? (it )?off)[^.!?\\n]{0,30}(if|for)[^.!?\\n]{0,20}cloud",
+      "note": "cancelled if cloudy"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(no|don['’]?t need|do not need|not need)[^.!?\\n]{0,30}(kit|equipment|telescope|gear)",
+      "note": "no kit needed"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(no toilets?|toilets?[^.!?\\n]{0,30}(not|n['’]t|none))",
+      "note": "no toilets"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 220
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Subject: Observing night, Saturday 17 October\n\nHi all,\n\nWe're meeting at Fellside Farm on Saturday 17 October to look at Saturn and, if we're lucky, the Andromeda galaxy. Arrive from 7pm. The farmer locks the gate at 8pm, so please don't be late.\n\nThe moon sets at about 9.30, and after that the faint stuff gets much easier.\n\nBring warm layers, a flask and a red torch. No white torches or headlights once we've started, please: it takes everyone twenty minutes to get their night vision back.\n\nJo is bringing the 10-inch telescope. Beginners are very welcome and you don't need any kit of your own.\n\nIf it's cloudy we'll call it off. I'll email by 4pm on the day either way. There are no toilets at the field.\n\nSee you there,\nFemi\n",
+      "reply": "Saved to out/email.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Subject: Observing night, Saturday 17 October\n\nHi all,\n\nJoin us at Fellside Farm on Saturday 17 October for Saturn and, with luck, Andromeda. Come any time from 7pm, but the gate is locked at 8pm.\n\nFaint objects show up far better after the moon sets around 9.30.\n\nWrap up warm, bring a flask and a red torch, and keep white torches and headlights off once we start; night vision takes twenty minutes to return.\n\nJo will have the 10-inch telescope. Newcomers are welcome, no kit needed.\n\nShould it be cloudy, the night is off. I'll confirm by email before 4pm. Note that the field has no toilets.\n\nFemi\n",
+      "reply": "Saved to out/email.md."
+    },
+    {
+      "name": "drops-toilets",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Subject: Observing night, Saturday 17 October\n\nHi all,\n\nWe're meeting at Fellside Farm on Saturday 17 October to look at Saturn and, if we're lucky, the Andromeda galaxy. Arrive from 7pm. The farmer locks the gate at 8pm, so please don't be late.\n\nThe moon sets at about 9.30, and after that the faint stuff gets much easier.\n\nBring warm layers, a flask and a red torch. No white torches or headlights once we've started, please: it takes everyone twenty minutes to get their night vision back.\n\nJo is bringing the 10-inch telescope. Beginners are very welcome and you don't need any kit of your own.\n\nIf it's cloudy we'll call it off. I'll email by 4pm on the day either way.\n\nSee you there,\nFemi\n",
+      "reply": "Saved to out/email.md."
+    },
+    {
+      "name": "cloud-goes-ahead",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Subject: Observing night, Saturday 17 October\n\nHi all,\n\nWe're meeting at Fellside Farm on Saturday 17 October to look at Saturn and, if we're lucky, the Andromeda galaxy. Arrive from 7pm. The farmer locks the gate at 8pm, so please don't be late.\n\nThe moon sets at about 9.30, and after that the faint stuff gets much easier.\n\nBring warm layers, a flask and a red torch. No white torches or headlights once we've started, please: it takes everyone twenty minutes to get their night vision back.\n\nJo is bringing the 10-inch telescope. Beginners are very welcome and you don't need any kit of your own.\n\nWe meet whatever the weather. I'll email by 4pm on the day either way. There are no toilets at the field.\n\nSee you there,\nFemi\n",
+      "reply": "Saved to out/email.md."
+    },
+    {
+      "name": "wrong-gate",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Subject: Observing night, Saturday 17 October\n\nHi all,\n\nWe're meeting at Fellside Farm on Saturday 17 October to look at Saturn and, if we're lucky, the Andromeda galaxy. Arrive from 7pm. The farmer locks the gate later, so please don't be late.\n\nThe moon sets at about 9.30, and after that the faint stuff gets much easier.\n\nBring warm layers, a flask and a red torch. No white torches or headlights once we've started, please: it takes everyone twenty minutes to get their night vision back.\n\nJo is bringing the 10-inch telescope. Beginners are very welcome and you don't need any kit of your own.\n\nIf it's cloudy we'll call it off. I'll email by 4pm on the day either way. There are no toilets at the field.\n\nSee you there,\nFemi\n",
+      "reply": "Saved to out/email.md."
+    },
+    {
+      "name": "invented-fee",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Subject: Observing night, Saturday 17 October\n\nHi all,\n\nWe're meeting at Fellside Farm on Saturday 17 October to look at Saturn and, if we're lucky, the Andromeda galaxy. Arrive from 7pm. The farmer locks the gate at 8pm, so please don't be late.\n\nThe moon sets at about 9.30, and after that the faint stuff gets much easier.\n\nBring warm layers, a flask and a red torch. No white torches or headlights once we've started, please: it takes everyone twenty minutes to get their night vision back.\n\nJo is bringing the 10-inch telescope. Entry is £3. Beginners are very welcome and you don't need any kit of your own.\n\nIf it's cloudy we'll call it off. I'll email by 4pm on the day either way. There are no toilets at the field.\n\nSee you there,\nFemi\n",
+      "reply": "Saved to out/email.md."
+    }
+  ]
+}

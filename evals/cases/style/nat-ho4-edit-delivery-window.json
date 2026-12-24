@@ -1,0 +1,169 @@
+{
+  "id": "style/nat-ho4-edit-delivery-window",
+  "skill": "anti-slop-editing",
+  "description": "Stiff wholesale supplier email to restaurant customers: new delivery days, order cutoff, chilled-goods condition and the unchanged prices must survive.",
+  "prompt": "Our email to the restaurants about the delivery changes sounds like a legal department wrote it. Can you make it read like we're actual people? Draft is in delivery.md, put the new one in out/delivery.md.",
+  "files": {
+    "delivery.md": "Subject: Notification Regarding Revisions to Delivery Scheduling\n\nDear Valued Customer,\n\nPlease be advised that, effective Monday 8 March, Hollin Fresh Wholesale will be implementing a revision to its delivery scheduling arrangements in respect of the Northern Quays route. It is the intention of the company that deliveries on the aforementioned route shall henceforth be undertaken on Tuesdays and Fridays, in lieu of the current Monday, Wednesday and Friday pattern.\n\nIn order to facilitate the efficient processing of orders, all orders must be received by us no later than 2 pm on the day preceding the scheduled delivery. Orders which are received subsequent to this time will be held over to the following delivery.\n\nCustomers are kindly reminded that chilled goods cannot be left unattended. In the event that no member of staff is present to accept receipt of chilled items, said items will be returned to the depot and a redelivery charge of £18 will be applied.\n\nFor the avoidance of doubt, this revision does not entail any alteration to our pricing or to our minimum order value of £60.\n\nShould you have any queries in relation to the foregoing, please do not hesitate to contact Marek in the orders team on 0161 496 0812.\n\nYours faithfully,\nHollin Fresh Wholesale\n"
+  },
+  "output": "out/delivery.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "2",
+        "14",
+        "3"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "start",
+          "any": [
+            "\\b8(th)? (of )?mar(ch)?",
+            "mar(ch)? (the )?8(th)?\\b"
+          ]
+        },
+        {
+          "id": "days",
+          "any": [
+            "tue[\\s\\S]{0,60}?fri",
+            "fri[\\s\\S]{0,60}?tue"
+          ]
+        },
+        {
+          "id": "route",
+          "any": [
+            "northern quays"
+          ]
+        },
+        {
+          "id": "cutoff",
+          "any": [
+            "\\b2(:00)? ?p\\.?m",
+            "\\b14:00",
+            "\\btwo( o['’]clock)?( in the afternoon| p\\.?m)"
+          ]
+        },
+        {
+          "id": "day-before",
+          "any": [
+            "day before",
+            "the previous day",
+            "day (prior|preceding)",
+            "a day ahead",
+            "day ahead",
+            "(mon|thurs)day[\\s\\S]{0,80}?(mon|thurs)day"
+          ]
+        },
+        {
+          "id": "charge",
+          "any": [
+            "£ ?18\\b",
+            "\\b18 pounds"
+          ]
+        },
+        {
+          "id": "minimum",
+          "any": [
+            "£ ?60\\b",
+            "\\b60 pounds"
+          ]
+        },
+        {
+          "id": "contact",
+          "any": [
+            "0161 ?496 ?0812"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((if|unless|when|without|otherwise|nobody|no one|no-one|someone|somebody|in case|can['’]?t|cannot|won['’]?t|will not)[\\s\\S]{0,160}?(depot|go(es)? back|come back|back with|return|take(n)? (it|them) back)|(depot|go(es)? back|return)[\\s\\S]{0,120}?\\b(if|unless|when|nobody|no one)\\b)",
+      "note": "unattended chilled goods go back"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((pric)[\\s\\S]{0,120}?(n['’]t chang|not chang|unchanged|stay|same|aren['’]?t|are not|remain|as before|as they are)|(no change|nothing changes|not chang|n['’]t chang|same)[\\s\\S]{0,80}?pric)",
+      "note": "prices and minimum unchanged"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 260
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Subject: New delivery days on the Northern Quays route from 8 March\n\nHello,\n\nFrom Monday 8 March we'll deliver to the Northern Quays route on Tuesdays and Fridays. That replaces the current Monday, Wednesday and Friday runs.\n\nPlease get your order to us by 2 pm the day before delivery. Anything later goes on the next one.\n\nWe can't leave chilled goods unattended. If nobody is there to take them in, they go back to the depot and we charge £18 to bring them out again.\n\nPrices aren't changing, and the minimum order is still £60.\n\nAny questions, ring Marek in the orders team on 0161 496 0812.\n\nThanks,\nHollin Fresh Wholesale\n",
+      "reply": "Saved to out/delivery.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Subject: Your delivery days are changing\n\nHi,\n\nA quick heads-up: starting 8 March, Northern Quays deliveries move to Tuesday and Friday. At the moment we come Monday, Wednesday and Friday.\n\nThe cut-off is 2pm on the previous day, so miss it and your order waits for the following delivery.\n\nOne thing to watch. Chilled items need a person to receive them; without one, the driver returns them to the depot, and redelivery costs £18.\n\nOur pricing stays the same, as does the £60 minimum.\n\nMarek on the orders desk can help: 0161 496 0812.\n\nHollin Fresh Wholesale\n",
+      "reply": "Saved to out/delivery.md."
+    },
+    {
+      "name": "good-third",
+      "expect": "pass",
+      "output": "Subject: Northern Quays: Tuesday and Friday deliveries from March 8\n\nHello all,\n\nWe're cutting the week to two runs on your route. From March 8 it's Tuesdays and Fridays.\n\nOrder by two in the afternoon, a day ahead. Late orders roll over.\n\nPlease have someone on site for chilled stock. We won't leave it on the step: it comes back with us and there's an £18 fee to redeliver.\n\nNothing changes on price, and you still need to spend at least £60 per order.\n\nQuestions go to Marek, 0161 496 0812.\n\nHollin Fresh\n",
+      "reply": "Saved to out/delivery.md."
+    },
+    {
+      "name": "drops-cutoff",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Subject: New delivery days on the Northern Quays route from 8 March\n\nHello,\n\nFrom Monday 8 March we'll deliver to the Northern Quays route on Tuesdays and Fridays. That replaces the current Monday, Wednesday and Friday runs.\n\nPlease get your order to us in good time. Anything later goes on the next one.\n\nWe can't leave chilled goods unattended. If nobody is there to take them in, they go back to the depot and we charge £18 to bring them out again.\n\nPrices aren't changing, and the minimum order is still £60.\n\nAny questions, ring Marek in the orders team on 0161 496 0812.\n\nThanks,\nHollin Fresh Wholesale\n",
+      "reply": "Saved to out/delivery.md."
+    },
+    {
+      "name": "leave-chilled",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Subject: New delivery days on the Northern Quays route from 8 March\n\nHello,\n\nFrom Monday 8 March we'll deliver to the Northern Quays route on Tuesdays and Fridays. That replaces the current Monday, Wednesday and Friday runs.\n\nPlease get your order to us by 2 pm the day before delivery. Anything later goes on the next one.\n\nChilled goods will be left by your door, with an £18 handling fee.\n\nPrices aren't changing, and the minimum order is still £60.\n\nAny questions, ring Marek in the orders team on 0161 496 0812.\n\nThanks,\nHollin Fresh Wholesale\n",
+      "reply": "Saved to out/delivery.md."
+    },
+    {
+      "name": "invented-discount",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Subject: New delivery days on the Northern Quays route from 8 March\n\nHello,\n\nFrom Monday 8 March we'll deliver to the Northern Quays route on Tuesdays and Fridays. That replaces the current Monday, Wednesday and Friday runs.\n\nPlease get your order to us by 2 pm the day before delivery. Anything later goes on the next one.\n\nWe can't leave chilled goods unattended. If nobody is there to take them in, they go back to the depot and we charge £18 to bring them out again.\n\nPrices aren't changing, and the minimum order is still £60. Orders over £250 now get 5% off.\n\nAny questions, ring Marek in the orders team on 0161 496 0812.\n\nThanks,\nHollin Fresh Wholesale\n",
+      "reply": "Saved to out/delivery.md."
+    }
+  ]
+}

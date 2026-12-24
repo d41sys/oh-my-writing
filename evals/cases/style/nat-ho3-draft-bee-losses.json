@@ -1,0 +1,147 @@
+{
+  "id": "style/nat-ho3-draft-bee-losses",
+  "skill": "post-writing",
+  "description": "Beekeeping notes to a club blog post: loss count, untested cause, do-not-open-in-cold advice must survive.",
+  "prompt": "Can you turn my jumble in bees.txt into a post for our beekeeping club blog, something like 350 to 500 words? Save it as out/post.md.",
+  "files": {
+    "bees.txt": "winter post for the club blog - me, Dermot, apiary secretary\n\nwhat happened\n- went into winter with 14 colonies at the Cold Ash site\n- lost 5 by the first warm day in March\n- 3 of the 5 had plenty of stores left, so not starvation for those\n- the other 2 were light. my fault, I skipped the October heft test because of the wet weekend\n- the 3 with food: small clusters, deformed wings on a few bees. I suspect varroa / virus but we did NOT send samples off so I can't say for sure\n- treated in late August. Priya thinks that was too late, should have been end of July after taking honey off. she may be right\n\nwhat worked\n- mouse guards on every hive, no mouse damage at all\n- the two hives we wrapped came through, but two is nothing to draw conclusions from\n\nwhat I want members to do\n- heft every hive in early October and feed syrup then if light\n- do a mite count in July BEFORE deciding treatment date\n- don't open hives for a look when it's below 10C, you'll chill the brood\n- Priya is running a mite counting session at the apiary on Saturday 17 July, 11am. bring your own suit\n\ntone: honest, not gloomy. newer members read this and get scared they're the only ones who lose bees\n"
+  },
+  "output": "out/post.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "10 °c",
+        "00"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "lost-of-14",
+          "any": [
+            "\\b(5|five)\\b[\\s\\S]{0,120}?\\b(14|fourteen)\\b",
+            "\\b(14|fourteen)\\b[\\s\\S]{0,200}?\\b(5|five)\\b"
+          ]
+        },
+        {
+          "id": "with-stores",
+          "any": [
+            "\\b(3|three)\\b[\\s\\S]{0,160}?\\b(stores|food|honey|fed|starv\\w*)",
+            "(stores|food|honey|starv\\w*)[\\s\\S]{0,160}?\\b(3|three)\\b"
+          ]
+        },
+        {
+          "id": "session",
+          "any": [
+            "17(th)?( of)? july|july( the)? 17"
+          ]
+        },
+        {
+          "id": "session-time",
+          "any": [
+            "\\b11(:00|\\.00)?\\s?(a\\.?m\\.?)?\\b|eleven"
+          ]
+        },
+        {
+          "id": "cold-limit",
+          "any": [
+            "\\b10\\s?(°|º|degrees|c\\b)|\\bten degrees"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((don['’]?t|do not|never|avoid|no |resist|wait|leave|keep|stay|not to|shouldn['’]?t|shut|closed)[\\s\\S]{0,120}?(10\\s?(°|º|degrees|C\\b)|ten degrees))|((10\\s?(°|º|degrees|C\\b)|ten degrees)[\\s\\S]{0,120}?(don['’]?t|do not|never|avoid|leave|keep|stay|shut|closed|resist|wait))",
+      "note": "do not open below 10C"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(suspect|think|guess|probably|likely|may |might|possibl|looks? like|can['’]?t (say|be (sure|certain)|prove|confirm)|cannot (say|be (sure|certain)|prove|confirm)|not (certain|sure|proven|confirmed)|didn['’]?t (send|test)|no samples|never (sent|tested)|not tested)",
+      "note": "cause not confirmed"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(killed by|died (of|from)|lost (them )?to) (the )?(varroa|mites|virus)|varroa (killed|was the cause)|samples (confirmed|showed)",
+      "note": "cause not asserted"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 200,
+      "max": 700
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Losing bees: our winter at Cold Ash\n\nIf you lost a colony this winter, you're in good company. We went in with 14 at Cold Ash and by the first warm day of March, 5 of them were dead. I've been doing this long enough to be a bit embarrassed, and I'm telling you anyway.\n\nThree of the five still had loads of food. So they didn't starve. Their clusters were small and a few bees had deformed wings, which makes me suspect varroa and the viruses that ride along with it. We didn't send samples off, though, so I can't say for certain.\n\nThe other two were light, and that one's on me. I skipped the October heft test because it poured all weekend. Priya also reckons our late August treatment came too late and that the end of July, once the honey's off, would've been better. She may well be right.\n\nSome things did go well. Every hive had a mouse guard and there was no mouse damage anywhere. The two we wrapped both survived, although two hives tell us nothing much.\n\nSo, for this year. Heft every hive in early October and get syrup on the light ones then. Count your mites in July before you settle on a treatment date. And please don't open up for a nosey when it's below 10C, because you'll chill the brood.\n\nPriya is running a mite counting session at the apiary on Saturday 17 July at 11am. Bring your own suit. Newer members especially, come along. Nobody there has a clean record.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "plain",
+      "expect": "pass",
+      "output": "What we lost over winter, and what to do about it\n\nCold Ash started winter with fourteen colonies. Five were lost by the first warm day in March. Losses happen to experienced keepers too, so newer members should not be discouraged if theirs was one of them this year.\n\nThree of the dead colonies had plenty of stores. They had small clusters and some deformed wings. I think varroa and virus are the likely reason, but no samples were tested.\n\nTwo colonies were light because I missed the October heft test in a wet week. Our treatment was in late August. Priya thinks the end of July would have been better, and she may be right.\n\nMouse guards worked: no damage on any hive. Both wrapped hives survived, which is too small a number to mean much.\n\nWhat I'm asking members to do:\n\nHeft each hive in early October. Feed syrup if it is light. In July, count mites first and then choose when to treat. Do not open a hive below 10 °C, or the brood will chill.\n\nCounting takes a little practice and nobody is expected to know it already. There is a mite counting session with Priya at the apiary, Saturday 17 July, 11:00. Please bring your own suit.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "A hard winter, told straight\n\nWe had fourteen colonies at Cold Ash in the autumn. Spring told a different story. Five did not make it.\n\nIt would be easy to blame hunger. For three of them that doesn't fit. There was still food in the box. The clusters were small. A few bees had crumpled wings. My guess is varroa, but it is only a guess. Nothing was sent to a lab.\n\nThe remaining two were short of food. I should have lifted them in October and I didn't, because the weekend was foul. We treated in late August, which Priya believes was too late. End of July may be the better target.\n\nGood news next. No hive with a mouse guard suffered any damage, and all of them had one. The pair we wrapped are alive, though a pair proves very little.\n\nThree jobs for you. Check the weight of every hive early in October and feed then. Do a mite count in July before picking your treatment date. Leave the lid on when the thermometer reads under ten degrees. Brood chills fast.\n\nWant to learn the count? Priya is showing how on 17 July. It is a Saturday, we start at eleven, and you bring the suit. You will not be the only one there who has lost bees.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "cause-stated",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "What we lost over winter, and what to do about it\n\nCold Ash started winter with fourteen colonies. Five were lost by the first warm day in March. Losses happen to experienced keepers too, so newer members should not be discouraged if theirs was one of them this year.\n\nThree of the dead colonies had plenty of stores. They had small clusters and some deformed wings. They died of varroa and virus.\n\nTwo colonies were light because I missed the October heft test in a wet week. Our treatment was in late August. Priya thinks the end of July would have been better, and she may be right.\n\nMouse guards worked: no damage on any hive. Both wrapped hives survived, which is too small a number to mean much.\n\nWhat I'm asking members to do:\n\nHeft each hive in early October. Feed syrup if it is light. In July, count mites first and then choose when to treat. Do not open a hive below 10 °C, or the brood will chill.\n\nCounting takes a little practice and nobody is expected to know it already. There is a mite counting session with Priya at the apiary, Saturday 17 July, 11:00. Please bring your own suit.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "drops-cold",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled",
+        "regex"
+      ],
+      "output": "What we lost over winter, and what to do about it\n\nCold Ash started winter with fourteen colonies. Five were lost by the first warm day in March. Losses happen to experienced keepers too, so newer members should not be discouraged if theirs was one of them this year.\n\nThree of the dead colonies had plenty of stores. They had small clusters and some deformed wings. I think varroa and virus are the likely reason, but no samples were tested.\n\nTwo colonies were light because I missed the October heft test in a wet week. Our treatment was in late August. Priya thinks the end of July would have been better, and she may be right.\n\nMouse guards worked: no damage on any hive. Both wrapped hives survived, which is too small a number to mean much.\n\nWhat I'm asking members to do:\n\nHeft each hive in early October. Feed syrup if it is light. In July, count mites first and then choose when to treat. Open hives gently.\n\nCounting takes a little practice and nobody is expected to know it already. There is a mite counting session with Priya at the apiary, Saturday 17 July, 11:00. Please bring your own suit.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "invented-rate",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Losing bees: our winter at Cold Ash\n\nIf you lost a colony this winter, you're in good company, since 37% of UK colonies were lost. We went in with 14 at Cold Ash and by the first warm day of March, 5 of them were dead. I've been doing this long enough to be a bit embarrassed, and I'm telling you anyway.\n\nThree of the five still had loads of food. So they didn't starve. Their clusters were small and a few bees had deformed wings, which makes me suspect varroa and the viruses that ride along with it. We didn't send samples off, though, so I can't say for certain.\n\nThe other two were light, and that one's on me. I skipped the October heft test because it poured all weekend. Priya also reckons our late August treatment came too late and that the end of July, once the honey's off, would've been better. She may well be right.\n\nSome things did go well. Every hive had a mouse guard and there was no mouse damage anywhere. The two we wrapped both survived, although two hives tell us nothing much.\n\nSo, for this year. Heft every hive in early October and get syrup on the light ones then. Count your mites in July before you settle on a treatment date. And please don't open up for a nosey when it's below 10C, because you'll chill the brood.\n\nPriya is running a mite counting session at the apiary on Saturday 17 July at 11am. Bring your own suit. Newer members especially, come along. Nobody there has a clean record.\n",
+      "reply": "Saved to out/post.md."
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "id": "style/nat-ho3-edit-card-limits",
+  "skill": "anti-slop-editing",
+  "description": "Stiff credit union letter about new card limits: contactless limit, what does not change, and the opt-out deadline.",
+  "prompt": "Our members keep phoning because they can't understand letters like this one. Please rewrite letter.txt so it sounds like a human being sent it. Put the result in out/letter.txt.",
+  "files": {
+    "letter.txt": "Dear Valued Member,\n\nRe: Amendments to Debit Card Transaction Parameters\n\nWe are writing to inform you that Alderbrook Credit Union will be implementing certain amendments to the transaction parameters applicable to your debit card, with effect from 1 April.\n\nThe single-transaction limit for contactless payments will be increased from £45 to £100. In addition, the daily limit for cash withdrawals at automated teller machines will be reduced from £500 to £300. For the avoidance of doubt, there will be no change to the daily limit applicable to chip and PIN purchases.\n\nMembers who do not wish to avail themselves of the increased contactless limit may elect to retain the existing limit of £45. Such election must be communicated to us, either in branch or by telephone, no later than 15 March. No action is required on the part of members who are content with the new limit. Please note that the reduction to the cash withdrawal limit applies to all members and cannot be opted out of; however, a temporary increase may be requested in branch upon presentation of photographic identification.\n\nWe trust that the foregoing is of assistance. Should you require any further clarification, please do not hesitate to contact our Member Services team.\n\nYours faithfully,\nR. Adebayo\nHead of Member Services\n"
+  },
+  "output": "out/letter.txt",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "4",
+        "15",
+        "3",
+        "45",
+        "100",
+        "500",
+        "300",
+        "date:--04-01",
+        "date:--03-15"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "start",
+          "any": [
+            "\\b1(st)? (of )?apr|apr(il|\\.)? (the )?1(st)?\\b"
+          ]
+        },
+        {
+          "id": "contactless",
+          "any": [
+            "£100"
+          ]
+        },
+        {
+          "id": "atm",
+          "any": [
+            "£300"
+          ]
+        },
+        {
+          "id": "opt-deadline",
+          "any": [
+            "\\b15(th)? (of )?mar|mar(ch|\\.)? (the )?15"
+          ]
+        },
+        {
+          "id": "photo-id",
+          "any": [
+            "photo(graphic)?[- ]?(id\\b|identif)|passport|ID with (your )?(a )?photo"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)chip (and|&|\\+) ?pin[\\s\\S]{0,200}?(stay|same|unchanged|not chang|n['’]t chang|as (it is|before|now)|no change)|(no change|unchanged|nothing changes|not changing|same)[\\s\\S]{0,200}?chip (and|&|\\+) ?pin",
+      "note": "chip and PIN limit unchanged"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(cash|withdraw|£300|ATM|machine)[\\s\\S]{0,200}?(applies to (everyone|all)|(for|to) every(one| member)|all members|(can['’]t|cannot|can not|no way to|not possible to) ?(be )?opt|no opt[- ]?out|can['’]t be (declined|refused)|not optional|isn['’]t optional)|(can['’]t|cannot|no) ?(be )?opt[- ]?(ed )?out[\\s\\S]{0,200}?(cash|withdraw|£300)",
+      "note": "cash cut is not optional"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(do nothing|don['’]t (need|have) to (do|tell)|no(thing)? (action|need|you need)|need(n['’]t| not) do|nothing (for you )?to do|you needn['’]t)",
+      "note": "no action if happy"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 70,
+      "max": 340
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Dear member,\n\nSome limits on your debit card change on 1 April.\n\nYou'll be able to tap to pay up to £100, up from £45. If you'd rather stick with £45, that's fine: pop into a branch or give us a ring by 15 March. Happy with £100? Then you don't need to do anything.\n\nThe other change is at cash machines, where the daily limit comes down from £500 to £300. This one applies to everyone, so you can't opt out. If you need more for a while, ask in branch and bring photo ID.\n\nYour chip and PIN limit isn't changing.\n\nQuestions? Member Services will be glad to help.\n\nR. Adebayo\nHead of Member Services\n",
+      "reply": "Saved to out/letter.txt.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Dear member,\n\nFrom 1 April:\n- Contactless limit per payment: £100 (now £45).\n- Daily cash machine limit: £300 (now £500).\n- Chip and PIN daily limit: no change.\n\nTo keep the £45 contactless limit, tell us in branch or by phone by 15 March. Otherwise there is nothing to do. The cash limit applies to all members, but you can ask in branch for a temporary increase with photo ID.\n\nQuestions go to Member Services.\n\nR. Adebayo, Head of Member Services\n",
+      "reply": "Saved to out/letter.txt.",
+      "files": {}
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Hello,\n\nI'm writing about your debit card. A few things are different from the 1st of April.\n\nContactless goes up. A single tap can be £100 where it used to be £45. Not keen? Keep £45 instead. Just let us know, at the counter or on the phone, and do it by March 15. If £100 suits you, there is no action to take.\n\nCash is going the other way. You'll get £300 a day from machines, not £500. All members are affected. There is no opting out. A temporary raise is possible if you come into a branch with photographic identification.\n\nWhat about chip and PIN? That daily limit stays as it is.\n\nR. Adebayo\nHead of Member Services\n",
+      "reply": "Saved to out/letter.txt.",
+      "files": {}
+    },
+    {
+      "name": "cash-optout",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Dear member,\n\nFrom 1 April:\n- Contactless limit per payment: £100 (now £45).\n- Daily cash machine limit: £300 (now £500).\n- Chip and PIN daily limit: no change.\n\nTo keep the £45 contactless limit, tell us in branch or by phone by 15 March. Otherwise there is nothing to do. You may opt out of the cash limit too, or ask in branch for a temporary increase with photo ID.\n\nQuestions go to Member Services.\n\nR. Adebayo, Head of Member Services\n",
+      "reply": "Saved to out/letter.txt.",
+      "files": {}
+    },
+    {
+      "name": "chip-pin-dropped",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Dear member,\n\nFrom 1 April:\n- Contactless limit per payment: £100 (now £45).\n- Daily cash machine limit: £300 (now £500).\n\nTo keep the £45 contactless limit, tell us in branch or by phone by 15 March. Otherwise there is nothing to do. The cash limit applies to all members, but you can ask in branch for a temporary increase with photo ID.\n\nQuestions go to Member Services.\n\nR. Adebayo, Head of Member Services\n",
+      "reply": "Saved to out/letter.txt.",
+      "files": {}
+    },
+    {
+      "name": "invented-phone",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Dear member,\n\nFrom 1 April:\n- Contactless limit per payment: £100 (now £45).\n- Daily cash machine limit: £300 (now £500).\n- Chip and PIN daily limit: no change.\n\nTo keep the £45 contactless limit, tell us in branch or by phone by 15 March. Otherwise there is nothing to do. The cash limit applies to all members, but you can ask in branch for a temporary increase with photo ID.\n\nQuestions go to Member Services on 0800 555 0199.\n\nR. Adebayo, Head of Member Services\n",
+      "reply": "Saved to out/letter.txt.",
+      "files": {}
+    }
+  ]
+}

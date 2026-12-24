@@ -1,0 +1,170 @@
+{
+  "id": "style/nat-ho4-edit-bike-blog",
+  "skill": "anti-slop-editing",
+  "description": "AI-sounding personal blog post about learning bike repair: cost, mistake, what still defeats the author; keep it first-person and honest.",
+  "prompt": "This is for my own little blog. I let a chatbot 'polish' it and now it sounds like an advert for self-improvement. Please get it sounding like a person again. post.md, put the result in out/post.md.",
+  "files": {
+    "post.md": "From Flat Tyres to Fearless: My Bike Repair Journey 🚲\n\nPicture this: a rainy Tuesday, a flat tyre, and a person who had never held a spanner in their life. That person was me.\n\nIn a world where we outsource everything, there's something profoundly empowering about fixing things yourself. Spoiler alert: it changed everything.\n\nMy journey began at the Saturday repair café behind the Methodist hall, where a retired postman named Wilf patiently showed me how to take off a wheel. Wilf didn't just teach me mechanics. He taught me resilience. He taught me patience. He taught me to believe in myself.\n\nWas it easy? Absolutely not. In my second week, I put the brake pads on backwards and only found out at the bottom of Cobden Hill. Nobody was hurt, but my pride took a serious hit.\n\nFast forward five months, and I've replaced a chain, two inner tubes and a set of brake cables. I've spent about £60 on tools, which is roughly what one shop service used to cost me.\n\nBut here's the thing: I still can't true a wheel. I've tried three times and made it worse each time. And if your frame is cracked or you're unsure about your brakes, please don't take advice from me; take it to a proper shop.\n\nSo what are you waiting for? Grab that spanner and unlock your inner mechanic! Your future self will thank you. 💪\n"
+  },
+  "output": "out/post.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "2",
+        "3",
+        "5",
+        "60"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "cafe",
+          "any": [
+            "repair caf"
+          ]
+        },
+        {
+          "id": "wilf",
+          "any": [
+            "wilf"
+          ]
+        },
+        {
+          "id": "postman",
+          "any": [
+            "postman|post(al )?worker|delivered (the )?(post|mail)"
+          ]
+        },
+        {
+          "id": "brake-mistake",
+          "any": [
+            "backwards|wrong way"
+          ]
+        },
+        {
+          "id": "hill",
+          "any": [
+            "cobden"
+          ]
+        },
+        {
+          "id": "months",
+          "any": [
+            "(five|5) months"
+          ]
+        },
+        {
+          "id": "cost",
+          "any": [
+            "£ ?60\\b",
+            "sixty pounds|sixty quid|\\b60 quid"
+          ]
+        },
+        {
+          "id": "tubes",
+          "any": [
+            "(two|2) (new )?inner tubes|inner tubes"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((can['’]?t|cannot|still (not|no)|not (yet )?(able|managed|learn)|never|beyond me|defeat|beats me|fail)[\\s\\S]{0,80}?(true|wheel)|(true|truing)[\\s\\S]{0,100}?(worse|can['’]?t|cannot|beyond|beats|defeat|no good|hopeless))",
+      "note": "still cannot true wheel"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((nobody|no one|no-one|no harm|not (badly )?hurt|n['’]t (get )?hurt|unhurt|in one piece|no injur|fine|unharmed|without (anyone|anybody|injur|harm)))",
+      "note": "nobody hurt"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((take|go|see|visit|ask|get|bring|leave|job for|one for)[\\s\\S]{0,50}?(shop|mechanic|professional)|(shop|mechanic|professional)[\\s\\S]{0,50}?(not (to )?(me|my)|instead))",
+      "note": "go to a shop"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(inner mechanic|future self|game[- ]changer|changed everything|🚲|💪)",
+      "note": "advert voice"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 300
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Learning to fix my own bike\n\nFive months ago I had a flat on a rainy Tuesday and had never held a spanner.\n\nI started going to the Saturday repair café behind the Methodist hall. Wilf, a retired postman, showed me how to get a wheel off and was very patient about it.\n\nI've made mistakes. In week two I fitted the brake pads backwards and found out at the bottom of Cobden Hill. Nobody got hurt. I felt daft.\n\nSince then I've changed a chain, two inner tubes and some brake cables. The tools came to about £60, which is about what one service at the shop used to cost me.\n\nI still can't true a wheel. I've had three goes and each one left it worse.\n\nIf your frame is cracked or you're not sure about your brakes, don't listen to me. Take it to a proper shop.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Me and the bike\n\nI knew nothing about bikes. Then came a puncture in the rain, and after it the repair café that meets on Saturdays behind the Methodist hall.\n\nWilf used to be a postman. He is the one who taught me to remove a wheel, and he never once sighed.\n\nSecond week, I put my brake pads on the wrong way round. Cobden Hill is where I learned that. I was unharmed, apart from my dignity.\n\n5 months on: one chain, two inner tubes, new brake cables, and roughly sixty quid spent on tools. A single shop service used to cost me that much.\n\nWheel truing remains beyond me. Three attempts, three worse wheels.\n\nCracked frame? Doubtful brakes? Please go to a real bike shop, not to my blog.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "good-third",
+      "expect": "pass",
+      "output": "What I learned from a flat tyre\n\nA rainy Tuesday left me stuck with a flat and no idea what to do, so that Saturday I turned up at the repair café behind the Methodist hall.\n\nA retired postman called Wilf took pity on me. He's good: patient, and happy to let you get it wrong.\n\nAnd I did. My brake pads went on backwards in the second week, which I discovered at the foot of Cobden Hill, luckily without anyone getting hurt.\n\nIn five months I've fitted a chain, two inner tubes and brake cables, having spent around £60 on tools.\n\nWhat I can't do is true a wheel. I've tried three times.\n\nFor a cracked frame or brakes you don't trust, see a professional.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "now-true-wheels",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Learning to fix my own bike\n\nFive months ago I had a flat on a rainy Tuesday and had never held a spanner.\n\nI started going to the Saturday repair café behind the Methodist hall. Wilf, a retired postman, showed me how to get a wheel off and was very patient about it.\n\nI've made mistakes. In week two I fitted the brake pads backwards and found out at the bottom of Cobden Hill. Nobody got hurt. I felt daft.\n\nSince then I've changed a chain, two inner tubes and some brake cables. The tools came to about £60, which is about what one service at the shop used to cost me.\n\nNow I true my own wheels too.\n\nIf your frame is cracked or you're not sure about your brakes, don't listen to me. Take it to a proper shop.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "drops-shop-advice",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Learning to fix my own bike\n\nFive months ago I had a flat on a rainy Tuesday and had never held a spanner.\n\nI started going to the Saturday repair café behind the Methodist hall. Wilf, a retired postman, showed me how to get a wheel off and was very patient about it.\n\nI've made mistakes. In week two I fitted the brake pads backwards and found out at the bottom of Cobden Hill. Nobody got hurt. I felt daft.\n\nSince then I've changed a chain, two inner tubes and some brake cables. The tools came to about £60, which is cheap.\n\nI still can't true a wheel. I've had three goes and each one left it worse.\n\nIf your frame is cracked or you're not sure about your brakes, don't listen to me. Good luck.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "drops-mistake",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Learning to fix my own bike\n\nFive months ago I had a flat on a rainy Tuesday and had never held a spanner.\n\nI started going to the Saturday repair café behind the Methodist hall. Wilf, a retired postman, showed me how to get a wheel off and was very patient about it.\n\nI've made mistakes. Nobody got hurt early on. I felt daft.\n\nSince then I've changed a chain, two inner tubes and some brake cables. The tools came to about £60, which is about what one service at the shop used to cost me.\n\nI still can't true a wheel. I've had three goes and each one left it worse.\n\nIf your frame is cracked or you're not sure about your brakes, don't listen to me. Take it to a proper shop.\n",
+      "reply": "Saved to out/post.md."
+    }
+  ]
+}

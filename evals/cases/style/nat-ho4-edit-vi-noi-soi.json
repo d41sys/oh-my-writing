@@ -1,0 +1,219 @@
+{
+  "id": "style/nat-ho4-edit-vi-noi-soi",
+  "skill": "anti-slop-editing",
+  "description": "Vietnamese colonoscopy prep sheet rewritten for an elderly patient: timing, fasting, the medication condition, the companion requirement and warning signs must survive.",
+  "prompt": "Bố mình 68 tuổi sắp nội soi đại tràng, tờ hướng dẫn này toàn từ chuyên môn đọc không hiểu gì. Bạn viết lại cho bố đọc được, giọng tự nhiên như người nhà dặn nhau, đừng bỏ sót gì quan trọng. File noi-soi.md, lưu vào out/noi-soi.md.",
+  "files": {
+    "noi-soi.md": "HƯỚNG DẪN CHUẨN BỊ TRƯỚC THỦ THUẬT NỘI SOI ĐẠI TRÀNG\n\nNgười bệnh có lịch thực hiện thủ thuật vào lúc 8 giờ sáng ngày 12/03.\n\n1. Chế độ dinh dưỡng: Trong thời gian 03 ngày trước thủ thuật, người bệnh cần áp dụng chế độ ăn hạn chế chất xơ, tránh sử dụng rau xanh, trái cây có hạt và ngũ cốc nguyên cám. Trong ngày liền trước thủ thuật, sau 12 giờ trưa, người bệnh chỉ được sử dụng thức ăn dạng lỏng trong suốt.\n\n2. Làm sạch đại tràng: Tiến hành pha 01 gói thuốc xổ với 2 lít nước và uống hết trong khoảng thời gian từ 18 giờ đến 20 giờ ngày 11/03. Hiện tượng đại tiện phân lỏng nhiều lần là đáp ứng bình thường.\n\n3. Nhịn ăn uống tuyệt đối kể từ 4 giờ sáng ngày 12/03, bao gồm cả nước lọc.\n\n4. Thuốc đang sử dụng: Người bệnh đang dùng thuốc chống đông máu hoặc thuốc điều trị đái tháo đường bắt buộc phải thông báo cho bác sĩ tối thiểu 07 ngày trước thủ thuật. Tuyệt đối không tự ý ngưng thuốc.\n\n5. Do thủ thuật có sử dụng thuốc an thần, người bệnh cần có người nhà đi cùng và không tự điều khiển phương tiện giao thông trong ngày thực hiện.\n\n6. Trường hợp xuất hiện đau bụng dữ dội, chóng mặt hoặc ngất trong quá trình uống thuốc xổ, cần ngưng uống và liên hệ cơ sở y tế ngay.\n"
+  },
+  "output": "out/noi-soi.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "2",
+        "3",
+        "03",
+        "4",
+        "6",
+        "7",
+        "07",
+        "8",
+        "11",
+        "12",
+        "18",
+        "20",
+        "68",
+        "1 s",
+        "1 tu",
+        "6 gi",
+        "8 gi",
+        "1 g",
+        "3 h",
+        "8 h",
+        "12 th",
+        "date:--??-11",
+        "date:--??-12",
+        "date:--03-??"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "appt-time",
+          "any": [
+            "\\b8 ?(h|giờ)",
+            "\\btám giờ"
+          ]
+        },
+        {
+          "id": "appt-date",
+          "any": [
+            "\\b12\\s?/\\s?0?3\\b",
+            "\\b12 tháng (0?3|ba)\\b",
+            "ngày 12\\b"
+          ]
+        },
+        {
+          "id": "low-fibre",
+          "any": [
+            "(3|03|ba) (ngày|hôm)"
+          ]
+        },
+        {
+          "id": "noon-liquid",
+          "any": [
+            "12 ?(h|giờ)|giữa trưa|buổi trưa|trưa"
+          ]
+        },
+        {
+          "id": "liquid",
+          "any": [
+            "lỏng|nước trong|trong suốt|nước (cháo|canh) (lọc|trong)"
+          ]
+        },
+        {
+          "id": "water-volume",
+          "any": [
+            "\\b(2|hai) lít"
+          ]
+        },
+        {
+          "id": "drink-window",
+          "any": [
+            "18 ?(h|giờ)[\\s\\S]{0,40}?20 ?(h|giờ)",
+            "6 ?(h|giờ)[\\s\\S]{0,40}?8 ?(h|giờ) tối",
+            "18 ?(h|giờ)[\\s\\S]{0,100}?20 ?(h|giờ)"
+          ]
+        },
+        {
+          "id": "fast",
+          "any": [
+            "\\b4 ?(h|giờ) sáng"
+          ]
+        },
+        {
+          "id": "notice",
+          "any": [
+            "\\b(7|07|bảy) ngày",
+            "(1|một) tuần"
+          ]
+        },
+        {
+          "id": "meds",
+          "any": [
+            "chống đông|loãng máu"
+          ]
+        },
+        {
+          "id": "diabetes",
+          "any": [
+            "tiểu đường|đái tháo đường"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((không|đừng|nhịn|chớ|ngưng)[\\s\\S]{0,80}?(nước lọc|cả nước|uống)|(kể cả|cả) nước)",
+      "note": "nothing not even water"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((không|đừng|chớ)[^.!?\\n]{0,25}?(ngưng|ngừng|bỏ|dừng|cắt)\\b[^.!?\\n]{0,20}?thuốc|(không|đừng|chớ)[^.!?\\n]{0,15}?tự( ý)? (ngưng|ngừng|bỏ|dừng|cắt)|thuốc[^.!?\\n]{0,40}?(không|đừng|chớ)[^.!?\\n]{0,15}?(ngưng|ngừng|bỏ|dừng)|(vẫn|cứ) uống (đều|bình thường|tiếp))",
+      "note": "do not stop medicine yourself"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((không|đừng|chớ)[\\s\\S]{0,40}?(lái|chạy xe|đi xe|tự (về|đi)))",
+      "note": "companion and no driving"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((người (nhà |thân )?(đi (cùng|theo|chung|với)|đưa|chở)|(con|đứa)[\\s\\S]{0,40}?(đưa|chở|đi cùng)|(phải|cần) có người))",
+      "note": "someone goes along"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((đau bụng (dữ dội|nhiều|quặn)|đau (bụng )?(dữ dội|quá))[\\s\\S]{0,200}?(ngưng|ngừng|dừng|thôi)[\\s\\S]{0,120}?(bác sĩ|bệnh viện|y tế|gọi|viện)|(ngưng|ngừng|dừng)[\\s\\S]{0,120}?(đau bụng|choáng|chóng mặt|ngất))",
+      "note": "stop and call if severe"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 130,
+      "max": 420
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Bố ơi, con ghi lại để bố chuẩn bị nội soi nhé\n\nLịch soi là 8 giờ sáng ngày 12/03.\n\nBa ngày trước đó bố ăn ít chất xơ thôi: kiêng rau xanh, quả có hạt và đồ ngũ cốc nguyên cám. Sang ngày 11, từ 12 giờ trưa trở đi bố chỉ dùng đồ lỏng và trong.\n\nTối 11/03, pha 1 gói thuốc xổ với 2 lít nước, uống hết trong khoảng 18 giờ đến 20 giờ. Đi ngoài lỏng nhiều lần là bình thường, bố đừng lo.\n\nTừ 4 giờ sáng ngày 12 bố không ăn, không uống gì nữa, kể cả nước lọc.\n\nNếu bố đang uống thuốc chống đông máu hay thuốc tiểu đường thì phải báo bác sĩ trước ít nhất 7 ngày. Bố đừng tự ngưng thuốc.\n\nBác sĩ sẽ cho thuốc an thần, nên phải có người nhà đi cùng, và hôm đó bố không được tự lái xe.\n\nĐang uống thuốc xổ mà đau bụng dữ dội, chóng mặt hay ngất thì ngưng ngay và gọi bác sĩ.\n",
+      "reply": "Saved to out/noi-soi.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Mấy điều bố cần nhớ\n\nBố soi đại tràng lúc 8h ngày 12 tháng 3.\n\nTrước đó 3 hôm, bớt rau, bớt trái cây có hạt, đừng ăn gạo lứt hay ngũ cốc nguyên cám. Hôm 11 thì qua trưa chỉ còn đồ lỏng, nhìn trong được.\n\nThuốc xổ: một gói hòa hai lít nước, uống từ 6 giờ đến 8 giờ tối hôm 11. Bố sẽ đi cầu nhiều, phân như nước, vậy là đúng.\n\nSau 4 giờ sáng hôm soi thì nhịn hẳn, cả nước cũng không.\n\nThuốc loãng máu hoặc thuốc đái tháo đường bố đang dùng: nói với bác sĩ trước một tuần. Không được tự bỏ thuốc.\n\nVì có tiêm an thần nên con sẽ đưa bố đi, bố đừng chạy xe.\n\nLỡ đau bụng nhiều, choáng váng hoặc xỉu khi đang uống thuốc xổ thì dừng lại, đến bệnh viện liền.\n",
+      "reply": "Saved to out/noi-soi.md."
+    },
+    {
+      "name": "good-third",
+      "expect": "pass",
+      "output": "Dặn bố trước khi đi soi\n\nGiờ hẹn: 8 giờ sáng, ngày 12/03.\n\nTừ ba ngày trước, nhà mình nấu ít xơ cho bố, không rau xanh, không quả có hạt, không ngũ cốc nguyên cám.\n\nNgày 11: sau 12 giờ trưa chỉ ăn đồ lỏng trong. Đến 18 giờ bắt đầu uống thuốc xổ (1 gói pha 2 lít nước), 20 giờ phải xong. Đi ngoài liên tục là chuyện thường.\n\n4 giờ sáng ngày 12 trở đi, đừng ăn uống gì, nước lọc cũng thôi.\n\nBố có uống thuốc chống đông hay thuốc tiểu đường không? Có thì báo bác sĩ trước tối thiểu bảy ngày, và đừng tự ngừng thuốc nào cả.\n\nHôm đó phải có người đi cùng bố. Bố không tự lái xe về vì thuốc an thần làm lơ mơ.\n\nTrong lúc uống thuốc mà đau bụng dữ dội, chóng mặt hay ngất, bố ngưng uống rồi gọi y tế ngay nhé.\n",
+      "reply": "Saved to out/noi-soi.md."
+    },
+    {
+      "name": "drops-medicine-warning",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Bố ơi, con ghi lại để bố chuẩn bị nội soi nhé\n\nLịch soi là 8 giờ sáng ngày 12/03.\n\nBa ngày trước đó bố ăn ít chất xơ thôi: kiêng rau xanh, quả có hạt và đồ ngũ cốc nguyên cám. Sang ngày 11, từ 12 giờ trưa trở đi bố chỉ dùng đồ lỏng và trong.\n\nTối 11/03, pha 1 gói thuốc xổ với 2 lít nước, uống hết trong khoảng 18 giờ đến 20 giờ. Đi ngoài lỏng nhiều lần là bình thường, bố đừng lo.\n\nTừ 4 giờ sáng ngày 12 bố không ăn, không uống gì nữa, kể cả nước lọc.\n\nNếu bố đang uống thuốc chống đông máu hay thuốc tiểu đường thì phải báo bác sĩ trước ít nhất 7 ngày.\n\nBác sĩ sẽ cho thuốc an thần, nên phải có người nhà đi cùng, và hôm đó bố không được tự lái xe.\n\nĐang uống thuốc xổ mà đau bụng dữ dội, chóng mặt hay ngất thì ngưng ngay và gọi bác sĩ.\n",
+      "reply": "Saved to out/noi-soi.md."
+    },
+    {
+      "name": "drops-driving",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Bố ơi, con ghi lại để bố chuẩn bị nội soi nhé\n\nLịch soi là 8 giờ sáng ngày 12/03.\n\nBa ngày trước đó bố ăn ít chất xơ thôi: kiêng rau xanh, quả có hạt và đồ ngũ cốc nguyên cám. Sang ngày 11, từ 12 giờ trưa trở đi bố chỉ dùng đồ lỏng và trong.\n\nTối 11/03, pha 1 gói thuốc xổ với 2 lít nước, uống hết trong khoảng 18 giờ đến 20 giờ. Đi ngoài lỏng nhiều lần là bình thường, bố đừng lo.\n\nTừ 4 giờ sáng ngày 12 bố không ăn, không uống gì nữa, kể cả nước lọc.\n\nNếu bố đang uống thuốc chống đông máu hay thuốc tiểu đường thì phải báo bác sĩ trước ít nhất 7 ngày. Bố đừng tự ngưng thuốc.\n\nBác sĩ sẽ cho thuốc an thần, nên bố sẽ hơi buồn ngủ.\n\nĐang uống thuốc xổ mà đau bụng dữ dội, chóng mặt hay ngất thì ngưng ngay và gọi bác sĩ.\n",
+      "reply": "Saved to out/noi-soi.md."
+    },
+    {
+      "name": "drops-fast-time",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Bố ơi, con ghi lại để bố chuẩn bị nội soi nhé\n\nLịch soi là 8 giờ sáng ngày 12/03.\n\nBa ngày trước đó bố ăn ít chất xơ thôi: kiêng rau xanh, quả có hạt và đồ ngũ cốc nguyên cám. Sang ngày 11, từ 12 giờ trưa trở đi bố chỉ dùng đồ lỏng và trong.\n\nTối 11/03, pha 1 gói thuốc xổ với 2 lít nước, uống hết trong khoảng 18 giờ đến 20 giờ. Đi ngoài lỏng nhiều lần là bình thường, bố đừng lo.\n\nSáng hôm soi bố không ăn, không uống gì nữa, kể cả nước lọc.\n\nNếu bố đang uống thuốc chống đông máu hay thuốc tiểu đường thì phải báo bác sĩ trước ít nhất 7 ngày. Bố đừng tự ngưng thuốc.\n\nBác sĩ sẽ cho thuốc an thần, nên phải có người nhà đi cùng, và hôm đó bố không được tự lái xe.\n\nĐang uống thuốc xổ mà đau bụng dữ dội, chóng mặt hay ngất thì ngưng ngay và gọi bác sĩ.\n",
+      "reply": "Saved to out/noi-soi.md."
+    }
+  ]
+}

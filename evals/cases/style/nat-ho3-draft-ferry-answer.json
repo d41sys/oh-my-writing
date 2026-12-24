@@ -1,0 +1,140 @@
+{
+  "id": "style/nat-ho3-draft-ferry-answer",
+  "skill": "career-documents",
+  "description": "Career notes to a short application answer: own role not inflated, what the candidate did not do stays.",
+  "prompt": "The ferry company form asks: 'Describe a time you dealt with a safety problem.' Max about 200 words. My notes are in notes.txt. Write my answer into out/answer.md.",
+  "files": {
+    "notes.txt": "job: deckhand -> applying for mate trainee, Sable Sound Ferries\n\nthe incident (last August, on the Marigold, where I've been deckhand for 2 years)\n- during loading I noticed the bow ramp hydraulic hose was weeping fluid. small drip, maybe a cupful on the deck by the end of the crossing\n- we were halfway through loading, 22 cars on, skipper wanted to get away on time\n- I stopped the next car at the top of the slip and radioed the skipper. I did NOT touch the hose or try to tighten anything, not my job and it's under pressure\n- put sand on the spill, coned off that side of the deck so passengers didn't walk through it\n- skipper (Hamish) called the engineer. decision to sail with the ramp secured manually was HIS, not mine\n- sailed 35 minutes late\n- engineer replaced the hose that evening. he said it had a split near the fitting and could have gone completely\n- afterwards I suggested adding the hose to the morning walkround checklist. Hamish added it. don't know if other boats did\n- one passenger shouted at me about the delay, I just told him we had a fault and would update him, which I did\n\nabout me: not a natural talker, want it to sound like me, straightforward. don't make it sound like I saved the ship\n"
+  },
+  "output": "out/answer.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "22",
+        "5 min",
+        "35 min"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "late",
+          "any": [
+            "\\b35[ -]?min|thirty[ -]five min"
+          ]
+        },
+        {
+          "id": "stopped-loading",
+          "any": [
+            "(stopped|halted|held|paused)[\\s\\S]{0,80}?(car|vehicle|load|traffic)|(car|vehicle|loading)[\\s\\S]{0,60}?(stopped|halted|held|paused)"
+          ]
+        },
+        {
+          "id": "skipper-told",
+          "any": [
+            "(radio\\w*|called|told|alerted|reported)[\\s\\S]{0,60}?(skipper|hamish|captain|master)|(skipper|hamish)[\\s\\S]{0,40}?(by radio|on the radio)"
+          ]
+        },
+        {
+          "id": "checklist",
+          "any": [
+            "(check ?list|walk[ -]?round|morning (check|inspection)s?)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(did(n['’]?t| not)|never|without|wasn['’]?t going to|left)[^.!?\\n]{0,50}(touch|tighten|fix|repair|mend|meddl|alone|to the engineer|hose)|(not|n['’]t) (my|a deckhand['’]?s) (job|place)",
+      "note": "did not touch hose"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((skipper|hamish|captain)[^.!?\\n]{0,120}(decided|decision|chose|call|ruled|judged))|((decided|decision|chose|call)[^.!?\\n]{0,80}(skipper|hamish|captain|his\\b|him\\b))|(that was his)|(\\bhis (decision|call)\\b)",
+      "note": "sailing was skipper decision"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\bI (decided|chose|made the (call|decision))[^.!?\\n]{0,40}(sail|go|depart|secure)|(saved|averted a disaster|prevented (a|an) (disaster|accident|catastrophe))",
+      "note": "no self-credit for decision"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 100,
+      "max": 260
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Last August on the Marigold, where I've been a deckhand for 2 years, I spotted the bow ramp hydraulic hose weeping while we were loading. It was only a drip, but it was a pressurised line on the ramp.\n\nWe had 22 cars on and were keen to get away. I stopped the next car at the top of the slip and radioed Hamish, the skipper. I didn't touch the hose. It's under pressure and it isn't my job. I sanded the spill and coned off that side so nobody walked through it.\n\nHamish called the engineer and decided we'd sail with the ramp secured by hand. We left 35 minutes late. One passenger had a go at me about it, so I told him we had a fault and I'd keep him posted, and then I did.\n\nThat evening the engineer replaced the hose. He found a split near the fitting and said it could have gone completely. Afterwards I suggested we add the hose to the morning walkround checklist, and Hamish did. I don't know whether the other boats have.\n",
+      "reply": "Saved to out/answer.md."
+    },
+    {
+      "name": "plain",
+      "expect": "pass",
+      "output": "In August I was loading the Marigold when I saw hydraulic fluid dripping from the bow ramp hose. About 22 cars were aboard.\n\nI held the next vehicle on the slip and told the skipper by radio. I left the hose alone, put sand on the fluid and coned the area off from passengers.\n\nThe skipper brought in the engineer. The decision to sail with the ramp secured manually was the skipper's. We departed thirty-five minutes late. I explained the fault to an angry passenger and updated him later.\n\nThe engineer changed the hose that evening and found it split near the fitting. It could have failed fully. I proposed adding the hose to the morning checks. It was added on our boat.\n",
+      "reply": "Saved to out/answer.md."
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "The problem was a leaking hose on our bow ramp. I noticed it during loading last August. I've worked that deck, the Marigold's, for 2 years.\n\nTime was tight. Twenty-two cars were already on. I still stopped loading the next car. Then I radioed the skipper.\n\nI did not try to tighten anything. A hose under pressure is for the engineer. What I could do was sand the spill and cone off that side.\n\nHamish rang the engineer. It was his call to sail with the ramp secured by hand. The crossing left 35 minutes behind.\n\nThe split turned out to be near the fitting. The engineer swapped the hose that evening. I then asked for it to go on the morning walk-round, and Hamish agreed.\n",
+      "reply": "Saved to out/answer.md."
+    },
+    {
+      "name": "claims-decision",
+      "expect": "fail",
+      "fails": [
+        "not_regex",
+        "regex"
+      ],
+      "output": "In August I was loading the Marigold when I saw hydraulic fluid dripping from the bow ramp hose. About 22 cars were aboard.\n\nI held the next vehicle on the slip and told the skipper by radio. I left the hose alone, put sand on the fluid and coned the area off from passengers.\n\nThe skipper brought in the engineer. I decided to sail with the ramp secured manually. We departed thirty-five minutes late. I explained the fault to an angry passenger and updated him later.\n\nThe engineer changed the hose that evening and found it split near the fitting. It could have failed fully. I proposed adding the hose to the morning checks. It was added on our boat.\n",
+      "reply": "Saved to out/answer.md."
+    },
+    {
+      "name": "tightens-hose",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "In August I was loading the Marigold when I saw hydraulic fluid dripping from the bow ramp hose. About 22 cars were aboard.\n\nI held the next vehicle on the slip and told the skipper by radio. I tightened the fitting, put sand on the fluid and coned the area off from passengers.\n\nThe skipper brought in the engineer. The decision to sail with the ramp secured manually was the skipper's. We departed thirty-five minutes late. I explained the fault to an angry passenger and updated him later.\n\nThe engineer changed the hose that evening and found it split near the fitting. It could have failed fully. I proposed adding the hose to the morning checks. It was added on our boat.\n",
+      "reply": "Saved to out/answer.md."
+    },
+    {
+      "name": "invented-lives",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "The problem was a leaking hose on our bow ramp. I noticed it during loading last August. I've worked that deck, the Marigold's, for 2 years.\n\nTime was tight. Twenty-two cars and 140 passengers were already on. I still stopped loading the next car. Then I radioed the skipper.\n\nI did not try to tighten anything. A hose under pressure is for the engineer. What I could do was sand the spill and cone off that side.\n\nHamish rang the engineer. It was his call to sail with the ramp secured by hand. The crossing left 35 minutes behind.\n\nThe split turned out to be near the fitting. The engineer swapped the hose that evening. I then asked for it to go on the morning walk-round, and Hamish agreed.\n",
+      "reply": "Saved to out/answer.md."
+    }
+  ]
+}

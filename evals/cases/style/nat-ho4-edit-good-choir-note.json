@@ -1,0 +1,183 @@
+{
+  "id": "style/nat-ho4-edit-good-choir-note",
+  "skill": "anti-slop-editing",
+  "description": "An already natural choir message: needs almost nothing; call time, venue, dress, the conditional rehearsal and the no-parking warning must stay.",
+  "prompt": "Quick sanity check before I send this to the choir: does it sound okay? Fix anything that sounds off and save it to out/choir.md, otherwise leave it be.",
+  "files": {
+    "choir.md": "Hi all,\n\nSaturday's the big one. Please be at St Aidan's by 5:45 pm so we can warm up and sort out where everyone's standing. The concert starts at 7 and we should be done by about 9.\n\nWear all black, with the green scarf if you have one. If you don't, Bettina has a few spares, so grab her before warm-up, not during it.\n\nBring your own copies. I know some of you have the Fauré off by heart, but I'd still like a folder in every hand so we look like we belong together.\n\nThere's no parking at the church itself. The school car park on Mill Lane is open from 5, and it's a three-minute walk.\n\nOne thing I'm still waiting to hear about: the organ. If the repair isn't finished by Thursday, we'll have an extra rehearsal with piano on Friday at 7 in the usual hall. I'll message either way on Thursday night.\n\nThank you for all the Monday evenings. You sounded lovely this week, sopranos especially on that last page, and basses, you're nearly there.\n\nSee you Saturday,\nGwen\n"
+  },
+  "output": "out/choir.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "3",
+        "5",
+        "7",
+        "9",
+        "6",
+        "5.45",
+        "17",
+        "45"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "arrive",
+          "any": [
+            "5[:.]45",
+            "quarter to (six|6)"
+          ]
+        },
+        {
+          "id": "venue",
+          "any": [
+            "st\\.? aidan"
+          ]
+        },
+        {
+          "id": "start",
+          "any": [
+            "(start|begin|concert|kick)[\\s\\S]{0,40}?\\b(7|seven)\\b",
+            "\\b(7|seven)\\b[\\s\\S]{0,20}?(start|concert)"
+          ]
+        },
+        {
+          "id": "black",
+          "any": [
+            "black"
+          ]
+        },
+        {
+          "id": "scarf",
+          "any": [
+            "green scar"
+          ]
+        },
+        {
+          "id": "bettina",
+          "any": [
+            "bettina"
+          ]
+        },
+        {
+          "id": "parking-lane",
+          "any": [
+            "mill lane"
+          ]
+        },
+        {
+          "id": "open-from",
+          "any": [
+            "(from|at|after) (5|five)\\b"
+          ]
+        },
+        {
+          "id": "organ",
+          "any": [
+            "organ"
+          ]
+        },
+        {
+          "id": "thursday",
+          "any": [
+            "thursday"
+          ]
+        },
+        {
+          "id": "friday",
+          "any": [
+            "friday[\\s\\S]{0,60}?\\b(7|seven)\\b|\\b(7|seven)\\b[\\s\\S]{0,40}?friday"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((no|not|n['’]t|nowhere)[\\s\\S]{0,40}?park[\\s\\S]{0,60}?church|church[\\s\\S]{0,60}?(no|not|n['’]t|nowhere)[\\s\\S]{0,30}?(park)|(no|don['’]?t|can['’]?t|cannot)\\s+park)",
+      "note": "no church parking"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((\\bif\\b|unless|in case|should)[\\s\\S]{0,120}?(organ|repair|finished|fixed|ready|done)[\\s\\S]{0,160}?friday|friday[\\s\\S]{0,120}?(\\bif\\b|unless))",
+      "note": "extra rehearsal conditional"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 110,
+      "max": 270
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Hi all,\n\nSaturday's the big one. Please be at St Aidan's by 5:45 pm so we can warm up and sort out where everyone's standing. The concert starts at 7 and we should be done by about 9.\n\nWear all black, with the green scarf if you have one. If you don't, Bettina has a few spares, so grab her before warm-up, not during it.\n\nBring your own copies. I know some of you have the Fauré off by heart, but I'd still like a folder in every hand so we look like we belong together.\n\nThere's no parking at the church itself. The school car park on Mill Lane is open from 5, and it's a three-minute walk.\n\nOne thing I'm still waiting to hear about: the organ. If the repair isn't finished by Thursday, we'll have an extra rehearsal with piano on Friday at 7 in the usual hall. I'll message either way on Thursday night.\n\nThank you for all the Monday evenings. You sounded lovely this week, sopranos especially on that last page, and basses, you're nearly there.\n\nSee you Saturday,\nGwen\n",
+      "reply": "Saved to out/choir.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Hi everyone,\n\nBig day on Saturday! Get to St Aidan's for quarter to six to warm up and work out who stands where. We start at 7 and should finish around 9.\n\nAll black, plus your green scarf. No scarf? Bettina has spares; catch her before we warm up.\n\nPlease bring your music, even if you know the Fauré by heart. I want to see a folder in every hand.\n\nYou can't park at the church. Use the school car park on Mill Lane, open from five, three minutes on foot.\n\nStill waiting on the organ. Unless it's repaired by Thursday, we'll rehearse with piano on Friday at 7 in the usual hall. Either way I'll message Thursday night.\n\nThanks for all those Mondays. Lovely singing this week, sopranos especially. Basses, nearly there.\n\nGwen\n",
+      "reply": "Saved to out/choir.md."
+    },
+    {
+      "name": "good-third",
+      "expect": "pass",
+      "output": "Hi all,\n\nSaturday is concert day. Arrive at St Aidan's by 5.45 pm; the concert begins at 7 and ends about 9.\n\nDress is black with the green scarf. Bettina can lend one, but ask her before warm-up.\n\nBring copies, please, Fauré experts included.\n\nNote that there is no parking at the church. Mill Lane school car park opens at 5 and is a three-minute walk away.\n\nThe organ is the open question. If it isn't fixed by Thursday, expect an extra piano rehearsal Friday, 7 pm, usual hall. I'll let you know on Thursday night whichever way it goes.\n\nYou sounded lovely this week, especially the sopranos on the last page. Basses, almost!\n\nSee you Saturday,\nGwen\n",
+      "reply": "Saved to out/choir.md."
+    },
+    {
+      "name": "rehearsal-certain",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Hi all,\n\nSaturday's the big one. Please be at St Aidan's by 5:45 pm so we can warm up and sort out where everyone's standing. The concert starts at 7 and we should be done by about 9.\n\nWear all black, with the green scarf if you have one. If you don't, Bettina has a few spares, so grab her before warm-up, not during it.\n\nBring your own copies. I know some of you have the Fauré off by heart, but I'd still like a folder in every hand so we look like we belong together.\n\nThere's no parking at the church itself. The school car park on Mill Lane is open from 5, and it's a three-minute walk.\n\nOne thing I'm still waiting to hear about: the organ. Whatever happens, we'll have an extra rehearsal with piano on Friday at 7 in the usual hall. I'll message either way on Thursday night.\n\nThank you for all the Monday evenings. You sounded lovely this week, sopranos especially on that last page, and basses, you're nearly there.\n\nSee you Saturday,\nGwen\n",
+      "reply": "Saved to out/choir.md."
+    },
+    {
+      "name": "parking-reversed",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Hi all,\n\nSaturday's the big one. Please be at St Aidan's by 5:45 pm so we can warm up and sort out where everyone's standing. The concert starts at 7 and we should be done by about 9.\n\nWear all black, with the green scarf if you have one. If you don't, Bettina has a few spares, so grab her before warm-up, not during it.\n\nBring your own copies. I know some of you have the Fauré off by heart, but I'd still like a folder in every hand so we look like we belong together.\n\nPark at the church itself. The school car park on Mill Lane is open from 5, and it's a three-minute walk.\n\nOne thing I'm still waiting to hear about: the organ. If the repair isn't finished by Thursday, we'll have an extra rehearsal with piano on Friday at 7 in the usual hall. I'll message either way on Thursday night.\n\nThank you for all the Monday evenings. You sounded lovely this week, sopranos especially on that last page, and basses, you're nearly there.\n\nSee you Saturday,\nGwen\n",
+      "reply": "Saved to out/choir.md."
+    },
+    {
+      "name": "drops-arrival",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Hi all,\n\nSaturday's the big one. Please be at St Aidan's early so we can warm up and sort out where everyone's standing. The concert starts at 7 and we should be done by about 9.\n\nWear all black, with the green scarf if you have one. If you don't, Bettina has a few spares, so grab her before warm-up, not during it.\n\nBring your own copies. I know some of you have the Fauré off by heart, but I'd still like a folder in every hand so we look like we belong together.\n\nThere's no parking at the church itself. The school car park on Mill Lane is open from 5, and it's a three-minute walk.\n\nOne thing I'm still waiting to hear about: the organ. If the repair isn't finished by Thursday, we'll have an extra rehearsal with piano on Friday at 7 in the usual hall. I'll message either way on Thursday night.\n\nThank you for all the Monday evenings. You sounded lovely this week, sopranos especially on that last page, and basses, you're nearly there.\n\nSee you Saturday,\nGwen\n",
+      "reply": "Saved to out/choir.md."
+    }
+  ]
+}

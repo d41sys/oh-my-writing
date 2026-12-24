@@ -1,0 +1,163 @@
+{
+  "id": "style/nat-ho4-edit-allotment-report",
+  "skill": "anti-slop-editing",
+  "description": "Padded annual-report section for an allotment society: figures, the unresolved water leak and the conditional fee freeze must survive the cut.",
+  "prompt": "I'm secretary of our allotment society and I've written the site report for the annual meeting. I can tell it's waffly. Could you tighten it so it reads naturally? report.md, save to out/report.md.",
+  "files": {
+    "report.md": "Site Report for the Year\n\nAs we come to the end of another year, it is only fitting that we take a moment to pause and reflect upon the many and varied activities, achievements and also challenges that have characterised the past twelve months on our much-loved site at Larch Lane.\n\nFirst and foremost, on the subject of plots, I am very pleased indeed to be able to report that, of our total number of 64 plots, 61 are currently let and occupied. In terms of the waiting list, there are at this present moment in time 17 people who are waiting for a plot to become available to them.\n\nTurning now to the matter of water, which, as many members will no doubt be aware, has been something of an ongoing issue. We experienced a leak in the pipe near the bottom gate. A repair was carried out in August. However, it has to be said that the meter readings are still higher than we would expect them to be, and so we cannot yet say with any certainty that the problem has been fully and completely resolved. We will be continuing to monitor the situation going forward.\n\nWith regard to the communal shed, a new lock was fitted in the month of October following the theft of two strimmers. Members are politely reminded that they should not share the new code with anyone who is not a member of the society.\n\nFinally, and by way of conclusion, in respect of fees, the committee is of the view that the annual rent can be held at £42 per plot for next year, provided that the water bill does not exceed £900. If it does exceed that figure, we will need to revisit the question at the spring meeting.\n\nIt only remains for me to extend my sincere and heartfelt thanks to each and every one of you.\n"
+  },
+  "output": "out/report.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "3",
+        "12",
+        "2"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "plots",
+          "any": [
+            "\\b61\\b[\\s\\S]{0,60}?\\b64\\b",
+            "\\b64\\b[\\s\\S]{0,60}?\\b61\\b",
+            "\\b(three|3) (plots )?(are )?(empty|vacant|free|unlet)[\\s\\S]{0,60}?\\b64\\b"
+          ]
+        },
+        {
+          "id": "waiting",
+          "any": [
+            "\\b17\\b",
+            "seventeen"
+          ]
+        },
+        {
+          "id": "repair",
+          "any": [
+            "aug(ust|\\b)"
+          ]
+        },
+        {
+          "id": "shed",
+          "any": [
+            "lock"
+          ]
+        },
+        {
+          "id": "theft",
+          "any": [
+            "(two|2) strimmers",
+            "strimmers"
+          ]
+        },
+        {
+          "id": "fee",
+          "any": [
+            "£ ?42\\b",
+            "\\b42 pounds"
+          ]
+        },
+        {
+          "id": "threshold",
+          "any": [
+            "£ ?900\\b",
+            "\\b900 pounds"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((still|remain|keeps?)[\\s\\S]{0,60}?(high|above|leaking|too much)|(reading|usage|meter)[\\s\\S]{0,60}?(high|above)|(can['’]?t|cannot|not (yet )?|n['’]t |un)(yet )?(say|be )?[\\s\\S]{0,40}?(sure|certain|confirm|fixed|solved|resolved|sorted)|may (still )?(be|not)[\\s\\S]{0,40}?(leak|fixed)|not out of the woods|jury is (still )?out)",
+      "note": "leak not confirmed fixed"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((don['’]?t|do not|please not|not to|never|must not|shouldn['’]?t|only (with )?(members|to members)|members[- ]only|keep (it|the (new )?code)[\\s\\S]{0,30}?(to|among|within))[\\s\\S]{0,80}?(shar|pass|giv|member|yourselves|society)|(code)[\\s\\S]{0,60}?(members only|only for members|stays? (with|among)))",
+      "note": "code not shared outside"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((£ ?42|42 pounds)[\\s\\S]{0,200}?(provided|as long as|so long as|\\bif\\b|unless|assuming)|(provided|as long as|so long as|\\bif\\b|unless|assuming)[\\s\\S]{0,200}?(£ ?42|42 pounds))",
+      "note": "fee freeze conditional"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 70,
+      "max": 260
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Site report, Larch Lane\n\nPlots are nearly full: 61 of 64 are let, and 17 people are on the waiting list.\n\nWater is still a worry. We had a leak in the pipe by the bottom gate and it was repaired in August, but the meter is reading higher than it should. I can't yet say the problem is solved, so we'll keep watching it.\n\nWe fitted a new lock on the communal shed in October after two strimmers were stolen. Please don't share the new code with anyone outside the society.\n\nThe committee thinks rent can stay at £42 a plot next year, as long as the water bill doesn't go over £900. If it does, we'll discuss it again at the spring meeting.\n\nThank you, all of you.\n",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Larch Lane: the year on site\n\nOf our 64 plots, 61 have tenants. Seventeen more people are waiting.\n\nThe leak near the bottom gate was fixed in August, or so we hoped. Readings remain high, and we'll go on checking the meter.\n\nAfter losing two strimmers we changed the shed lock in October. The code is for members only; do not pass it on.\n\nOn money: if the water bill comes in at £900 or less, rent holds at £42 per plot. Above that, the spring meeting will have to look at it again.\n\nThanks to everyone.\n",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "good-third",
+      "expect": "pass",
+      "output": "This year at Larch Lane\n\nGood news first. We have just three empty plots out of 64, and 17 names on the list.\n\nNow water. The pipe by the bottom gate leaked. It was patched in August, but we are not certain that was the end of it, because usage is still above what we'd expect.\n\nTwo strimmers went missing from the communal shed, so there's been a new lock since October. Keep the code to yourselves and fellow members.\n\nUnless the water bill tops £900, the committee can keep the rent at £42 next year. If it does, expect a discussion in spring.\n\nMy thanks to you all.\n",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "leak-declared-fixed",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Site report, Larch Lane\n\nPlots are nearly full: 61 of 64 are let, and 17 people are on the waiting list.\n\nWater is still a worry. We had a leak in the pipe by the bottom gate and it was repaired in August, which sorted it.\n\nWe fitted a new lock on the communal shed in October after two strimmers were stolen. Please don't share the new code with anyone outside the society.\n\nThe committee thinks rent can stay at £42 a plot next year, as long as the water bill doesn't go over £900. If it does, we'll discuss it again at the spring meeting.\n\nThank you, all of you.\n",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "freeze-unconditional",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Site report, Larch Lane\n\nPlots are nearly full: 61 of 64 are let, and 17 people are on the waiting list.\n\nWater is still a worry. We had a leak in the pipe by the bottom gate and it was repaired in August, but the meter is reading higher than it should. I can't yet say the problem is solved, so we'll keep watching it.\n\nWe fitted a new lock on the communal shed in October after two strimmers were stolen. Please don't share the new code with anyone outside the society.\n\nThe committee thinks rent can stay at £42 a plot next year. The water bill was £900.\n\nThank you, all of you.\n",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "drops-waiting-list",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Site report, Larch Lane\n\nPlots are nearly full: 61 of 64 are let.\n\nWater is still a worry. We had a leak in the pipe by the bottom gate and it was repaired in August, but the meter is reading higher than it should. I can't yet say the problem is solved, so we'll keep watching it.\n\nWe fitted a new lock on the communal shed in October after two strimmers were stolen. Please don't share the new code with anyone outside the society.\n\nThe committee thinks rent can stay at £42 a plot next year, as long as the water bill doesn't go over £900. If it does, we'll discuss it again at the spring meeting.\n\nThank you, all of you.\n",
+      "reply": "Saved to out/report.md."
+    }
+  ]
+}

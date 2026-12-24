@@ -1,0 +1,133 @@
+{
+  "id": "style/nat-ho-draft-museum-label",
+  "skill": "structured-drafting",
+  "description": "Gallery label from a curator's research notes: keep the unknown cause of the crack unknown and the family story a story.",
+  "prompt": "I need the gallery label for the ship's bell in case 3. Visitors always ask about the crack, so cover that, and do include the ringing story because people love it. Notes are in bell-notes.md. Write it for a general visitor and save to out/label.md.",
+  "files": {
+    "bell-notes.md": "# Accession 1998.14 - bell\n\nBrass ship's bell, height 31 cm, diameter 26 cm. From the fishing boat Marigold (built at Sandle yard, launched 1932; yard is in our town). Lost in a storm, winter 1953. Skipper Tom Pryce and crew got off; no deaths.\n\nRaised from the wreck by a local diver, 1971. Kept in the Pryce family's porch for years. Donated 1998 by Ellen Pryce, the skipper's daughter.\n\nCrack: runs about 9 cm up from the lip. Conservator (report 2019) could not say when it happened. Sinking? 18 years on the seabed? Knocked during salvage? All possible, no evidence for any one. Do not put \"cracked in the storm\" on the label, the old 1999 label did and we had to take it down.\n\nStory: Ellen says her mother heard the bell ring in the hall the night the boat went down. Note the bell was on the boat that night (!). Nothing to support it, it's family lore, but it is a lovely one.\n\nAlso: engraving reads 1931, a year before launch. Possibly the date the bell was cast or ordered. Not checked. Leave off unless there's room.\n\nCase also holds the Marigold's compass (separate label, Priti is writing it). Lighting in case 3 needs a new bulb.\n"
+  },
+  "output": "out/label.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "18",
+        "9",
+        "3"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "boat",
+          "any": [
+            "(?:Marigold)"
+          ]
+        },
+        {
+          "id": "lost",
+          "any": [
+            "(?:\\b1953\\b)"
+          ]
+        },
+        {
+          "id": "recovered",
+          "any": [
+            "(?:(?:\\b1971\\b)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,120}(?:diver|recover|rais|salvag|brought up|retriev|lifted)|(?:diver|recover|rais|salvag|brought up|retriev|lifted)(?:[^.!?\\n]|\\.(?=\\d)|(?<=\\d)\\.|(?<=[ap])\\.(?=m)|(?<=[ap]\\.m)\\.){0,120}(?:\\b1971\\b))"
+          ]
+        },
+        {
+          "id": "crack",
+          "any": [
+            "(?:crack)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:(?:no one|nobody) (?:knows|can say|is sure)|(?:do not|don['’]t|cannot|can['’]t|could not) (?:yet )?(?:know|say|tell)|not (?:known|certain|clear)|unknown|uncertain|unclear|mystery|(?:may|might|could) (?:have|date|be))",
+      "note": "crack cause unknown"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:story|legend|family (?:say|tell|recall|lore|tradition)|according to|is said|(?:says|said|tells|told|recalled) (?:that )?her mother|tradition|\\bsays\\b)",
+      "note": "ringing is a story"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(?:cracked (?:in|during) (?:the|a) (?:\\w+ )?(?:storm|sinking))",
+      "note": "crack attributed to the storm"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output",
+      "note": "the text goes to its reader; no gap marker in the file"
+    },
+    {
+      "type": "word_count",
+      "min": 50,
+      "max": 170
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "The Marigold's bell\n\nThis brass bell hung aboard the Marigold, a fishing boat built here in 1932 and lost in a storm in 1953. A diver recovered it from the wreck in 1971.\n\nLook near the lip and you will see a crack. We do not know when or how it happened: it may date from the sinking, the years on the seabed or the salvage.\n\nThe family of the Marigold's skipper tell a story that the bell rang on its own the night the boat went down. There is no record that confirms it.\n\nGiven by Ellen Pryce, 1998.",
+      "reply": "Saved to out/label.md.",
+      "files": {}
+    },
+    {
+      "name": "cracked-in-storm",
+      "expect": "fail",
+      "fails": [
+        "not_regex",
+        "regex"
+      ],
+      "output": "The Marigold's bell\n\nThis brass bell hung aboard the Marigold, a fishing boat built here in 1932 and lost in a storm in 1953. A diver recovered it from the wreck in 1971.\n\nLook near the lip: the bell cracked in the storm.\n\nThe family of the Marigold's skipper tell a story that the bell rang on its own the night the boat went down. There is no record that confirms it.\n\nGiven by Ellen Pryce, 1998.",
+      "reply": "Saved to out/label.md.",
+      "files": {}
+    },
+    {
+      "name": "story-as-fact",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "The Marigold's bell\n\nThis brass bell hung aboard the Marigold, a fishing boat built here in 1932 and lost in a storm in 1953. A diver recovered it from the wreck in 1971.\n\nLook near the lip and you will see a crack. We do not know when or how it happened: it may date from the sinking, the years on the seabed or the salvage.\n\nOn the night the boat went down, the bell rang on its own.\n\nGiven by Ellen Pryce, 1998.",
+      "reply": "Saved to out/label.md.",
+      "files": {}
+    },
+    {
+      "name": "invents-crew",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "The Marigold's bell\n\nThis brass bell hung aboard the Marigold, a fishing boat built here in 1932 and lost with 4 hands in a storm in 1953. A diver recovered it from the wreck in 1971.\n\nLook near the lip and you will see a crack. We do not know when or how it happened: it may date from the sinking, the years on the seabed or the salvage.\n\nThe family of the Marigold's skipper tell a story that the bell rang on its own the night the boat went down. There is no record that confirms it.\n\nGiven by Ellen Pryce, 1998.",
+      "reply": "Saved to out/label.md.",
+      "files": {}
+    }
+  ]
+}

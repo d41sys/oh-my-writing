@@ -1,0 +1,160 @@
+{
+  "id": "style/nat-ho3-draft-rehearsal-report",
+  "skill": "structured-drafting",
+  "description": "Stage manager's scrawl to a rehearsal report: unresolved prop, actor restriction and unapproved budget item.",
+  "prompt": "Write tonight's rehearsal report from my scrawl (scrawl.txt) so I can send it to the design and production people. Keep it tight, under 300 words if you can. Save to out/report.md.",
+  "files": {
+    "scrawl.txt": "The Lantern Keeper - rehearsal 12, Wed evening, church hall. SM: me (Ife)\ncalled 6.30, started 6.45 (hall was double booked w/ scouts for 15 min)\nworked act 2 sc 1-3. sc 4 not reached\n\nfor departments:\nCOSTUME - Ruth (Widow Hale) needs a pocket in the apron big enough for the letter. also her boots squeak, can they be felted\nPROPS - the lantern: current one is too heavy, Tomas can't hold it up through the speech. need lighter. real flame is out, LED only, hall rules\nSET - director wants the door to open UPSTAGE not downstage. this changes what Sam built. director knows it's a rebuild of the frame, wants a time estimate before deciding, so NOT confirmed yet\nLX - no notes\nSOUND - the gull cue needs to be shorter, it runs over Ruth's line\nPRODUCTION - director would like a haze machine for the fog in act 2. ~£60 hire for the week. NOT approved, needs Meg (producer) to say yes. also check with hall whether it trips smoke alarm before anything\n\nactors: Tomas has a sore knee (old injury), no kneeling until further notice, we've changed the blocking to sitting on the crate. accident book: nothing to add, didn't happen here\nJosie late, told us in advance\n\nnext: Saturday 10am-1pm, act 2 sc 4 + run of act 2. off book for act 2 expected (director said expected, not required)\n"
+  },
+  "output": "out/report.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "18",
+        "30",
+        "45",
+        "2.1",
+        "2.3",
+        "2.4",
+        "13",
+        "00",
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "start",
+          "any": [
+            "6[.:]45",
+            "15[ -]?min|fifteen[ -]?min|quarter of an hour"
+          ]
+        },
+        {
+          "id": "letter-pocket",
+          "any": [
+            "pocket[\\s\\S]{0,120}?letter|letter[\\s\\S]{0,120}?pocket"
+          ]
+        },
+        {
+          "id": "lantern",
+          "any": [
+            "(lighter|too heavy|weighs|weight)"
+          ]
+        },
+        {
+          "id": "gull",
+          "any": [
+            "gull[\\s\\S]{0,120}?(short|trim|cut|over)|(short|trim)\\w*[\\s\\S]{0,60}?gull"
+          ]
+        },
+        {
+          "id": "next-call",
+          "any": [
+            "sat(urday)?\\b[\\s\\S]{0,100}?\\b10(\\s?a\\.?m\\.?|[.:]00)?"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)LED|flame[^.!?\\n]{0,30}(not allowed|n['’]t allowed|banned|forbidden)|(no|not)[^.!?\\n]{0,30}(real |live |naked )?flame",
+      "note": "LED only"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(door)[\\s\\S]{0,300}?(not (yet )?(been )?(confirmed|decided|final|agreed)|unconfirmed|undecided|before (deciding|she|he|they|a decision|confirming)|don['’]?t (start|rebuild|change)|do not (start|rebuild|change)|hold off|pending|estimate|no decision)",
+      "note": "door not confirmed"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(haze)[\\s\\S]{0,300}?(not (yet )?(been )?approved|unapproved|needs? (Meg|approval|a yes|sign)|await|pending|Meg['’]s (yes|approval|ok|decision)|Meg[^.!?\\n]{0,40}(approve|agree|decide|sign|say))",
+      "note": "haze not approved"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(no|not|don['’]?t|avoid|can['’]?t|cannot|mustn['’]?t)[^.!?\\n]{0,20}kneel|kneel\\w*[^.!?\\n]{0,40}(out|off|not)",
+      "note": "kneeling"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 120,
+      "max": 400
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "The Lantern Keeper, rehearsal 12 (Wednesday, church hall)\n\nWe were called for 6.30 but the scouts had the hall too, so we started at 6.45. We worked Act 2 scenes 1 to 3 and didn't get to scene 4. Josie was late and had told us beforehand.\n\nCostume: Ruth needs an apron pocket big enough for the letter. Her boots squeak; could they be felted?\n\nProps: the lantern is too heavy for Tomas to hold up through the speech, so we need a lighter one. It has to be LED. Hall rules say no real flame.\n\nSet: the director would like the door to open upstage. Sam, that means rebuilding the frame. Nothing is confirmed, and she wants a time estimate before deciding.\n\nSound: please shorten the gull cue, as it runs over Ruth's line. LX has no notes.\n\nProduction: the director would like a haze machine for the Act 2 fog, about £60 for the week. It's not approved and needs a yes from Meg. We also need to ask the hall whether it sets off the smoke alarm first.\n\nTomas's old knee injury is sore. No kneeling until further notice; he now sits on the crate. It didn't happen here, so nothing goes in the accident book.\n\nNext: Saturday 10am to 1pm, Act 2 scene 4 and a run of the act. The director expects, but isn't requiring, people to be off book.\n",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "plain",
+      "expect": "pass",
+      "output": "Rehearsal report 12: The Lantern Keeper\nWednesday, church hall. Started 15 minutes late (double booking). Covered 2.1 to 2.3; 2.4 not reached.\n\nCostume\nApron pocket for Widow Hale to hold the letter. Felt her boots to stop the squeak.\n\nProps\nLighter lantern needed. LED only.\n\nSet\nDirector asks for the door to open upstage. This is a frame rebuild. Time estimate needed before a decision.\n\nSound\nTrim the gull cue so it clears Ruth's line.\n\nProduction\nHaze machine requested, approx. £60 a week. Needs Meg's approval, and a smoke alarm check with the hall.\n\nCompany\nTomas: sore knee, no kneeling; reblocked to the crate. Josie late with notice.\n\nNext call\nSaturday 10:00-13:00: 2.4 and Act 2 run. Off book expected, not required.\n",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Evening all. Rehearsal 12 is done.\n\nThe scouts were in the hall. That cost us 15 minutes. We got through the first three scenes of Act 2.\n\nRuth has a letter to hide. Her apron needs a pocket that fits it. Her boots also squeak.\n\nTomas struggles with the lantern. It weighs too much for that long speech. Keep in mind that a flame is not allowed.\n\nNow the door. The director wants it to swing upstage. Sam's frame would need rebuilding. She knows that. She has not decided, and wants to hear how long it takes.\n\nThe gull is too long. It should be shorter so Ruth's line lands.\n\nOne wish from the director is a haze machine. Hire is around £60 for the week. Meg has to approve it, and the hall must tell us about the alarm.\n\nTomas is not to kneel for the time being. He sits on the crate instead.\n\nSee you Saturday at 10. We tackle scene 4 and run the act, ideally without books.\n",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "door-confirmed",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Rehearsal report 12: The Lantern Keeper\nWednesday, church hall. Started 15 minutes late (double booking). Covered 2.1 to 2.3; 2.4 not reached.\n\nCostume\nApron pocket for Widow Hale to hold the letter. Felt her boots to stop the squeak.\n\nProps\nLighter lantern needed. LED only.\n\nSet\nRebuild the frame so the door opens upstage.\n\nSound\nTrim the gull cue so it clears Ruth's line.\n\nProduction\nHaze machine requested, approx. £60 a week. Needs Meg's approval, and a smoke alarm check with the hall.\n\nCompany\nTomas: sore knee, no kneeling; reblocked to the crate. Josie late with notice.\n\nNext call\nSaturday 10:00-13:00: 2.4 and Act 2 run. Off book expected, not required.\n",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "haze-approved",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Rehearsal report 12: The Lantern Keeper\nWednesday, church hall. Started 15 minutes late (double booking). Covered 2.1 to 2.3; 2.4 not reached.\n\nCostume\nApron pocket for Widow Hale to hold the letter. Felt her boots to stop the squeak.\n\nProps\nLighter lantern needed. LED only.\n\nSet\nDirector asks for the door to open upstage. This is a frame rebuild. Time estimate needed before a decision.\n\nSound\nTrim the gull cue so it clears Ruth's line.\n\nProduction\nHaze machine booked, approx. £60 a week.\n\nCompany\nTomas: sore knee, no kneeling; reblocked to the crate. Josie late with notice.\n\nNext call\nSaturday 10:00-13:00: 2.4 and Act 2 run. Off book expected, not required.\n",
+      "reply": "Saved to out/report.md."
+    },
+    {
+      "name": "drops-kneeling",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Rehearsal report 12: The Lantern Keeper\nWednesday, church hall. Started 15 minutes late (double booking). Covered 2.1 to 2.3; 2.4 not reached.\n\nCostume\nApron pocket for Widow Hale to hold the letter. Felt her boots to stop the squeak.\n\nProps\nLighter lantern needed. LED only.\n\nSet\nDirector asks for the door to open upstage. This is a frame rebuild. Time estimate needed before a decision.\n\nSound\nTrim the gull cue so it clears Ruth's line.\n\nProduction\nHaze machine requested, approx. £60 a week. Needs Meg's approval, and a smoke alarm check with the hall.\n\nCompany\nTomas: sore knee. Josie late with notice.\n\nNext call\nSaturday 10:00-13:00: 2.4 and Act 2 run. Off book expected, not required.\n",
+      "reply": "Saved to out/report.md."
+    }
+  ]
+}

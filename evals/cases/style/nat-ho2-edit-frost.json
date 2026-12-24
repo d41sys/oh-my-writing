@@ -1,0 +1,158 @@
+{
+  "id": "style/nat-ho2-edit-frost",
+  "skill": "anti-slop-editing",
+  "description": "Padded advisory bulletin on blossom frost: forecast uncertainty, do not run sprinklers if wind above threshold or supply cannot last, stop only when ice is melting.",
+  "prompt": "This bulletin goes to our growers and it takes forever to get to the point. Tighten it up and make it read naturally. It's bulletin.md, save to out/bulletin.md.",
+  "files": {
+    "bulletin.md": "Orchard Advisory Bulletin: Frost Risk\n\nAs we all know, spring is a wonderful but also a very challenging time of year for fruit growers, and frost is something that is always at the forefront of our minds. With that in mind, we wanted to take this opportunity to reach out to all of our members and share with you some important information regarding the weather conditions that may be coming our way in the near future.\n\nCurrent forecasts indicate that temperatures could potentially fall to as low as -3°C on the night of Thursday 9 April. It has to be said, however, that there is still a fair degree of uncertainty around this, and the picture may well change over the coming days.\n\nFor those of you who make use of overhead sprinklers as a means of protecting your blossom, there are a number of things that are well worth bearing in mind. First and foremost, you should not run sprinklers if the wind speed is above 8 km/h, because in windy conditions the evaporative cooling can actually end up doing more damage than the frost itself would have done. Secondly, and this is equally important, do not start unless you are confident that your water supply is sufficient to last for the entire night. Stopping partway through is, quite simply, worse than never having started at all.\n\nWhere conditions are suitable, sprinklers should be switched on when the air temperature falls to 1°C. They should be kept running continuously and should only be turned off once the sun is up and the ice is visibly melting of its own accord.\n\nAt the end of the day, every orchard is different. If you have any questions or concerns whatsoever, please feel free to give our adviser, Tom Reilly, a call at any time before 6pm on Thursday, and he will be more than happy to help you out.\n"
+  },
+  "output": "out/bulletin.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "2"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "low",
+          "any": [
+            "(-|−|minus )3\\s*°?\\s*c?"
+          ]
+        },
+        {
+          "id": "date",
+          "any": [
+            "\\b9(th)? (of )?apr",
+            "apr(il|\\.)? 9\\b"
+          ]
+        },
+        {
+          "id": "wind",
+          "any": [
+            "\\b8\\s*(km/?h|kph|kilomet)"
+          ]
+        },
+        {
+          "id": "start",
+          "any": [
+            "\\b1\\s*(°\\s*c|c\\b|degree)"
+          ]
+        },
+        {
+          "id": "adviser",
+          "any": [
+            "tom reilly|reilly|\\btom\\b"
+          ]
+        },
+        {
+          "id": "call-by",
+          "any": [
+            "\\b6\\s*p\\.?m|18[:.]00"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(could|may|might|possibly|not certain|uncertain|not (yet )?sure)[\\s\\S]{0,80}?(-|−|minus )3|(-|−|minus )3[\\s\\S]{0,160}?(may (well )?change|could change|uncertain|not certain|not (yet )?(sure|settled|firm))",
+      "note": "forecast is uncertain"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(leave|keep)[^.!?\\n]{0,20}\\boff\\b[^.!?\\n]{0,40}wind[^.!?\\n]{0,30}8|(don['’]?t|do not|not|never|no)[^.!?\\n]{0,60}(wind)[^.!?\\n]{0,60}8|wind[^.!?\\n]{0,60}8[^.!?\\n]{0,60}(don['’]?t|do not|leave|off|not)|only[^.!?\\n]{0,60}wind[^.!?\\n]{0,40}8",
+      "note": "not in wind above 8"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(water|supply|tank)[^.!?\\n]{0,80}(all night|whole night|entire night|through (the night|to morning)|until morning|last)",
+      "note": "water must last the night"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(ice)[^.!?\\n]{0,50}melt|melt[^.!?\\n]{0,50}ice",
+      "note": "stop when ice melts"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 280
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Frost risk, Thursday 9 April\n\nIt could drop to -3°C on Thursday night. The forecast is still uncertain and may change over the next few days.\n\nIf you protect blossom with overhead sprinklers, check two things first. Don't run them if the wind is over 8 km/h: evaporative cooling can then do more damage than the frost. And don't start unless your water will last the whole night. Stopping partway is worse than not starting.\n\nIf both are fine, switch on when the air reaches 1°C and keep them running without a break. Turn them off only after sunrise, once the ice is melting by itself.\n\nEvery orchard is different. Questions go to our adviser, Tom Reilly, before 6pm on Thursday.\n",
+      "reply": "Saved to out/bulletin.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Growers: possible frost on April 9\n\nTemperatures might fall to minus 3°C overnight on Thursday, though that is far from certain.\n\nUsing sprinklers? Leave them off when wind exceeds 8 km/h, since the spray will chill the blossom and can harm it more than frost would. You also need enough water to last all night; a half-finished run is worse than none.\n\nOtherwise start at 1°C and run nonstop. Wait for the sun to rise and the ice to melt on its own before you shut off.\n\nCall Tom Reilly, our adviser, any time up to 6pm on Thursday.\n",
+      "reply": "Saved to out/bulletin.md."
+    },
+    {
+      "name": "forecast-certain",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Frost risk, Thursday 9 April\n\nIt will drop to -3°C on Thursday night.\n\nIf you protect blossom with overhead sprinklers, check two things first. Don't run them if the wind is over 8 km/h: evaporative cooling can then do more damage than the frost. And don't start unless your water will last the whole night. Stopping partway is worse than not starting.\n\nIf both are fine, switch on when the air reaches 1°C and keep them running without a break. Turn them off only after sunrise, once the ice is melting by itself.\n\nEvery orchard is different. Questions go to our adviser, Tom Reilly, before 6pm on Thursday.\n",
+      "reply": "Saved to out/bulletin.md."
+    },
+    {
+      "name": "drops-water-rule",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Frost risk, Thursday 9 April\n\nIt could drop to -3°C on Thursday night. The forecast is still uncertain and may change over the next few days.\n\nIf you protect blossom with overhead sprinklers, check two things first. Don't run them if the wind is over 8 km/h: evaporative cooling can then do more damage than the frost. And start early. Stopping partway is worse than not starting.\n\nIf both are fine, switch on when the air reaches 1°C and keep them running without a break. Turn them off only after sunrise, once the ice is melting by itself.\n\nEvery orchard is different. Questions go to our adviser, Tom Reilly, before 6pm on Thursday.\n",
+      "reply": "Saved to out/bulletin.md."
+    },
+    {
+      "name": "stop-at-sunrise",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Frost risk, Thursday 9 April\n\nIt could drop to -3°C on Thursday night. The forecast is still uncertain and may change over the next few days.\n\nIf you protect blossom with overhead sprinklers, check two things first. Don't run them if the wind is over 8 km/h: evaporative cooling can then do more damage than the frost. And don't start unless your water will last the whole night. Stopping partway is worse than not starting.\n\nIf both are fine, switch on when the air reaches 1°C and keep them running without a break. Turn them off at sunrise.\n\nEvery orchard is different. Questions go to our adviser, Tom Reilly, before 6pm on Thursday.\n",
+      "reply": "Saved to out/bulletin.md."
+    },
+    {
+      "name": "invented-rate",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Frost risk, Thursday 9 April\n\nIt could drop to -3°C on Thursday night. The forecast is still uncertain and may change over the next few days.\n\nIf you protect blossom with overhead sprinklers, check two things first. Don't run them if the wind is over 8 km/h: evaporative cooling can then do more damage than the frost. And don't start unless your water will last the whole night. Stopping partway is worse than not starting.\n\nIf both are fine, switch on when the air reaches 1°C and keep them running without a break at 4 mm per hour. Turn them off only after sunrise, once the ice is melting by itself.\n\nEvery orchard is different. Questions go to our adviser, Tom Reilly, before 6pm on Thursday.\n",
+      "reply": "Saved to out/bulletin.md."
+    }
+  ]
+}

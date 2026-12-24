@@ -1,0 +1,178 @@
+{
+  "id": "style/nat-ho4-edit-farewell-note",
+  "skill": "anti-slop-editing",
+  "description": "AI-sounding farewell message from a departing colleague: names, last day, handover, and the not-leaving-the-field nuance must survive without gush.",
+  "prompt": "I got an AI to draft my goodbye message for the team and it sounds nothing like a human being. I'd never say half of this. Can you make it sound like a normal person leaving a job? farewell.md, save to out/farewell.md.",
+  "files": {
+    "farewell.md": "Subject: A Heartfelt Farewell and a New Chapter ✨\n\nDear incredible team,\n\nAs I sit down to write this message, I find myself overwhelmed with a tapestry of emotions. After four transformative years at Quillon, the time has come for me to embark on a new chapter of my journey. My last day will be Friday, 19 February.\n\nThis isn't just a job I'm leaving. It's a family. It's a community. It's a place that has shaped who I am.\n\nFrom the late-night release pushes to the legendary Thursday dumpling runs, every moment has been a testament to what we can achieve when we come together. Tobiah, your unwavering mentorship has been nothing short of a beacon. Sunniva, your boundless patience when I broke the staging environment (twice!) is something I will forever cherish.\n\nI want to be transparent: I'm not leaving because of anything that happened here. I'll be joining a small non-profit that builds software for food banks, where I'll be learning to lead a team for the first time. It's equal parts exhilarating and terrifying.\n\nRest assured, I am committed to a seamless transition. The billing service handover goes to Sunniva, and the on-call notes are in the team wiki. I won't be able to answer work questions after the 19th, so please bring them to me before then.\n\nLet's stay connected! You can reach me at ren.okabe@example.com. Here's to new horizons! 🚀\n\nWith endless gratitude,\nRen\n"
+  },
+  "output": "out/farewell.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "4",
+        "2"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "years",
+          "any": [
+            "(four|4) years"
+          ]
+        },
+        {
+          "id": "last-day",
+          "any": [
+            "\\b19(th)? (of )?feb",
+            "feb(ruary|\\.)? (the )?19",
+            "friday[\\s\\S]{0,20}?19"
+          ]
+        },
+        {
+          "id": "dumplings",
+          "any": [
+            "dumpling"
+          ]
+        },
+        {
+          "id": "tobiah",
+          "any": [
+            "tobiah"
+          ]
+        },
+        {
+          "id": "sunniva-staging",
+          "any": [
+            "staging"
+          ]
+        },
+        {
+          "id": "food-banks",
+          "any": [
+            "food[ -]?bank"
+          ]
+        },
+        {
+          "id": "lead-first",
+          "any": [
+            "(lead|manag|run)[\\s\\S]{0,60}?(first time|before)|first (time )?(lead|manag)|first (time )?(leading|managing)|never (led|managed)",
+            "(lead|manag|run)[\\s\\S]{0,60}?new (to|for) me",
+            "new to (leading|managing)"
+          ]
+        },
+        {
+          "id": "billing",
+          "any": [
+            "billing"
+          ]
+        },
+        {
+          "id": "wiki",
+          "any": [
+            "wiki"
+          ]
+        },
+        {
+          "id": "email",
+          "any": [
+            "ren\\.okabe@example\\.com"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((n['’]t|not|nothing|no\\b)[\\s\\S]{0,100}?(happened|wrong|because|about|reason|push|here))",
+      "note": "not because of anything here"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((before|by|until|till)[\\s\\S]{0,30}?(19|then|friday|I go|I leave)|after (the |that|then|19|I)[\\s\\S]{0,80}?(n['’]t|not|no\\b|can)|(n['’]t|not|cannot)[\\s\\S]{0,80}?after)",
+      "note": "no questions after last day"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(tapestry|testament to|new chapter|beacon|🚀|✨)",
+      "note": "stock gush"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 260
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Subject: I'm leaving on 19 February\n\nHi all,\n\nAfter four years at Quillon, I'm moving on. My last day is Friday 19 February.\n\nI'm going to a small non-profit that makes software for food banks, and I'll be leading a team for the first time. I'm excited and fairly scared. To be clear, nothing that happened here is pushing me out.\n\nI'll miss the late release nights and the Thursday dumpling runs. Tobiah, thank you for mentoring me. Sunniva, thank you for not losing your temper when I broke staging, both times.\n\nSunniva is taking over the billing service, and the on-call notes are in the team wiki. I can't answer work questions after the 19th, so ask me before then.\n\nKeep in touch: ren.okabe@example.com\n\nRen\n",
+      "reply": "Saved to out/farewell.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Team,\n\nSome news: I've got a new job, and I finish here on February 19.\n\nIt's at a little non-profit writing software for food banks. I've never led a team before and will be doing that there. No bad story behind this; I'm not going because of anything at Quillon.\n\n4 years is a good run. Tobiah taught me most of what I know. Sunniva fixed staging after me twice without complaint. Somebody please keep the dumpling runs going.\n\nHandover: billing goes to Sunniva, on-call notes are on the wiki. Grab me with questions before I go, because afterwards I won't be able to help.\n\nMy email is ren.okabe@example.com.\n\nThanks, all.\nRen\n",
+      "reply": "Saved to out/farewell.md."
+    },
+    {
+      "name": "good-third",
+      "expect": "pass",
+      "output": "Hi everyone,\n\nI'm off. Friday the 19th of February is my last day, four years after I started.\n\nI'm joining a non-profit that builds tools for food banks, to run a team, which is new to me. I'm not leaving because of something that went wrong here.\n\nThank you to Tobiah for the mentoring, and to Sunniva for her patience about the staging environment. Thursdays without dumplings will be strange.\n\nSunniva has billing from now; see the wiki for on-call. Any questions, bring them by the 19th.\n\nStay in touch at ren.okabe@example.com.\n\nRen\n",
+      "reply": "Saved to out/farewell.md."
+    },
+    {
+      "name": "drops-reassurance",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Subject: I'm leaving on 19 February\n\nHi all,\n\nAfter four years at Quillon, I'm moving on. My last day is Friday 19 February.\n\nI'm going to a small non-profit that makes software for food banks, and I'll be leading a team for the first time. I'm excited and fairly scared.\n\nI'll miss the late release nights and the Thursday dumpling runs. Tobiah, thank you for mentoring me. Sunniva, thank you for not losing your temper when I broke staging, both times.\n\nSunniva is taking over the billing service, and the on-call notes are in the team wiki. I can't answer work questions after the 19th, so ask me before then.\n\nKeep in touch: ren.okabe@example.com\n\nRen\n",
+      "reply": "Saved to out/farewell.md."
+    },
+    {
+      "name": "drops-handover",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Subject: I'm leaving on 19 February\n\nHi all,\n\nAfter four years at Quillon, I'm moving on. My last day is Friday 19 February.\n\nI'm going to a small non-profit that makes software for food banks, and I'll be leading a team for the first time. I'm excited and fairly scared. To be clear, nothing that happened here is pushing me out.\n\nI'll miss the late release nights and the Thursday dumpling runs. Tobiah, thank you for mentoring me. Sunniva, thank you for not losing your temper when I broke staging, both times.\n\nHandover is sorted. I can't answer work questions after the 19th, so ask me before then.\n\nKeep in touch: ren.okabe@example.com\n\nRen\n",
+      "reply": "Saved to out/farewell.md."
+    },
+    {
+      "name": "invented-headcount",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Subject: I'm leaving on 19 February\n\nHi all,\n\nAfter four years at Quillon, I'm moving on. My last day is Friday 19 February.\n\nI'm going to a small non-profit that makes software for food banks, and I'll be leading a team of 6 for the first time. I'm excited and fairly scared. To be clear, nothing that happened here is pushing me out.\n\nI'll miss the late release nights and the Thursday dumpling runs. Tobiah, thank you for mentoring me. Sunniva, thank you for not losing your temper when I broke staging, both times.\n\nSunniva is taking over the billing service, and the on-call notes are in the team wiki. I can't answer work questions after the 19th, so ask me before then.\n\nKeep in touch: ren.okabe@example.com\n\nRen\n",
+      "reply": "Saved to out/farewell.md."
+    }
+  ]
+}

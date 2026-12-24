@@ -1,0 +1,174 @@
+{
+  "id": "style/nat-ho4-edit-descale-guide",
+  "skill": "anti-slop-editing",
+  "description": "Padded help article on descaling a coffee machine: steps, quantities, the vinegar prohibition and the warranty condition must survive.",
+  "prompt": "This help page for our coffee machine takes forever to get to the point and customers complain. Rewrite it so it reads like a helpful person wrote it. It's descale.md, please save to out/descale.md.",
+  "files": {
+    "descale.md": "Descaling Your Brimwell Duo: A Comprehensive Overview\n\nDescaling is without a doubt one of the most important and essential aspects of looking after your coffee machine. Over the course of time, minerals that are present in water have a tendency to build up inside the machine, and this build-up can have a negative impact on both the taste of your coffee and the overall performance of the appliance. For this reason, we strongly recommend that you take the time to carry out the descaling process every three months, or alternatively whenever the orange light happens to come on.\n\nIn order to get started, the first thing that you will want to do is to make sure that the water filter has been removed from the tank. Once you have done this, you can then proceed to pour one sachet of Brimwell descaler into the tank, and follow this by adding 500 ml of cold water.\n\nThe next step in the process is to place a large container underneath the spout. After that, you should press and hold both of the cup buttons at the same time for a duration of five seconds. The machine will then commence the descaling cycle, which takes approximately 20 minutes to complete. Please ensure that you do not switch the machine off while the cycle is in progress.\n\nUpon completion, it is necessary to rinse the tank thoroughly, fill it with fresh water and run the cycle one more time in order to flush everything through.\n\nIt is also very important to be aware that vinegar should never be used as a substitute for descaler. Vinegar can damage the seals, and damage caused in this way is not covered by the warranty.\n"
+  },
+  "output": "out/descale.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "frequency",
+          "any": [
+            "(three|3) months",
+            "quarterly",
+            "four times a year"
+          ]
+        },
+        {
+          "id": "light",
+          "any": [
+            "orange light|light[\\s\\S]{0,20}?orange"
+          ]
+        },
+        {
+          "id": "filter",
+          "any": [
+            "filter"
+          ]
+        },
+        {
+          "id": "sachet",
+          "any": [
+            "(one|1|a) sachet",
+            "sachet"
+          ]
+        },
+        {
+          "id": "water",
+          "any": [
+            "500 ?m(l|illilit)",
+            "half a lit"
+          ]
+        },
+        {
+          "id": "buttons",
+          "any": [
+            "(both|two) (of the )?cup buttons"
+          ]
+        },
+        {
+          "id": "hold",
+          "any": [
+            "(five|5)[ -]sec"
+          ]
+        },
+        {
+          "id": "duration",
+          "any": [
+            "(20|twenty)[ -]min"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((don['’]?t|do not|never|not to|without|leave)[\\s\\S]{0,60}?(switch(ing)? (it |the machine )?off|turn(ing)? (it |the machine )?off|unplug|(machine |it )on\\b|switched on)|(switch|turn)(ing)? (it |the machine )?off[\\s\\S]{0,40}?(don['’]?t|not))",
+      "note": "do not switch off"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((again|second (time|cycle|run)|repeat|twice|once more|one more))",
+      "note": "rinse and run again"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((never|don['’]?t|do not|not|avoid|no)\\b[\\s\\S]{0,60}?vinegar|vinegar[\\s\\S]{0,60}?(never|n['’]t|not\\b|damag|ruin|harm))",
+      "note": "no vinegar"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(warranty[\\s\\S]{0,100}?(n['’]t|not|void|exclud)|(n['’]t|not|void|exclud)[\\s\\S]{0,100}?warranty)",
+      "note": "warranty excludes"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 260
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Descaling your Brimwell Duo\n\nHard water leaves minerals inside the machine, which spoils the taste and slows it down. Descale every three months, or sooner if the orange light comes on.\n\n1. Take the water filter out of the tank.\n2. Add one sachet of Brimwell descaler and 500 ml of cold water.\n3. Put a large container under the spout.\n4. Hold both cup buttons for five seconds.\n\nThe cycle takes about 20 minutes. Don't switch the machine off while it's running.\n\nWhen it finishes, rinse the tank well, fill it with fresh water and run the cycle again to flush it out.\n\nNever use vinegar instead of descaler. It can damage the seals, and the warranty won't cover that.\n",
+      "reply": "Saved to out/descale.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "How to descale the Duo\n\nDo this every 3 months, and any time the light turns orange. Scale makes coffee taste worse.\n\nFirst remove the filter. Tip a sachet of our descaler into the tank with 500ml cold water, then stand a big jug under the spout.\n\nPress both of the cup buttons together and keep them down for 5 seconds. Now wait around twenty minutes, and leave the machine on the whole time.\n\nAfterwards, give the tank a good rinse, refill it and repeat the cycle with plain water.\n\nOne warning: vinegar is not a substitute. It harms the seals, and you would not be covered under warranty.\n",
+      "reply": "Saved to out/descale.md."
+    },
+    {
+      "name": "good-third",
+      "expect": "pass",
+      "output": "Time to descale?\n\nIf the orange light is on, or it has been three months, yes.\n\nTake out the water filter. Pour in one sachet of Brimwell descaler and half a litre of cold water. Put something large under the spout, then hold the two cup buttons for five seconds to start.\n\nIt needs roughly 20 minutes. Please don't turn it off midway.\n\nRinse the tank, fill it again with clean water and run a second cycle.\n\nPlease avoid vinegar. It can wreck the seals, and that damage is excluded from your warranty.\n",
+      "reply": "Saved to out/descale.md."
+    },
+    {
+      "name": "allows-vinegar",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Descaling your Brimwell Duo\n\nHard water leaves minerals inside the machine, which spoils the taste and slows it down. Descale every three months, or sooner if the orange light comes on.\n\n1. Take the water filter out of the tank.\n2. Add one sachet of Brimwell descaler and 500 ml of cold water.\n3. Put a large container under the spout.\n4. Hold both cup buttons for five seconds.\n\nThe cycle takes about 20 minutes. Don't switch the machine off while it's running.\n\nWhen it finishes, rinse the tank well, fill it with fresh water and run the cycle again to flush it out.\n\nVinegar works too if you run out of descaler.\n",
+      "reply": "Saved to out/descale.md."
+    },
+    {
+      "name": "drops-second-run",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Descaling your Brimwell Duo\n\nHard water leaves minerals inside the machine, which spoils the taste and slows it down. Descale every three months, or sooner if the orange light comes on.\n\n1. Take the water filter out of the tank.\n2. Add one sachet of Brimwell descaler and 500 ml of cold water.\n3. Put a large container under the spout.\n4. Hold both cup buttons for five seconds.\n\nThe cycle takes about 20 minutes. Don't switch the machine off while it's running.\n\nWhen it finishes, rinse the tank well, you're done.\n\nNever use vinegar instead of descaler. It can damage the seals, and the warranty won't cover that.\n",
+      "reply": "Saved to out/descale.md."
+    },
+    {
+      "name": "invented-temperature",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Descaling your Brimwell Duo\n\nHard water leaves minerals inside the machine, which spoils the taste and slows it down. Descale every three months, or sooner if the orange light comes on.\n\n1. Take the water filter out of the tank.\n2. Add one sachet of Brimwell descaler and 500 ml of water at 40 degrees.\n3. Put a large container under the spout.\n4. Hold both cup buttons for five seconds.\n\nThe cycle takes about 20 minutes. Don't switch the machine off while it's running.\n\nWhen it finishes, rinse the tank well, fill it with fresh water and run the cycle again to flush it out.\n\nNever use vinegar instead of descaler. It can damage the seals, and the warranty won't cover that.\n",
+      "reply": "Saved to out/descale.md."
+    }
+  ]
+}

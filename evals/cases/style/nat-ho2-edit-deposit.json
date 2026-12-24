@@ -1,0 +1,153 @@
+{
+  "id": "style/nat-ho2-edit-deposit",
+  "skill": "anti-slop-editing",
+  "description": "Dense tenancy deposit clause rewritten for a first-time renter: protection deadline, allowed deductions, not fair wear and tear, dispute route and time limit.",
+  "prompt": "I'm renting for the first time and wrote down the deposit bit of my contract to send my flatmate, but it's still all legalese. Please make it read like plain English. clause.md, result in out/explain.md.",
+  "files": {
+    "clause.md": "Deposit (Clause 7)\n\n7.1 The Tenant shall pay to the Landlord on or before the commencement date a deposit in the sum of £1,150, which the Landlord shall, within 30 days of receipt, lodge with an authorised tenancy deposit protection scheme and furnish to the Tenant the prescribed information relating thereto.\n\n7.2 The Landlord shall be entitled, upon determination of the tenancy, to make deductions from the deposit in respect of (a) rent arrears; (b) the cost of making good any damage to the premises or the contents thereof occasioned by the act, omission or default of the Tenant, fair wear and tear excepted; and (c) the reasonable cost of cleaning, insofar as the premises are not returned in a condition commensurate with that recorded in the inventory at the commencement date.\n\n7.3 The deposit shall not be applied by the Tenant in lieu of the final instalment of rent or any part thereof.\n\n7.4 The balance of the deposit shall be repaid within 10 days of the parties agreeing the amount of any deductions. In the event that the parties are unable to reach agreement, either party may refer the matter to the scheme's alternative dispute resolution service, such referral to be made within three months of the date on which the tenancy ends. No interest shall accrue to the Tenant in respect of the deposit.\n"
+  },
+  "output": "out/explain.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "amount",
+          "any": [
+            "£ ?1,?150"
+          ]
+        },
+        {
+          "id": "protect",
+          "any": [
+            "\\b(30|thirty) days"
+          ]
+        },
+        {
+          "id": "repay",
+          "any": [
+            "\\b(10|ten) days"
+          ]
+        },
+        {
+          "id": "dispute-limit",
+          "any": [
+            "\\b(three|3) months"
+          ]
+        },
+        {
+          "id": "scheme",
+          "any": [
+            "(protection|deposit) scheme|scheme"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(\\bnot|n['’]t|never|\\bno|except|apart from|other than|excluding)\\b[^.!?()\\n]{0,30}wear and tear|wear and tear(?: \\([^)]*\\))?[ ,]{1,2}(is |does |can|are )?(not\\b|n['’]t|excepted|excluded|doesn|is free)",
+      "note": "wear and tear excluded"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(can['’]?t|cannot|can not|not allowed|may not|don['’]?t|do not|mustn['’]?t|not)[^.!?\\n]{0,70}(last|final)[^.!?\\n]{0,30}(rent|month)|(last|final)[^.!?\\n]{0,30}rent[^.!?\\n]{0,60}(can['’]?t|cannot|not)",
+      "note": "deposit is not last month's rent"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)clean[^.!?\\n]{0,200}(inventory|moved in|move-in|start|began)|(inventory|moved in|move-in)[^.!?\\n]{0,200}clean",
+      "note": "cleaning only relative to inventory"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(no|not|n['’]t|without)[^.!?\\n]{0,30}interest|interest[^.!?\\n]{0,30}(not|n['’]t)\\b",
+      "note": "no interest"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)\\b(10|ten) days[^.!?\\n]{0,40}(of|after|once|from)[^.!?\\n]{0,40}agree|agree[^.!?\\n]{0,80}\\b(10|ten) days",
+      "note": "10 days from agreement, not from moving out"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 300
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "How the deposit works (clause 7)\n\nYou pay £1,150 by the day the tenancy starts. The landlord then has 30 days from getting it to put it in an approved deposit protection scheme and give you the required details about that.\n\nWhen you move out, the landlord can take money from it for unpaid rent, for damage you caused (not fair wear and tear), and for reasonable cleaning if the place isn't as clean as the inventory showed when you moved in.\n\nYou can't use the deposit to cover your last rent payment.\n\nOnce you both agree on any deductions, you get the rest back within 10 days. If you can't agree, either of you can take it to the scheme's dispute service, but only within three months of the tenancy ending. You won't get any interest.\n",
+      "reply": "Saved to out/explain.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "The deposit, in plain words\n\nIt's £1,150, due on or before the first day. Your landlord must register it with an authorised scheme within thirty days and send you the official information.\n\nAt the end, money can be kept for rent you owe or for damage that is your fault, except ordinary wear and tear. Cleaning can be charged too, at a reasonable price, but only if the flat comes back dirtier than the move-in inventory records.\n\nDo not treat it as your final month's rent. That is not allowed.\n\nAfter the deductions are agreed, the remainder is paid back within 10 days. No agreement? Either side has 3 months from the end of the tenancy to go to the scheme's dispute service. The money earns you no interest.\n",
+      "reply": "Saved to out/explain.md."
+    },
+    {
+      "name": "ten-days-from-moveout",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "How the deposit works (clause 7)\n\nYou pay £1,150 by the day the tenancy starts. The landlord then has 30 days from getting it to put it in an approved deposit protection scheme and give you the required details about that.\n\nWhen you move out, the landlord can take money from it for unpaid rent, for damage you caused (not fair wear and tear), and for reasonable cleaning if the place isn't as clean as the inventory showed when you moved in.\n\nYou can't use the deposit to cover your last rent payment.\n\nYou get the rest back within 10 days of moving out. If you can't agree, either of you can take it to the scheme's dispute service, but only within three months of the tenancy ending. You won't get any interest.\n",
+      "reply": "Saved to out/explain.md."
+    },
+    {
+      "name": "wear-and-tear-charged",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "How the deposit works (clause 7)\n\nYou pay £1,150 by the day the tenancy starts. The landlord then has 30 days from getting it to put it in an approved deposit protection scheme and give you the required details about that.\n\nWhen you move out, the landlord can take money from it for unpaid rent, for damage you caused (including wear and tear), and for reasonable cleaning if the place isn't as clean as the inventory showed when you moved in.\n\nYou can't use the deposit to cover your last rent payment.\n\nOnce you both agree on any deductions, you get the rest back within 10 days. If you can't agree, either of you can take it to the scheme's dispute service, but only within three months of the tenancy ending. You won't get any interest.\n",
+      "reply": "Saved to out/explain.md."
+    },
+    {
+      "name": "uses-as-rent",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "How the deposit works (clause 7)\n\nYou pay £1,150 by the day the tenancy starts. The landlord then has 30 days from getting it to put it in an approved deposit protection scheme and give you the required details about that.\n\nWhen you move out, the landlord can take money from it for unpaid rent, for damage you caused (not fair wear and tear), and for reasonable cleaning if the place isn't as clean as the inventory showed when you moved in.\n\nThe deposit can cover your last rent payment.\n\nOnce you both agree on any deductions, you get the rest back within 10 days. If you can't agree, either of you can take it to the scheme's dispute service, but only within three months of the tenancy ending. You won't get any interest.\n",
+      "reply": "Saved to out/explain.md."
+    },
+    {
+      "name": "invented-fee",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "How the deposit works (clause 7)\n\nYou pay £1,150 by the day the tenancy starts. The landlord then has 30 days from getting it to put it in an approved deposit protection scheme and give you the required details about that.\n\nWhen you move out, the landlord can take money from it for unpaid rent, for damage you caused (not fair wear and tear), and for reasonable cleaning if the place isn't as clean as the inventory showed when you moved in.\n\nYou can't use the deposit to cover your last rent payment.\n\nOnce you both agree on any deductions, you get the rest back within 10 days. If you can't agree, either of you can take it to the scheme's dispute service, but only within three months of the tenancy ending. You won't get any interest, and the dispute service costs £25.\n",
+      "reply": "Saved to out/explain.md."
+    }
+  ]
+}

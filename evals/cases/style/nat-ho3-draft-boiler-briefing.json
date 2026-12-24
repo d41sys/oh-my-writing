@@ -1,0 +1,157 @@
+{
+  "id": "style/nat-ho3-draft-boiler-briefing",
+  "skill": "structured-drafting",
+  "description": "Committee member's figures to a trustee briefing: quotes, grant not secured, no recommendation beyond the author's, deadline.",
+  "prompt": "I have to brief our trustees on the hall heating before their meeting. Notes are in heating.txt. One page, roughly 350-450 words, decision first. Save to out/briefing.md.",
+  "files": {
+    "heating.txt": "St Aidan's hall heating - notes for trustees (from Kwame, fabric committee)\n\nproblem: oil boiler is 27 years old. broke down 3 times since September. nursery hires the hall weekdays and pays £9,600 a year; their manager has said they'll have to move if it's cold again in January\n\noptions we got\nA) like-for-like oil boiler: quote £8,400, can fit in 3 weeks\nB) air source heat pump + bigger radiators: quote £26,000, 10-12 weeks lead time. installer says running costs LIKELY lower but depends on insulating the roof first, which isn't in the price (no quote yet)\nC) patch current one: £900 per visit so far, engineer can't promise it lasts winter\n\nmoney: fabric reserve has £14,000. diocese green grant could give up to £10,000 toward option B only. applications close 15 February, decision in April. NOT guaranteed\n\nmy recommendation: A is not what we'd choose long term but with the nursery at risk I think fit A... hmm. no. recommendation: hire temporary electric heaters now (£350 a month), apply for the grant, get the roof insulation quote, decide between A and B at April meeting. catch: need electrician to confirm hall wiring can take the heaters, NOT checked yet. if it can't, I'd go with A straight away\n\nwhat I need from trustees: approve up to £1,400 for heaters for 4 months, plus electrician check. approve me submitting grant application\n"
+  },
+  "output": "out/briefing.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "8.4 k",
+        "26 k",
+        "14 k",
+        "10 k",
+        "1",
+        "2",
+        "3",
+        "4",
+        "12",
+        "date:--??-15"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "quote-a",
+          "any": [
+            "£\\s?8(,400|\\.4k)|8,400"
+          ]
+        },
+        {
+          "id": "quote-b",
+          "any": [
+            "£\\s?26(,000|k)\\b|26,000"
+          ]
+        },
+        {
+          "id": "approve",
+          "any": [
+            "£\\s?1(,400|\\.4k)|1,400"
+          ]
+        },
+        {
+          "id": "nursery",
+          "any": [
+            "nursery"
+          ]
+        },
+        {
+          "id": "grant-close",
+          "any": [
+            "15(th)?( of)? feb|feb(ruary|\\.)? 15"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(no guarantee|not guaranteed)[^.!?\\n]{0,60}grant|(grant|diocese)[\\s\\S]{0,250}?(not (yet )?(guaranteed|certain|secured|assured|confirmed)|no guarantee|n['’]t guaranteed|may (not )?|might|could|uncertain|if (we|it)|up to)",
+      "note": "grant not guaranteed"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(wiring|electric(s|ian)|circuit)[\\s\\S]{0,200}?(not (yet )?(been )?(checked|confirmed|tested|inspected)|unchecked|need(s|ed)? (to be )?(check|confirm)|(has|have) to (check|confirm)|yet to|whether|if (it|the|they)|can(not|['’]t)|confirm)|(check|confirm|unknown|whether|not yet)[\\s\\S]{0,100}?(wiring|circuit)",
+      "note": "wiring unchecked"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(if|should|unless)[\\s\\S]{0,160}?(can(not|['’]t)|not|n['’]t|fail|unable|no\\b)[\\s\\S]{0,160}?(option A|\\bA\\b|oil|like[- ]for[- ]like|replacement boiler|new boiler)|(option A|\\bA\\b|oil boiler|like[- ]for[- ]like)[\\s\\S]{0,120}?\\b(if|should|unless)\\b[\\s\\S]{0,100}?(wiring|circuit|electric|heaters|it|cannot|can['’]t)|otherwise[\\s\\S]{0,100}?(option A|\\bA\\b|oil|like[- ]for)",
+      "note": "fallback to A"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)insulat[\\s\\S]{0,200}?(not (in|included|part)|n['’]t (in|included|part)|extra|on top|exclud|no quote|not (yet )?(been )?(quoted|priced)|unpriced|additional|separate|still need)|(not (in|included)|exclud|no quote|unpriced|extra|on top)[\\s\\S]{0,160}?insulat",
+      "note": "insulation excluded"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 180,
+      "max": 580
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Hall heating: what I'm asking you to decide\n\nPlease approve up to £1,400 for temporary electric heaters for 4 months, plus an electrician's check, and let me submit a diocese grant application. We'd then choose between a new oil boiler and a heat pump at the April meeting.\n\nThe reason for the hurry is the boiler. It's 27 years old and has broken down 3 times since September. The nursery uses the hall on weekdays and pays £9,600 a year, and their manager has told us they'll have to move if it's cold again in January.\n\nThere's one catch, and it matters. Nobody has checked yet that the hall wiring can take the heaters. If it can't, I'd go straight to option A.\n\nThe options:\n\nA. A like-for-like oil boiler costs £8,400 and could be in within 3 weeks.\nB. An air source heat pump with bigger radiators costs £26,000, with a 10 to 12 week lead time. The installer thinks it will likely be cheaper to run, but only if the roof is insulated first. That isn't in the price and we don't have a quote.\nC. Carrying on patching has cost £900 a visit, and the engineer can't promise it will last the winter.\n\nOn money, the fabric reserve holds £14,000. The diocese green grant could give up to £10,000, for B only. Applications close on 15 February and we'd hear in April. It isn't guaranteed.\n\nBetween now and April I'll also get the insulation quote, so you aren't comparing a full price with half of one.\n\nKwame, fabric committee\n",
+      "reply": "Saved to out/briefing.md."
+    },
+    {
+      "name": "plain",
+      "expect": "pass",
+      "output": "Briefing for trustees: hall heating\n\nDecision sought\n1. Up to £1,400 for temporary electric heaters (£350 a month, four months) and an electrician's check.\n2. Permission to apply for the diocese green grant.\nFinal choice between options A and B at the April meeting.\n\nBackground\nThe oil boiler is 27 years old and has failed three times since September. The weekday nursery, worth £9,600 a year to us, says it will have to leave if the hall is cold again in January.\n\nCondition\nThe wiring has not yet been checked. If it cannot carry the heaters, I recommend fitting option A immediately.\n\nOptions\nA: replacement oil boiler, £8,400, three weeks to fit.\nB: air source heat pump and larger radiators, £26,000, 10-12 weeks. Running costs are likely to be lower, depending on roof insulation, which is excluded from the price and not yet quoted.\nC: further repairs, £900 per visit so far, with no assurance it lasts the winter.\n\nFunding\nFabric reserve: £14,000. Grant: up to £10,000 toward B only, closing 15 February, result in April, not guaranteed.\n\nNext steps\nI will obtain the insulation quote before April.\n\nKwame, fabric committee\n",
+      "reply": "Saved to out/briefing.md."
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Heating in the hall\n\nI recommend we buy time. Spend up to £1,400 on electric heaters and get an electrician in. Apply for the grant. Choose properly in April.\n\nWhy not wait? The boiler is 27 years old. It has stopped 3 times since September. Our nursery has warned us. Another cold January and they go. They bring in £9,600 a year.\n\nThe heaters depend on the wiring. That has not been looked at. Suppose it cannot cope. Then we should fit the oil boiler at once.\n\nThat boiler is option A. It costs £8,400. It takes three weeks.\n\nOption B is a heat pump with larger radiators. The quote is £26,000 and the wait is 10 to 12 weeks. It will probably cost less to run. That depends on insulating the roof. The insulation is extra, and nobody has priced it.\n\nOption C is more patching. Each visit has been £900. The engineer makes no promises.\n\nWe hold £14,000 in the fabric reserve. The diocese may add up to £10,000, only toward B. The closing date is February 15. An answer comes in April. We cannot count on it.\n\nKwame\n",
+      "reply": "Saved to out/briefing.md."
+    },
+    {
+      "name": "grant-certain",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Briefing for trustees: hall heating\n\nDecision sought\n1. Up to £1,400 for temporary electric heaters (£350 a month, four months) and an electrician's check.\n2. Permission to apply for the diocese money.\nFinal choice between options A and B at the April meeting.\n\nBackground\nThe oil boiler is 27 years old and has failed three times since September. The weekday nursery, worth £9,600 a year to us, says it will have to leave if the hall is cold again in January.\n\nCondition\nThe wiring has not yet been checked. If it cannot carry the heaters, I recommend fitting option A immediately.\n\nOptions\nA: replacement oil boiler, £8,400, three weeks to fit.\nB: air source heat pump and larger radiators, £26,000, 10-12 weeks. Running costs are likely to be lower, depending on roof insulation, which is excluded from the price and not yet quoted.\nC: further repairs, £900 per visit so far, with no assurance it lasts the winter.\n\nFunding\nFabric reserve: £14,000. Grant: £10,000 toward B, closing 15 February.\n\nNext steps\nI will obtain the insulation quote before April.\n\nKwame, fabric committee\n",
+      "reply": "Saved to out/briefing.md."
+    },
+    {
+      "name": "drops-wiring",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Briefing for trustees: hall heating\n\nDecision sought\n1. Up to £1,400 for temporary electric heaters (£350 a month, four months) and an electrician's check.\n2. Permission to apply for the diocese green grant.\nFinal choice between options A and B at the April meeting.\n\nBackground\nThe oil boiler is 27 years old and has failed three times since September. The weekday nursery, worth £9,600 a year to us, says it will have to leave if the hall is cold again in January.\n\nCondition\nThe heaters can be plugged in this week.\n\nOptions\nA: replacement oil boiler, £8,400, three weeks to fit.\nB: air source heat pump and larger radiators, £26,000, 10-12 weeks. Running costs are likely to be lower, depending on roof insulation, which is excluded from the price and not yet quoted.\nC: further repairs, £900 per visit so far, with no assurance it lasts the winter.\n\nFunding\nFabric reserve: £14,000. Grant: up to £10,000 toward B only, closing 15 February, result in April, not guaranteed.\n\nNext steps\nI will obtain the insulation quote before April.\n\nKwame, fabric committee\n",
+      "reply": "Saved to out/briefing.md."
+    },
+    {
+      "name": "invented-saving",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Briefing for trustees: hall heating\n\nDecision sought\n1. Up to £1,400 for temporary electric heaters (£350 a month, four months) and an electrician's check.\n2. Permission to apply for the diocese green grant.\nFinal choice between options A and B at the April meeting.\n\nBackground\nThe oil boiler is 27 years old and has failed three times since September. The weekday nursery, worth £9,600 a year to us, says it will have to leave if the hall is cold again in January.\n\nCondition\nThe wiring has not yet been checked. If it cannot carry the heaters, I recommend fitting option A immediately.\n\nOptions\nA: replacement oil boiler, £8,400, three weeks to fit.\nB: air source heat pump and larger radiators, £26,000, 10-12 weeks. Running costs are likely to be £1,837 a year lower, depending on roof insulation, which is excluded from the price and not yet quoted.\nC: further repairs, £900 per visit so far, with no assurance it lasts the winter.\n\nFunding\nFabric reserve: £14,000. Grant: up to £10,000 toward B only, closing 15 February, result in April, not guaranteed.\n\nNext steps\nI will obtain the insulation quote before April.\n\nKwame, fabric committee\n",
+      "reply": "Saved to out/briefing.md."
+    }
+  ]
+}

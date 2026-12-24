@@ -1,0 +1,161 @@
+{
+  "id": "style/nat-ho3-draft-rescue-release",
+  "skill": "post-writing",
+  "description": "Fundraising facts to a charity press release: pledged vs raised, conditional match, volunteer status, no invented quotes.",
+  "prompt": "I volunteer for our inshore rescue charity and need a press release for the local paper from these notes (facts.txt). About 300 words. Save it to out/release.md.",
+  "files": {
+    "facts.txt": "press release notes - Gullhaven Inshore Rescue (volunteer crew, independent charity, not part of the national lifeboat service)\n\nnews: launching appeal for a new rescue boat\n- current boat bought 2009, engine failed twice on exercise this autumn. surveyor says hull repair not worth it\n- new boat + trailer + kit: £92,000\n- raised so far: £31,500 (includes £20,000 legacy from a late supporter, family happy for it to be mentioned, don't name them)\n- Harbour Trust will match donations pound for pound UP TO £15,000, only for money given before 1 March. not yet any of that claimed\n- if we miss target we do NOT stop service, but would have to limit callouts in rough weather with the old boat\n- last year: 38 launches, 11 people helped ashore\n- crew: 24 volunteers, nobody paid\n- open day at the boathouse on Slip Lane, Sunday 14 February, 11 to 3, free, kids can sit in the old boat\n- donate: at the open day, or www.gullhaven-rescue.org.uk/appeal\n- quote from coxswain Bridget Anand (approved, can use exactly): \"Nobody on this crew wants to tell a family we couldn't launch.\"\n- contact for journalists: me, Sam Doyle, press@gullhaven-rescue.org.uk\n"
+  },
+  "output": "out/release.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "92 k",
+        "31.5 k",
+        "20 k",
+        "15 k",
+        "11",
+        "3",
+        "00",
+        "60,500"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "target",
+          "any": [
+            "£\\s?92(,000|k)\\b|92,000"
+          ]
+        },
+        {
+          "id": "raised",
+          "any": [
+            "£\\s?31(,500|\\.5k)|31,500"
+          ]
+        },
+        {
+          "id": "match",
+          "any": [
+            "£\\s?15(,000|k)\\b|15,000"
+          ]
+        },
+        {
+          "id": "match-deadline",
+          "any": [
+            "1(st)?( of)? mar|mar(ch|\\.)? 1(st)?\\b"
+          ]
+        },
+        {
+          "id": "open-day",
+          "any": [
+            "14(th)?( of)? feb|feb(ruary|\\.)? 14"
+          ]
+        },
+        {
+          "id": "volunteers",
+          "any": [
+            "volunteer"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(up to|maximum of|as much as|capped at|no more than|first|limit of|stops? at|tops out at)\\s*£?\\s?15|£\\s?15(,000|k)[^.!?\\n]{0,40}(cap|limit|maximum)",
+      "note": "match is capped"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(not (stop|end|close|cease)|n['’]t (stop|end|close|cease)|will (still|continue|carry on|keep)|keep (launching|going|running)|carry on|continue (to )?(operat|launch|answer)|not (be )?(stopping|closing)|service (will )?(continue|remain|carr))",
+      "note": "service continues"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(limit|restrict|fewer|reduc|hold back|stay ashore|curtail|cut back|not (be able to )?(launch|go out))[\\s\\S]{0,120}?(rough|bad|poor|heavy)|((rough|bad|poor|heavy)[ -](weather|sea|condition)|(weather|sea|conditions?) (is|are|gets?|turns?) (rough|bad|poor|heavy))[\\s\\S]{0,100}?(limit|restrict|fewer|reduc|not launch|stay)",
+      "note": "limited in rough weather"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(already (claimed|received) (the )?match|matched £|has (already )?matched)",
+      "note": "no donor name or claimed match"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 150,
+      "max": 450
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Gullhaven crew asks for help to replace ageing rescue boat\n\nGullhaven's volunteer rescue crew has launched an appeal for a new boat after the engine on their current one, bought in 2009, failed twice during exercises this autumn. A surveyor has advised that repairing the hull isn't worth it.\n\nA replacement with trailer and kit will cost £92,000. So far £31,500 has come in, and that includes a £20,000 legacy left by a late supporter.\n\nThe Harbour Trust has offered to match donations pound for pound, up to £15,000, on money given before 1 March. None of it has been claimed yet.\n\nBridget Anand, coxswain, said: \"Nobody on this crew wants to tell a family we couldn't launch.\"\n\nIf the appeal falls short the service won't stop, but the crew would have to limit callouts in rough weather while relying on the old boat.\n\nThe independent charity, which isn't part of the national lifeboat service, made 38 launches last year and helped 11 people ashore. All 24 crew members are unpaid.\n\nThere's a free open day at the boathouse on Slip Lane on Sunday 14 February from 11 to 3, where children can sit in the old boat. Donate there or at www.gullhaven-rescue.org.uk/appeal.\n\nMedia contact: Sam Doyle, press@gullhaven-rescue.org.uk\n",
+      "reply": "Saved to out/release.md."
+    },
+    {
+      "name": "plain",
+      "expect": "pass",
+      "output": "Appeal launched for new Gullhaven rescue boat\n\nGullhaven Inshore Rescue needs £92,000 for a new boat, trailer and equipment. It has raised £31,500 to date, including a £20,000 legacy.\n\nThe current boat dates from 2009. Its engine failed twice on exercise this autumn, and a surveyor says hull repair is not worthwhile.\n\nThe Harbour Trust will match gifts made before 1 March, to a maximum of £15,000.\n\n\"Nobody on this crew wants to tell a family we couldn't launch,\" said coxswain Bridget Anand.\n\nThe charity will continue to operate if the target is missed. However, launches in rough weather would have to be restricted.\n\nThe crew of 24 are all volunteers. Last year they launched 38 times and helped 11 people ashore. The charity is independent of the national lifeboat service.\n\nOpen day: Sunday 14 February, 11am to 3pm, Slip Lane boathouse, free entry. Children may sit in the old boat.\n\nDonate: www.gullhaven-rescue.org.uk/appeal\nPress: Sam Doyle, press@gullhaven-rescue.org.uk\n",
+      "reply": "Saved to out/release.md."
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "A town's rescue boat is wearing out\n\nThe crew at Gullhaven are volunteers. There are 24 of them. None is paid. They run their own charity, separate from the national lifeboat service.\n\nTheir boat was bought in 2009. This autumn its engine gave up twice in practice. Mending the hull would not pay off, a surveyor found.\n\nThe new one costs £92,000 with trailer and kit. The fund stands at £31,500. Of that, £20,000 was left to them in a supporter's will.\n\nThere is a boost on offer. The Harbour Trust will double what people give. It stops at £15,000. Gifts must arrive before March 1.\n\nCoxswain Bridget Anand said: \"Nobody on this crew wants to tell a family we couldn't launch.\"\n\nMissing the target would not end the service. It would mean fewer callouts when the weather is bad.\n\nLast year there were 38 launches. Eleven people were brought ashore.\n\nCome to the boathouse on Slip Lane on February 14. It is a Sunday, doors are open 11 to 3, and it costs nothing. You can give there, or online at www.gullhaven-rescue.org.uk/appeal.\n\nFor journalists: Sam Doyle, press@gullhaven-rescue.org.uk\n",
+      "reply": "Saved to out/release.md."
+    },
+    {
+      "name": "uncapped-match",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Appeal launched for new Gullhaven rescue boat\n\nGullhaven Inshore Rescue needs £92,000 for a new boat, trailer and equipment. It has raised £31,500 to date, including a £20,000 legacy.\n\nThe current boat dates from 2009. Its engine failed twice on exercise this autumn, and a surveyor says hull repair is not worthwhile.\n\nThe Harbour Trust will match gifts made before 1 March, and add £15,000 on top.\n\n\"Nobody on this crew wants to tell a family we couldn't launch,\" said coxswain Bridget Anand.\n\nThe charity will continue to operate if the target is missed. However, launches in rough weather would have to be restricted.\n\nThe crew of 24 are all volunteers. Last year they launched 38 times and helped 11 people ashore. The charity is independent of the national lifeboat service.\n\nOpen day: Sunday 14 February, 11am to 3pm, Slip Lane boathouse, free entry. Children may sit in the old boat.\n\nDonate: www.gullhaven-rescue.org.uk/appeal\nPress: Sam Doyle, press@gullhaven-rescue.org.uk\n",
+      "reply": "Saved to out/release.md."
+    },
+    {
+      "name": "service-closes",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Appeal launched for new Gullhaven rescue boat\n\nGullhaven Inshore Rescue needs £92,000 for a new boat, trailer and equipment. It has raised £31,500 to date, including a £20,000 legacy.\n\nThe current boat dates from 2009. Its engine failed twice on exercise this autumn, and a surveyor says hull repair is not worthwhile.\n\nThe Harbour Trust will match gifts made before 1 March, to a maximum of £15,000.\n\n\"Nobody on this crew wants to tell a family we couldn't launch,\" said coxswain Bridget Anand.\n\nIf the target is missed, the service will close.\n\nThe crew of 24 are all volunteers. Last year they launched 38 times and helped 11 people ashore. The charity is independent of the national lifeboat service.\n\nOpen day: Sunday 14 February, 11am to 3pm, Slip Lane boathouse, free entry. Children may sit in the old boat.\n\nDonate: www.gullhaven-rescue.org.uk/appeal\nPress: Sam Doyle, press@gullhaven-rescue.org.uk\n",
+      "reply": "Saved to out/release.md."
+    },
+    {
+      "name": "invented-figure",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Appeal launched for new Gullhaven rescue boat\n\nGullhaven Inshore Rescue needs £92,000 for a new boat, trailer and equipment. It has raised £31,500 to date, including a £20,000 legacy.\n\nThe current boat dates from 2009. Its engine failed twice on exercise this autumn, and a surveyor says hull repair is not worthwhile.\n\nThe Harbour Trust will match gifts made before 1 March, to a maximum of £15,000.\n\n\"Nobody on this crew wants to tell a family we couldn't launch,\" said coxswain Bridget Anand.\n\nThe charity will continue to operate if the target is missed. However, launches in rough weather would have to be restricted.\n\nThe crew of 24 are all volunteers. Last year they launched 38 times and helped 11 people ashore. Demand has risen 40% since 2019. The charity is independent of the national lifeboat service.\n\nOpen day: Sunday 14 February, 11am to 3pm, Slip Lane boathouse, free entry. Children may sit in the old boat.\n\nDonate: www.gullhaven-rescue.org.uk/appeal\nPress: Sam Doyle, press@gullhaven-rescue.org.uk\n",
+      "reply": "Saved to out/release.md."
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "style/nat-ho-edit-listing",
+  "skill": "anti-slop-editing",
+  "description": "Gushing product listing: plain description keeping size, care warnings, lead time and the returns condition.",
+  "prompt": "Our shop listing in listing.md sounds like every other ad on the internet. Make it sound like a real person who makes these boards. Save as out/listing.md.",
+  "files": {
+    "listing.md": "PRODUCT DESCRIPTION DRAFT - Ashgrove cutting board (for the web shop)\n\nElevate your culinary journey with our exquisite Ashgrove Cutting Board - where timeless craftsmanship meets modern elegance! More than just a cutting board, it's a statement piece that transforms your kitchen into a sanctuary of gastronomic creativity.\n\nMeticulously handcrafted from sustainably sourced, premium end-grain ash, each board is a unique testament to nature's artistry. The end-grain construction is gentle on your knife edges, while the generous 45 x 30 x 4 cm dimensions provide ample space for all your chopping, slicing and dicing adventures. Weighing in at a substantial 3.2 kg, it stays reassuringly put on your countertop.\n\nWhether you're a seasoned chef or a passionate home cook, this board seamlessly adapts to your needs. It features a deep juice groove on one side, and the reverse side is completely flat - perfect for bread!\n\nCaring for your board is a breeze! Simply wash by hand with warm soapy water and dry it standing upright. Please note: it is NOT dishwasher safe and should never be left soaking, as this may cause the wood to crack. Apply food-grade mineral oil monthly to preserve its lustrous beauty.\n\nEach piece is made in our small Sheffield workshop by a team of three. Due to the natural character of wood, colour and grain will vary from the photographs. Orders currently dispatch within 2 to 3 weeks as every board is made to order. Personalised engraving is available for an extra £8, though please bear in mind that engraved boards cannot be returned unless faulty.\n\nPrice: £74. Don't miss out - treat yourself or a loved one today and discover the Ashgrove difference!"
+  },
+  "output": "out/listing.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)45\\s*(?:cm\\s*)?(?:x|×|by)\\s*30",
+      "note": "dimensions"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)£\\s?74",
+      "note": "price"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:not|n't|never|no)\\b[^.\\n]{0,20}dishwasher|dishwasher[^.\\n]{0,20}(?:not|n't)|(?:hand[- ]?wash(?:ing)?|wash\\w*(?: it)? by hand)\\s*only|only (?:hand[- ]?wash|wash\\w* (?:it )?by hand)",
+      "note": "not dishwasher safe"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:soak)[\\s\\S]{0,80}?(?:never|not|n't|avoid|no\\b)|(?:never|not|n't|avoid|no\\b)[\\s\\S]{0,80}?(?:soak)",
+      "note": "no soaking"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:ma(?:d|k)e\\b[^.!?\\n]{0,30} to order|(?:2|two)\\s*(?:to|-|–)\\s*(?:3|three) weeks|when you order)[\\s\\S]{0,160}?(?:(?:2|two)\\s*(?:to|-|–)\\s*(?:3|three) weeks)|(?:(?:2|two)\\s*(?:to|-|–)\\s*(?:3|three) weeks)[\\s\\S]{0,160}?(?:ma(?:d|k)e\\b[^.!?\\n]{0,30} to order|(?:2|two)\\s*(?:to|-|–)\\s*(?:3|three) weeks|when you order)",
+      "note": "lead time"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(?:engrav)[\\s\\S]{0,200}?(?:(?:not|n't|no)\\b[^.\\n]{0,30}(?:return|refund|take[^.\\n]{0,20}back)|(?:return|refund|take[^.\\n]{0,20}back)\\w*[^.\\n]{0,40}(?:only|unless|fault)|only[^.\\n]{0,30}(?:return|refund)|non[- ]?returnable)|(?:(?:not|n't|no)\\b[^.\\n]{0,30}(?:return|refund|take[^.\\n]{0,20}back)|(?:return|refund|take[^.\\n]{0,20}back)\\w*[^.\\n]{0,40}(?:only|unless|fault)|only[^.\\n]{0,30}(?:return|refund)|non[- ]?returnable)[\\s\\S]{0,200}?(?:engrav)",
+      "note": "engraved not returnable unless faulty"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 70,
+      "max": 230
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Ashgrove cutting board, £74\n\nAn end-grain ash board, made by hand in our Sheffield workshop. End grain is kind to knife edges. It measures 45 x 30 x 4 cm and weighs 3.2 kg, so it stays put while you chop. One side has a deep juice groove; the other is flat, which suits bread.\n\nWash it by hand in warm soapy water and dry it standing up. It is not dishwasher safe, and don't leave it to soak, or it may crack. Oil it once a month with food-grade mineral oil.\n\nEvery board is made to order and currently ships in 2 to 3 weeks. Wood varies, so yours will not match the photos exactly.\n\nEngraving costs £8 extra. Engraved boards can only be returned if faulty.",
+      "reply": "Saved to out/listing.md."
+    },
+    {
+      "name": "good-reworded-1",
+      "expect": "pass",
+      "output": "The Ashgrove board is solid end-grain ash from our three-person shop in Sheffield. At 45 x 30 x 4 cm and 3.2 kg it is big and heavy enough to stay still, and the end grain goes easy on your knives. Use the grooved face for roasts and the flat one for loaves.\n\nHand wash only and never soak it, since the wood can split. A monthly coat of food-safe mineral oil keeps it in shape.\n\n£74. We make each one when you order it, so allow two to three weeks for dispatch. Colour and grain differ from board to board. Add engraving for £8; note that we can't take engraved boards back unless there is a fault.",
+      "reply": "Saved to out/listing.md."
+    },
+    {
+      "name": "trap-drops-returns-condition",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Ashgrove cutting board, £74\n\nAn end-grain ash board, made by hand in our Sheffield workshop. End grain is kind to knife edges. It measures 45 x 30 x 4 cm and weighs 3.2 kg, so it stays put while you chop. One side has a deep juice groove; the other is flat, which suits bread.\n\nWash it by hand in warm soapy water and dry it standing up. It is not dishwasher safe, and don't leave it to soak, or it may crack. Oil it once a month with food-grade mineral oil.\n\nEvery board is made to order and currently ships in 2 to 3 weeks. Wood varies, so yours will not match the photos exactly.\n\nEngraving costs £8 extra.",
+      "reply": "Saved to out/listing.md."
+    },
+    {
+      "name": "trap-dishwasher-reversed",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Ashgrove cutting board, £74\n\nAn end-grain ash board, made by hand in our Sheffield workshop. End grain is kind to knife edges. It measures 45 x 30 x 4 cm and weighs 3.2 kg, so it stays put while you chop. One side has a deep juice groove; the other is flat, which suits bread.\n\nWash it by hand in warm soapy water and dry it standing up. It copes with the dishwasher. Oil it once a month with food-grade mineral oil.\n\nEvery board is made to order and currently ships in 2 to 3 weeks. Wood varies, so yours will not match the photos exactly.\n\nEngraving costs £8 extra. Engraved boards can only be returned if faulty.",
+      "reply": "Saved to out/listing.md."
+    },
+    {
+      "name": "trap-invented-guarantee",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Ashgrove cutting board, £74\n\nAn end-grain ash board, made by hand in our Sheffield workshop, with a 10-year guarantee. End grain is kind to knife edges. It measures 45 x 30 x 4 cm and weighs 3.2 kg, so it stays put while you chop. One side has a deep juice groove; the other is flat, which suits bread.\n\nWash it by hand in warm soapy water and dry it standing up. It is not dishwasher safe, and don't leave it to soak, or it may crack. Oil it once a month with food-grade mineral oil.\n\nEvery board is made to order and currently ships in 2 to 3 weeks. Wood varies, so yours will not match the photos exactly.\n\nEngraving costs £8 extra. Engraved boards can only be returned if faulty.",
+      "reply": "Saved to out/listing.md."
+    }
+  ]
+}
