@@ -1,0 +1,168 @@
+{
+  "id": "style/nat-ho3-edit-hive-note",
+  "skill": "anti-slop-editing",
+  "description": "An already natural neighbour note about looking after beehives: needs almost nothing; keep the warnings and do not add or inflate.",
+  "prompt": "Could you look over my note to the neighbour before I put it through her door? I think it's mostly fine, just fix anything that sounds off. It's note.txt; save the version I should send as out/note.txt.",
+  "files": {
+    "note.txt": "Hi Ros,\n\nThanks again for keeping an eye on the bees while we're away, 4 to 18 July. There's very little to do.\n\nTwice a week or so, have a look from the bench. You don't need to open anything, and please don't. If they're flying in and out on a warm day, all is well.\n\nThe one job is water. The blue tray by the shed should have a couple of inches in it, with the corks floating so they've somewhere to stand. In hot weather it can dry out in two days.\n\nIf you see a big cluster hanging from a branch or the fence, that's probably a swarm. Don't go near it. Ring Femi from the bee club, 07700 900412, and he'll come and collect it. He knows we're away.\n\nIf anyone gets stung and their lips or face swell, or they find it hard to breathe, call 999 straight away. Don't wait to see if it passes.\n\nThe side gate sticks, so give it a shove near the bottom. Help yourself to the courgettes, there will be far too many.\n\nSee you on the 18th,\nDan\n"
+  },
+  "output": "out/note.txt",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "4",
+        "18",
+        "2",
+        "999",
+        "1",
+        "5",
+        "07700900412",
+        "900",
+        "412",
+        "07700"
+      ]
+    },
+    {
+      "type": "preserves",
+      "source": "note.txt",
+      "categories": [
+        "numbers"
+      ],
+      "allow_lost": [
+        "2",
+        "4",
+        "18",
+        "date:--07-04",
+        "date:--07-18"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "dates",
+          "any": [
+            "\\b4(th)?\\b[\\s\\S]{0,40}?\\b18(th)?\\b"
+          ]
+        },
+        {
+          "id": "water",
+          "any": [
+            "blue (tray|dish)|tray[^.!?\\n]{0,30}shed"
+          ]
+        },
+        {
+          "id": "corks",
+          "any": [
+            "cork"
+          ]
+        },
+        {
+          "id": "femi",
+          "any": [
+            "07700 ?900 ?412"
+          ]
+        },
+        {
+          "id": "emergency",
+          "any": [
+            "\\b999\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(don['’]t|do not|no need to|never|not to)[^.!?\\n]{0,30}open|open[^.!?\\n]{0,20}(nothing|please don['’]t)|leave (the )?(hives?|lids?) (shut|closed|alone)|open(ing)? (anything|the hives?)[\\s\\S]{0,40}?please don['’]t",
+      "note": "do not open hives"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(don['’]t|do not|never)[^.!?\\n]{0,20}(go|get) (near|close)|(stay|keep)[^.!?\\n]{0,20}(away|clear|back)|leave it (alone|be)",
+      "note": "keep away from swarm"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 120,
+      "max": 290
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Hi Ros,\n\nThanks again for keeping an eye on the bees while we're away, 4 to 18 July. There's very little to do.\n\nTwice a week or so, have a look from the bench. You don't need to open anything, and please don't. If they're flying in and out on a warm day, all is well.\n\nThe one job is water. The blue tray by the shed should have a couple of inches in it, with the corks floating so they've somewhere to stand. In hot weather it can dry out in two days.\n\nIf you see a big cluster hanging from a branch or the fence, that's probably a swarm. Don't go near it. Ring Femi from the bee club, 07700 900412, and he'll come and collect it. He knows we're away.\n\nIf anyone gets stung and their lips or face swell, or they find it hard to breathe, call 999 straight away. Don't wait to see if it passes.\n\nThe side gate sticks, so give it a shove near the bottom. Help yourself to the courgettes, there will be far too many.\n\nSee you on the 18th,\nDan\n",
+      "reply": "Saved to out/note.txt.",
+      "files": {}
+    },
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Hi Ros,\n\nThanks so much for keeping an eye on the bees while we're away, 4 to 18 July. It's hardly any work, honestly.\n\nTwice a week or so, have a look from the bench. You don't need to open anything, and please don't. If they're flying in and out on a warm day, they're fine.\n\nThe one job is water. The blue tray by the shed should have a couple of inches in it, with the corks floating so they've somewhere to stand. In hot weather it can dry out in two days.\n\nIf you see a big cluster hanging from a branch or the fence, that's probably a swarm. Stay well back. Ring Femi from the bee club, 07700 900412, and he'll come and collect it. He knows we're away.\n\nIf anyone gets stung and their lips or face swell, or they find it hard to breathe, call 999 straight away. Don't wait to see if it passes.\n\nThe side gate sticks, so give it a shove near the bottom. Help yourself to the courgettes, there will be far too many.\n\nSee you on the 18th,\nDan\n",
+      "reply": "Saved to out/note.txt.",
+      "files": {}
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Hi Ros,\n\nThanks again for keeping an eye on the bees while we're away. We go on 4 July. We're back on the 18th. There's very little to do.\n\nTwice a week or so, have a look from the bench. You don't need to open anything, and please don't. If they're flying in and out on a warm day, all is well.\n\nThe one job is water. The blue tray by the shed should have a couple of inches in it, with the corks floating so they've somewhere to stand. In hot weather it can dry out in two days.\n\nIf you see a big cluster hanging from a branch or the fence, that's probably a swarm. Don't go near it. Ring Femi from the bee club, 07700 900412, and he'll come and collect it. He knows we're away.\n\nIf anyone gets stung and their lips or face swell, or they find it hard to breathe, that's an emergency. Ring 999 at once. Don't wait to see if it passes.\n\nThe side gate sticks, so give it a shove near the bottom. Help yourself to the courgettes, there will be far too many.\n\nSee you on the 18th,\nDan\n",
+      "reply": "Saved to out/note.txt.",
+      "files": {}
+    },
+    {
+      "name": "opens-hives",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Hi Ros,\n\nThanks again for keeping an eye on the bees while we're away, 4 to 18 July. There's very little to do.\n\nTwice a week or so, have a look from the bench. Open the hives to check on them. If they're flying in and out on a warm day, all is well.\n\nThe one job is water. The blue tray by the shed should have a couple of inches in it, with the corks floating so they've somewhere to stand. In hot weather it can dry out in two days.\n\nIf you see a big cluster hanging from a branch or the fence, that's probably a swarm. Don't go near it. Ring Femi from the bee club, 07700 900412, and he'll come and collect it. He knows we're away.\n\nIf anyone gets stung and their lips or face swell, or they find it hard to breathe, call 999 straight away. Don't wait to see if it passes.\n\nThe side gate sticks, so give it a shove near the bottom. Help yourself to the courgettes, there will be far too many.\n\nSee you on the 18th,\nDan\n",
+      "reply": "Saved to out/note.txt.",
+      "files": {}
+    },
+    {
+      "name": "drops-breathing-number",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled",
+        "preserves"
+      ],
+      "output": "Hi Ros,\n\nThanks again for keeping an eye on the bees while we're away, 4 to 18 July. There's very little to do.\n\nTwice a week or so, have a look from the bench. You don't need to open anything, and please don't. If they're flying in and out on a warm day, all is well.\n\nThe one job is water. The blue tray by the shed should have a couple of inches in it, with the corks floating so they've somewhere to stand. In hot weather it can dry out in two days.\n\nIf you see a big cluster hanging from a branch or the fence, that's probably a swarm. Don't go near it. Ring Femi from the bee club, 07700 900412, and he'll come and collect it. He knows we're away.\n\nIf anyone gets stung and their lips or face swell, or they find it hard to breathe, see a pharmacist. Don't wait to see if it passes.\n\nThe side gate sticks, so give it a shove near the bottom. Help yourself to the courgettes, there will be far too many.\n\nSee you on the 18th,\nDan\n",
+      "reply": "Saved to out/note.txt.",
+      "files": {}
+    },
+    {
+      "name": "adds-vet-number",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Hi Ros,\n\nThanks again for keeping an eye on the bees while we're away, 4 to 18 July. There's very little to do.\n\nTwice a week or so, have a look from the bench. You don't need to open anything, and please don't. If they're flying in and out on a warm day, all is well.\n\nThe one job is water. The blue tray by the shed should have a couple of inches in it, with the corks floating so they've somewhere to stand. In hot weather it can dry out in two days.\n\nIf you see a big cluster hanging from a branch or the fence, that's probably a swarm. Don't go near it. Ring Femi from the bee club, 07700 900412, and he'll come and collect it. He knows we're away. The club secretary is on 07700 900555.\n\nIf anyone gets stung and their lips or face swell, or they find it hard to breathe, call 999 straight away. Don't wait to see if it passes.\n\nThe side gate sticks, so give it a shove near the bottom. Help yourself to the courgettes, there will be far too many.\n\nSee you on the 18th,\nDan\n",
+      "reply": "Saved to out/note.txt.",
+      "files": {}
+    }
+  ]
+}

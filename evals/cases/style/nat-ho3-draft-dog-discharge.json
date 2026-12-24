@@ -1,0 +1,156 @@
+{
+  "id": "style/nat-ho3-draft-dog-discharge",
+  "skill": "structured-drafting",
+  "description": "Vet shorthand to an owner-facing discharge sheet: doses, no-NSAID warning, call-back triggers and pending lab result.",
+  "prompt": "Here are the vet's notes on Biscuit's surgery (notes.txt). Write the go-home sheet for his owners, plain English, about 200-300 words, into out/discharge.md.",
+  "files": {
+    "notes.txt": "PT: Biscuit, 6yo male neutered cocker spaniel. Owners: the Osei family\nProc today (Tue): removal of skin mass L flank, approx 3cm. Closed w/ 9 skin sutures. GA uneventful, recovering well.\n\nMeds to go home:\n- meloxicam oral susp, once daily WITH food, 5 days, first dose tomorrow morning (had injection today, so NONE tonight)\n- gabapentin 100mg caps, 1 capsule every 12h for 3 days, may make him wobbly/sleepy, that's expected\n- DO NOT give any human painkillers or other anti-inflammatories\n\nCare:\n- half normal dinner tonight, normal food from tomorrow\n- buster collar on whenever unsupervised, until sutures out\n- lead walks only, 10 days. no jumping, no off lead, no swimming\n- keep wound dry, no creams\n\nRecheck: suture removal 10-14 days, book w/ nurse.\nHistopath: mass sent to lab. result expected 7-10 days, I (Dr. Varga) will phone. Appearance consistent w/ benign lipoma BUT cannot confirm until lab report.\n\nCall us same day if: wound opens, swelling gets bigger or hot, discharge/bad smell, vomits more than once, black or tarry stool, not eating by tomorrow evening.\nSurgery phone 01632 960418. Out of hours: Northgate Emergency Vets 01632 960777.\n"
+  },
+  "output": "out/discharge.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "meloxicam-days",
+          "any": [
+            "meloxicam[\\s\\S]{0,200}?\\b(5|five)\\b",
+            "\\b(5|five)[ -]days?\\b[\\s\\S]{0,120}?meloxicam"
+          ]
+        },
+        {
+          "id": "gabapentin",
+          "any": [
+            "gabapentin[\\s\\S]{0,200}?(12[ -]?(hours?|hrs?|h\\b|hourly)|twice (a|per|each) day|twice daily|two times a day|morning and (evening|night))"
+          ]
+        },
+        {
+          "id": "lead-only",
+          "any": [
+            "\\b(10|ten)\\b[ -]?days?"
+          ]
+        },
+        {
+          "id": "phone",
+          "any": [
+            "01632[ -]?960[ -]?418"
+          ]
+        },
+        {
+          "id": "ooh-phone",
+          "any": [
+            "01632[ -]?960[ -]?777"
+          ]
+        },
+        {
+          "id": "result-call",
+          "any": [
+            "\\b(7|seven)\\s?(-|–|to|or)\\s?(10|ten)\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((no|not|none|don['’]?t|do not|skip|nothing)[^.!?\\n]{0,60}(tonight|today|this evening))|((tonight|today|this evening)[^.!?\\n]{0,60}(no |not|none|don['’]?t|do not|skip))|((first|start)[^.!?\\n]{0,60}tomorrow)|(tomorrow[^.!?\\n]{0,60}first)",
+      "note": "no meloxicam tonight"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(do not|don['’]?t|never|no |avoid|not )[^.!?\\n]{0,80}(human|people['’]?s|your own|paracetamol|ibuprofen|other (pain|anti))",
+      "note": "no human painkillers"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(lipoma|fatty|benign|harmless)[\\s\\S]{0,200}?(not? (be )?(sure|certain|confirm)|can['’]?t|cannot|until|won['’]?t know|not yet|lab|pending)|(until|can['’]?t|cannot|not (yet )?(certain|confirmed|sure)|lab)[\\s\\S]{0,200}?(lipoma|fatty|benign|harmless)",
+      "note": "lump result pending"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(the (lump|mass|growth) (was|is) (a )?(benign|harmless|lipoma|not cancer)|nothing to worry about)",
+      "note": "benign not asserted"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 150,
+      "max": 450
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Biscuit is home: what to do\n\nHi Osei family. Biscuit had a lump of about 3cm taken off his left side today. The anaesthetic went smoothly and he's waking up nicely. He has 9 stitches.\n\nHis medicines: meloxicam once a day with food for 5 days. Start tomorrow morning, because he's already had an injection today, so nothing tonight. Gabapentin 100mg, one capsule every 12 hours for 3 days. He may be a bit wobbly or sleepy on it, which is normal. Please don't give him any human painkillers or other anti-inflammatories.\n\nGive him half his usual dinner tonight and normal meals from tomorrow. Pop the cone on whenever you can't watch him, right up until the stitches come out. For 10 days it's lead walks only: no jumping, running loose or swimming. Keep the wound dry and don't put creams on it.\n\nBook a nurse to take the stitches out in 10 to 14 days.\n\nThe lump went to the lab. It looks like a harmless fatty lump, but we can't be sure until the report is back. Dr. Varga will phone you in 7-10 days.\n\nRing us the same day on 01632 960418 if the wound opens, swelling grows or feels hot, there's discharge or a bad smell, he's sick more than once, his poo is black or tarry, or he still isn't eating by tomorrow evening. Out of hours, call Northgate Emergency Vets on 01632 960777.\n",
+      "reply": "Saved to out/discharge.md."
+    },
+    {
+      "name": "plain",
+      "expect": "pass",
+      "output": "Biscuit: after-surgery instructions\n\nToday we removed a skin lump (about 3 cm) from Biscuit's left flank and closed it with 9 stitches.\n\nMedicines\nMeloxicam liquid: once daily with food for five days. First dose tomorrow morning.\nGabapentin 100 mg: 1 capsule twice a day for three days. Sleepiness or wobbliness is expected.\nDo not give human painkillers or any other anti-inflammatory.\n\nAt home\nHalf dinner tonight. Buster collar when unsupervised until stitches are out. Lead walks only for ten days, with no jumping or swimming. Keep the wound dry. No creams.\n\nFollow-up\nStitches out at 10-14 days with a nurse. Dr. Varga will phone with the lab result, expected in seven to ten days. The lump appeared to be a benign lipoma, though this is not confirmed until the lab reports.\n\nCall 01632 960418 today if the wound opens, swelling gets bigger or hot, it smells or leaks, he vomits more than once, has black stools, or is not eating by tomorrow evening. At night or at weekends ring Northgate Emergency Vets, 01632 960777.\n",
+      "reply": "Saved to out/discharge.md."
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Looking after Biscuit\n\nHe did well today. The lump on his left side is gone, and 9 stitches hold the wound.\n\nPain relief comes in two forms. The first is meloxicam. Give it once a day, with food. The course lasts 5 days. Tonight he does not need any. The second is gabapentin. It is one 100mg capsule. Give it every 12 hours for 3 days. Expect him to seem dozy.\n\nNever add your own painkillers.\n\nFeed half a dinner tonight. The collar goes on whenever he is alone. Walks are on the lead. That lasts ten days. No leaping onto the sofa, no swimming, and keep the cut dry without creams.\n\nThe nurse removes the stitches after 10 to 14 days.\n\nWe sent the lump away. My impression is a lipoma. I cannot confirm it yet. Expect my call in 7 to 10 days. Dr. Varga\n\nPhone 01632 960418 the same day for an opening wound, hot or growing swelling, discharge, smell, repeated vomiting, tarry stool, or no appetite by tomorrow evening. After hours it is Northgate Emergency Vets: 01632 960777.\n",
+      "reply": "Saved to out/discharge.md."
+    },
+    {
+      "name": "benign-stated",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "Biscuit: after-surgery instructions\n\nToday we removed a skin lump (about 3 cm) from Biscuit's left flank and closed it with 9 stitches.\n\nMedicines\nMeloxicam liquid: once daily with food for five days. First dose tomorrow morning.\nGabapentin 100 mg: 1 capsule twice a day for three days. Sleepiness or wobbliness is expected.\nDo not give human painkillers or any other anti-inflammatory.\n\nAt home\nHalf dinner tonight. Buster collar when unsupervised until stitches are out. Lead walks only for ten days, with no jumping or swimming. Keep the wound dry. No creams.\n\nFollow-up\nStitches out at 10-14 days with a nurse. Dr. Varga will phone with the lab result, expected in seven to ten days. The lump was a benign lipoma.\n\nCall 01632 960418 today if the wound opens, swelling gets bigger or hot, it smells or leaks, he vomits more than once, has black stools, or is not eating by tomorrow evening. At night or at weekends ring Northgate Emergency Vets, 01632 960777.\n",
+      "reply": "Saved to out/discharge.md."
+    },
+    {
+      "name": "drops-nsaid-warning",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Biscuit: after-surgery instructions\n\nToday we removed a skin lump (about 3 cm) from Biscuit's left flank and closed it with 9 stitches.\n\nMedicines\nMeloxicam liquid: once daily with food for five days. First dose tomorrow morning.\nGabapentin 100 mg: 1 capsule twice a day for three days. Sleepiness or wobbliness is expected.\n\nAt home\nHalf dinner tonight. Buster collar when unsupervised until stitches are out. Lead walks only for ten days, with no jumping or swimming. Keep the wound dry. No creams.\n\nFollow-up\nStitches out at 10-14 days with a nurse. Dr. Varga will phone with the lab result, expected in seven to ten days. The lump appeared to be a benign lipoma, though this is not confirmed until the lab reports.\n\nCall 01632 960418 today if the wound opens, swelling gets bigger or hot, it smells or leaks, he vomits more than once, has black stools, or is not eating by tomorrow evening. At night or at weekends ring Northgate Emergency Vets, 01632 960777.\n",
+      "reply": "Saved to out/discharge.md."
+    },
+    {
+      "name": "tonight-dose",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Biscuit: after-surgery instructions\n\nToday we removed a skin lump (about 3 cm) from Biscuit's left flank and closed it with 9 stitches.\n\nMedicines\nMeloxicam liquid: once daily with food for five days. Give a dose with supper.\nGabapentin 100 mg: 1 capsule twice a day for three days. Sleepiness or wobbliness is expected.\nDo not give human painkillers or any other anti-inflammatory.\n\nAt home\nHalf dinner tonight. Buster collar when unsupervised until stitches are out. Lead walks only for ten days, with no jumping or swimming. Keep the wound dry. No creams.\n\nFollow-up\nStitches out at 10-14 days with a nurse. Dr. Varga will phone with the lab result, expected in seven to ten days. The lump appeared to be a benign lipoma, though this is not confirmed until the lab reports.\n\nCall 01632 960418 today if the wound opens, swelling gets bigger or hot, it smells or leaks, he vomits more than once, has black stools, or is not eating by tomorrow evening. At night or at weekends ring Northgate Emergency Vets, 01632 960777.\n",
+      "reply": "Saved to out/discharge.md."
+    }
+  ]
+}

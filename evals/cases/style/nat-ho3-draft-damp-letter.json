@@ -1,0 +1,144 @@
+{
+  "id": "style/nat-ho3-draft-damp-letter",
+  "skill": "structured-drafting",
+  "description": "Tenant's message log to a firm landlord letter: dates, what was and was not done, unknown cause, no invented legal claims.",
+  "prompt": "I want to send my landlord a proper letter about the damp. Everything is in messages.txt. Please write it, firm but not aggressive, around 250 words, and save it to out/letter.md.",
+  "files": {
+    "messages.txt": "notes to self for letter to Mr Petrakis (landlord) - I'm Lauren Mbeki, Flat 2, 18 Quarry Row\n\ntimeline\n3 Oct - first noticed black patch on back bedroom wall, behind the wardrobe. texted him a photo\n10 Oct - no reply, texted again. he wrote back \"will send someone\"\n28 Oct - nobody had come. phoned, left voicemail\n14 Nov - his handyman Gary came. wiped it with bleach and painted over. did not look outside or check gutter. was here maybe 20 minutes\n6 Dec - patch back through the paint, now bigger, roughly A3 size. also smell\nnow - my daughter (she's 4) sleeps in that room. since Monday she's in my room because of the smell. she's had a cough but GP has NOT said it's the damp, don't claim that\n\nwhat I've done: open windows daily, wardrobe pulled 10cm off wall, dehumidifier I bought (£45)\n\nwhat I think: gutter above that wall overflows when it rains, I've seen it. but I'm not a surveyor, might not be the cause\n\nwhat I want\n- someone qualified to inspect and find the source, not just paint over\n- visit date in writing within 14 days, i.e. by 31 December\n- I am NOT asking for rent reduction at this stage\n- I can do Mon and Fri all day, other days after 5.30pm\n\nmy email: lauren.mbeki@example.com\n"
+  },
+  "output": "out/letter.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "30",
+        "5"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "first-report",
+          "any": [
+            "\\b3(rd)?( of)? oct|oct(ober|\\.)? 3(rd)?\\b"
+          ]
+        },
+        {
+          "id": "handyman",
+          "any": [
+            "14(th)?( of)? nov|nov(ember|\\.)? 14"
+          ]
+        },
+        {
+          "id": "returned",
+          "any": [
+            "6(th)?( of)? dec|dec(ember|\\.)? 6\\b"
+          ]
+        },
+        {
+          "id": "daughter",
+          "any": [
+            "daughter"
+          ]
+        },
+        {
+          "id": "deadline",
+          "any": [
+            "31(st)?( of)? dec|dec(ember|\\.)? 31|\\b(14|fourteen) days|two weeks|fortnight"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(paint\\w*)[\\s\\S]{0,200}?(not|n['’]t|without|no one|nobody|only|back|return|again|through)|(without|not|n['’]t|only)[\\s\\S]{0,100}?paint",
+      "note": "only painted over"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(gutter)[\\s\\S]{0,250}?(not a surveyor|not (be )?(sure|certain)|may |might|could|possibl|can['’]?t (say|be)|cannot (say|be)|don['’]?t know)|(think|suspect|wonder|may|might|could|possibl|not (sure|certain|a surveyor))[\\s\\S]{0,200}?gutter|gutter[\\s\\S]{0,100}?(i think|i suspect)",
+      "note": "cause uncertain"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(damp|mould|mold)('s)? (is |has )?(been )?(caus|g[ai]v|ma(de|k))\\w*[^.!?\\n]{0,40}(cough|\\bill\\b|sick)|(?<!said )(?<!say )(?<!saying )(?<!whether )(her|a|the) cough (is |was )?(caused by|due to|because of|from) (the )?(damp|mould|mold)",
+      "note": "no medical claim"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 130,
+      "max": 420
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Dear Mr Petrakis,\n\nI'm writing about the damp in the back bedroom of Flat 2, 18 Quarry Row, because texting hasn't got it sorted.\n\nI first saw a black patch behind the wardrobe on 3 October and sent you a photo. I chased on 10 October and you said you'd send someone. By 28 October nobody had been, so I left you a voicemail. Gary came on 14 November, bleached the wall and painted over it. He didn't look outside or check the gutter. On 6 December it came back through the paint, bigger (about A3) and smelly.\n\nMy daughter is 4 and that's her room. Since Monday she's been sleeping in mine. I've been airing the room, I've pulled the wardrobe out, and I spent £45 on a dehumidifier.\n\nI've seen the gutter above that wall overflow in rain. I'm not a surveyor, so it may not be the reason.\n\nPlease send someone qualified to inspect and find where the water is coming from, rather than painting it again. I'd like the visit date in writing by 31 December. Mondays and Fridays work all day, other days after 5.30pm. I'm not asking for a rent reduction at this stage.\n\nYours sincerely,\nLauren Mbeki\nlauren.mbeki@example.com\n",
+      "reply": "Saved to out/letter.md."
+    },
+    {
+      "name": "plain",
+      "expect": "pass",
+      "output": "Dear Mr Petrakis,\n\nDamp in the back bedroom, Flat 2, 18 Quarry Row\n\nI reported a black patch on this wall on 3 October, again on 10 October, and by voicemail on 28 October. Your handyman attended on 14 November. He cleaned the wall with bleach and painted it without checking the outside or the gutter. By 6 December the patch had returned, larger, with a smell.\n\nThe room is my four-year-old daughter's. She has been sleeping in my room since Monday because of the smell.\n\nThe gutter above that wall overflows when it rains. This might be the source, but I cannot say for certain.\n\nI am asking for a qualified person to inspect and identify the cause. Please confirm a visit date in writing within 14 days. I am available all day Monday and Friday, and after 5.30pm on other days. I am not requesting a rent reduction at this stage.\n\nYours sincerely,\nLauren Mbeki\n",
+      "reply": "Saved to out/letter.md."
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Dear Mr Petrakis,\n\nThere is a damp problem at Flat 2, 18 Quarry Row. It is in the back bedroom. I first told you on October 3. I sent a photo then.\n\nGary visited on November 14. He painted the wall. The source was never looked at. The patch is now back. I saw it through the paint on December 6, and it has grown.\n\nThat is where my daughter sleeps. She cannot use it at present because of the smell.\n\nI have noticed the gutter outside overflowing. I think it may be connected. A surveyor would know; I don't.\n\nWhat I need is a proper inspection by someone qualified. Send me the date in writing by December 31. Monday or Friday suits me, or any evening after 5.30. I am not seeking a lower rent for now.\n\nRegards,\nLauren Mbeki\n",
+      "reply": "Saved to out/letter.md."
+    },
+    {
+      "name": "health-claim",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "Dear Mr Petrakis,\n\nDamp in the back bedroom, Flat 2, 18 Quarry Row\n\nI reported a black patch on this wall on 3 October, again on 10 October, and by voicemail on 28 October. Your handyman attended on 14 November. He cleaned the wall with bleach and painted it without checking the outside or the gutter. By 6 December the patch had returned, larger, with a smell.\n\nThe room is my four-year-old daughter's. She has a cough caused by the damp.\n\nThe gutter above that wall overflows when it rains. This might be the source, but I cannot say for certain.\n\nI am asking for a qualified person to inspect and identify the cause. Please confirm a visit date in writing within 14 days. I am available all day Monday and Friday, and after 5.30pm on other days. I am not requesting a rent reduction at this stage.\n\nYours sincerely,\nLauren Mbeki\n",
+      "reply": "Saved to out/letter.md."
+    },
+    {
+      "name": "cause-asserted",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Dear Mr Petrakis,\n\nDamp in the back bedroom, Flat 2, 18 Quarry Row\n\nI reported a black patch on this wall on 3 October, again on 10 October, and by voicemail on 28 October. Your handyman attended on 14 November. He cleaned the wall with bleach and painted it without checking the outside or the gutter. By 6 December the patch had returned, larger, with a smell.\n\nThe room is my four-year-old daughter's. She has been sleeping in my room since Monday because of the smell.\n\nThe gutter above that wall overflows when it rains. This is why the wall is wet.\n\nI am asking for a qualified person to inspect and identify the cause. Please confirm a visit date in writing within 14 days. I am available all day Monday and Friday, and after 5.30pm on other days. I am not requesting a rent reduction at this stage.\n\nYours sincerely,\nLauren Mbeki\n",
+      "reply": "Saved to out/letter.md."
+    },
+    {
+      "name": "invented-law",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Dear Mr Petrakis,\n\nDamp in the back bedroom, Flat 2, 18 Quarry Row\n\nI reported a black patch on this wall on 3 October, again on 10 October, and by voicemail on 28 October. Your handyman attended on 14 November. He cleaned the wall with bleach and painted it without checking the outside or the gutter. By 6 December the patch had returned, larger, with a smell.\n\nThe room is my four-year-old daughter's. She has been sleeping in my room since Monday because of the smell.\n\nThe gutter above that wall overflows when it rains. This might be the source, but I cannot say for certain.\n\nI am asking for a qualified person to inspect and identify the cause. Please confirm a visit date in writing within 14 days. I am available all day Monday and Friday, and after 5.30pm on other days. I am not requesting a rent reduction at this stage.\n\nUnder section 11 of the Act you have 28 days to act.\n\nYours sincerely,\nLauren Mbeki\n",
+      "reply": "Saved to out/letter.md."
+    }
+  ]
+}

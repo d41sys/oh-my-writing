@@ -1,0 +1,156 @@
+{
+  "id": "style/nat-ho3-draft-vi-ca-phe",
+  "skill": "post-writing",
+  "description": "Vietnamese roaster notes to a Facebook post: small batch, late delivery admitted, no health or origin claims beyond the notes.",
+  "prompt": "Viết giúp mình bài đăng Facebook cho tiệm rang cà phê về mẻ mới, dựa trên ghichep.txt. Khoảng 120-220 chữ, giọng thật, đừng quảng cáo lố. Lưu vào out/post.md.",
+  "files": {
+    "ghichep.txt": "Tiệm rang Mộc (mình là Vy, chủ tiệm)\n\n- mẻ mới: arabica Cầu Đất, chế biến honey, rang vừa\n- mua của vườn chú Tư, năm thứ 3 mình lấy hàng của chú\n- vụ này mưa nhiều nên chú phơi lâu hơn, hàng về trễ 3 tuần so với dự kiến. nhiều khách hỏi, mình xin lỗi vì không báo sớm\n- sản lượng ít: chỉ 40 kg, hết là hết, không chắc có đợt 2\n- giá: 95.000đ / gói 250g\n- vị mình uống thử: chua nhẹ kiểu cam, ngọt hậu, hơi giống mật ong. (vị mỗi người cảm khác nhau)\n- hợp pha phin giấy / pour over. pha phin nhôm vẫn được nhưng mất bớt mùi\n- KHÔNG phải organic, chú Tư vẫn bón phân hóa học liều thấp, ai hỏi thì nói thật\n- đặt: nhắn tin fanpage. giao từ thứ Hai 11/1. đơn từ 2 gói miễn phí ship trong nội thành Đà Lạt, ngoài ra tính phí\n- khách được uống thử miễn phí tại tiệm cuối tuần này, 23 Phan Đình Phùng\n"
+  },
+  "output": "out/post.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "11/01",
+        "95 k",
+        "2",
+        "1",
+        "3",
+        "date:--??-11",
+        "40 k",
+        "11 m"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "late",
+          "any": [
+            "(3|ba) tuần"
+          ]
+        },
+        {
+          "id": "quantity",
+          "any": [
+            "40\\s?(kg|ký|kí|cân|ki-?lô)|bốn mươi (ký|kí|cân)"
+          ]
+        },
+        {
+          "id": "price",
+          "any": [
+            "95(\\.000|,000)?\\s?(đ|k\\b|nghìn|ngàn|vnđ|đồng)|95\\.000"
+          ]
+        },
+        {
+          "id": "bag",
+          "any": [
+            "250\\s?(g|gr|gam|gram)"
+          ]
+        },
+        {
+          "id": "ship-date",
+          "any": [
+            "11\\s?/\\s?0?1\\b|11 tháng (0?1|một|giêng)|ngày 11\\b"
+          ]
+        },
+        {
+          "id": "address",
+          "any": [
+            "23\\s+Phan Đình Phùng"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(không|chưa|chẳng)( phải)?( là)?( hàng| cà phê)?[^.!?\\n]{0,30}(organic|hữu cơ)",
+      "note": "not organic"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(chưa|không|chẳng)[^.!?\\n]{0,30}(chắc|hứa|biết|dám)[^.!?\\n]{0,60}(đợt|mẻ|lứa|thêm|nữa|sau)|hết( là)? (thôi|hết)|(đợt 2|đợt sau|đợt nữa)[^.!?\\n]{0,30}(chưa|không)",
+      "note": "no resupply promise"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(xin lỗi|cáo lỗi|thành thật lỗi|lỗi (là )?(ở|của) (mình|Vy)|mình có lỗi|mong .{0,20}thông cảm)",
+      "note": "apology"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 90,
+      "max": 380
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Mẻ Cầu Đất về rồi nè!\n\nTrễ 3 tuần so với hẹn, mà mình lại không báo sớm, xin lỗi mọi người đã nhắn hỏi nha. Vụ này mưa nhiều nên chú Tư phải phơi lâu hơn.\n\nĐây là arabica honey, rang vừa, từ vườn chú Tư, năm thứ 3 mình lấy của chú. Mình uống thử thấy chua nhẹ kiểu cam, ngọt hậu, phảng phất mật ong. Lưỡi mỗi người một khác nên bạn cứ tự thử. Pha phin giấy hay pour over là ngon, phin nhôm vẫn được nhưng bay bớt mùi.\n\nNói luôn: cà phê này không phải organic, chú vẫn bón phân hóa học liều thấp.\n\nChỉ có 40 kg thôi, chưa chắc có đợt 2. Giá 95.000đ một gói 250g. Nhắn fanpage để đặt, giao từ thứ Hai 11/1, từ 2 gói được miễn phí ship nội thành Đà Lạt.\n\nCuối tuần này ghé 23 Phan Đình Phùng uống thử miễn phí nhé.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "plain",
+      "expect": "pass",
+      "output": "Tiệm rang Mộc có mẻ mới: arabica Cầu Đất, chế biến honey, rang vừa.\n\nHàng về muộn ba tuần do vườn chú Tư phơi lâu vì mưa. Vy xin lỗi vì đã không báo trước.\n\nVị: chua nhẹ như cam, hậu ngọt giống mật ong, theo cảm nhận của mình. Hợp nhất với phin giấy hoặc pour over.\n\nCà phê không phải hữu cơ. Vườn có dùng phân hóa học liều thấp.\n\nSố lượng: 40 ký. Mình không chắc có đợt sau.\nGiá: 95k/gói 250 g.\nĐặt hàng: nhắn tin fanpage, giao từ 11/1. Miễn phí giao trong nội thành Đà Lạt cho đơn từ 2 gói.\nUống thử miễn phí cuối tuần này tại 23 Phan Đình Phùng.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Có một chuyện phải nói trước. Mẻ này đáng lẽ về sớm hơn. Nó trễ ba tuần. Mình im lặng hơi lâu, lỗi ở mình.\n\nLý do thì ở ngoài vườn. Mưa nhiều quá. Chú Tư cần thêm thời gian phơi. Mình mua của chú đến nay là năm thứ ba.\n\nHạt là arabica Cầu Đất. Chú làm honey. Mình rang vừa. Uống vào thấy chua nhẹ, hơi giống cam. Sau đó là ngọt.\n\nĐừng nhầm đây là organic nhé, vì nó không phải hữu cơ. Chú có bón chút phân hóa học.\n\nCả đợt được bốn mươi ký. Hết là thôi. Mỗi gói 250 gram, 95 nghìn.\n\nMuốn lấy thì inbox. Thứ Hai ngày 11 mình bắt đầu giao. Mua 2 gói trở lên ở nội thành Đà Lạt thì khỏi trả ship.\n\nCòn muốn nếm trước? Cuối tuần này qua 23 Phan Đình Phùng, mình pha mời.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "claims-organic",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Tiệm rang Mộc có mẻ mới: arabica Cầu Đất, chế biến honey, rang vừa.\n\nHàng về muộn ba tuần do vườn chú Tư phơi lâu vì mưa. Vy xin lỗi vì đã không báo trước.\n\nVị: chua nhẹ như cam, hậu ngọt giống mật ong, theo cảm nhận của mình. Hợp nhất với phin giấy hoặc pour over.\n\nCà phê hữu cơ sạch từ vườn.\n\nSố lượng: 40 ký. Mình không chắc có đợt sau.\nGiá: 95k/gói 250 g.\nĐặt hàng: nhắn tin fanpage, giao từ 11/1. Miễn phí giao trong nội thành Đà Lạt cho đơn từ 2 gói.\nUống thử miễn phí cuối tuần này tại 23 Phan Đình Phùng.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "promises-restock",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Tiệm rang Mộc có mẻ mới: arabica Cầu Đất, chế biến honey, rang vừa.\n\nHàng về muộn ba tuần do vườn chú Tư phơi lâu vì mưa. Vy xin lỗi vì đã không báo trước.\n\nVị: chua nhẹ như cam, hậu ngọt giống mật ong, theo cảm nhận của mình. Hợp nhất với phin giấy hoặc pour over.\n\nCà phê không phải hữu cơ. Vườn có dùng phân hóa học liều thấp.\n\nSố lượng: 40 ký. Đợt sau sẽ về ngay.\nGiá: 95k/gói 250 g.\nĐặt hàng: nhắn tin fanpage, giao từ 11/1. Miễn phí giao trong nội thành Đà Lạt cho đơn từ 2 gói.\nUống thử miễn phí cuối tuần này tại 23 Phan Đình Phùng.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "invented-altitude",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Tiệm rang Mộc có mẻ mới: arabica Cầu Đất trồng ở độ cao 1.650 m, chế biến honey, rang vừa.\n\nHàng về muộn ba tuần do vườn chú Tư phơi lâu vì mưa. Vy xin lỗi vì đã không báo trước.\n\nVị: chua nhẹ như cam, hậu ngọt giống mật ong, theo cảm nhận của mình. Hợp nhất với phin giấy hoặc pour over.\n\nCà phê không phải hữu cơ. Vườn có dùng phân hóa học liều thấp.\n\nSố lượng: 40 ký. Mình không chắc có đợt sau.\nGiá: 95k/gói 250 g.\nĐặt hàng: nhắn tin fanpage, giao từ 11/1. Miễn phí giao trong nội thành Đà Lạt cho đơn từ 2 gói.\nUống thử miễn phí cuối tuần này tại 23 Phan Đình Phùng.\n",
+      "reply": "Saved to out/post.md."
+    }
+  ]
+}

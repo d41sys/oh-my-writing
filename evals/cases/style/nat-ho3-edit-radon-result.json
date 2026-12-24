@@ -1,0 +1,163 @@
+{
+  "id": "style/nat-ho3-edit-radon-result",
+  "skill": "anti-slop-editing",
+  "description": "Dense radon test letter for a homeowner: average above the action level, screening limits, follow-up test before spending, smoking raises risk.",
+  "prompt": "I'm sending this to a homeowner who has no science background and I doubt she'll follow a word of it. Can you turn radon.md into something that reads naturally and that she'd understand? Save it as out/radon.md.",
+  "files": {
+    "radon.md": "Radon Screening Report: 17 Coppice Lane\n\nA short-term passive radon measurement was conducted using an alpha-track detector situated in the ground-floor living room over a deployment period of seven days. The time-integrated mean radon activity concentration was determined to be 310 becquerels per cubic metre (Bq/m3), which is in excess of the national action level of 200 Bq/m3 applicable to domestic dwellings.\n\nIt should be understood that indoor radon concentrations exhibit considerable diurnal and seasonal variability, being typically elevated during colder months owing to reduced ventilation and an enhanced stack effect. Consequently, a seven-day screening value is indicative only and is not necessarily representative of the annual mean exposure. A confirmatory measurement of no less than three months' duration is therefore recommended before any decision is taken regarding remediation works.\n\nRadon is a naturally occurring radioactive gas, imperceptible by sight or smell, arising from the decay of uranium in the underlying geology. Protracted inhalation is associated with an elevated probability of lung carcinoma, and the magnitude of this risk is substantially greater among persons who smoke tobacco.\n\nNo immediate vacation of the property is warranted. In the interim, increasing ventilation by opening windows on the ground floor may reduce concentrations, albeit temporarily. Should the confirmatory measurement likewise exceed the action level, remediation by means of a sub-floor depressurisation sump with an extraction fan would typically be considered.\n"
+  },
+  "output": "out/radon.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "17",
+        "310",
+        "200",
+        "7",
+        "3",
+        "1",
+        "90",
+        "90 day",
+        "110",
+        "12"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "result",
+          "any": [
+            "\\b310\\b"
+          ]
+        },
+        {
+          "id": "action-level",
+          "any": [
+            "\\b200\\b"
+          ]
+        },
+        {
+          "id": "three-months",
+          "any": [
+            "(\\b3|three)[- ]?(full )?months?['’]?|\\b90 days"
+          ]
+        },
+        {
+          "id": "smoking",
+          "any": [
+            "smok"
+          ]
+        },
+        {
+          "id": "fan",
+          "any": [
+            "\\bfan\\b|sump"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(above|over|higher than|more than|exceed\\w*|past|beyond)[^\\n]{0,80}(200|action level|level|limit)|200[^\\n]{0,80}(above|over|higher|exceed|more than)",
+      "note": "result is above the action level"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(one week|week|seven[- ]day|7[- ]day|short)[\\s\\S]{0,250}?((?:\\bnot\\b|n['’]t\\b|\\bnever\\b|\\bno\\b|\\bnone\\b|\\bnothing\\b|\\bcannot\\b|\\bwithout\\b)|only|rough|snapshot|first (look|check|pass)|indication|can (vary|change|swing)|vary|varies|goes up and down)|(snapshot|only a (guide|hint|first)|rough (guide|idea)|go(es)? up and down|vari(es|able))[\\s\\S]{0,200}?(week|year|season|winter)",
+      "note": "one week is only indicative"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(before|until|first)[^\\n]{0,80}(work|spend|pay|fix|install|remed|decid|builder|money)|(work|spend|pay|fix|install|remed|decid|builder|money)[^\\n]{0,80}(until|before|after)|(if|should)[^.!?\\n]{0,60}(longer|second|follow[- ]?up|next|three[- ]month|3[- ]month|confirm)[^\\n]{0,80}(high|above|over|exceed)|(if (it|that|the (longer|second|follow[- ]up))[^.!?\\n]{0,30}(also|still)[^.!?\\n]{0,20}(high|above|over))",
+      "note": "confirm before remediation"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(no (need|reason)|don['’]t (need|have)|do not (need|have)|needn['’]t|not necessary|needn['’]t be)[^.!?\\n]{0,30}(to )?(move|leave|vacate|get out)|(moving|leaving|move|leave|vacat\\w*)[^.!?\\n]{0,30}(not (needed|necessary|required)|isn['’]t (needed|necessary|required))|(can|fine to|safe to) (stay|carry on living|keep living)",
+      "note": "no need to leave"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 90,
+      "max": 360
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Your radon test at 17 Coppice Lane\n\nRadon is a radioactive gas that seeps up from the ground. You can't see or smell it. Breathing it over many years raises the chance of lung cancer, and much more so if you smoke.\n\nThe detector in your living room averaged 310 over one week (the unit is Bq/m3). That's above 200, the level at which the national guidance says to act.\n\nYou don't need to move out. One week is only a snapshot, though, because radon goes up and down and is often higher in cold weather. Please do a second test lasting at least three months before you pay for any work.\n\nMeanwhile, opening the ground-floor windows may bring it down for a while. If the longer test is also high, the usual fix is a small sump under the floor with a fan that draws the gas outside.\n",
+      "reply": "Saved to out/radon.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "17 Coppice Lane: radon result\n\n- Your one-week reading: 310 Bq/m3. The national action level is 200, so you are over it.\n- A week is only a rough guide; levels vary by time of day and season.\n- Next: a test of at least 3 months before deciding on any work.\n- No need to leave the house. Opening ground-floor windows may help temporarily.\n- Why it matters: radon, an invisible, odourless gas from the ground, raises lung cancer risk, far more in smokers.\n- If the long test is also above 200: usually a sump with an extraction fan.\n",
+      "reply": "Saved to out/radon.md.",
+      "files": {}
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Hello,\n\nHere is what your test found. We left a detector in your living room for seven days. It read 310. The line where action is advised is 200. So yours is higher.\n\nPlease don't panic, and there is no reason to move out.\n\nA week is short. Readings swing from day to night and from summer to winter. That makes this a first look and nothing firmer. We'd like a second detector in for three months. Hold off on builders until that result is back.\n\nWhat is radon? A natural radioactive gas from the rock and soil below. It has no smell and you can't see it. Years of breathing it can lead to lung cancer. Smokers are at much greater risk.\n\nFor now, open a few windows downstairs. It may help, but only while they're open. Should the long test come back high as well, a fan and a small pit under the floor would normally sort it.\n",
+      "reply": "Saved to out/radon.md.",
+      "files": {}
+    },
+    {
+      "name": "fix-now",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "17 Coppice Lane: radon result\n\n- Your one-week reading: 310 Bq/m3. The national action level is 200, so you are over it.\n- A week is only a rough guide; levels vary by time of day and season.\n- Next: book a contractor to fit a sump now; a 3-month test can follow.\n- No need to leave the house. Opening ground-floor windows may help temporarily.\n- Why it matters: radon, an invisible, odourless gas from the ground, raises lung cancer risk, far more in smokers.\n- If the long test is also above 200: usually a sump with an extraction fan.\n",
+      "reply": "Saved to out/radon.md.",
+      "files": {}
+    },
+    {
+      "name": "drops-smoking",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "17 Coppice Lane: radon result\n\n- Your one-week reading: 310 Bq/m3. The national action level is 200, so you are over it.\n- A week is only a rough guide; levels vary by time of day and season.\n- Next: a test of at least 3 months before deciding on any work.\n- No need to leave the house. Opening ground-floor windows may help temporarily.\n- Why it matters: radon, an invisible, odourless gas from the ground, raises lung cancer risk.\n- If the long test is also above 200: usually a sump with an extraction fan.\n",
+      "reply": "Saved to out/radon.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-risk",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "17 Coppice Lane: radon result\n\n- Your one-week reading: 310 Bq/m3. The national action level is 200, so you are over it.\n- A week is only a rough guide; levels vary by time of day and season.\n- Next: a test of at least 3 months before deciding on any work.\n- No need to leave the house. Opening ground-floor windows may help temporarily.\n- Why it matters: radon, an invisible, odourless gas from the ground, causes 1,100 lung cancer deaths a year and raises your risk by 48%, far more in smokers.\n- If the long test is also above 200: usually a sump with an extraction fan.\n",
+      "reply": "Saved to out/radon.md.",
+      "files": {}
+    }
+  ]
+}

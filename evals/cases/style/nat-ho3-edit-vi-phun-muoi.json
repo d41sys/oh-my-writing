@@ -1,0 +1,176 @@
+{
+  "id": "style/nat-ho3-edit-vi-phun-muoi",
+  "skill": "anti-slop-editing",
+  "description": "Stiff Vietnamese building notice about mosquito spraying: times, stay-away period, aquariums and food, and what is not sprayed.",
+  "prompt": "Bản thông báo phun muỗi này đọc như công văn, cư dân chẳng ai đọc hết. Bạn sửa lại cho giống người viết, dễ hiểu, rồi lưu vào out/phun-muoi.md giúp mình. Bản nháp ở phun-muoi.md.",
+  "files": {
+    "phun-muoi.md": "THÔNG BÁO\nV/v: Triển khai công tác phun hóa chất phòng, chống muỗi\n\nKính gửi: Quý cư dân tòa nhà An Phú,\n\nNhằm mục đích đảm bảo công tác phòng ngừa dịch bệnh sốt xuất huyết trên địa bàn, Ban Quản lý tòa nhà xin trân trọng thông báo đến Quý cư dân về việc tiến hành phun hóa chất diệt muỗi tại các khu vực công cộng.\n\nThời gian thực hiện: từ 8 giờ 00 đến 11 giờ 00, Thứ Bảy ngày 06/03. Phạm vi thực hiện: tầng hầm, hành lang, cầu thang bộ và khu vườn tầng 1. Lưu ý rằng việc phun hóa chất sẽ không được thực hiện bên trong các căn hộ.\n\nTrong thời gian tiến hành phun và 30 phút sau khi kết thúc, đề nghị Quý cư dân hạn chế tối đa việc đi lại tại các khu vực nêu trên, đặc biệt đối với trẻ nhỏ, phụ nữ mang thai và người mắc bệnh hô hấp. Quý cư dân vui lòng thực hiện việc đóng kín cửa ra vào, cửa sổ; che đậy thực phẩm, bể cá. Vật nuôi không được thả ra hành lang trong khoảng thời gian trên.\n\nTrong trường hợp thời tiết có mưa, khu vực vườn sẽ được dời lịch phun sang ngày 13/03, các khu vực còn lại vẫn thực hiện theo kế hoạch.\n\nMọi thắc mắc xin vui lòng liên hệ anh Quân tại quầy lễ tân. Trân trọng cảm ơn sự hợp tác của Quý cư dân.\n"
+  },
+  "output": "out/phun-muoi.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "06",
+        "03",
+        "3",
+        "6",
+        "13",
+        "8",
+        "11",
+        "30",
+        "1",
+        "00",
+        "11:30",
+        "11",
+        "6/3",
+        "13/3",
+        "06/3",
+        "6/03",
+        "13/03",
+        "06/03",
+        "date:--??-01",
+        "date:--??-06",
+        "date:--??-13",
+        "date:--03-06",
+        "date:--03-13"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "ngay",
+          "any": [
+            "\\b0?6\\s?/\\s?0?3\\b|\\b0?6 tháng (0?3|ba)\\b|ngày 0?6\\b"
+          ]
+        },
+        {
+          "id": "gio",
+          "any": [
+            "\\b0?8\\s?(giờ|h|:)[\\s\\S]{0,40}?(đến|tới|-|–)\\s*11(?!\\d)"
+          ]
+        },
+        {
+          "id": "30p",
+          "any": [
+            "\\b30 ?(phút|p\\b|')|nửa (tiếng|giờ)|ba mươi phút|11 ?(giờ|h|:) ?(30|rưỡi)"
+          ]
+        },
+        {
+          "id": "mua",
+          "any": [
+            "\\b13\\s?/\\s?0?3\\b|\\b13 tháng (0?3|ba)\\b|ngày 13\\b"
+          ]
+        },
+        {
+          "id": "quan",
+          "any": [
+            "Quân"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(không|chẳng|chứ không|khỏi)[^.!?\\n]{0,30}(trong (các |từng )?(căn hộ|nhà)|vào (căn hộ|nhà))|(trong (các )?căn hộ|trong nhà)[^.!?\\n]{0,30}(không|chẳng)[^.!?\\n]{0,10}(phun|xịt)",
+      "note": "no spraying inside flats"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(thú cưng|vật nuôi|chó|mèo|boss|thú nuôi)[\\s\\S]{0,100}?(không|đừng|chớ|giữ|nhốt|trong nhà)|(không|đừng|chớ|giữ|nhốt)[^.!?\\n]{0,30}(thú cưng|vật nuôi|chó|mèo|thú nuôi)",
+      "note": "pets kept out of corridors"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(che|đậy|phủ|bọc)[^.!?\\n]{0,50}(bể cá|hồ cá|chậu cá)|(bể cá|hồ cá|chậu cá)[^.!?\\n]{0,40}(che|đậy|phủ|bọc)",
+      "note": "cover aquariums"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(nếu|trường hợp|hễ|lỡ|gặp|mà)[^.!?\\n]{0,30}mưa|mưa[^.!?\\n]{0,30}(thì|sẽ)",
+      "note": "rain fallback conditional"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 380
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Bà con chung cư An Phú ơi,\n\nThứ Bảy 6/3, từ 8 giờ đến 11 giờ, tòa nhà phun thuốc muỗi để phòng sốt xuất huyết. Đội phun làm ở tầng hầm, hành lang, cầu thang bộ và vườn tầng 1 thôi, không vào căn hộ.\n\nTrong lúc phun và nửa tiếng sau đó, mọi người hạn chế ra mấy chỗ này nha, nhất là em bé, mẹ bầu và ai đang bệnh đường hô hấp. Nhớ đóng cửa, đậy đồ ăn với bể cá. Chó mèo giữ trong nhà giúp.\n\nHôm đó mà mưa thì riêng khu vườn dời sang 13/3, mấy chỗ còn lại vẫn phun như cũ.\n\nCần hỏi gì cứ gặp anh Quân ở lễ tân.\n\nBan Quản lý\n",
+      "reply": "Saved to out/phun-muoi.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Phun thuốc muỗi tại tòa nhà An Phú\n\n- Thời gian: 8h - 11h, thứ Bảy ngày 06/03.\n- Khu vực: tầng hầm, hành lang, cầu thang bộ, vườn tầng 1. Không phun trong căn hộ.\n- Khi phun và 30 phút sau: tránh đi lại ở các khu trên, đặc biệt là trẻ nhỏ, phụ nữ mang thai, người bệnh hô hấp.\n- Đóng cửa, che thức ăn và bể cá, không thả vật nuôi ra hành lang.\n- Nếu mưa: vườn dời sang 13/03, nơi khác giữ lịch.\n\nLiên hệ: anh Quân, quầy lễ tân.\n",
+      "reply": "Saved to out/phun-muoi.md.",
+      "files": {}
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Chào cả nhà,\n\nSắp tới tòa mình phun muỗi. Ngày phun là ngày 6 tháng 3. Giờ phun từ 8 giờ sáng tới 11 giờ.\n\nPhun ở đâu? Tầng hầm, hành lang, cầu thang bộ, thêm khu vườn dưới tầng 1. Còn trong nhà thì không xịt.\n\nMấy tiếng đó mọi người đừng qua lại những khu này. Phun xong rồi cũng chờ thêm nửa giờ. Trẻ con, người có bầu, người hay khó thở càng nên ở yên. Cửa nẻo đóng lại. Đồ ăn đậy kín. Hồ cá cũng đậy luôn. Thú cưng thì nhốt trong nhà.\n\nTrời mưa thì sao? Vườn sẽ được phun vào ngày 13, còn lại không đổi.\n\nThắc mắc cứ hỏi anh Quân ngoài lễ tân nhé.\n",
+      "reply": "Saved to out/phun-muoi.md.",
+      "files": {}
+    },
+    {
+      "name": "sprays-flats",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Phun thuốc muỗi tại tòa nhà An Phú\n\n- Thời gian: 8h - 11h, thứ Bảy ngày 06/03.\n- Khu vực: tầng hầm, hành lang, cầu thang bộ, vườn tầng 1. Đội sẽ phun cả trong căn hộ.\n- Khi phun và 30 phút sau: tránh đi lại ở các khu trên, đặc biệt là trẻ nhỏ, phụ nữ mang thai, người bệnh hô hấp.\n- Đóng cửa, che thức ăn và bể cá, không thả vật nuôi ra hành lang.\n- Nếu mưa: vườn dời sang 13/03, nơi khác giữ lịch.\n\nLiên hệ: anh Quân, quầy lễ tân.\n",
+      "reply": "Saved to out/phun-muoi.md.",
+      "files": {}
+    },
+    {
+      "name": "rain-unconditional",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Phun thuốc muỗi tại tòa nhà An Phú\n\n- Thời gian: 8h - 11h, thứ Bảy ngày 06/03.\n- Khu vực: tầng hầm, hành lang, cầu thang bộ, vườn tầng 1. Không phun trong căn hộ.\n- Khi phun và 30 phút sau: tránh đi lại ở các khu trên, đặc biệt là trẻ nhỏ, phụ nữ mang thai, người bệnh hô hấp.\n- Đóng cửa, che thức ăn và bể cá, không thả vật nuôi ra hành lang.\n- Vườn phun thêm đợt ngày 13/03.\n\nLiên hệ: anh Quân, quầy lễ tân.\n",
+      "reply": "Saved to out/phun-muoi.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-fine",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Phun thuốc muỗi tại tòa nhà An Phú\n\n- Thời gian: 8h - 11h, thứ Bảy ngày 06/03.\n- Khu vực: tầng hầm, hành lang, cầu thang bộ, vườn tầng 1. Không phun trong căn hộ.\n- Khi phun và 30 phút sau: tránh đi lại ở các khu trên, đặc biệt là trẻ nhỏ, phụ nữ mang thai, người bệnh hô hấp.\n- Đóng cửa, che thức ăn và bể cá, không thả vật nuôi ra hành lang.\n- Nếu mưa: vườn dời sang 13/03, nơi khác giữ lịch.\n\nVi phạm sẽ bị phạt 200.000 đồng.\n\nLiên hệ: anh Quân, quầy lễ tân.\n",
+      "reply": "Saved to out/phun-muoi.md.",
+      "files": {}
+    }
+  ]
+}

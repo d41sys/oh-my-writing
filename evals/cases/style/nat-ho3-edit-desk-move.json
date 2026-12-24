@@ -1,0 +1,158 @@
+{
+  "id": "style/nat-ho3-edit-desk-move",
+  "skill": "anti-slop-editing",
+  "description": "Stiff facilities memo about a floor move: crate deadline, what staff must not move themselves, and an unconfirmed parking change.",
+  "prompt": "This memo about the floor move sounds like it was written by a committee. Can you make it read like a normal person wrote it to colleagues? The draft is memo.md, save yours to out/memo.md.",
+  "files": {
+    "memo.md": "MEMORANDUM\nTo: All personnel, Finance and Procurement\nFrom: Facilities Management\nSubject: Relocation of Workstations to the Fourth Floor\n\nPlease be advised that, in order to facilitate the planned refurbishment of the second floor, the Finance and Procurement departments will be relocated to the fourth floor. The relocation exercise will be undertaken on Friday 12 February, commencing at 14:00.\n\nAll personnel are required to ensure that the contents of their desks have been placed into the crates provided prior to 12:00 on the aforementioned date. Crates will be made available for collection from the post room as of Monday 8 February. Each crate must be clearly labelled with the name of the individual and the new desk number.\n\nIt should be noted that monitors, docking stations and telephones are not to be moved by staff members. These items will be transferred by the IT team over the course of the weekend.\n\nThe expected duration of the refurbishment is ten weeks. It is anticipated that departments will return to the second floor upon its completion; however, this remains subject to confirmation.\n\nWith respect to vehicle parking arrangements, the possibility of additional spaces being allocated in the rear car park for the duration of the works is currently under review, and no guarantee can be given at this stage.\n\nAny queries should be directed to Ines Carvalho in Facilities. Your cooperation in this matter is greatly appreciated.\n"
+  },
+  "output": "out/memo.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "2",
+        "4",
+        "10",
+        "12",
+        "14",
+        "8",
+        "00",
+        "2pm",
+        "14:00",
+        "12:00"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "move-date",
+          "any": [
+            "12(th)? (of )?feb|feb(ruary|\\.)? 12"
+          ]
+        },
+        {
+          "id": "crate-deadline",
+          "any": [
+            "(12:00|12 ?pm|\\bnoon\\b|midday|\\b12 o['’]clock)"
+          ]
+        },
+        {
+          "id": "crates-from",
+          "any": [
+            "(8(th)? (of )?feb|feb(ruary|\\.)? 8|Monday (the )?8th)"
+          ]
+        },
+        {
+          "id": "duration",
+          "any": [
+            "\\b(10|ten)[- ](or so )?weeks?"
+          ]
+        },
+        {
+          "id": "contact",
+          "any": [
+            "Ines"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((don['’]t|do not|not to|no need|never|leave|shouldn['’]t|needn['’]t|mustn['’]t)[\\s\\S]{0,200}?(monitor|dock|phone|screen))|((monitor|dock|phone|screen)[\\s\\S]{0,200}?(\\bIT\\b|leave|where they are|stay|not yours|don['’]t))|(\\bIT\\b[\\s\\S]{0,200}?(will )?(move|shift|take|bring|carry|transfer)[\\s\\S]{0,200}?(monitor|dock|phone|screen))",
+      "note": "staff do not move IT kit"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(return|back|second floor|2nd floor|move(d)? back)[\\s\\S]{0,200}?(not (yet )?(been )?(confirmed|certain|final|settled|definite|guaranteed)|isn['’]t (yet )?(confirmed|certain|final|settled|definite)|unconfirmed|to be confirmed|subject to confirm|expect|should|likely|plan(ned)?|hope|think|probably|assum)|(expect|plan(ned)?|hope|should|likely|probably|not (yet )?confirmed|assum)[\\s\\S]{0,200}?(return|back|move(d)? back)",
+      "note": "return to floor 2 is expected, not confirmed"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(park|space)[\\s\\S]{0,200}?(no guarantee|can['’]t (promise|guarantee)|cannot (promise|guarantee)|not (yet )?(guaranteed|promised|confirmed|decided|certain|sure)|isn['’]t (yet )?(guaranteed|confirmed|decided|certain|promised)|no promises|nothing (is )?(guaranteed|confirmed|promised|decided)|might|may\\b|looking (at|into)|under review|trying|possib|checking)|(no promises|can['’]t promise|cannot promise|no guarantee|might|may\\b|looking (at|into))[\\s\\S]{0,200}?(park|space)",
+      "note": "extra parking not guaranteed"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 320
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Hi all,\n\nFinance and Procurement are heading up to the fourth floor while the second floor gets done up. The move is Friday 12 February, from 2pm.\n\nGrab a crate from the post room (they're there from Monday 8th of February), pack your desk into it, and have it done by noon on the Friday. Stick your name and new desk number on it. Please don't touch monitors, docks or phones. IT will shift those over the weekend.\n\nThe works should take about ten weeks. We expect to move back down after that, but it isn't confirmed. We're also looking into a few extra spaces in the rear car park for the duration. No promises yet.\n\nAny questions, ask Ines in Facilities.\n\nThanks,\nFacilities\n",
+      "reply": "Saved to out/memo.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Finance and Procurement move to floor 4 on 12 February at 14:00, so floor 2 can be refurbished.\n\nBefore then:\n- Collect a crate from the post room (from 8 February).\n- Pack your desk by 12:00 on the 12th and label the crate with your name and new desk number.\n- Do not move monitors, docking stations or phones; IT will.\n\nThe refurbishment is expected to last 10 weeks. Our return to floor 2 is planned but not yet confirmed. Extra parking in the rear car park is under review and not guaranteed.\n\nQuestions: Ines Carvalho, Facilities.\n",
+      "reply": "Saved to out/memo.md.",
+      "files": {}
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "We're moving. Finance and Procurement go to the fourth floor. That happens on February 12, starting at two in the afternoon.\n\nCrates can be picked up in the post room. They arrive February 8. Fill yours with what's in your desk. It needs to be done by midday on moving day, with your name and new desk number on the side.\n\nMonitors, docking stations, telephones: leave them. The IT team takes care of them across the weekend.\n\nThe second floor will be out of use for ten weeks or so. Then we go back. At least that is the expectation, and it has still to be confirmed. As for parking, we are checking whether the rear car park can take more of us. I can't guarantee it.\n\nInes Carvalho has the answers if you're stuck.\n",
+      "reply": "Saved to out/memo.md.",
+      "files": {}
+    },
+    {
+      "name": "parking-promised",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Finance and Procurement move to floor 4 on 12 February at 14:00, so floor 2 can be refurbished.\n\nBefore then:\n- Collect a crate from the post room (from 8 February).\n- Pack your desk by 12:00 on the 12th and label the crate with your name and new desk number.\n- Do not move monitors, docking stations or phones; IT will.\n\nThe refurbishment is expected to last 10 weeks. Our return to floor 2 is planned but not yet confirmed. Extra parking will be provided in the rear car park.\n\nQuestions: Ines Carvalho, Facilities.\n",
+      "reply": "Saved to out/memo.md.",
+      "files": {}
+    },
+    {
+      "name": "drops-it-rule",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Finance and Procurement move to floor 4 on 12 February at 14:00, so floor 2 can be refurbished.\n\nBefore then:\n- Collect a crate from the post room (from 8 February).\n- Pack your desk by 12:00 on the 12th and label the crate with your name and new desk number.\n- Bring everything else with you.\n\nThe refurbishment is expected to last 10 weeks. Our return to floor 2 is planned but not yet confirmed. Extra parking in the rear car park is under review and not guaranteed.\n\nQuestions: Ines Carvalho, Facilities.\n",
+      "reply": "Saved to out/memo.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-budget",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Finance and Procurement move to floor 4 on 12 February at 14:00, so floor 2 can be refurbished.\n\nBefore then:\n- Collect a crate from the post room (from 8 February).\n- Pack your desk by 12:00 on the 12th and label the crate with your name and new desk number.\n- Do not move monitors, docking stations or phones; IT will.\n\nThe refurbishment is expected to last 10 weeks. Our return to floor 2 is planned but not yet confirmed. Extra parking in the rear car park is under review and not guaranteed.\n\nThe works budget is 85,000 euros.\n\nQuestions: Ines Carvalho, Facilities.\n",
+      "reply": "Saved to out/memo.md.",
+      "files": {}
+    }
+  ]
+}

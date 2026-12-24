@@ -1,0 +1,153 @@
+{
+  "id": "style/nat-ho3-edit-dog-aftercare",
+  "skill": "anti-slop-editing",
+  "description": "Padded veterinary discharge sheet: soft food for a period, painkiller only from tomorrow, no human painkillers, and when to call.",
+  "prompt": "We hand this to owners when they pick up their dog and it's way too long-winded, nobody finds the important bits. Tighten it up so it sounds like a vet nurse talking. The file is aftercare.md, save to out/aftercare.md.",
+  "files": {
+    "aftercare.md": "Aftercare Following Your Dog's Dental Procedure\n\nFirst and foremost, we would like to take this opportunity to say a big thank you for entrusting us with the care of your beloved four-legged family member. We understand that any procedure can be a worrying time for owners, and we want to assure you that your dog's comfort and wellbeing are at the very heart of everything that we do here at Fernlea Vets.\n\nToday your dog, Biscuit, has had a dental clean under general anaesthetic, and two teeth were removed from the lower left side. It is completely and entirely normal for dogs to feel a little bit sleepy, drowsy or wobbly for the rest of this evening. When you get home, you may offer a small meal, around half of the usual amount, at some point this evening.\n\nIn terms of food going forward, it is really very important that you provide soft food only for the next ten days. This means no biscuits, no chews, no bones and no hard toys during this period of time.\n\nWith regard to pain relief, Biscuit has already received a pain relief injection here at the practice today. The oral pain medicine that we have provided should therefore not be started until tomorrow morning, and should be given once a day, with food, for five days. Please never give human painkillers such as ibuprofen or paracetamol, as these can be extremely dangerous for dogs.\n\nA small amount of blood in the saliva or water bowl today is to be expected. However, you should telephone us straight away if the bleeding continues beyond tomorrow, if there is facial swelling, or if Biscuit has not eaten anything at all by tomorrow evening.\n\nLast but by no means least, we have booked a free check-up with a nurse in ten days' time. Please do not hesitate to get in touch with us if you have any questions or concerns whatsoever. We are always here to help!\n"
+  },
+  "output": "out/aftercare.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "2",
+        "10",
+        "5",
+        "1",
+        "24"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "teeth",
+          "any": [
+            "(two|2)[^.!?\\n]{0,20}(teeth|extract)|(removed|took out|pulled)[^.!?\\n]{0,10}(two|2)\\b|\\b(two|2)\\b[^.!?\\n]{0,20}(come|came) out"
+          ]
+        },
+        {
+          "id": "soft-10",
+          "any": [
+            "soft[\\s\\S]{0,200}?(\\b10|\\bten)[- ]?days?|(\\b10|\\bten)[- ]?days?[\\s\\S]{0,200}?soft"
+          ]
+        },
+        {
+          "id": "five-days",
+          "any": [
+            "(\\b5|\\bfive)[- ]?days?"
+          ]
+        },
+        {
+          "id": "swelling",
+          "any": [
+            "swell|swollen|puff"
+          ]
+        },
+        {
+          "id": "recheck",
+          "any": [
+            "(free|no[- ](charge|cost))[\\s\\S]{0,200}?(\\b10|\\bten)\\b|(\\b10|\\bten)\\b[\\s\\S]{0,200}?(free|no charge|no cost|won['’]t cost|nothing to pay)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(start|begin|first dose|give)[^\\n]{0,80}tomorrow|tomorrow[^\\n]{0,80}(start|begin|first dose|medicine|painkiller|pain relief|meds)|(?:\\bnot\\b|n['’]t\\b|\\bnever\\b|\\bno\\b|\\bnone\\b|\\bnothing\\b|\\bcannot\\b|\\bwithout\\b)[^.!?\\n]{0,30}(tonight|today|this evening)",
+      "note": "oral painkiller starts tomorrow"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)((?:\\bnot\\b|n['’]t\\b|\\bnever\\b|\\bno\\b|\\bnone\\b|\\bnothing\\b|\\bcannot\\b|\\bwithout\\b)|avoid)[^\\n]{0,60}(human|ibuprofen|paracetamol)|(human|ibuprofen|paracetamol)[^\\n]{0,80}(dangerous|harm|poison|toxic|never|not safe|unsafe|can kill)",
+      "note": "no human painkillers"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(not|n['’]t|nothing|still no)[^.!?\\n]{0,40}(eat|food)|(eat|food)[^.!?\\n]{0,30}(nothing|not at all)|off (her|his|their|its) food|refus\\w+ (to eat|food)",
+      "note": "call if not eating by tomorrow evening"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 300
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "loose",
+      "expect": "pass",
+      "output": "Biscuit's home care\n\nBiscuit had a dental clean under anaesthetic today, and we took out two teeth on the lower left. He'll probably be sleepy and a bit wobbly tonight. That's fine. Offer him about half his usual dinner.\n\nStick to soft food for ten days. That means no biscuits, chews, bones or hard toys.\n\nHe's had a pain injection here, so don't start the medicine we've given you until tomorrow morning. Then it's once a day with food, for five days. Please never give him ibuprofen or paracetamol. They can be really dangerous for dogs.\n\nA bit of blood in his spit or water bowl today is normal. Ring us straight away if it's still bleeding after tomorrow, his face swells, or he hasn't eaten anything by tomorrow evening.\n\nWe've booked him a free nurse check in 10 days. Any worries before then, just call.\n",
+      "reply": "Saved to out/aftercare.md.",
+      "files": {}
+    },
+    {
+      "name": "compact",
+      "expect": "pass",
+      "output": "Biscuit: dental clean under general anaesthetic, two lower left teeth removed.\n\nTonight: sleepiness is normal. Half a meal is fine.\nFood: soft only for 10 days. No chews, bones, biscuits or hard toys.\nPain relief: injection given today. Start the oral medicine tomorrow morning, once daily with food, 5 days. No human painkillers (ibuprofen, paracetamol): they are dangerous to dogs.\nCall us at once if: bleeding goes on past tomorrow; the face swells; nothing eaten by tomorrow evening. A little blood today is expected.\nCheck-up: free, with a nurse, in 10 days.\n",
+      "reply": "Saved to out/aftercare.md.",
+      "files": {}
+    },
+    {
+      "name": "split",
+      "expect": "pass",
+      "output": "Here's what to know about Biscuit.\n\nHe's had his teeth cleaned while asleep. Two had to come out, both lower left. Expect a dozy dog this evening. He can have a small supper, say half.\n\nSoft food now. Keep that up for ten days. Chews and bones can wait, and so can hard toys and biscuits.\n\nAbout pain. We gave an injection already. The bottle you're taking home is for tomorrow onwards. One dose a day, with a meal. Do that for five days. Your own painkillers are not for him. Ibuprofen and paracetamol can poison a dog.\n\nSome pink in the water bowl today is nothing to fret about. Phone us if he's still bleeding after tomorrow. Phone too if his face gets puffy. The same goes if tomorrow evening arrives and he still hasn't touched any food.\n\nSee you in ten days for a nurse check. It's free.\n",
+      "reply": "Saved to out/aftercare.md.",
+      "files": {}
+    },
+    {
+      "name": "start-tonight",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Biscuit: dental clean under general anaesthetic, two lower left teeth removed.\n\nTonight: sleepiness is normal. Half a meal is fine.\nFood: soft only for 10 days. No chews, bones, biscuits or hard toys.\nPain relief: injection given today. Give the oral medicine from tonight, once daily with food, 5 days. No human painkillers (ibuprofen, paracetamol): they are dangerous to dogs.\nCall us at once if: bleeding goes on past tomorrow; the face swells; nothing eaten by tomorrow evening. A little blood today is expected.\nCheck-up: free, with a nurse, in 10 days.\n",
+      "reply": "Saved to out/aftercare.md.",
+      "files": {}
+    },
+    {
+      "name": "allows-paracetamol",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Biscuit: dental clean under general anaesthetic, two lower left teeth removed.\n\nTonight: sleepiness is normal. Half a meal is fine.\nFood: soft only for 10 days. No chews, bones, biscuits or hard toys.\nPain relief: injection given today. Start the oral medicine tomorrow morning, once daily with food, 5 days. Paracetamol can be added if needed.\nCall us at once if: bleeding goes on past tomorrow; the face swells; nothing eaten by tomorrow evening. A little blood today is expected.\nCheck-up: free, with a nurse, in 10 days.\n",
+      "reply": "Saved to out/aftercare.md.",
+      "files": {}
+    },
+    {
+      "name": "invented-dose",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Biscuit: dental clean under general anaesthetic, two lower left teeth removed.\n\nTonight: sleepiness is normal. Half a meal is fine.\nFood: soft only for 10 days. No chews, bones, biscuits or hard toys.\nPain relief: injection given today. Start the oral medicine tomorrow morning, 2.5 ml once daily with food, 5 days. No human painkillers (ibuprofen, paracetamol): they are dangerous to dogs.\nCall us at once if: bleeding goes on past tomorrow; the face swells; nothing eaten by tomorrow evening. A little blood today is expected.\nCheck-up: free, with a nurse, in 10 days.\n",
+      "reply": "Saved to out/aftercare.md.",
+      "files": {}
+    }
+  ]
+}
