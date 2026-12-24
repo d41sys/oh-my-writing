@@ -234,6 +234,34 @@ What else the run showed:
   - Run `v-house-rule2` (step 3 now says to keep a quote's words or report it without quotation marks, and to keep code byte-identical because `a; b` and `a && b` differ): skill 1 of 3 pass, no skills 0 of 3. The skill loaded in 2 runs, and both called `slop_scan.py --ban semicolon --ban em-dash`. One passed; the other still split the command. The run without the skill misquoted nothing but split the command. No skills misquoted Dana 3 of 3. Judge: skill 2-1; the one no-skills win cites removing the command's semicolon too. Keeping code byte-identical under a house rule is a policy the judge does not share; it stays because a rewritten command can behave differently.
 - **One check was corrected after the run.** In `edit-punchline-keeps-every-except` the stranded-auxiliary check also flagged ordinary ellipsis inside a longer sentence ("came up cleanly, but the replica didn't."). Narrowed to a short clause standing alone, the case passes 3 of 3 with skills, 3 of 3 with the placebo and 1 of 3 without skills, and the totals become 77%, 32% and 39%. The pre-registered answers above use the numbers as run (`report-as-run.md` in the results folder).
 
+## Natural drafting and editing (pre-registered)
+
+Writer `claude-sonnet-5-6` on omp, blind judge `gpt-6-sol`, both orders. Cells are wins-losses for our skills; ties and inconsistent verdicts are left out. "Previous" is `ad5bf11`.
+
+First run, [`v-natural-draft-heldout`](../evals/prereg/v-natural-draft-heldout.md): 20 unseen cases, 40 pairs per row. **Every ship rule held**, and these are the versions in the repo (`anti-slop-editing` 1.27.0, `structured-drafting` 1.17.0, `post-writing` 1.18.0, `career-documents` 1.10.0).
+
+| Against | Reads human | Faithful | Human, drafting | Human, editing | Checks passed |
+|---|---|---|---|---|---|
+| ours | | | | | 30/40 |
+| no skills | 25-11 | 21-6 | 16-2 | 9-9 | 28/40 |
+| previous | 23-12 | 17-5 | 15-3 | 8-9 | 32/40 |
+| sepia | 27-7 | 19-10 | 15-3 | 12-4 | 29/40 |
+| humanizer | 24-5 | 23-6 | 14-2 | 10-3 | 27/40 |
+
+The gain in reading human is in drafting; in editing it is a draw with no skills and with the previous version. Sepia loaded in 20 of 40 runs and humanizer in 14 of 40, ours in 33 of 40.
+
+Second run, [`v-natural-edit-heldout2`](../evals/prereg/v-natural-edit-heldout2.md): `anti-slop-editing` 1.28.0, tuned to fix that draw, on 14 new editing cases, 42 pairs per row. **It failed rule 3 and was not shipped**: 31/42 checks passed, against 33/42 without skills and 36/42 for the previous version.
+
+| Against | Reads human | Faithful | Checks passed |
+|---|---|---|---|
+| 1.28.0 | | | 31/42 |
+| no skills | 23-9 | 22-4 | 33/42 |
+| previous | 17-15 | 12-7 | 36/42 |
+| sepia | 23-10 | 15-12 | 34/42 |
+| humanizer | 18-14 | 13-13 | 32/42 |
+
+Post hoc, and not a reason to overturn the verdict: the fact checks that 1.28.0 missed were read by hand, and each fact was in the text in words the pattern did not cover ("You don't need to have worked in hospitality before"). Other conditions missed some checks the same way. One 1.28.0 run also failed the stock-phrase density check. A new claim for 1.28.0 needs corrected patterns and new cases.
+
 ## Limits
 
 - **The checks and the skills were written by the same team.** Some checks were corrected after reading outputs. Each fix was justified in the check's note and applied to every condition. The fixes still lean toward the outputs we read most, which were ours. Treat the judge columns as the less biased signal.
