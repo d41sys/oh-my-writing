@@ -295,6 +295,19 @@ Two flaws in this run:
 - The judge model reached its usage limit, so 36 of the 45 pairs against humanizer have no verdict. No humanizer result is reported. The other three comparisons were judged in full, and the ship decision does not depend on the missing one.
 - `nat-ho4-edit-good-choir-note` allows leaving the draft alone and saving nothing, but its checks require an output file. It failed for every condition and gave no pairs, which leaves 45 of 48.
 
+## Blind ratings by the pack's owner (Opus 5.6)
+
+Two rounds of 10 pairs, one rater, sides shuffled and hidden until every pair was rated. No rule was registered, and 10 pairs are too few for a claim about quality.
+
+| Round | First side | Second side | Same |
+|---|---|---|---|
+| Repo versions against no skills (6 Vietnamese, 4 English) | 4 | 3 | 3 |
+| Candidate against repo versions (10 Vietnamese) | 3 | 5 | 2 |
+
+In the first round the judge model preferred the skills in 8 of the same 10 pairs, against the rater's 4. Where both had a preference they agreed in 2 of 6. The "reads human" scores above are therefore the judge's view and are not shown to match this reader's.
+
+The candidate (`anti-slop-editing` 1.30.0, `structured-drafting` 1.19.0, `post-writing` 1.19.0) chose layout from the content and also changed greetings and the wording of requests. **Not shipped.** Its three wins were the three notices with many times and tasks. The rater called both versions of two other pieces poor.
+
 ## Limits
 
 - **The checks and the skills were written by the same team.** Some checks were corrected after reading outputs. Each fix was justified in the check's note and applied to every condition. The fixes still lean toward the outputs we read most, which were ours. Treat the judge columns as the less biased signal.

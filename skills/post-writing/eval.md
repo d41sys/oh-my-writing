@@ -35,7 +35,7 @@ Answer each check pass or fail. Fix every failure before returning.
 20. Is each concept introduced before a later passage depends on it?
 21. For technical or abstract points, does the concrete example come before the explanation?
 22. In incident and design stories, is the real order kept, with no invented reason for a transition and any inference labelled as inference?
-23. Is formatting proportional to length (no headings in a post, email or note under about 400 words), with lists only for parallel items or for times, places and to-dos a reader looks up, and tables only for repeated fields?
+23. Is formatting proportional to length (no headings in a post, email or note under about 400 words), with lists only for parallel items of about four or more, and tables only for repeated fields?
 24. Is each adjective of praise either backed by a stated fact or removed?
 
 ## Ending
