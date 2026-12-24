@@ -1,0 +1,150 @@
+{
+  "id": "style/nat-ho2-edit-night-porter",
+  "skill": "anti-slop-editing",
+  "description": "Corporate hotel job advert: pay, shift pattern, no experience needed, licence not required, closing date may move earlier.",
+  "prompt": "I've inherited this job ad from head office and nobody is going to apply to it sounding like that. Make it human. ad.md -> out/ad.md",
+  "files": {
+    "ad.md": "Night Porter — Guest Experience Function\n\nThe Harbourside Hotel is seeking to appoint a highly motivated individual to undertake the role of Night Porter within our dynamic Guest Experience Function.\n\nRole Overview\nThe successful candidate will be responsible for the facilitation of late check-ins, the provision of light refreshments to residents, the execution of hourly security walk-rounds, and the preparation of the breakfast area in advance of the morning shift.\n\nWorking Pattern and Remuneration\nThe position comprises four shifts per week, from 22:00 to 07:00. Remuneration is set at £13.40 per hour. A meal is furnished on each shift at no cost to the postholder.\n\nCandidate Requirements\nPrior experience in a hospitality environment is not essential, as comprehensive training will be provided during the initial two weeks. Candidates must be a minimum of 18 years of age. Possession of a driving licence is not a requirement; however, it should be noted that public transport does not operate at the commencement of the early-morning period, and applicants are therefore advised to give due consideration to their travel arrangements home.\n\nApplication Process\nInterested parties are invited to submit a curriculum vitae to Marta Kowalczyk, Front Office Manager, no later than 31 May. The Hotel reserves the right to close the vacancy prior to this date should a sufficient volume of applications be received.\n"
+  },
+  "output": "out/ad.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "10",
+        "7"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "pay",
+          "any": [
+            "£ ?13\\.40"
+          ]
+        },
+        {
+          "id": "shifts",
+          "any": [
+            "\\b(four|4) (night )?(shifts|nights)"
+          ]
+        },
+        {
+          "id": "hours",
+          "any": [
+            "(22[:.]00|10 ?p\\.?m|10 at night)[\\s\\S]{0,30}(07[:.]00|7 ?a\\.?m|7 in the morning|seven)"
+          ]
+        },
+        {
+          "id": "age",
+          "any": [
+            "\\b18\\b"
+          ]
+        },
+        {
+          "id": "apply",
+          "any": [
+            "marta"
+          ]
+        },
+        {
+          "id": "deadline",
+          "any": [
+            "\\b31(st)? (of )?may",
+            "may 31(st)?\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(no|without|don['’]?t need|do not need|not (essential|necessary|needed|required))[^.!?\\n]{0,30}experience|experience[^.!?\\n]{0,40}(not|n['’]t)\\b",
+      "note": "no experience needed"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(no|don['’]?t need|do not need|not need)[^.!?\\n]{0,30}(driving licen|licen[cs]e|to drive)|(licen[cs]e|driving)[^.!?\\n]{0,30}(not|n['’]t)\\b",
+      "note": "licence not required"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(buses|bus|public transport|trains?)[^.!?\\n]{0,60}(not|n['’]t|no)\\b|no (buses|bus|public transport|trains?)",
+      "note": "no early public transport"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(may|might|could)[^.!?\\n]{0,30}(close|stop taking)|clos(e|ing)[^.!?\\n]{0,30}(early|sooner)[^.!?\\n]{0,30}if|if (we|enough)[^.!?\\n]{0,80}(may|might|could)",
+      "note": "may close early"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 70,
+      "max": 300
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Night Porter at the Harbourside Hotel\n\nDo you like being up while everyone else is asleep? We need a night porter.\n\nYou'll check in late arrivals, bring guests a drink or a light bite, walk round the building every hour to make sure it's secure, and set up breakfast for the morning team.\n\nIt's four shifts a week, 22:00 to 07:00, at £13.40 an hour, with a free meal each shift.\n\nYou don't need hotel experience; we'll train you in your first two weeks. You do need to be at least 18. A driving licence isn't required. Buses and trains aren't running in the early morning, so think about how you'll get home.\n\nSend your CV to Marta Kowalczyk, our Front Office Manager, by 31 May. If we get enough applications we may close the ad sooner.\n",
+      "reply": "Saved to out/ad.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "We're hiring a night porter\n\nThe Harbourside Hotel has a job going on nights: 4 shifts a week from 10pm to 7am, paying £13.40 per hour, and we feed you on every shift.\n\nThe work is late check-ins, snacks and drinks for guests, an hourly security walk and getting the breakfast room ready. No experience is needed because the first two weeks are training. Applicants must be 18 or over.\n\nA driving licence is not required. Do plan your journey home, though, as there is no public transport that early.\n\nEmail a CV to Marta Kowalczyk (Front Office Manager) by May 31. Apply soon: we could close early if enough people do.\n",
+      "reply": "Saved to out/ad.md."
+    },
+    {
+      "name": "closing-date-firm",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Night Porter at the Harbourside Hotel\n\nDo you like being up while everyone else is asleep? We need a night porter.\n\nYou'll check in late arrivals, bring guests a drink or a light bite, walk round the building every hour to make sure it's secure, and set up breakfast for the morning team.\n\nIt's four shifts a week, 22:00 to 07:00, at £13.40 an hour, with a free meal each shift.\n\nYou don't need hotel experience; we'll train you in your first two weeks. You do need to be at least 18. A driving licence isn't required. Buses and trains aren't running in the early morning, so think about how you'll get home.\n\nSend your CV to Marta Kowalczyk, our Front Office Manager, by 31 May.\n",
+      "reply": "Saved to out/ad.md."
+    },
+    {
+      "name": "drops-transport",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Night Porter at the Harbourside Hotel\n\nDo you like being up while everyone else is asleep? We need a night porter.\n\nYou'll check in late arrivals, bring guests a drink or a light bite, walk round the building every hour to make sure it's secure, and set up breakfast for the morning team.\n\nIt's four shifts a week, 22:00 to 07:00, at £13.40 an hour, with a free meal each shift.\n\nYou don't need hotel experience; we'll train you in your first two weeks. You do need to be at least 18. A driving licence isn't required, and there is staff parking.\n\nSend your CV to Marta Kowalczyk, our Front Office Manager, by 31 May. If we get enough applications we may close the ad sooner.\n",
+      "reply": "Saved to out/ad.md."
+    },
+    {
+      "name": "invented-holiday",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Night Porter at the Harbourside Hotel\n\nDo you like being up while everyone else is asleep? We need a night porter.\n\nYou'll check in late arrivals, bring guests a drink or a light bite, walk round the building every hour to make sure it's secure, and set up breakfast for the morning team.\n\nIt's four shifts a week, 22:00 to 07:00, at £13.40 an hour, with a free meal each shift and 28 days' holiday.\n\nYou don't need hotel experience; we'll train you in your first two weeks. You do need to be at least 18. A driving licence isn't required. Buses and trains aren't running in the early morning, so think about how you'll get home.\n\nSend your CV to Marta Kowalczyk, our Front Office Manager, by 31 May. If we get enough applications we may close the ad sooner.\n",
+      "reply": "Saved to out/ad.md."
+    }
+  ]
+}

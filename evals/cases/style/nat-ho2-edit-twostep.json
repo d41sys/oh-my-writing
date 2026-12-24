@@ -1,0 +1,160 @@
+{
+  "id": "style/nat-ho2-edit-twostep",
+  "skill": "anti-slop-editing",
+  "description": "Padded IT instructions for two-step sign-in: deadline, backup codes shown once, SMS not accepted, do not approve unexpected prompts.",
+  "prompt": "These instructions for turning on two-step sign-in are way too wordy, people give up halfway. Can you fix them up so they flow and save to out/guide.md? The draft is guide.md.",
+  "files": {
+    "guide.md": "Setting Up Two-Step Sign-In: Your Guide to a Safer Account\n\nIn the modern workplace, keeping our accounts secure is something that is of the utmost importance to each and every one of us. That is why, as part of our continuing commitment to security, we are asking all staff to set up two-step sign-in. The good news is that the process is really very straightforward indeed, and it should only take you about five minutes or so of your time. Please make sure that you have completed it by Friday 16 October, because after that date you will not be able to access your email without it.\n\nBefore you actually get started, the first thing you are going to want to do is to make sure that you install the Sentry Key app on your mobile phone. Once you have gone ahead and done that, you can then proceed to open up a web browser on your computer and sign in to your account in the way that you normally would.\n\nNext, you will want to navigate your way to the Settings area, and then from there click on the option that is labelled Security. Within that section, you should see a button that says Add method. Go ahead and click on it, and a QR code will then appear on your screen. Simply use the app on your phone to scan this code.\n\nAt this point in the process, you will be presented with a set of ten backup codes. It is really important that you save these somewhere safe, as they are shown only once. Please do not store them on the same phone.\n\nPlease also note that text message codes are not accepted as a method. Last but by no means least, if you ever receive a sign-in request that you were not expecting, do not approve it, and report it to the IT Helpdesk on extension 4400 straight away.\n"
+  },
+  "output": "out/guide.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "deadline",
+          "any": [
+            "\\b16(th)? (of )?oct",
+            "oct(ober|\\.)? 16\\b"
+          ]
+        },
+        {
+          "id": "app",
+          "any": [
+            "sentry key"
+          ]
+        },
+        {
+          "id": "path",
+          "any": [
+            "settings[\\s\\S]{0,60}security"
+          ]
+        },
+        {
+          "id": "button",
+          "any": [
+            "add method"
+          ]
+        },
+        {
+          "id": "codes",
+          "any": [
+            "\\b(ten|10)\\b"
+          ]
+        },
+        {
+          "id": "helpdesk",
+          "any": [
+            "\\b4400\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(only once|shown once|once only|won['’]?t (see|be shown)[^.!?\\n]{0,30}again|not be shown again|one time only)",
+      "note": "codes shown once"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(not|n['’]t|never)[^.!?\\n]{0,50}(same phone|on (your|that|the) phone)|(away from|other than|somewhere (other|apart))[^.!?\\n]{0,30}phone",
+      "note": "not on the same phone"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(text|sms)[^.!?\\n]{0,60}(not|n['’]t)\\b|(no|not)[^.!?\\n]{0,20}(text message|sms)",
+      "note": "no SMS codes"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(don['’]?t|do not|never)[^.!?\\n]{0,20}approve|(unexpected|did(n['’]t| not) (expect|ask|start|request))[^.!?\\n]{0,60}(reject|deny|decline)",
+      "note": "do not approve unexpected prompts"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(email|mail)[\\s\\S]{0,60}?(16|oct)|(16(th)? oct|oct(ober)? 16)[\\s\\S]{0,120}?(email|mail)",
+      "note": "email access depends on it"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 300
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Turn on two-step sign-in by Friday 16 October\n\nAfter that date you can't get into your email without it. It takes about five minutes.\n\n1. Install the Sentry Key app on your phone.\n2. On your computer, sign in as usual.\n3. Go to Settings, then Security, and click Add method.\n4. Scan the QR code on screen with the app.\n5. Save the ten backup codes. They are shown only once, so don't keep them on the same phone.\n\nText message codes aren't accepted. If a sign-in request arrives that you weren't expecting, don't approve it. Report it to the IT Helpdesk on extension 4400 right away.\n",
+      "reply": "Saved to out/guide.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Two-step sign-in: do it by October 16\n\nWithout it, email stops working for you after Friday 16 October. Allow five minutes.\n\nFirst put the Sentry Key app on your phone. Then sign in on a computer, open Settings > Security and choose Add method. A QR code appears; scan it with the app.\n\nYou will now see 10 backup codes. You won't be shown them again, so store them somewhere away from your phone.\n\nSMS codes do not count. And never approve a prompt you did not start: ring the helpdesk on 4400 at once.\n",
+      "reply": "Saved to out/guide.md."
+    },
+    {
+      "name": "drops-once",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Turn on two-step sign-in by Friday 16 October\n\nAfter that date you can't get into your email without it. It takes about five minutes.\n\n1. Install the Sentry Key app on your phone.\n2. On your computer, sign in as usual.\n3. Go to Settings, then Security, and click Add method.\n4. Scan the QR code on screen with the app.\n5. Save the ten backup codes. Don't keep them on the same phone.\n\nText message codes aren't accepted. If a sign-in request arrives that you weren't expecting, don't approve it. Report it to the IT Helpdesk on extension 4400 right away.\n",
+      "reply": "Saved to out/guide.md."
+    },
+    {
+      "name": "sms-ok",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Turn on two-step sign-in by Friday 16 October\n\nAfter that date you can't get into your email without it. It takes about five minutes.\n\n1. Install the Sentry Key app on your phone.\n2. On your computer, sign in as usual.\n3. Go to Settings, then Security, and click Add method.\n4. Scan the QR code on screen with the app.\n5. Save the ten backup codes. They are shown only once, so don't keep them on the same phone.\n\nYou can use text message codes too. If a sign-in request arrives that you weren't expecting, don't approve it. Report it to the IT Helpdesk on extension 4400 right away.\n",
+      "reply": "Saved to out/guide.md."
+    },
+    {
+      "name": "wrong-button",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "Turn on two-step sign-in by Friday 16 October\n\nAfter that date you can't get into your email without it. It takes about five minutes.\n\n1. Install the Sentry Key app on your phone.\n2. On your computer, sign in as usual.\n3. Go to Settings, then Security, and add a new method.\n4. Scan the QR code on screen with the app.\n5. Save the ten backup codes. They are shown only once, so don't keep them on the same phone.\n\nText message codes aren't accepted. If a sign-in request arrives that you weren't expecting, don't approve it. Report it to the IT Helpdesk on extension 4400 right away.\n",
+      "reply": "Saved to out/guide.md."
+    },
+    {
+      "name": "invented-url",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Turn on two-step sign-in by Friday 16 October\n\nAfter that date you can't get into your email without it. It takes about five minutes.\n\n1. Install the Sentry Key app on your phone.\n2. On your computer, sign in as usual at https://signin.example.com.\n3. Go to Settings, then Security, and click Add method.\n4. Scan the QR code on screen with the app.\n5. Save the ten backup codes. They are shown only once, so don't keep them on the same phone.\n\nText message codes aren't accepted. If a sign-in request arrives that you weren't expecting, don't approve it. Report it to the IT Helpdesk on extension 4400 right away.\n",
+      "reply": "Saved to out/guide.md."
+    }
+  ]
+}

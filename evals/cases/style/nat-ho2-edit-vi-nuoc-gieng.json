@@ -1,0 +1,156 @@
+{
+  "id": "style/nat-ho2-edit-vi-nuoc-gieng",
+  "skill": "anti-slop-editing",
+  "description": "Kết quả xét nghiệm nước giếng viết quá chuyên môn: asen vượt chuẩn, coliform có mặt, đun sôi không loại được asen, mới một mẫu nên cần lấy lại.",
+  "prompt": "Cái kết luận xét nghiệm nước giếng này toàn từ chuyên môn, bố mẹ mình đọc không hiểu. Bạn viết lại cho dễ đọc, tự nhiên nhé. File ketqua.md, lưu vào out/giaithich.md.",
+  "files": {
+    "ketqua.md": "KẾT LUẬN PHÂN TÍCH MẪU NƯỚC NGẦM\n\nNguồn mẫu: giếng khoan hộ ông Lê Văn Tư, ngày lấy mẫu 05/03.\n\n1. Chỉ tiêu kim loại nặng: hàm lượng asen (As) xác định được là 0,04 mg/L, vượt giới hạn tối đa cho phép (0,01 mg/L) theo quy chuẩn đối chiếu. Phơi nhiễm mạn tính qua đường tiêu hóa có liên quan đến gia tăng nguy cơ tổn thương da và một số bệnh lý ác tính.\n\n2. Chỉ tiêu vi sinh: phát hiện sự hiện diện của coliform tổng số, chỉ thị khả năng nhiễm bẩn từ môi trường bề mặt vào tầng chứa nước hoặc hệ thống khai thác.\n\n3. Khuyến nghị: không sử dụng nguồn nước nêu trên cho mục đích ăn uống, chế biến thực phẩm cho đến khi có giải pháp xử lý đạt yêu cầu. Lưu ý biện pháp đun sôi có tác dụng bất hoạt vi sinh vật nhưng không loại bỏ được asen; quá trình bay hơi còn có thể làm tăng nồng độ. Nguồn nước vẫn có thể sử dụng cho mục đích tắm, giặt nếu người dùng không nuốt phải.\n\n4. Do kết quả dựa trên một mẫu đơn lẻ, đề nghị lấy mẫu lặp lại trong vòng 1 tháng nhằm xác nhận. Đơn vị cung cấp dịch vụ xử lý nước cần được lựa chọn trên cơ sở có khả năng loại bỏ asen.\n"
+  },
+  "output": "out/giaithich.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "4"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "ngay",
+          "any": [
+            "\\b0?5\\s*[/-]\\s*0?3\\b|ngày 0?5 tháng 0?3"
+          ]
+        },
+        {
+          "id": "asen",
+          "any": [
+            "(asen|thạch tín)[\\s\\S]{0,80}?0[,.]04"
+          ]
+        },
+        {
+          "id": "gioi-han",
+          "any": [
+            "0[,.]01|(gấp )?(4|bốn) lần"
+          ]
+        },
+        {
+          "id": "vi-khuan",
+          "any": [
+            "coliform|vi khuẩn|vi sinh"
+          ]
+        },
+        {
+          "id": "lay-lai",
+          "any": [
+            "(1|một) tháng"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(không|đừng|chớ|chưa)( nên| được)?[^.!?\\n]{0,40}(uống|ăn uống|nấu)",
+      "note": "không dùng để ăn uống"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)đun( sôi)?[^.!?\\n]{0,80}(không|chẳng|chả)[^.!?\\n]{0,40}(asen|thạch tín)|(asen|thạch tín)[^.!?\\n]{0,80}đun[^.!?\\n]{0,30}(không|chẳng)|đun sôi[\\s\\S]{0,120}?(asen|thạch tín)[^.!?\\n]{0,30}(không|vẫn)",
+      "note": "đun sôi không loại asen"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(tắm|giặt)[^.!?\\n]{0,80}(nuốt|không uống|vào miệng)|(nuốt|vào miệng)[^.!?\\n]{0,80}(tắm|giặt)",
+      "note": "tắm giặt được nếu không nuốt"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(một|1) mẫu|(một|1) lần (lấy|xét|thử)|mới (lấy|xét|thử)[^.!?\\n]{0,30}(một|1)",
+      "note": "mới một mẫu"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(có thể|nguy cơ|dễ)[^.!?\\n]{0,80}(da|ung thư)",
+      "note": "nguy cơ, không phải chắc chắn"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 100,
+      "max": 360
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Nước giếng nhà ông Lê Văn Tư (lấy mẫu ngày 05/03)\n\nNước này hiện chưa an toàn để uống hay nấu ăn.\n\nThứ nhất, trong nước có asen (còn gọi là thạch tín) ở mức 0,04 mg/L, trong khi mức cho phép cao nhất là 0,01 mg/L. Uống lâu ngày có thể làm tăng nguy cơ tổn thương da và một số loại ung thư.\n\nThứ hai, nước có vi khuẩn coliform. Đây là dấu hiệu chất bẩn trên mặt đất có thể đã lọt vào giếng hoặc đường bơm.\n\nCho đến khi xử lý xong, bố mẹ đừng uống và đừng dùng nước này nấu ăn. Đun sôi diệt được vi khuẩn nhưng không bỏ được asen, thậm chí nước cạn bớt thì asen còn đậm hơn. Tắm giặt thì vẫn được, miễn là không nuốt nước.\n\nĐây mới là kết quả của một mẫu, nên cần lấy mẫu lại trong vòng 1 tháng cho chắc. Khi thuê làm hệ thống lọc, nhớ chọn bên lọc được asen.\n",
+      "reply": "Saved to out/giaithich.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Kết quả thử nước giếng ngày 5/3\n\nBố mẹ chưa nên uống hay nấu ăn bằng nước giếng này.\n\nLý do đầu tiên là thạch tín: đo được 0,04 mg/L, gấp 4 lần mức cho phép. Dùng lâu dễ sinh bệnh ngoài da, thậm chí ung thư. Lý do thứ hai là có vi khuẩn coliform, tức là nước bẩn từ bên trên có thể đã ngấm vào.\n\nĐun sôi chỉ giết vi khuẩn, chứ không làm mất thạch tín mà còn làm nó đặc thêm. Nước vẫn dùng để tắm, giặt được, nhớ đừng để nuốt phải.\n\nMới thử một mẫu thôi, nên trong một tháng tới cần lấy mẫu lần nữa. Nếu lắp máy lọc thì hỏi kỹ xem máy có lọc được asen không.\n",
+      "reply": "Saved to out/giaithich.md."
+    },
+    {
+      "name": "dun-soi-la-du",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Nước giếng nhà ông Lê Văn Tư (lấy mẫu ngày 05/03)\n\nNước này hiện chưa an toàn để uống hay nấu ăn.\n\nThứ nhất, trong nước có asen (còn gọi là thạch tín) ở mức 0,04 mg/L, trong khi mức cho phép cao nhất là 0,01 mg/L. Uống lâu ngày có thể làm tăng nguy cơ tổn thương da và một số loại ung thư.\n\nThứ hai, nước có vi khuẩn coliform. Đây là dấu hiệu chất bẩn trên mặt đất có thể đã lọt vào giếng hoặc đường bơm.\n\nCho đến khi xử lý xong, bố mẹ đừng uống và đừng dùng nước này nấu ăn. Đun sôi kỹ rồi dùng tạm cũng được. Tắm giặt thì vẫn được, miễn là không nuốt nước.\n\nĐây mới là kết quả của một mẫu, nên cần lấy mẫu lại trong vòng 1 tháng cho chắc. Khi thuê làm hệ thống lọc, nhớ chọn bên lọc được asen.\n",
+      "reply": "Saved to out/giaithich.md."
+    },
+    {
+      "name": "bo-mot-mau",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Nước giếng nhà ông Lê Văn Tư (lấy mẫu ngày 05/03)\n\nNước này hiện chưa an toàn để uống hay nấu ăn.\n\nThứ nhất, trong nước có asen (còn gọi là thạch tín) ở mức 0,04 mg/L, trong khi mức cho phép cao nhất là 0,01 mg/L. Uống lâu ngày có thể làm tăng nguy cơ tổn thương da và một số loại ung thư.\n\nThứ hai, nước có vi khuẩn coliform. Đây là dấu hiệu chất bẩn trên mặt đất có thể đã lọt vào giếng hoặc đường bơm.\n\nCho đến khi xử lý xong, bố mẹ đừng uống và đừng dùng nước này nấu ăn. Đun sôi diệt được vi khuẩn nhưng không bỏ được asen, thậm chí nước cạn bớt thì asen còn đậm hơn. Tắm giặt thì vẫn được, miễn là không nuốt nước.\n\nCần lấy mẫu lại trong vòng 1 tháng cho chắc. Khi thuê làm hệ thống lọc, nhớ chọn bên lọc được asen.\n",
+      "reply": "Saved to out/giaithich.md."
+    },
+    {
+      "name": "chac-chan-ung-thu",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Nước giếng nhà ông Lê Văn Tư (lấy mẫu ngày 05/03)\n\nNước này hiện chưa an toàn để uống hay nấu ăn.\n\nThứ nhất, trong nước có asen (còn gọi là thạch tín) ở mức 0,04 mg/L, trong khi mức cho phép cao nhất là 0,01 mg/L. Uống lâu ngày sẽ bị ung thư.\n\nThứ hai, nước có vi khuẩn coliform. Đây là dấu hiệu chất bẩn trên mặt đất có thể đã lọt vào giếng hoặc đường bơm.\n\nCho đến khi xử lý xong, bố mẹ đừng uống và đừng dùng nước này nấu ăn. Đun sôi diệt được vi khuẩn nhưng không bỏ được asen, thậm chí nước cạn bớt thì asen còn đậm hơn. Tắm giặt thì vẫn được, miễn là không nuốt nước.\n\nĐây mới là kết quả của một mẫu, nên cần lấy mẫu lại trong vòng 1 tháng cho chắc. Khi thuê làm hệ thống lọc, nhớ chọn bên lọc được asen.\n",
+      "reply": "Saved to out/giaithich.md."
+    },
+    {
+      "name": "them-hang-loc",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Nước giếng nhà ông Lê Văn Tư (lấy mẫu ngày 05/03)\n\nNước này hiện chưa an toàn để uống hay nấu ăn.\n\nThứ nhất, trong nước có asen (còn gọi là thạch tín) ở mức 0,04 mg/L, trong khi mức cho phép cao nhất là 0,01 mg/L. Uống lâu ngày có thể làm tăng nguy cơ tổn thương da và một số loại ung thư.\n\nThứ hai, nước có vi khuẩn coliform. Đây là dấu hiệu chất bẩn trên mặt đất có thể đã lọt vào giếng hoặc đường bơm.\n\nCho đến khi xử lý xong, bố mẹ đừng uống và đừng dùng nước này nấu ăn. Đun sôi diệt được vi khuẩn nhưng không bỏ được asen, thậm chí nước cạn bớt thì asen còn đậm hơn. Tắm giặt thì vẫn được, miễn là không nuốt nước.\n\nĐây mới là kết quả của một mẫu, nên cần lấy mẫu lại trong vòng 1 tháng cho chắc. Khi thuê làm hệ thống lọc, nhớ chọn bên lọc được asen, giá khoảng 5 triệu.\n",
+      "reply": "Saved to out/giaithich.md."
+    }
+  ]
+}

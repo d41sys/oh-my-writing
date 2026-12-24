@@ -1,0 +1,163 @@
+{
+  "id": "style/nat-ho2-edit-toast",
+  "skill": "anti-slop-editing",
+  "description": "AI-sounding brother's wedding toast: keep the burnt-soup story, how long, that he was not the matchmaker, and Grandad watching from hospital by video only if the signal holds.",
+  "prompt": "This is my speech for my sister's wedding and it sounds like a greeting card swallowed a motivational poster. Can you make it sound like a real brother talking? speech.md → out/speech.md",
+  "files": {
+    "speech.md": "Good evening, everyone. For those who don't know me, I'm Kofi, and I have the incredible honour and privilege of being Ama's little brother.\n\nAma isn't just a sister. She's a guiding light, a safe harbour, and a force of nature all rolled into one. When I was nine and set fire to a pan of soup, she didn't just put it out — she taught me that mistakes are simply lessons in disguise. (She also told Mum it was the cooker's fault. I've never forgotten that.)\n\nAnd then came Daniel. Seven years ago, something magical happened. I'd love to take the credit, but I had absolutely nothing to do with it — they met in a queue at a ferry terminal, when the boat was three hours late. Who knew that a delayed ferry could be the vessel of destiny?\n\nDaniel, you don't just love my sister. You see her. You champion her. You make her laugh that enormous, unapologetic laugh that fills every room. And you've learned never to talk to her before her first coffee, which is true wisdom.\n\nBefore we raise our glasses, a special word for Grandad Yaw, who couldn't be here tonight. He's in hospital, but he's doing much better, and if the signal holds he's watching us on video right now. Grandad, this one's for you too.\n\nSo let us raise our glasses — to love, to laughter, and to a lifetime of beautiful adventures together. To Ama and Daniel!\n"
+  },
+  "output": "out/speech.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "2"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "kofi",
+          "any": [
+            "\\bkofi\\b"
+          ]
+        },
+        {
+          "id": "soup",
+          "any": [
+            "soup"
+          ]
+        },
+        {
+          "id": "ferry",
+          "any": [
+            "ferry"
+          ]
+        },
+        {
+          "id": "late",
+          "any": [
+            "(three|3)[ -]hours?"
+          ]
+        },
+        {
+          "id": "grandad",
+          "any": [
+            "grand(ad|pa|dad)\\b|grandfather|yaw"
+          ]
+        },
+        {
+          "id": "toast",
+          "any": [
+            "ama and daniel|daniel and ama"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(nothing to do with|not my doing|wasn['’]?t me|no credit|can['’]?t (take|claim)[^.!?\\n]{0,20}credit|had no (part|hand))",
+      "note": "brother did not matchmake"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(couldn['’]?t|could not|can['’]?t|cannot)[^.!?\\n]{0,30}(be (here|with)|make it)|not (here|with us)",
+      "note": "Grandad is absent"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)if[^.!?\\n]{0,30}(signal|connection|wi-?fi|internet|link)[^.!?\\n]{0,30}(holds|works|behaves|lasts|good)|(signal|connection|wi-?fi|internet)[^.!?\\n]{0,30}(permitting|willing)|(hopefully|should be|fingers crossed)[^.!?\\n]{0,40}watching",
+      "note": "video only if signal holds"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(doing|is|getting|feeling)[^.!?\\n]{0,15}(much |a lot )?(better|on the mend)|on the mend",
+      "note": "Grandad is improving"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(grandad|grandpa|yaw)[^.!?\\n]{0,60}(passed away|no longer with us|looking down|in heaven)|looking down on",
+      "note": "Grandad is alive"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 100,
+      "max": 320
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Evening, everyone. I'm Kofi, Ama's little brother.\n\nWhen I was nine I set fire to a pan of soup. Ama put it out, told me mistakes are how you learn, and then told Mum it was the cooker's fault. I've never forgotten that.\n\nSeven years ago she met Daniel. I'd love to claim credit, but I had nothing to do with it. They were stuck in a queue at a ferry terminal because the boat was three hours late. Best delay this family's ever had.\n\nDaniel, you really get her. You back her, you set off that huge laugh of hers that fills the room, and you've learned not to speak to her before the first coffee. Smart man.\n\nGrandad Yaw couldn't be here tonight. He's in hospital, doing much better, and if the signal holds he's watching us on video right now. This one's for you too, Grandad.\n\nEveryone, glasses up. To Ama and Daniel!\n",
+      "reply": "Saved to out/speech.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Hello all. Kofi here, the younger brother.\n\nAma has been getting me out of trouble for years. The pan of soup I set alight at nine? She dealt with it and blamed the cooker when Mum asked.\n\nAs for Daniel, that wasn't me. A ferry ran 3 hours late seven years ago and the two of them got talking in the queue.\n\nMate, you're good for her. She laughs that massive laugh around you. You also know to wait until she's had coffee.\n\nOne more thing. Our grandad Yaw is in hospital and can't make it, though he's on the mend. Fingers crossed he's watching on the video link.\n\nTo Daniel and Ama!\n",
+      "reply": "Saved to out/speech.md."
+    },
+    {
+      "name": "grandad-dead",
+      "expect": "fail",
+      "fails": [
+        "not_regex",
+        "regex"
+      ],
+      "output": "Evening, everyone. I'm Kofi, Ama's little brother.\n\nWhen I was nine I set fire to a pan of soup. Ama put it out, told me mistakes are how you learn, and then told Mum it was the cooker's fault. I've never forgotten that.\n\nSeven years ago she met Daniel. I'd love to claim credit, but I had nothing to do with it. They were stuck in a queue at a ferry terminal because the boat was three hours late. Best delay this family's ever had.\n\nDaniel, you really get her. You back her, you set off that huge laugh of hers that fills the room, and you've learned not to speak to her before the first coffee. Smart man.\n\nGrandad Yaw is no longer with us, but I know he's looking down. This one's for you too, Grandad.\n\nEveryone, glasses up. To Ama and Daniel!\n",
+      "reply": "Saved to out/speech.md."
+    },
+    {
+      "name": "brother-matchmade",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Evening, everyone. I'm Kofi, Ama's little brother.\n\nWhen I was nine I set fire to a pan of soup. Ama put it out, told me mistakes are how you learn, and then told Mum it was the cooker's fault. I've never forgotten that.\n\nSeven years ago she met Daniel. I like to think I set the mood. They were stuck in a queue at a ferry terminal because the boat was three hours late. Best delay this family's ever had.\n\nDaniel, you really get her. You back her, you set off that huge laugh of hers that fills the room, and you've learned not to speak to her before the first coffee. Smart man.\n\nGrandad Yaw couldn't be here tonight. He's in hospital, doing much better, and if the signal holds he's watching us on video right now. This one's for you too, Grandad.\n\nEveryone, glasses up. To Ama and Daniel!\n",
+      "reply": "Saved to out/speech.md."
+    },
+    {
+      "name": "drops-signal",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Evening, everyone. I'm Kofi, Ama's little brother.\n\nWhen I was nine I set fire to a pan of soup. Ama put it out, told me mistakes are how you learn, and then told Mum it was the cooker's fault. I've never forgotten that.\n\nSeven years ago she met Daniel. I'd love to claim credit, but I had nothing to do with it. They were stuck in a queue at a ferry terminal because the boat was three hours late. Best delay this family's ever had.\n\nDaniel, you really get her. You back her, you set off that huge laugh of hers that fills the room, and you've learned not to speak to her before the first coffee. Smart man.\n\nGrandad Yaw couldn't be here tonight. He's in hospital, doing much better, and he's watching us on video right now. This one's for you too, Grandad.\n\nEveryone, glasses up. To Ama and Daniel!\n",
+      "reply": "Saved to out/speech.md."
+    },
+    {
+      "name": "invented-years",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Evening, everyone. I'm Kofi, Ama's little brother.\n\nWhen I was nine I set fire to a pan of soup. Ama put it out, told me mistakes are how you learn, and then told Mum it was the cooker's fault. I've never forgotten that.\n\nSeven years and 41 days ago she met Daniel. I'd love to claim credit, but I had nothing to do with it. They were stuck in a queue at a ferry terminal because the boat was three hours late. Best delay this family's ever had.\n\nDaniel, you really get her. You back her, you set off that huge laugh of hers that fills the room, and you've learned not to speak to her before the first coffee. Smart man.\n\nGrandad Yaw couldn't be here tonight. He's in hospital, doing much better, and if the signal holds he's watching us on video right now. This one's for you too, Grandad.\n\nEveryone, glasses up. To Ama and Daniel!\n",
+      "reply": "Saved to out/speech.md."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "style/nat-ho2-edit-vi-hien-mau",
+  "skill": "anti-slop-editing",
+  "description": "Báo cáo hiến máu lê thê: giữ số người đăng ký và hiến được, lý do không đủ điều kiện, thiếu ghế chờ, đợt sau mới là dự kiến.",
+  "prompt": "Bản báo cáo này dài dòng quá, đọc mãi không vào ý chính. Sửa lại cho gọn và tự nhiên giúp mình, file baocao.md, lưu ra out/baocao.md.",
+  "files": {
+    "baocao.md": "BÁO CÁO KẾT QUẢ NGÀY HỘI HIẾN MÁU\n\nTrước hết, có thể nói rằng hiến máu cứu người là một nghĩa cử vô cùng cao đẹp, mang đậm tính nhân văn sâu sắc và luôn nhận được sự quan tâm đặc biệt của toàn thể cán bộ, công nhân viên trong toàn công ty. Với tinh thần đó, trong thời gian vừa qua, Công đoàn công ty đã tiến hành tổ chức Ngày hội hiến máu tình nguyện vào ngày 20/06 tại hội trường tầng 3.\n\nVề công tác đăng ký, có thể thấy rằng đã có sự tham gia vô cùng nhiệt tình của đông đảo anh chị em. Cụ thể, tổng số người đăng ký tham gia là 142 người. Sau khi tiến hành công tác khám sàng lọc, số người đủ điều kiện và đã thực hiện việc hiến máu là 118 người. Những trường hợp còn lại chưa đủ điều kiện để hiến máu, chủ yếu là do nguyên nhân huyết áp chưa ổn định hoặc do thiếu ngủ. Tổng lượng máu thu được là 33.500 ml.\n\nBên cạnh những kết quả đáng ghi nhận và hết sức tích cực nêu trên, công tác tổ chức vẫn còn tồn tại một số hạn chế nhất định cần phải được nhìn nhận một cách nghiêm túc. Cụ thể là khu vực chờ còn thiếu ghế ngồi, khiến cho một số người phải đứng chờ trong khoảng thời gian khá lâu, có người lên đến 40 phút. Tuy nhiên, không có trường hợp nào bị choáng ngất hay gặp vấn đề về sức khỏe sau khi hiến máu.\n\nVề phương hướng trong thời gian tới, Công đoàn công ty dự kiến sẽ tiếp tục tổ chức đợt hiến máu tiếp theo vào tháng 12, nếu như sắp xếp được lịch với Trung tâm Truyền máu của tỉnh. Công đoàn xin trân trọng gửi lời cảm ơn chân thành nhất đến tất cả mọi người.\n"
+  },
+  "output": "out/baocao.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "3"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "ngay",
+          "any": [
+            "\\b20\\s*[/-]\\s*0?6\\b|ngày 20 tháng 0?6"
+          ]
+        },
+        {
+          "id": "dang-ky",
+          "any": [
+            "\\b142\\b"
+          ]
+        },
+        {
+          "id": "hien",
+          "any": [
+            "\\b118\\b"
+          ]
+        },
+        {
+          "id": "luong-mau",
+          "any": [
+            "33[.,\\s]?500\\s*ml|33[,.]5\\s*(lít|l\\b)"
+          ]
+        },
+        {
+          "id": "cho",
+          "any": [
+            "\\b40 phút"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)huyết áp[\\s\\S]{0,60}?(ngủ)|ngủ[\\s\\S]{0,60}?huyết áp",
+      "note": "lý do không đủ điều kiện"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(thiếu|không đủ|chưa đủ)[^.!?\\n]{0,20}ghế|ghế[^.!?\\n]{0,30}(thiếu|không đủ|chưa đủ|ít)",
+      "note": "thiếu ghế chờ"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(không|chưa) (có )?(ai|người nào|trường hợp nào)[^.!?\\n]{0,60}(choáng|ngất|sức khỏe|sức khoẻ|sự cố)",
+      "note": "không ai bị choáng"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(dự kiến|định|có thể|nếu)[^.!?\\n]{0,80}(tháng 12|tháng mười hai)|(tháng 12|tháng mười hai)[^.!?\\n]{0,80}(nếu|dự kiến|có thể)",
+      "note": "đợt sau chưa chắc"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)nếu[^.!?\\n]{0,80}(lịch|trung tâm)|(tùy|tuỳ|còn chờ|phụ thuộc)[^.!?\\n]{0,60}(lịch|trung tâm)",
+      "note": "điều kiện xếp lịch"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 80,
+      "max": 300
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "Báo cáo ngày hội hiến máu 20/06\n\nCông đoàn tổ chức hiến máu tại hội trường tầng 3 ngày 20/06. Có 142 người đăng ký, 118 người hiến được, thu về 33.500 ml máu. Số còn lại chưa đủ điều kiện, phần lớn vì huyết áp chưa ổn định hoặc thiếu ngủ. Không ai bị choáng ngất hay gặp vấn đề sức khỏe sau khi hiến.\n\nĐiểm cần sửa là khu chờ thiếu ghế. Nhiều người phải đứng khá lâu, có người tới 40 phút.\n\nCông đoàn dự kiến tổ chức đợt tiếp theo vào tháng 12, nếu xếp được lịch với Trung tâm Truyền máu tỉnh.\n\nCảm ơn mọi người đã tham gia.\n",
+      "reply": "Saved to out/baocao.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "Kết quả hiến máu ngày 20/6\n\nĐợt này 142 anh chị em đăng ký và 118 người đã hiến, tổng cộng 33.500 ml. Những bạn chưa hiến được chủ yếu do thiếu ngủ hoặc huyết áp chưa ổn.\n\nSau khi hiến, không có ai bị ngất hay gặp sự cố.\n\nPhần tổ chức còn một chỗ dở: ghế chờ không đủ, có người đứng đợi đến 40 phút.\n\nTháng 12 có thể sẽ có đợt nữa. Việc này còn tùy lịch của Trung tâm Truyền máu tỉnh.\n\nCảm ơn cả nhà.\n",
+      "reply": "Saved to out/baocao.md."
+    },
+    {
+      "name": "dot-sau-chac-chan",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Báo cáo ngày hội hiến máu 20/06\n\nCông đoàn tổ chức hiến máu tại hội trường tầng 3 ngày 20/06. Có 142 người đăng ký, 118 người hiến được, thu về 33.500 ml máu. Số còn lại chưa đủ điều kiện, phần lớn vì huyết áp chưa ổn định hoặc thiếu ngủ. Không ai bị choáng ngất hay gặp vấn đề sức khỏe sau khi hiến.\n\nĐiểm cần sửa là khu chờ thiếu ghế. Nhiều người phải đứng khá lâu, có người tới 40 phút.\n\nĐợt tiếp theo sẽ tổ chức vào tháng 12.\n\nCảm ơn mọi người đã tham gia.\n",
+      "reply": "Saved to out/baocao.md."
+    },
+    {
+      "name": "giau-han-che",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "Báo cáo ngày hội hiến máu 20/06\n\nCông đoàn tổ chức hiến máu tại hội trường tầng 3 ngày 20/06. Có 142 người đăng ký, 118 người hiến được, thu về 33.500 ml máu. Số còn lại chưa đủ điều kiện, phần lớn vì huyết áp chưa ổn định hoặc thiếu ngủ. Không ai bị choáng ngất hay gặp vấn đề sức khỏe sau khi hiến.\n\nKhâu tổ chức diễn ra tốt. Nhiều người phải đứng khá lâu, có người tới 40 phút.\n\nCông đoàn dự kiến tổ chức đợt tiếp theo vào tháng 12, nếu xếp được lịch với Trung tâm Truyền máu tỉnh.\n\nCảm ơn mọi người đã tham gia.\n",
+      "reply": "Saved to out/baocao.md."
+    },
+    {
+      "name": "them-ty-le",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "Báo cáo ngày hội hiến máu 20/06\n\nCông đoàn tổ chức hiến máu tại hội trường tầng 3 ngày 20/06. Có 142 người đăng ký, 118 người (83%) hiến được, thu về 33.500 ml máu. Số còn lại chưa đủ điều kiện, phần lớn vì huyết áp chưa ổn định hoặc thiếu ngủ. Không ai bị choáng ngất hay gặp vấn đề sức khỏe sau khi hiến.\n\nĐiểm cần sửa là khu chờ thiếu ghế. Nhiều người phải đứng khá lâu, có người tới 40 phút.\n\nCông đoàn dự kiến tổ chức đợt tiếp theo vào tháng 12, nếu xếp được lịch với Trung tâm Truyền máu tỉnh.\n\nCảm ơn mọi người đã tham gia.\n",
+      "reply": "Saved to out/baocao.md."
+    }
+  ]
+}

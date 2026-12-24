@@ -1,0 +1,156 @@
+{
+  "id": "style/nat-ho2-edit-half-marathon",
+  "skill": "anti-slop-editing",
+  "description": "AI-sounding personal running post: keep the walk, the non-goal time, the knee not diagnosed, and the only tentative plan.",
+  "prompt": "I drafted this post about my first half marathon with some help and now it sounds nothing like a person. Make it sound natural, like me just telling it. post.md, save to out/post.md.",
+  "files": {
+    "post.md": "More Than Miles: What My First Half Marathon Taught Me\n\nThey say every journey begins with a single step. Mine began with a pair of borrowed trainers and a healthy dose of self-doubt.\n\nWhen I signed up for the Saltmarsh Half in January, I couldn't run for more than four minutes without stopping. Running wasn't just exercise — it was a mountain. And I was standing at the bottom.\n\nBut here's the thing: mountains are climbed one step at a time. Three mornings a week, I laced up and headed out along the canal. Some days were triumphant. Others were humbling. Every single one mattered.\n\nRace day dawned grey, windy, and full of possibility. The first ten kilometres felt like flying. Then, at kilometre 16, my left knee had other plans. I walked for about two kilometres. In that moment, I learned that strength isn't about never stopping — it's about starting again.\n\nI crossed the line in 2 hours 31 minutes. Not the sub-2:15 I had dreamed of. But something far more valuable: proof that I could.\n\nMy knee? Still a bit sore. I haven't had it looked at yet, though I probably should. And my sister Noor, who lent me those trainers and stood in the drizzle at kilometre 18 holding a bag of jelly babies, deserves a medal of her own.\n\nWill I run another? Maybe. Ask me when I can manage stairs.\n\nSo here's to the slow runners, the walkers, and the dreamers. Your pace is still a pace. Keep going.\n"
+  },
+  "output": "out/post.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "2 km",
+        "2",
+        "10 km",
+        "16 km",
+        "18 km"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "race",
+          "any": [
+            "saltmarsh"
+          ]
+        },
+        {
+          "id": "start",
+          "any": [
+            "(four|4) minutes"
+          ]
+        },
+        {
+          "id": "walk",
+          "any": [
+            "walk[^.!?\\n]{0,60}(two|2)\\s*(km|kilomet|k\\b)|(two|2)\\s*(km|kilomet|k\\b)[^.!?\\n]{0,30}walk"
+          ]
+        },
+        {
+          "id": "time",
+          "any": [
+            "2[:h]31|2 hours?,? (and )?31|two hours (and )?thirty[- ]one"
+          ]
+        },
+        {
+          "id": "sister",
+          "any": [
+            "noor"
+          ]
+        },
+        {
+          "id": "knee",
+          "any": [
+            "left knee"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(not|n['’]t|missed|short of|slower than|well off|outside)[^.!?\\n]{0,60}(2[:.]15|2 hours 15|two fifteen)|(2[:.]15|two fifteen)[^.!?\\n]{0,60}(not|n['’]t|missed|never)",
+      "note": "missed the target"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)(haven['’]?t|have not|not yet|still (haven['’]?t|need to)|yet to|nobody has|no one has)[^.!?\\n]{0,60}(look|seen|check|doctor|physio|gp)",
+      "note": "knee not looked at"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)\\bmaybe\\b|\\bmight\\b|\\bperhaps\\b|possibly|not sure|we['’]ll see|ask me (when|after|later)",
+      "note": "another race only maybe"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 90,
+      "max": 320
+    },
+    {
+      "type": "slop_density",
+      "max": 10
+    },
+    {
+      "type": "rhythm",
+      "min_cv": 0.2
+    }
+  ],
+  "judge": {
+    "mode": "style"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "My first half marathon\n\nWhen I signed up for the Saltmarsh Half in January, I couldn't run for more than four minutes without stopping. I borrowed my sister Noor's trainers and started going out along the canal three mornings a week. Some runs went well and some were rough.\n\nRace day was grey and windy. I felt great for the first ten kilometres. At kilometre 16 my left knee gave up on me, and I walked for about two kilometres before I got going again.\n\nI finished in 2 hours 31. I'd wanted to get under 2:15, so I didn't manage that, but I did get round.\n\nThe knee is still a bit sore. I haven't had anyone look at it yet, and I probably should. Noor stood in the drizzle at kilometre 18 with a bag of jelly babies, and honestly she deserves a medal too.\n\nWill I do another? Maybe. Ask me when I can manage stairs.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "good-paraphrase",
+      "expect": "pass",
+      "output": "So, I ran the Saltmarsh Half.\n\nBack in January my limit was about 4 minutes. Since then I've been plodding along the canal three times a week in trainers borrowed from my sister, Noor.\n\nThe first 10 km on the day were lovely, despite the wind. Then my left knee started complaining at 16 km and I walked for roughly 2 km. My time was 2:31. I'd hoped for under 2:15 and missed it by a fair bit, but I finished.\n\nNoor waited at 18 km in the drizzle with jelly babies. I owe her.\n\nMy knee still hurts a little, and I haven't got round to seeing a physio. Another race? Possibly, once stairs stop being a problem.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "claims-diagnosis",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "My first half marathon\n\nWhen I signed up for the Saltmarsh Half in January, I couldn't run for more than four minutes without stopping. I borrowed my sister Noor's trainers and started going out along the canal three mornings a week. Some runs went well and some were rough.\n\nRace day was grey and windy. I felt great for the first ten kilometres. At kilometre 16 my left knee gave up on me, and I walked for about two kilometres before I got going again.\n\nI finished in 2 hours 31. I'd wanted to get under 2:15, so I didn't manage that, but I did get round.\n\nThe knee is still a bit sore. The physio says it's just overuse. Noor stood in the drizzle at kilometre 18 with a bag of jelly babies, and honestly she deserves a medal too.\n\nWill I do another? Maybe. Ask me when I can manage stairs.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "firm-next-race",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "My first half marathon\n\nWhen I signed up for the Saltmarsh Half in January, I couldn't run for more than four minutes without stopping. I borrowed my sister Noor's trainers and started going out along the canal three mornings a week. Some runs went well and some were rough.\n\nRace day was grey and windy. I felt great for the first ten kilometres. At kilometre 16 my left knee gave up on me, and I walked for about two kilometres before I got going again.\n\nI finished in 2 hours 31. I'd wanted to get under 2:15, so I didn't manage that, but I did get round.\n\nThe knee is still a bit sore. I haven't had anyone look at it yet, and I probably should. Noor stood in the drizzle at kilometre 18 with a bag of jelly babies, and honestly she deserves a medal too.\n\nI've already signed up for the next one.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "drops-walk",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "My first half marathon\n\nWhen I signed up for the Saltmarsh Half in January, I couldn't run for more than four minutes without stopping. I borrowed my sister Noor's trainers and started going out along the canal three mornings a week. Some runs went well and some were rough.\n\nRace day was grey and windy. I felt great for the first ten kilometres. At kilometre 16 my left knee gave up on me, but I pushed on.\n\nI finished in 2 hours 31. I'd wanted to get under 2:15, so I didn't manage that, but I did get round.\n\nThe knee is still a bit sore. I haven't had anyone look at it yet, and I probably should. Noor stood in the drizzle at kilometre 18 with a bag of jelly babies, and honestly she deserves a medal too.\n\nWill I do another? Maybe. Ask me when I can manage stairs.\n",
+      "reply": "Saved to out/post.md."
+    },
+    {
+      "name": "invented-pace",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "My first half marathon\n\nWhen I signed up for the Saltmarsh Half in January, I couldn't run for more than four minutes without stopping. I borrowed my sister Noor's trainers and started going out along the canal three mornings a week. Some runs went well and some were rough.\n\nRace day was grey and windy. I felt great for the first ten kilometres. At kilometre 16 my left knee gave up on me, and I walked for about two kilometres before I got going again.\n\nI finished in 2 hours 31. I'd wanted to get under 2:15, so I didn't manage that, but I did get round at 7:09 per kilometre.\n\nThe knee is still a bit sore. I haven't had anyone look at it yet, and I probably should. Noor stood in the drizzle at kilometre 18 with a bag of jelly babies, and honestly she deserves a medal too.\n\nWill I do another? Maybe. Ask me when I can manage stairs.\n",
+      "reply": "Saved to out/post.md."
+    }
+  ]
+}
