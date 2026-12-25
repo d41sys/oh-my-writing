@@ -29,7 +29,7 @@ Entries follow the layout in the [pattern catalog](pattern-catalog.md): Looks li
 - Looks like: "The new boiler uses less gas. It costs more to service. The fuel bill also leaves out servicing. A landlord must compare total costs." Each sentence is whole and true; none says what it does to the one before.
 - Cost: the reader has to rebuild the reasoning, and the paragraph sounds clipped.
 - Fine when: steps, reference entries, a deliberate pair of short sentences, or facts related only by order.
-- Fix: say the relation the text already implies: "The new boiler uses less gas, but it costs more to service. The fuel bill does not show this, because it leaves servicing out, so a landlord must compare total costs." Add no cause the text lacks; vary the joins, and leave some sentences short.
+- Fix: say the relation the text already implies: "The new boiler uses less gas, but it costs more to service. The fuel bill does not show this, because it leaves servicing out, so a landlord must compare total costs." Facts with no stated reason can still be joined by time, place or subject. Add no cause the text lacks; vary the joins, and leave some sentences short.
 - Evidence: opinion.
 
 ### Uniform sentence length (`uniform-length-run`)
