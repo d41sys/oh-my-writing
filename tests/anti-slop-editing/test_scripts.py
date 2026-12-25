@@ -948,7 +948,7 @@ def test_stacked_disclaimers_are_listed_but_a_single_limit_is_not(tmp_path):
 
 
 def test_inline_working_is_listed_and_table_placeholders_are_not_dashes(tmp_path):
-    text = ("Errors fell by 335 units (5,535 - 5,200) in the second half.\n\n"
+    text = ("Errors fell by 140 units (3,260 - 3,120) in the second half.\n\n"
             "| Period | Before | After |\n|---|---|---|\n| H1 | 12 | \u2014 |\n| H2 | 10 | \u2014 |\n| H3 | 9 | \u2014 |\n")
     found = patterns(scan_json(write(tmp_path, "c.md", text), "--profile", "academic"))
     assert "inline-arithmetic" in found
