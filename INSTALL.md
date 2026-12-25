@@ -45,7 +45,7 @@ Use this if you do not want npx. Same result as above.
 
 ```bash
 git clone https://github.com/d41sys/oh-my-writing.git ~/oh-my-writing
-git -C ~/oh-my-writing checkout v2.3.0
+git -C ~/oh-my-writing checkout v2.3.1
 ```
 
 ### 2. Link the skills and commands
