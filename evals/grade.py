@@ -27,7 +27,6 @@ import re
 import subprocess
 import shutil
 import sys
-import tempfile
 import urllib.parse
 from html.parser import HTMLParser
 from pathlib import Path
@@ -360,13 +359,6 @@ def validate_real_case(case: dict) -> list[str]:
     return validate_case(case) + _control_rule_errors(case)
 
 
-def _run_json(cmd: list[str], ok_codes=(0, 1)) -> dict:
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-    if proc.returncode not in ok_codes:
-        raise RuntimeError(f"{Path(cmd[1]).name} failed ({proc.returncode}): {proc.stderr.strip()}")
-    return json.loads(proc.stdout)
-
-
 def _load_script(name: str, path: Path):
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
@@ -452,11 +444,7 @@ def slop_scan_result(text: str, profile: str) -> dict:
 
 
 def slop_findings(text: str, profile: str) -> list[dict]:
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / "text.md"
-        path.write_text(text, encoding="utf-8")
-        return _run_json([sys.executable, str(SLOP_SCAN), "--json", "--profile", profile, str(path)],
-                         ok_codes=(0,))["findings"]
+    return slop_scan_result(text, profile)["findings"]
 
 
 _MARKER_TOKEN = re.compile(r"(?:\*{1,2}|_{1,2})?\[(?:" + "|".join(map(re.escape, MARKER_KINDS)) + r")\b[^\]\n]*\](?:\*{1,2}|_{1,2})?")
@@ -1593,7 +1581,7 @@ def _control_workspace(case: dict, control: dict) -> Path:
     """A workspace built as the runner builds one (case files, fixtures verbatim, output folder), plus the control's
     own files and, when the control wrote one, its deliverable at the case's output path."""
     import run
-    ws = run.make_workspace(case, "claude", "baseline")
+    ws = run.make_workspace(case, "claude", "baseline", init_git=False)
     for name, text in control.get("files", {}).items():
         path = ws / name
         path.parent.mkdir(parents=True, exist_ok=True)

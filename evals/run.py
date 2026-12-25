@@ -562,7 +562,7 @@ def pair_key(pair: tuple[str, str]) -> str:
     return f"{pair[0]}:{pair[1]}"
 
 
-def make_workspace(case: dict, host: str, condition: str) -> Path:
+def make_workspace(case: dict, host: str, condition: str, *, init_git: bool = True) -> Path:
     ws = Path(tempfile.mkdtemp(prefix="omw-eval-"))
     for name, text in case["files"].items():
         path = ws / name
@@ -582,7 +582,8 @@ def make_workspace(case: dict, host: str, condition: str) -> Path:
             for skill in (SKILLS if source is None else sorted(p for p in source.iterdir() if (p / "SKILL.md").is_file())):
                 shutil.copytree(skill, folder / skill.name,
                                 ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"))
-    subprocess.run(["git", "init", "-q"], cwd=ws, check=True)
+    if init_git:
+        subprocess.run(["git", "init", "-q"], cwd=ws, check=True)
     return ws
 
 

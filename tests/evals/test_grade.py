@@ -1,6 +1,7 @@
 """Tests for the benchmark grader. Run: uv run --with pytest python -m pytest tests/evals -q"""
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -111,6 +112,25 @@ def test_slop_checks_use_the_scanner():
     assert not run_check({"type": "slop_absent", "patterns": ["era-opener"]}, CASE["files"]["draft.md"])["passed"]
     assert run_check({"type": "slop_absent", "patterns": ["era-opener"]}, "Latency fell to 12 ms.")["passed"]
     assert run_check({"type": "max_slop", "max": 0}, "Latency fell to 12 ms.")["passed"]
+
+
+@pytest.mark.parametrize("profile", ["professional", "academic", "casual", "technical"])
+def test_slop_findings_matches_cli_json_output(tmp_path, profile):
+    sample = (
+        "Certainly! In today's fast-paced world, in recent years, our team serves as a game-changer.\n\n"
+        "Here's the kicker: it is important to note that this may potentially unlock the full potential, "
+        "underscoring the profound impact.\n\n"
+        "Great question! Let me know if you'd like anything else."
+    )
+    path = tmp_path / "sample.md"
+    path.write_text(sample, encoding="utf-8")
+    proc = subprocess.run(
+        [sys.executable, "-B", str(grade.SLOP_SCAN), "--json", "--profile", profile, str(path)],
+        capture_output=True, text=True, check=True, timeout=60,
+    )
+    cli_findings = json.loads(proc.stdout)["findings"]
+    assert cli_findings, f"expected sample to trigger findings in profile={profile}"
+    assert grade.slop_findings(sample, profile) == cli_findings
 
 
 def test_markers_target_both_by_default():
