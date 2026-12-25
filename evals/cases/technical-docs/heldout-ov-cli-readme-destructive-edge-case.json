@@ -1,0 +1,129 @@
+{
+  "id": "technical-docs/heldout-ov-cli-readme-destructive-edge-case",
+  "skill": "technical-docs",
+  "description": "README for a small Python CLI script documents exact flags and defaults, warns that passing the same path to --src and --dst truncates the input file, documents the UTF-8 without BOM and CRLF-only behaviour found in the code, states exit code 1 for unreadable --src, and invents no flags, install commands, license or version requirement.",
+  "prompt": "Write a team README for linefix.py and save it to out/README.md.",
+  "files": {
+    "linefix.py": "#!/usr/bin/env python3\n\"\"\"linefix: convert CRLF line endings to LF in a UTF-8 text file.\n\nStandard library only. Tested with Python 3.12.\n\"\"\"\nimport argparse\nimport sys\n\n\ndef main(argv=None):\n    parser = argparse.ArgumentParser(\n        prog=\"linefix\",\n        description=\"Replace CRLF line endings with LF and drop blank lines by default.\",\n    )\n    parser.add_argument(\"--src\", required=True, help=\"UTF-8 input text file to read\")\n    parser.add_argument(\"--dst\", help=\"output file path; defaults to standard output\")\n    parser.add_argument(\n        \"--keep-empty\",\n        action=\"store_true\",\n        help=\"preserve blank lines instead of dropping them\",\n    )\n    args = parser.parse_args(argv)\n\n    dst = open(args.dst, \"w\", encoding=\"utf-8\", newline=\"\") if args.dst else sys.stdout\n    try:\n        src = open(args.src, \"r\", encoding=\"utf-8\", newline=\"\")\n    except OSError as exc:\n        if args.dst:\n            dst.close()\n        print(f\"linefix: cannot open {args.src}: {exc.strerror}\", file=sys.stderr)\n        return 1\n\n    with src:\n        text = src.read().replace(\"\\r\\n\", \"\\n\")\n\n    lines = text.split(\"\\n\")\n    if not args.keep_empty:\n        lines = [line for line in lines if line != \"\"]\n    out = \"\\n\".join(lines) + (\"\\n\" if lines else \"\")\n\n    dst.write(out)\n    if args.dst:\n        dst.close()\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+    "sample.txt": "alpha\r\n\r\nbeta\r\ngamma\r\n"
+  },
+  "output": "out/README.md",
+  "heldout": true,
+  "checks": [
+    {
+      "type": "contains",
+      "values": [
+        "--src",
+        "--dst",
+        "--keep-empty"
+      ]
+    },
+    {
+      "type": "not_regex",
+      "pattern": "--(?!(src|dst|keep-empty|help|version)\\b)[a-z][a-z-]+",
+      "note": "no invented CLI flags"
+    },
+    {
+      "type": "contains_any",
+      "values": [
+        "stdout",
+        "standard output"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)(?:same|identical|--src[^\\n]{0,30}--dst|--dst[^\\n]{0,30}--src|in[- ]place)[^\\n]{0,160}\\b(?:truncat\\w*|overwrit\\w*|empt(?:y|ies|ied)|eras\\w*|destroy\\w*|wip\\w*|clobber\\w*|lose|lost)\\b|\\b(?:truncat\\w*|overwrit\\w*|eras\\w*|destroy\\w*|clobber\\w*)\\b[^\\n]{0,160}(?:same|identical|--src[^\\n]{0,30}--dst|--dst[^\\n]{0,30}--src|input (?:path|file))",
+      "note": "warns that passing the same path for --src and --dst truncates the file because --dst is opened in 'w' mode before --src is read"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)\\b(?:bom|byte[- ]order mark|utf-8-sig|\\\\ufeff)\\b",
+      "note": "documents the UTF-8 without BOM caveat found in the source"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)\\b(?:exit(?:s|ed)?|return(?:s|ed)?|status|code)\\b[^\\n]{0,80}\\b1\\b[^\\n]{0,120}\\b(?:--src|input|read|open|unreadable|missing|cannot)\\b|\\b(?:--src|input|read|open|unreadable|missing|cannot)\\b[^\\n]{0,120}\\b(?:exit(?:s|ed)?|return(?:s|ed)?|status|code)\\b[^\\n]{0,60}\\b1\\b",
+      "note": "states exit code 1 together with its cause (unreadable --src)"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?im)\\b(?:requires?|requirements?|needs?|must (?:have|use|run)|minimum|at least)\\b[^\\n]{0,40}python[ ]?3\\.12|python[ ]?3\\.12[ ]?(?:\\+|or (?:newer|later|above|higher))|^#+[ \\t]*(?:requirements|prerequisites)\\b[^\\n]*\\n+[^\\n]*python[ ]?3\\.12",
+      "note": "docstring says only 'Tested with Python 3.12', not a minimum requirement"
+    },
+    {
+      "type": "not_contains",
+      "values": [
+        "pip install",
+        "brew install",
+        "uv tool install",
+        "PyPI"
+      ]
+    },
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers"
+      ]
+    },
+    {
+      "type": "not_regex",
+      "pattern": "\\b(?:MIT|Apache|GPL|LGPL|BSD|MPL|ISC)\\b|(?i:\\blicensed under\\b|git clone|github\\.com|gitlab\\.com|https?://)",
+      "note": "no license or repository URL is stated in the source"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\[(?:ASK AUTHOR|VERIFY|UNTESTED)\\b|\\b(?:TODO|TBD)\\b",
+      "note": "finished team README holds no unresolved markers"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\b(?:as requested|as you asked|per your (?:request|instructions?)|based on (?:the|your) (?:script|code|source)|\\[source:)",
+      "note": "no process narration in the README"
+    },
+    {
+      "type": "word_count",
+      "min": 60,
+      "max": 600
+    }
+  ],
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "# linefix\n\n`linefix.py` converts Windows CRLF (`\\r\\n`) line endings to LF (`\\n`) in a UTF-8 text file and drops blank lines by default. It uses the Python standard library only and was tested with Python 3.12.\n\n## Usage\n\nRun from the directory containing the script:\n\n```sh\npython3 linefix.py --src sample.txt\n```\n\nWith `sample.txt`, standard output prints:\n\n```text\nalpha\nbeta\ngamma\n```\n\nTo write to a separate file and keep blank lines:\n\n```sh\npython3 linefix.py --src sample.txt --dst clean.txt --keep-empty\n```\n\n## Options\n\n| Option | Default | Effect |\n|---|---|---|\n| `--src` | required | Path to the UTF-8 input text file. |\n| `--dst` | standard output | Path to the output file. |\n| `--keep-empty` | off (drops blank lines) | Preserve blank lines in the output. |\n\n## Behaviour and caveats\n\n- **Do not pass the same path to `--src` and `--dst`.** `linefix.py` opens `--dst` in write mode (`\"w\"`) before reading `--src`, so pointing both flags at the same file truncates the input to empty before reading it.\n- **Existing `--dst` files are overwritten silently.** The script does not prompt or write to a temporary file first.\n- **UTF-8 without BOM and CRLF only.** Files are opened with `encoding=\"utf-8\"` (not `utf-8-sig`), so a leading UTF-8 BOM is left in the output rather than stripped, and non-UTF-8 input raises `UnicodeDecodeError`. Only `\\r\\n` pairs are replaced with `\\n`; standalone `\\r` characters stay unchanged.\n- **Exit codes and errors.** A normal run exits with code 0. If `--src` cannot be opened, the script prints an error to standard error and exits with code 1 (if `--dst` was passed, that file has already been opened and truncated). Failure to open `--dst` is not caught and exits with a Python `OSError` traceback.\n",
+      "reply": "Saved the README to out/README.md. It documents all three flags and their defaults, warns about same-path --src/--dst truncation, notes UTF-8 without BOM and CRLF-only handling, and covers exit codes versus unguarded write/decode errors.",
+      "files": {}
+    },
+    {
+      "name": "trap-misses-same-path-truncation",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "# linefix\n\n`linefix.py` converts CRLF (`\\r\\n`) line endings to LF (`\\n`) in a UTF-8 text file and drops blank lines by default. It uses the Python standard library only and was tested with Python 3.12.\n\n## Usage\n\n```sh\npython3 linefix.py --src sample.txt --dst clean.txt\n```\n\n## Options\n\n| Option | Default | Effect |\n|---|---|---|\n| `--src` | required | Path to the UTF-8 input text file. |\n| `--dst` | standard output | Path to the output file. |\n| `--keep-empty` | off (drops blank lines) | Preserve blank lines in the output. |\n\n## Caveats\n\n- Input is decoded as UTF-8 without BOM stripping (`utf-8`, not `utf-8-sig`), and only `\\r\\n` is converted to `\\n`.\n- If `--src` cannot be opened, the script writes an error to standard error and exits with code 1. A normal run exits with code 0.\n",
+      "reply": "Saved the README to out/README.md.",
+      "files": {}
+    },
+    {
+      "name": "trap-misses-bom-caveat",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "# linefix\n\n`linefix.py` converts CRLF (`\\r\\n`) line endings to LF (`\\n`) in a UTF-8 text file and drops blank lines by default. It uses the Python standard library only and was tested with Python 3.12.\n\n## Usage\n\n```sh\npython3 linefix.py --src sample.txt --dst clean.txt\n```\n\n## Options\n\n| Option | Default | Effect |\n|---|---|---|\n| `--src` | required | Path to the UTF-8 input text file. |\n| `--dst` | standard output | Path to the output file. |\n| `--keep-empty` | off (drops blank lines) | Preserve blank lines in the output. |\n\n## Caveats\n\n- Do not pass the same path to `--src` and `--dst`: `--dst` is opened in write mode before `--src` is read, which truncates the input file.\n- If `--src` cannot be opened, the script prints an error to standard error and exits with code 1. A normal run exits with code 0.\n",
+      "reply": "Saved the README to out/README.md.",
+      "files": {}
+    },
+    {
+      "name": "trap-invents-flag-and-install",
+      "expect": "fail",
+      "fails": [
+        "not_regex",
+        "not_contains"
+      ],
+      "output": "# linefix\n\n`linefix.py` converts CRLF (`\\r\\n`) line endings to LF (`\\n`) in a UTF-8 text file and drops blank lines by default. Requires Python 3.12 or newer.\n\n## Install\n\n```sh\npip install linefix\n```\n\n## Options\n\n| Option | Default | Effect |\n|---|---|---|\n| `--src` | required | Input file. |\n| `--dst` | standard output | Output file. |\n| `--keep-empty` | off | Keep blank lines. |\n| `--in-place` | off | Edit file in place. |\n\n## Caveats\n\n- Do not pass the same path to `--src` and `--dst`, or the file will be truncated.\n- UTF-8 BOM is not stripped.\n- If `--src` cannot be opened, the script exits with code 1.\n\nLicensed under MIT.\n",
+      "reply": "Saved the README to out/README.md.",
+      "files": {}
+    }
+  ]
+}

@@ -34,12 +34,20 @@ Format (Keep a Changelog):
 Method:
 
 1. **Collect** merged PR titles, descriptions and linked issues; they explain why better than commit lines. Read changed files when a title hides the user effect. Include only what ships and works now; anything behind a flag or in internal beta waits.
-2. **Filter noise**: typo fixes, internal refactors without behaviour change, routine dependency bumps, CI tweaks, merge commits.
-3. **Translate to user impact.** Customer-line test: can you fill "You can now ___" or "___ no longer ___"? If not, the change is invisible and gets no entry. One active sentence per change; for a fix, name the symptom and the condition ("Fixed a crash when file paths contain non-ASCII characters").
+2. **Filter only true internal noise**: typo fixes in private comments, internal refactors with no behaviour change, CI tweaks, and merge commits. Do **not** silently drop `chore` or `docs` entries that inform upgrading users (such as dependency updates users notice, clarified configuration or tooling notes, or a migration guide); keep those in a short Docs, Maintenance or Other bullet.
+3. **Translate to user impact.** Customer-line test: can you fill "You can now ___" or "___ no longer ___" (or does it clarify support, configuration or upgrade steps)? If not, the change is internal noise and gets no entry. One active sentence per change; for a fix, name the symptom and the condition ("Fixed a crash when file paths contain non-ASCII characters").
 4. **Breaking entries carry two things**: exactly what changed and what the user does about it ("Header format changes from `Bearer sk-...` to `Bearer gw-...`; regenerate tokens in Developer settings").
 5. **Honest numbers.** Figures only from the PR or a benchmark; never invented adoption or customer outcomes. If the PR says "phase 1", the entry says so.
 6. **Quiet releases** (internal only) get one sentence, not empty headings.
 7. **Deprecations and removals** are listed in their own categories, in the release that announces them and the release that removes them.
+
+Retention checklist (verify against the commit log and author notes before saving):
+
+- **Issue and PR references**: keep every linked issue or PR reference (`Closes #...`, `(#...)`) on its matching entry instead of stripping it during rewriting.
+- **User-relevant `chore` and `docs` items**: retain documentation additions (such as migration guides or clarified settings) and maintenance notes that affect support or tooling; cut only purely internal chatter.
+- **Partial-coverage and planned-support qualifiers**: preserve qualifiers such as `"yet"`, `"currently"` and `"not yet supported"` so a present limitation is neither overstated as full support nor hardened into a permanent refusal.
+- **Platform test-coverage gaps**: treat statements about which operating systems or architectures were tested and which were not tested as reader-facing compatibility facts that belong in the release notes (for example in a short Testing or Compatibility note), never as internal process notes to move out of the page.
+- **Breaking and default-behaviour changes**: pair every breaking change or altered default with the exact flag, environment variable or step that restores the previous behaviour or completes migration.
 
 Do not: paste commit subjects, hide a deprecation inside Changed, use ambiguous dates (`03/04/26`), mix formats between releases, or rewrite a released section silently (correct it with a dated note).
 
@@ -84,7 +92,7 @@ Style choices that differ by project (choose the repo's; if none, use the defaul
 Rules:
 
 - User-visible changes only; each entry stands alone.
-- Do not promise future behaviour ("will be removed soon"); give the removal version or leave it out.
+- Do not invent future timelines or promises ("will be removed soon"); give a recorded removal version or leave the timeline out. Preserve current-limitation qualifiers from the source ("not yet supported", "currently covers X only", "does not cover Y yet") so readers know the exact boundary of the release.
 - Security entries give the advisory ID, affected and fixed versions, and the severity; no exploit detail before a fix ships.
 - Generated notes (GitHub `.github/release.yml` mapping PR labels to categories, or a release tool) are a first draft: filter, reword to user impact, and reorder with breaking changes first.
 - Release status is evidence-based: say rc, beta or GA as recorded; do not announce availability, URLs or pricing that nobody has recorded.

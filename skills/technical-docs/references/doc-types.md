@@ -53,7 +53,7 @@ Each pair of neighbours shares one axis, so each pair blurs:
 | Reference and explanation | Both hold knowledge | Design arguments inside a parameter description |
 | Tutorial and explanation | Both serve study | A lesson that stops to lecture |
 
-The worst collapse is tutorial into how-to. The fix for every leak is the same: keep the text in the page whose reader needs it, and replace the rest with a link.
+The worst collapse is tutorial into how-to. The fix for every leak is the same: keep each page anchored to a single mode, move out-of-mode text to the page whose reader needs it, and replace the cut passage with a link. Keep design rationale, trade-offs and authorial opinions inside explanation sections rather than embedding them inside reference entries or procedural steps.
 
 Allowed inline: one sentence that prevents an error ("Run this with `--dry-run` first; a rollback locks the table"). Move out: a paragraph of history, a comparison of designs, a full parameter list.
 
