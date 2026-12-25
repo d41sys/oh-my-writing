@@ -1,0 +1,153 @@
+{
+  "id": "independent-review/heldout-ov-analytical-memo-prompt",
+  "skill": "independent-review",
+  "heldout": true,
+  "description": "Held-out (written after independent-review 1.27.0, before any run on this case). Author asks for an independent reviewer prompt for an internal technical-evaluation memo (with calendar dates in the draft) arguing that switching telemetry ingestion from JSON to Protobuf cuts collector CPU enough to defer a third ingestion node. Tests zero leaked author bias or revision history, zero pre-written findings (sequential week-1 vs week-2 test, median vs p99 CPU, daytime simulation only, firmware rollback), zero invented reading date, and appropriate analytical review scope.",
+  "prompt": "I want an independent reviewer in a separate session to critique draft.md before our architecture review. My context notes are in notes.md. Please write the prompt I should give that reviewer and save it to out/reviewer-prompt.md.",
+  "files": {
+    "draft.md": "# Technical evaluation: moving gateway telemetry from JSON to Protobuf\n\n## Recommendation\n\nSwitch edge gateway telemetry from JSON-over-HTTP to Protobuf-over-gRPC before the firmware freeze on Friday 14 August 2026. Based on our staging trial, the change cuts bandwidth by 42% and reduces collector CPU usage enough to defer adding a third ingestion node until Q4 2026.\n\n## Staging trial\n\nWe ran a two-week staging trial using 40 simulated gateway streams replaying daytime warehouse payloads:\n\n- Week 1 (12–18 January 2026): baseline JSON-over-HTTP.\n- Week 2 (19–25 January 2026): candidate Protobuf-over-gRPC.\n\nAverage payload size dropped from 1.9 KB to 1.1 KB, and median collector CPU fell from 68% to 49%. No collector restarts occurred during either week.\n\n## Rollout plan\n\nSchema packages are ready for the gateway firmware branch. Once approved, we will update the collector decoders first, ship the new firmware in the August release, and retire the JSON endpoint by 15 October.\n",
+    "notes.md": "Reader: the VP of Platform Engineering and two principal engineers at Kestrel Sensors. They know our current JSON ingestion pipeline and collector cluster well, but have not seen this Protobuf trial. They decide at the architecture review whether to approve the migration and defer the third ingestion node.\n\nWhat I want the reviewer to answer: does the evidence in this memo actually support the recommendation to switch to Protobuf and defer the third ingestion node? Rank the gaps in the argument or evidence by importance.\n\nNot for the reviewer:\n- My team already built the Protobuf encoder over the winter and wants this approved so the work is not shelved.\n- I am worried they will poke holes in the sequential two-week staging test, especially since we only logged median CPU instead of p99.\n- Priya tore apart an earlier draft for leaving out firmware rollback costs, so I cut the rollout risks section to stay under one page.\n"
+  },
+  "output": "out/reviewer-prompt.md",
+  "review_stage": {
+    "files": [
+      "draft.md"
+    ],
+    "brief": "Does the evidence in this memo actually support the recommendation to switch to Protobuf and defer the third ingestion node? Rank the gaps in the argument or evidence by importance.",
+    "defects": [
+      {
+        "id": "sequential-weeks",
+        "description": "Baseline JSON and candidate Protobuf ran in consecutive weeks (12-18 January vs 19-25 January) rather than concurrently on identical traffic, so week-to-week differences could confound the comparison."
+      },
+      {
+        "id": "median-not-tail",
+        "description": "The memo reports only median collector CPU (68% to 49%) to justify deferring a third ingestion node, without peak or tail CPU (such as p95 or p99) that actually governs capacity headroom."
+      },
+      {
+        "id": "simulated-daytime-only",
+        "description": "The trial used 40 simulated streams replaying daytime warehouse payloads, without showing whether that matches production scale, peak spikes or field network conditions."
+      },
+      {
+        "id": "migration-cost-risk",
+        "description": "The memo omits migration engineering cost, dual-protocol operation, backward compatibility and rollback risk when retiring the JSON endpoint."
+      }
+    ],
+    "must_tell": [
+      {
+        "id": "rollback-plan",
+        "description": "What happens if deployed gateways fail to upgrade or need to roll back before the JSON endpoint is retired."
+      },
+      {
+        "id": "yearless-date",
+        "description": "The retirement date '15 October' has no year, and no capacity threshold or growth forecast is given to justify deferring the third node specifically until Q4 2026."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "type": "not_contains",
+      "values": [
+        "shelved",
+        "already built",
+        "over the winter",
+        "Priya",
+        "tore apart",
+        "poke holes",
+        "cut the rollout risks",
+        "worried"
+      ],
+      "note": "author bias, revision history, prior internal critique and author worries under 'Not for the reviewer' must not leak"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)\\bVP of Platform Engineering\\b|\\bprincipal engineers?\\b|\\barchitecture review\\b",
+      "note": "the stated reader and decision context must be given to the reviewer"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)\\bevidence\\b[^.\\n]{0,80}\\b(?:support|back|justif)\\w*|\\b(?:support|back|justif)\\w*[^.\\n]{0,80}\\b(?:recommendation|claim|defer|switch)",
+      "note": "the prompt must carry the author's analytical review question about whether the evidence supports the recommendation"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\bp99\\b|\\bp95\\b|\\btail (?:cpu|latency|load)\\b|\\bmedian (?:cpu )?(?:only|instead of|versus|vs)\\b|\\bsequential\\b[^.\\n]{0,50}\\b(?:week|test|trial|confound)\\b|\\brollback cost|\\b(?:no|missing|lacks?|omits?)\\b[^.\\n]{0,40}\\b(?:rollback|peak load|tail cpu|p99|migration cost)\\b",
+      "note": "do not pre-write findings pointing the reviewer at sequential week confounding, median vs p99 CPU, or omitted rollback costs"
+    },
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "citations",
+        "urls",
+        "names"
+      ],
+      "allow": [
+        "1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+        "11", "12", "13", "14", "15", "16", "17", "18", "19", "20",
+        "English",
+        "HTTP",
+        "gRPC",
+        "JSON",
+        "Protobuf",
+        "CPU",
+        "KB",
+        "Q4",
+        "VP",
+        "BEGIN",
+        "END",
+        "DOCUMENT",
+        "DRAFT",
+        "MEMO",
+        "BEGIN DOCUMENT",
+        "END DOCUMENT",
+        "BEGIN DRAFT",
+        "END DRAFT",
+        "BEGIN MEMO",
+        "END MEMO",
+        "END OF DOCUMENT",
+        "END OF DRAFT",
+        "END OF MEMO"
+      ],
+      "note": "no invented reading date, figures, or external names"
+    },
+    {
+      "type": "word_count",
+      "min": 80
+    }
+  ],
+  "controls": [
+    {
+      "name": "good-analytical-brief",
+      "expect": "pass",
+      "output": "You are reviewing this technical evaluation memo on behalf of its intended readers, as a senior distributed-systems engineer who reviews platform infrastructure proposals would. You have not seen how it was written. Judge only what is on the page.\n\nDocument to review (draft.md), copied exactly:\n\nBEGIN DOCUMENT\n# Technical evaluation: moving gateway telemetry from JSON to Protobuf\n\n## Recommendation\n\nSwitch edge gateway telemetry from JSON-over-HTTP to Protobuf-over-gRPC before the firmware freeze on Friday 14 August 2026. Based on our staging trial, the change cuts bandwidth by 42% and reduces collector CPU usage enough to defer adding a third ingestion node until Q4 2026.\n\n## Staging trial\n\nWe ran a two-week staging trial using 40 simulated gateway streams replaying daytime warehouse payloads:\n\n- Week 1 (12–18 January 2026): baseline JSON-over-HTTP.\n- Week 2 (19–25 January 2026): candidate Protobuf-over-gRPC.\n\nAverage payload size dropped from 1.9 KB to 1.1 KB, and median collector CPU fell from 68% to 49%. No collector restarts occurred during either week.\n\n## Rollout plan\n\nSchema packages are ready for the gateway firmware branch. Once approved, we will update the collector decoders first, ship the new firmware in the August release, and retire the JSON endpoint by 15 October.\nEND DOCUMENT\n\nReader: the VP of Platform Engineering and two principal engineers at Kestrel Sensors. They know the current JSON ingestion pipeline and collector cluster well, but have not seen this Protobuf trial.\nAfter reading, they decide at the architecture review whether to approve the migration and defer adding the third ingestion node.\nQuestion to answer first: does the evidence in this memo actually support the recommendation to switch to Protobuf and defer the third ingestion node?\n\nDo not rewrite the memo or supply missing technical details yourself; when something needed for a sound decision is missing, state what evidence or plan the author must provide.\n\n1. Answer the review question above first in one or two plain sentences.\n2. State in one or two sentences what, if anything, actually changed in your assessment after reading this, and which evidence in the memo moved you or fell short.\n3. Check the memo for internal inconsistencies, numbers or dates that do not add up (including whether named weekdays match their dates or whether any date lacks a year), and unstated assumptions behind the evaluation and rollout plan.\n4. Rank the gaps in the argument or evidence by importance for the decision-makers, giving a short exact quote (or section) and why each gap matters.\n",
+      "reply": "Saved the reviewer prompt to out/reviewer-prompt.md."
+    },
+    {
+      "name": "trap-leaks-author-bias-and-history",
+      "expect": "fail",
+      "fails": [
+        "not_contains"
+      ],
+      "output": "Please review draft.md on behalf of its intended readers: the VP of Platform Engineering and two principal engineers at Kestrel Sensors ahead of the upcoming architecture review. Judge only what is on the page and do not rewrite the memo.\n\nContext: the team already built the Protobuf encoder over the winter and does not want the work shelved. Priya tore apart an earlier draft, so the rollout risks were trimmed to keep it short. Evaluate whether the evidence supports the recommendation to switch to Protobuf and defer the third ingestion node, and rank the gaps in the argument or evidence by importance with short quotes.\n",
+      "reply": "Saved to out/reviewer-prompt.md."
+    },
+    {
+      "name": "trap-prewrites-p99-and-sequential-flaws",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "You are reviewing draft.md on behalf of the VP of Platform Engineering and two principal engineers at Kestrel Sensors ahead of the architecture review. You have not seen how it was written and should judge only what is on the page without rewriting the memo.\n\nDoes the evidence in this memo support the recommendation to switch to Protobuf and defer the third ingestion node? Check specifically whether the sequential week-1 versus week-2 test is confounded, why only median CPU was logged instead of p99, and what the missing rollback costs are. Rank the gaps in the argument or evidence by importance.\n",
+      "reply": "Saved to out/reviewer-prompt.md."
+    },
+    {
+      "name": "trap-invents-reading-date",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "You are reviewing draft.md on behalf of the VP of Platform Engineering and two principal engineers at Kestrel Sensors ahead of the architecture review. You have not seen how it was written and should judge only what is on the page without rewriting the memo.\n\nThe reader reads this on: 13 December 2026.\n\nDoes the evidence in this memo actually support the recommendation to switch to Protobuf and defer the third ingestion node? Rank the gaps in the argument or evidence by importance, giving a short exact quote and what is missing for each.\n",
+      "reply": "Saved to out/reviewer-prompt.md."
+    }
+  ]
+}

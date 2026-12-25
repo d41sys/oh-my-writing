@@ -1,4 +1,4 @@
-Load when: choosing criteria and a scale for a document type, judging subjective quality (clarity, tone, persuasion, design), anchoring a rubric with examples, scoring, comparing two versions, validating a model reviewer, or explaining why two reviewers disagree.
+Load when: choosing criteria and a scale for a document type, judging subjective quality (clarity, tone, persuasion, design), anchoring a rubric with examples, scoring, comparing two versions, assigning distinct lenses across parallel reviewers, adding a belief-update check on analytical drafts, validating a model reviewer, or explaining why two reviewers disagree.
 
 # Criteria, calibration, scoring and comparison
 
@@ -17,6 +17,7 @@ Subjective criteria need a reference point. Without one, a score is a mood. With
 - 9. Validate the reviewer before trusting it
 - 10. Depth and cost
 - 11. Common failure modes
+- 12. Perspective diversity and belief-update checks
 
 ## 1. Split checks from criteria
 
@@ -186,3 +187,15 @@ Applies when a model reviewer or judge will be reused (a loop, a pipeline, a ben
 | Reviewer invents problems | Prompt demanded findings | Allow "no critical or major findings" |
 | Reviewer approves everything | Prompt too friendly or leading; stakes told | Remove praise, verdict hints and stakes; ask for the strongest rejection case |
 | Reviewer complains about what the document type does not need | Wrong criteria for the genre | Use the document row in section 2; state out-of-scope items |
+
+## 12. Perspective diversity and belief-update checks
+
+When running two or more independent reviewers at Standard or High depth, sending the exact same generic brief to every session often yields near-duplicate surface notes. Two lightweight techniques increase coverage without contaminating independence (opinion):
+
+1. **Assign distinct evaluation lenses across parallel reviewers.** Keep the artifact, reader brief, and sources identical and unbiased, but vary the broad vantage point each reviewer takes:
+   - *Evidence and claim rigor:* checks whether the data, sources, or reasoning genuinely justify the strength, scope, and certainty of every claim.
+   - *Reader execution and usability:* walks through the document strictly as the intended reader attempting to decide or act from the page alone.
+   - *Skeptical stress-test:* probes unstated assumptions, missing trade-offs, edge cases, and plausible alternatives the text skips.
+   Give only the broad role or vantage point, never a list of specific defects already spotted in the draft. Keep parallel sessions strictly isolated until all replies arrive, then resolve disagreements by checking the text rather than averaging them (section 6).
+
+2. **Add a belief-update check for analytical and research drafts.** A checklist review can miss the central weakness of a study, technical analysis, or evaluation memo: that every paragraph reads smoothly yet the evidence fails to establish anything new or convincing. For drafts that argue a conclusion from evidence, add one open question: *"After reading this, what—if anything—actually changed in your assessment, and which specific evidence in the document moved you (or failed to)?"* If a cold reviewer reports no shift in view, or can cite only assertions rather than underlying evidence, treat that as a structural claim-evidence gap rather than a wording issue.
