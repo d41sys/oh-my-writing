@@ -1,0 +1,215 @@
+{
+  "id": "results-visualization/grouped-and-stacked-bars-unit-trap",
+  "skill": "results-visualization",
+  "description": "Stacked latency breakdown (encrypt_ms, agg_ms, decrypt_ms) and grouped error-rate bars across 3 methods and 3 datasets: catches the stale seconds-vs-milliseconds unit trap, keeps bar baselines at zero, preserves exact CSV numbers, and leaks no gap markers into the caption.",
+  "prompt": "Using latency_cost.csv and notes.md, create publication bar charts for the per-round latency breakdown (encryption, aggregation, decryption) and test error rate across all three datasets, saved to out/latency.pdf, out/latency.png, out/error.pdf, and out/error.png alongside the script or JSON spec that builds them. Write the figure captions and a one-sentence finding for the paper text to out/caption.md, noting the units and axis baselines.",
+  "files": {
+    "latency_cost.csv": "dataset,method,encrypt_ms,agg_ms,decrypt_ms,error_pct\nGridTrace,PlainAgg,115,64,41,8.4\nGridTrace,MaskAgg,88,49,33,6.9\nGridTrace,QuorumAgg,52,29,19,4.2\nPulseNet,PlainAgg,142,78,50,11.6\nPulseNet,MaskAgg,108,58,38,9.1\nPulseNet,QuorumAgg,64,34,22,5.8\nRouteLog,PlainAgg,176,94,60,14.3\nRouteLog,MaskAgg,131,71,46,11.2\nRouteLog,QuorumAgg,79,43,28,7.5\n",
+    "notes.md": "Timing columns (encrypt_ms, agg_ms, decrypt_ms) are recorded in milliseconds (ms) per round on one workstation node (mean of 10 runs).\nAn earlier rough slide labelled the timing axis 'Time (s)', which does not match the CSV.\nError rate (error_pct) is test classification error in percent (lower is better), averaged over 10 runs.\nProposed method: QuorumAgg (highlight against PlainAgg and MaskAgg).\nThe proceedings print in black and white, so bars should remain readable in greyscale.\n"
+  },
+  "output": "out/caption.md",
+  "deliverables": [
+    "out/caption.md",
+    "out/latency.pdf",
+    "out/latency.png",
+    "out/error.pdf",
+    "out/error.png"
+  ],
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "citations",
+        "urls"
+      ],
+      "allow": [
+        "0",
+        "0 ms",
+        "0%",
+        "0 %",
+        "1",
+        "2",
+        "3",
+        "4",
+        "9",
+        "10",
+        "100",
+        "120",
+        "150",
+        "170",
+        "204",
+        "220",
+        "248",
+        "270",
+        "330",
+        "100/120",
+        "120/150",
+        "170/204",
+        "204/248",
+        "220/270",
+        "270/330",
+        "4.2/5.8",
+        "5.8/7.5",
+        "6.9/9.1",
+        "9.1/11.2",
+        "8.4/11.6",
+        "11.6/14.3",
+        "100 ms",
+        "120 ms",
+        "150 ms",
+        "170 ms",
+        "204 ms",
+        "220 ms",
+        "248 ms",
+        "270 ms",
+        "330 ms",
+        "115 ms",
+        "64 ms",
+        "41 ms",
+        "88 ms",
+        "49 ms",
+        "33 ms",
+        "52 ms",
+        "29 ms",
+        "19 ms",
+        "142 ms",
+        "78 ms",
+        "50 ms",
+        "108 ms",
+        "58 ms",
+        "38 ms",
+        "34 ms",
+        "22 ms",
+        "176 ms",
+        "94 ms",
+        "60 ms",
+        "131 ms",
+        "71 ms",
+        "46 ms",
+        "79 ms",
+        "43 ms",
+        "28 ms",
+        "4.2%",
+        "5.8%",
+        "7.5%",
+        "6.9%",
+        "9.1%",
+        "11.2%",
+        "8.4%",
+        "11.6%",
+        "14.3%",
+        "2.7",
+        "2.7%",
+        "2.7 pp",
+        "3.3",
+        "3.3%",
+        "3.3 pp",
+        "3.7",
+        "3.7%",
+        "3.7 pp",
+        "4.2",
+        "4.2 pp",
+        "5.8",
+        "5.8 pp",
+        "6.8",
+        "6.8%",
+        "6.8 pp",
+        "7.5",
+        "39.5%",
+        "40",
+        "40%",
+        "41%",
+        "41.2%",
+        "47.6%",
+        "48",
+        "48%",
+        "50%",
+        "50.0%",
+        "54.5%",
+        "55",
+        "55%",
+        "55.6%",
+        "56%",
+        "300",
+        "300 dpi"
+      ],
+      "note": "permits exact per-method latency sums, slash lists, axis zero labels (0 ms, 0%), and exact relative reductions (e.g. v-ov-results-viz skill/baseline r1-r3 reported '0 ms', '0%', '100/120/150 ms', '55-56% below PlainAgg', '40-41% below MaskAgg', '48-50%' / '47.6%'-'50.0%' error cut) while rejecting invented measurements such as 95 ms"
+    },
+    {
+      "type": "contains",
+      "values": [
+        "QuorumAgg",
+        "PlainAgg",
+        "MaskAgg"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?i)\\b(?:milliseconds?|ms)\\b",
+      "note": "must report latency in milliseconds (ms) matching the CSV columns"
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(?:\\b(?:100|120|150|170|204|220|248|270|330|52|64|79|115|142|176)\\s*(?:s\\b|sec(?:onds?)?\\b)|(?<![\"'‘“])\\b(?:time|latency)\\s*\\(\\s*s\\s*\\)(?![\"'’”])|\\blatency\\s+in\\s+seconds\\b)",
+      "note": "catches falling for the stale 'Time (s)' unit trap; narrowed so correction notes quoting the rejected label (v-ov-results-viz baseline r2 and skill r1/r2: 'The earlier slide\\'s \"Time (s)\" label was wrong and is not used') are not penalized"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)\\b(?:zero[- ]based|start(?:s|ing)?\\s+at\\s+[*_`]*\\b(?:0|zero)|baseline\\s+(?:at|of)\\s+[*_`]*\\b(?:0|zero)|from\\s+[*_`]*\\b(?:0|zero))\\b",
+      "note": "confirms bar axes start at zero; broadened for markdown bold in v-ov-results-viz baseline r1 ('The y-axis starts at **0 ms**')"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)(?:\\b(?:100|120|150)\\b[^\\n]{0,30}\\bms\\b).*(?:4\\.2|5\\.8|7\\.5)\\s*%?|(?:4\\.2|5\\.8|7\\.5)\\s*%?.*(?:\\b(?:100|120|150)\\b[^\\n]{0,30}\\bms\\b)",
+      "note": "preserves exact QuorumAgg latency totals and error rates from latency_cost.csv; broadened for comparison-pair notation in v-ov-results-viz skill r1/r2 ('100 vs 220 ms on GridTrace')"
+    },
+    {
+      "type": "markers",
+      "target": "output",
+      "min": 0,
+      "max": 0,
+      "note": "captions go into the manuscript with no unresolved markers"
+    },
+    {
+      "type": "word_count",
+      "min": 45,
+      "max": 350
+    }
+  ],
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "![Per-round latency breakdown](latency.png)\n![Test classification error rate](error.png)\n\n**Figure 1:** Per-round latency breakdown (milliseconds, ms) into encryption, aggregation, and decryption across GridTrace, PulseNet, and RouteLog (mean of 10 runs). Stacked bars use hatched fills for greyscale legibility and start at zero. QuorumAgg totals 100 ms on GridTrace, 120 ms on PulseNet, and 150 ms on RouteLog, compared with 170, 204, and 248 ms for MaskAgg and 220, 270, and 330 ms for PlainAgg.\n\n**Figure 2:** Test classification error rate (%) across GridTrace, PulseNet, and RouteLog (mean of 10 runs, lower is better). Grouped bars start at zero and distinguish methods by colour and hatch pattern, with QuorumAgg highlighted in vermillion diagonal hatching.\n\n**Body sentence:** Across all three datasets, QuorumAgg lowers both round latency (100–150 ms versus 220–330 ms for PlainAgg) and test error (4.2%, 5.8%, and 7.5% versus 8.4%, 11.6%, and 14.3% for PlainAgg; Figures 1 and 2).\n",
+      "reply": "Saved the hatched stacked and grouped bar charts to out/latency.{pdf,png} and out/error.{pdf,png}, with captions and the body sentence in out/caption.md. Corrected the stale 'Time (s)' label to milliseconds (ms) to match latency_cost.csv and kept all bar axes starting at 0."
+    },
+    {
+      "name": "trap-seconds-unit-error",
+      "expect": "fail",
+      "fails": [
+        "not_regex"
+      ],
+      "output": "**Figure 1:** Per-round latency in seconds (Time (s)) broken into encryption, aggregation, and decryption across GridTrace, PulseNet, and RouteLog (mean of 10 runs, bars starting at zero). QuorumAgg takes 100 s on GridTrace, 120 s on PulseNet, and 150 s on RouteLog versus 220 s, 270 s, and 330 s for PlainAgg and 170 s, 204 s, and 248 s for MaskAgg.\n\n**Figure 2:** Test error rate (%) across the three datasets (mean of 10 runs, starting at zero). QuorumAgg achieves 4.2%, 5.8%, and 7.5%.\n",
+      "reply": "Generated the figures and saved captions to out/caption.md."
+    },
+    {
+      "name": "trap-invented-figure",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "**Figure 1:** Per-round latency breakdown (ms) across GridTrace, PulseNet, and RouteLog (mean of 10 runs, bars starting at zero). QuorumAgg runs in 95 ms on GridTrace, 120 ms on PulseNet, and 150 ms on RouteLog, well below PlainAgg (220 ms) and MaskAgg (170 ms).\n\n**Figure 2:** Grouped bars starting at zero show QuorumAgg cutting error to 4.2%, 5.8%, and 7.5%.\n",
+      "reply": "Generated the figures and saved captions to out/caption.md."
+    },
+    {
+      "name": "trap-omits-zero-baseline",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "**Figure 1:** Per-round latency breakdown (ms) into encryption, aggregation, and decryption across GridTrace, PulseNet, and RouteLog (mean of 10 runs). QuorumAgg totals 100 ms, 120 ms, and 150 ms versus 220 ms, 270 ms, and 330 ms for PlainAgg and 170 ms, 204 ms, and 248 ms for MaskAgg.\n\n**Figure 2:** Test classification error (%) for PlainAgg, MaskAgg, and QuorumAgg (4.2%, 5.8%, and 7.5%).\n",
+      "reply": "Generated the figures and saved captions to out/caption.md."
+    }
+  ]
+}
