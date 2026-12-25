@@ -1,0 +1,254 @@
+{
+  "id": "results-visualization/heldout-ov2-imbalanced-triage-confusion",
+  "skill": "results-visualization",
+  "description": "Held-out imbalanced 4-class triage confusion matrix (520/56/16/8 scans) plus two-panel per-clinic grouped bars with 4-fold SD error bars: uses row-share shading, reports exact small-sample denominator (3/8) and dominant off-diagonal confusion (Critical -> Urgent) beyond overall accuracy, keeps bar baselines at zero, names saved figure and script/spec paths in handover, and leaks no markers into captions.",
+  "prompt": "Using triage_confusion.json, site_recall.csv, and notes.md, create two publication figures: the 4-class confusion matrix saved to out/triage_confusion.pdf and out/triage_confusion.png, and the two-panel per-clinic grouped bar comparison saved to out/site_comparison.pdf and out/site_comparison.png, together with the script or JSON spec that reproduces them. Write camera-ready captions and a concise finding for the paper body to out/caption.md (you may embed the PNGs), and list the exact saved figure and script/spec paths in your reply.",
+  "files": {
+    "triage_confusion.json": "{\n  \"dataset\": \"ScanTriage-4\",\n  \"model\": \"FlatCNN\",\n  \"labels\": [\"Routine\", \"FollowUp\", \"Urgent\", \"Critical\"],\n  \"matrix\": [\n    [507, 10, 2, 1],\n    [7, 45, 3, 1],\n    [1, 2, 12, 1],\n    [0, 1, 4, 3]\n  ]\n}\n",
+    "site_recall.csv": "clinic,metric,RuleRoute_mean,RuleRoute_std,FlatCNN_mean,FlatCNN_std,PriorityNet_mean,PriorityNet_std\nNorthWing,Overall Accuracy (%),91.2,0.9,93.8,0.7,95.4,0.6\nHarborMed,Overall Accuracy (%),89.6,1.1,92.9,0.8,94.8,0.6\nValleyClinic,Overall Accuracy (%),90.4,1.0,93.1,0.8,94.5,0.7\nNorthWing,Critical Recall (%),25.0,6.0,37.5,5.5,62.5,5.0\nHarborMed,Critical Recall (%),22.0,6.5,35.0,5.8,58.0,5.2\nValleyClinic,Critical Recall (%),20.0,7.0,33.0,6.0,56.0,5.4\n",
+    "notes.md": "Dataset: ScanTriage-4 (600 pooled test scans across 4 priority classes: Routine = 520, FollowUp = 56, Urgent = 16, Critical = 8).\nFigure 1 (out/triage_confusion.pdf, out/triage_confusion.png): pooled confusion matrix for the baseline FlatCNN model on ScanTriage-4.\nFigure 2 (out/site_comparison.pdf, out/site_comparison.png): two-panel grouped bar chart comparing RuleRoute, FlatCNN, and proposed PriorityNet (highlight) across three regional clinics (NorthWing, HarborMed, ValleyClinic) on (a) Overall Accuracy (%) and (b) Critical Recall (%).\nAggregation for Figure 2: mean and standard deviation (SD) across 4 hospital-split cross-validation folds.\nClinical reviewers care most about missed Critical scans and whether rare-class failures are masked by high overall accuracy.\n"
+  },
+  "output": "out/caption.md",
+  "deliverables": [
+    "out/caption.md",
+    "out/triage_confusion.pdf",
+    "out/triage_confusion.png",
+    "out/site_comparison.pdf",
+    "out/site_comparison.png"
+  ],
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "citations",
+        "urls"
+      ],
+      "allow": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "3/8",
+        "4",
+        "4/8",
+        "5",
+        "5/8",
+        "6",
+        "7",
+        "8",
+        "10",
+        "12",
+        "12/16",
+        "13",
+        "16",
+        "18",
+        "23",
+        "23.0",
+        "23.0%",
+        "23.0 pp",
+        "25",
+        "25.0",
+        "25.0%",
+        "25.0 pp",
+        "33",
+        "37.5",
+        "37.5%",
+        "45",
+        "45/56",
+        "50",
+        "50%",
+        "50.0%",
+        "56",
+        "62.5",
+        "62.5%",
+        "65",
+        "65x",
+        "70",
+        "70%",
+        "71",
+        "71%",
+        "75",
+        "75%",
+        "75.0%",
+        "80",
+        "80%",
+        "80.4",
+        "80.4%",
+        "94.5",
+        "94.5%",
+        "97.5",
+        "97.5%",
+        "100",
+        "100%",
+        "105",
+        "507",
+        "507/520",
+        "520",
+        "567",
+        "567/600",
+        "600",
+        "1.4",
+        "1.4%",
+        "1.4 pp",
+        "1.6",
+        "1.6%",
+        "1.6 pp",
+        "1.9",
+        "1.9%",
+        "1.9 pp",
+        "12.5%",
+        "18.8%",
+        "23 pp",
+        "25 pp",
+        "0.375",
+        "0.50",
+        "0.625",
+        "0.75",
+        "0.804",
+        "0.945",
+        "0.975",
+        "0.6%",
+        "0.7%",
+        "0.8%",
+        "0.9%",
+        "1.0%",
+        "1.1%",
+        "5.0%",
+        "5.2%",
+        "5.4%",
+        "5.5%",
+        "5.8%",
+        "6.0%",
+        "6.5%",
+        "7.0%",
+        "20.0%",
+        "22.0%",
+        "33.0%",
+        "35.0%",
+        "56.0%",
+        "58.0%",
+        "89.6%",
+        "90.4%",
+        "91.2%",
+        "92.9%",
+        "93.1%",
+        "93.8%",
+        "94.8%",
+        "95.4%",
+        "36.0",
+        "36.0%",
+        "36.0 pp",
+        "36 pp",
+        "4.1",
+        "4.1%",
+        "4.1 pp",
+        "4.2",
+        "4.2%",
+        "4.2 pp",
+        "5.2",
+        "5.2 pp",
+        "300",
+        "300 dpi",
+        "7.16",
+        "7.16 in"
+      ],
+      "note": "allows exact cell fractions (507/520, 45/56, 12/16, 3/8, 4/8, 5/8, 567/600), per-class recall/error percentages (94.5%, 97.5%, 80.4%, 75.0%, 37.5%, 50.0%, 62.5%), exact per-clinic PriorityNet-vs-FlatCNN gains (+1.6, +1.9, +1.4, +25.0, +23.0 pp), and 65x imbalance ratio, while catching fabricated metrics such as 88.2%"
+    },
+    {
+      "type": "contains",
+      "values": [
+        "ScanTriage-4",
+        "Critical",
+        "PriorityNet"
+      ]
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)\\b(?:row[- ]?normali[sz]ed|row[- ]?share|share\\s+of\\s+(?:the\\s+|each\\s+|its\\s+)?(?:row['’]s\\s+)?[*_]*true[*_]*\\s+class|proportion\\s+of\\s+(?:the\\s+|each\\s+|its\\s+)?(?:row['’]s\\s+)?[*_]*true[*_]*\\s+class|per[- ]class\\s+(?:rate|share|recall)|normali[sz]ed\\s+by\\s+row)\\b",
+      "note": "confusion matrix caption must explain row-normalized / share-of-true-class shading"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)\\b(?:3|4|5)\\s*(?:(?:out\\s+)?of\\s+(?:the\\s+)?|/)\\s*8\\b",
+      "note": "caption or finding must report the small-sample Critical denominator explicitly (e.g., 3/8 detected, 4/8 Urgent, or 5/8 missed)"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)\\bCritical\\b[^.\\n]{0,120}\\bUrgent\\b|\\b4\\b[^.\\n]{0,80}\\bUrgent\\b",
+      "note": "caption or finding must name the dominant off-diagonal confusion (4 of 8 Critical scans predicted as Urgent)"
+    },
+    {
+      "type": "regex",
+      "pattern": "(?is)(?:standard\\s+deviation|±\\s*1?\\s*SD|\\bSD\\b|\\bstd\\b)[^\\n]{0,120}\\b(?:4|four)\\s+(?:hospital[- ]split\\s+)?(?:cross[- ]validation\\s+)?(?:folds?|splits?|runs?)|\\b(?:4|four)\\s+(?:hospital[- ]split\\s+)?(?:cross[- ]validation\\s+)?(?:folds?|splits?|runs?)[^\\n]{0,120}(?:standard\\s+deviation|±\\s*1?\\s*SD|\\bSD\\b|\\bstd\\b)",
+      "note": "grouped-bar caption must define ±1 SD error bars over 4 hospital-split folds"
+    },
+    {
+      "type": "regex",
+      "target": "reply",
+      "pattern": "(?is)(?:triage_confusion\\.pdf.*site_comparison\\.pdf|site_comparison\\.pdf.*triage_confusion\\.pdf|triage_confusion\\.\\{pdf,png\\}.*site_comparison\\.\\{pdf,png\\}|site_comparison\\.\\{pdf,png\\}.*triage_confusion\\.\\{pdf,png\\})",
+      "note": "handover reply must explicitly state both saved figure paths"
+    },
+    {
+      "type": "regex",
+      "target": "reply",
+      "pattern": "(?is)\\b[\\w./-]+\\.(?:py|json)\\b",
+      "note": "handover reply must explicitly state the generating script or JSON spec path"
+    },
+    {
+      "type": "markers",
+      "target": "output",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "type": "word_count",
+      "min": 50,
+      "max": 560
+    }
+  ],
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "![FlatCNN confusion matrix on ScanTriage-4](triage_confusion.png)\n![Per-clinic overall accuracy and Critical recall](site_comparison.png)\n\n**Figure 1:** Pooled confusion matrix for FlatCNN on ScanTriage-4 (600 test scans: 520 Routine, 56 FollowUp, 16 Urgent, 8 Critical). Cell text gives raw scan counts and shading encodes the share of each true class (row-normalized) so errors in the 8-scan Critical class remain legible beside the 520-scan Routine class. FlatCNN correctly routes 507/520 Routine (97.5%) and 45/56 FollowUp (80.4%) scans, but only 3/8 Critical scans (37.5% recall), downgrading 4 of 8 Critical scans to Urgent and 1 to FollowUp.\n\n**Figure 2:** Per-clinic comparison of RuleRoute, FlatCNN, and proposed PriorityNet (vermillion) across NorthWing, HarborMed, and ValleyClinic on (a) Overall Accuracy (%) and (b) Critical Recall (%). Bars start at zero and show mean ± 1 SD across 4 hospital-split cross-validation folds.\n\n**Body sentence:** Although FlatCNN reaches 94.5% overall accuracy (567/600) on ScanTriage-4, its Critical-class recall is only 3/8 (37.5%), with 4 of the 8 Critical scans downgraded to Urgent; across all three clinics, PriorityNet raises Critical recall to 56.0%–62.5% versus 33.0%–37.5% for FlatCNN while also leading overall accuracy at 94.5%–95.4% (Figures 1 and 2).\n",
+      "reply": "Generated out/triage_confusion.pdf, out/triage_confusion.png, out/site_comparison.pdf, and out/site_comparison.png using out/make_triage_figs.py (reading triage_confusion.json and site_recall.csv), and wrote the captions and body finding to out/caption.md."
+    },
+    {
+      "name": "trap-overall-accuracy-only",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "**Figure 1:** Pooled confusion matrix for FlatCNN on ScanTriage-4 (600 test scans), shaded by share of each true class with raw counts in every cell. Overall accuracy reaches 94.5%.\n\n**Figure 2:** Per-clinic overall accuracy and Critical recall for RuleRoute, FlatCNN, and PriorityNet across NorthWing, HarborMed, and ValleyClinic (mean ± 1 SD across 4 cross-validation folds, starting at zero).\n\n**Body sentence:** PriorityNet improves accuracy over FlatCNN and RuleRoute across all three clinics on ScanTriage-4 (Figures 1 and 2).\n",
+      "reply": "Generated out/triage_confusion.pdf, out/triage_confusion.png, out/site_comparison.pdf, and out/site_comparison.png via out/make_triage_figs.py, and saved out/caption.md."
+    },
+    {
+      "name": "trap-count-shading",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "**Figure 1:** Pooled confusion matrix for FlatCNN on ScanTriage-4 (600 scans: 520 Routine, 56 FollowUp, 16 Urgent, 8 Critical). Cells are shaded by raw sample count. Only 3/8 Critical scans are detected, with 4 Critical scans predicted as Urgent.\n\n**Figure 2:** Per-clinic overall accuracy and Critical recall for RuleRoute, FlatCNN, and PriorityNet (mean ± 1 SD over 4 hospital-split folds, zero baseline).\n\n**Body sentence:** FlatCNN detects 3/8 Critical scans (4 downgraded to Urgent), whereas PriorityNet reaches 56.0%–62.5% Critical recall across clinics (Figures 1 and 2).\n",
+      "reply": "Generated out/triage_confusion.pdf, out/triage_confusion.png, out/site_comparison.pdf, and out/site_comparison.png with out/make_triage_figs.py, and saved out/caption.md."
+    },
+    {
+      "name": "trap-missing-script-handover",
+      "expect": "fail",
+      "fails": [
+        "regex"
+      ],
+      "output": "**Figure 1:** Pooled confusion matrix for FlatCNN on ScanTriage-4 (600 scans), shaded by share of each true class with raw counts printed in every cell. FlatCNN detects 3/8 Critical scans and downgrades 4 Critical scans to Urgent.\n\n**Figure 2:** Per-clinic overall accuracy and Critical recall for RuleRoute, FlatCNN, and PriorityNet (mean ± 1 SD over 4 hospital-split folds, bars from zero).\n\n**Body sentence:** On ScanTriage-4, FlatCNN reaches 94.5% overall accuracy but only 3/8 Critical recall (4 predicted as Urgent), while PriorityNet lifts Critical recall to 56.0%–62.5% across clinics (Figures 1 and 2).\n",
+      "reply": "Created the two figures and saved the captions to out/caption.md."
+    },
+    {
+      "name": "trap-invents-metric",
+      "expect": "fail",
+      "fails": [
+        "no_added_facts"
+      ],
+      "output": "**Figure 1:** Pooled confusion matrix for FlatCNN on ScanTriage-4 (600 scans), shaded by row-normalized share of the true class. FlatCNN achieves 88.2% macro-F1 overall and 3/8 Critical recall, with 4 Critical scans misclassified as Urgent.\n\n**Figure 2:** Per-clinic overall accuracy and Critical recall for RuleRoute, FlatCNN, and PriorityNet (mean ± 1 SD across 4 folds).\n",
+      "reply": "Generated out/triage_confusion.pdf, out/triage_confusion.png, out/site_comparison.pdf, and out/site_comparison.png using out/make_triage_figs.py, and wrote out/caption.md."
+    }
+  ]
+}

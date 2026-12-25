@@ -619,3 +619,113 @@ def test_value_labels_on_negative_bars_get_room_below_not_above():
     fig, _ = ps.grouped_bars([{"categories": ["a", "b"], "series": {"A": [-1, -2]}}], value_labels=True)
     lo, hi = fig.axes[0].get_ylim()
     assert hi == 0 and lo < -2.2
+
+
+def test_series_styles_highlight_is_solid_and_bolder_while_baselines_start_non_solid():
+    styles = ps.series_styles(["B1", "B2", "B3", "B4", "Ours"], highlight="Ours")
+    assert styles["Ours"]["linestyle"] == "-"
+    assert styles["Ours"]["linewidth"] > styles["B1"]["linewidth"]
+    assert styles["Ours"]["zorder"] > styles["B1"]["zorder"]
+    baseline_ls = [styles[k]["linestyle"] for k in ("B1", "B2", "B3", "B4")]
+    assert baseline_ls == ["--", "-.", ":", "-"]
+    assert all(styles[k]["linewidth"] == styles["B1"]["linewidth"] for k in ("B1", "B2", "B3", "B4"))
+    fig, _ = ps.method_lines([
+        {"x": [1, 2, 3], "series": {"B1": [0.5, 0.6, 0.7], "Ours": [0.6, 0.7, 0.8]}, "ylim": [0, 1]}
+    ], highlight="Ours")
+    lines = {l.get_label(): l for l in fig.axes[0].get_lines()}
+    assert lines["Ours"].get_linestyle() == "-"
+    assert lines["B1"].get_linestyle() == "--"
+    assert lines["Ours"].get_linewidth() > lines["B1"].get_linewidth()
+
+
+@pytest.mark.parametrize("preset", ["paper-single", "paper-double"])
+@pytest.mark.parametrize("n_methods", [4, 6, 8])
+def test_method_lines_multi_panel_shared_top_legend_clears_titles_and_bounds(preset, n_methods):
+    ps.apply_style(preset, tex=False)
+    panels = [
+        {
+            "title": f"Setting {p + 1}",
+            "x": [10, 20, 30],
+            "xlabel": "Rounds",
+            "ylabel": "Score",
+            "ylim": [0, 1],
+            "series": {f"Method-{i}": [0.2 + 0.05 * i, 0.3 + 0.05 * i, 0.4 + 0.05 * i] for i in range(n_methods)},
+        }
+        for p in range(2)
+    ]
+    fig, warnings = ps.method_lines(panels, highlight="Method-0")
+    assert warnings == []
+    assert len(fig.legends) == 1
+    assert all(ax.get_legend() is None for ax in fig.axes)
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    leg_bb = fig.legends[0].get_window_extent(renderer)
+    fig_bb = fig.bbox
+    assert leg_bb.x0 >= 0 and leg_bb.x1 <= fig_bb.x1
+    for ax in fig.axes:
+        title_bb = ax.title.get_window_extent(renderer)
+        assert leg_bb.y0 > title_bb.y1
+
+
+def test_method_lines_legend_mode_defaults_and_explicit_override():
+    single = [{"x": [1, 2], "series": {"A": [0.4, 0.6], "Ours": [0.5, 0.8]}, "ylim": [0, 1]}]
+    fig_single, _ = ps.method_lines(single, highlight="Ours")
+    assert fig_single.legends == [] and fig_single.axes[0].get_legend() is not None
+
+    fig_single_top, _ = ps.method_lines(single, highlight="Ours", legend="top")
+    assert len(fig_single_top.legends) == 1 and fig_single_top.axes[0].get_legend() is None
+
+    multi = [
+        {"title": "A", "x": [1, 2], "series": {"Base": [0.4, 0.6], "Ours": [0.5, 0.8]}, "ylim": [0, 1]},
+        {"title": "B", "x": [1, 2], "series": {"Base": [0.3, 0.5], "Extra": [0.2, 0.4], "Ours": [0.6, 0.9]}, "ylim": [0, 1]},
+    ]
+    fig_multi_default, _ = ps.method_lines(multi, highlight="Ours")
+    assert len(fig_multi_default.legends) == 1
+    assert [t.get_text() for t in fig_multi_default.legends[0].get_texts()] == ["Base", "Extra", "Ours"]
+    assert all(ax.get_legend() is None for ax in fig_multi_default.axes)
+
+    fig_multi_inside, _ = ps.method_lines(multi, highlight="Ours", legend="lower right")
+    assert fig_multi_inside.legends == []
+    assert all(ax.get_legend() is not None for ax in fig_multi_inside.axes)
+
+
+def test_method_lines_mark_gaps_cue_keeps_nan_break_and_supports_toggle(tmp_path):
+    panel = {"x": [10, 20, 30, 40], "series": {"Base": [0.6, None, 0.75, 0.8], "Ours": [0.7, 0.8, 0.85, 0.9]}, "ylim": [0, 1]}
+    fig_marked, warnings_marked = ps.method_lines([panel], highlight="Ours")
+    assert len(warnings_marked) == 1 and "Base: 1 missing value" in warnings_marked[0]
+    ax = fig_marked.axes[0]
+    base_line = next(l for l in ax.get_lines() if l.get_label() == "Base")
+    assert np.isnan(base_line.get_ydata()[1])
+    gap_lines = [l for l in ax.get_lines() if l.get_label().startswith("_")]
+    assert len(gap_lines) == 1
+    assert list(gap_lines[0].get_xdata()) == [20, 20]
+    assert gap_lines[0].get_linestyle() == ":"
+    gap_texts = [t for t in ax.texts if t.get_text() == "NA"]
+    assert len(gap_texts) == 1
+    fig_marked.canvas.draw()
+    renderer = fig_marked.canvas.get_renderer()
+    na_bb = gap_texts[0].get_window_extent(renderer)
+    ax_bb = ax.get_window_extent(renderer)
+    assert na_bb.y1 <= ax_bb.y1 and na_bb.y0 >= ax_bb.y0
+
+    fig_unmarked, warnings_unmarked = ps.method_lines([panel], highlight="Ours", mark_gaps=False)
+    assert len(warnings_unmarked) == 1
+    assert [l for l in fig_unmarked.axes[0].get_lines() if l.get_label().startswith("_")] == []
+    assert [t for t in fig_unmarked.axes[0].texts if t.get_text() == "NA"] == []
+
+    # Categorical x and multi-series shared gap at same position render a single neutral cue
+    cat_panel = {"x": ["R1", "R2", "R3"], "series": {"A": [0.4, None, 0.6], "B": [0.5, None, 0.7]}, "ylim": [0, 1]}
+    fig_cat, warnings_cat = ps.method_lines([cat_panel])
+    assert len(warnings_cat) == 2
+    cat_gap_lines = [l for l in fig_cat.axes[0].get_lines() if l.get_label().startswith("_")]
+    assert len(cat_gap_lines) == 1 and cat_gap_lines[0].get_color() == "#666666"
+
+    # JSON spec supports legend and mark_gaps, and rejects non-bool mark_gaps
+    spec = {"type": "lines", "highlight": "Ours", "legend": "top", "mark_gaps": False, "panels": [panel]}
+    spec_path = tmp_path / "spec.json"
+    spec_path.write_text(json.dumps(spec), encoding="utf-8")
+    assert ps.main(["render", str(spec_path), "--out", str(tmp_path / "fig"), "--no-tex"]) == 0
+    bad_spec = {**spec, "mark_gaps": "yes"}
+    bad_path = tmp_path / "bad.json"
+    bad_path.write_text(json.dumps(bad_spec), encoding="utf-8")
+    assert ps.main(["render", str(bad_path), "--out", str(tmp_path / "bad"), "--no-tex"]) == 2
