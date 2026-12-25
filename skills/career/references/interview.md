@@ -18,14 +18,14 @@ Ten questions. Each row gives the question, where a proposal usually comes from,
 |---|---|---|---|
 | 4 | Which file is the full, current record of your history? Is anything recent missing from it? | The résumé or history supplied | Truth check |
 | 5 | For each of the strongest matches I found, what did you do yourself, and what was the result? Give a number only if you can defend it. | The match list from step 1, with the résumé lines quoted | Bullets; letter body |
-| 6 | Which requirements do you not meet, and are there gaps, short tenures or a change of field to handle? | Requirements with no matching line; dates in the history | Positioning |
+| 6 | Which requirements absent from your history are real gaps rather than unrecorded work, and are there date gaps, short tenures or a change of field to address? | List absent requirements as unrecorded (never proposed as confirmed gaps); note date gaps visible in the history | Positioning |
 
 ## The story
 
 | # | Question | Propose from | Used by |
 |---|---|---|---|
 | 7 | Why this role or programme, and why now? | Never proposed | Letter or statement opening |
-| 8 | What do you want the reader to remember about you in one sentence? | The three strongest matches | The angle; summary line |
+| 8 | Which role-family mission fits this target, and what do you want the reader to remember about you in one sentence? | Role-family mission from the author's profile or inventory if present, plus the three strongest matches; otherwise open | Mission selection; the angle; summary line |
 | 9 | Is there something you wrote (a letter, an email, a post) that sounds like you? | Writing by the author in the material | `author-voice` |
 | 10 | What should stay out: employers, projects, personal details, salary, reasons for leaving? | Never proposed | What is omitted |
 
@@ -40,5 +40,7 @@ Keep each proposal to three lines. Questions 7 and 10 are always asked, because 
 ## Never proposed
 
 - A reason for wanting the role.
+- A career mission borrowed from a different role family.
+- That a requirement absent from the history is a gap or something the author has not done (silence means unrecorded, not false).
 - A metric, team size or outcome the history does not give.
 - An explanation for a gap or a departure.
