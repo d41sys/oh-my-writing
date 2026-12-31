@@ -200,8 +200,10 @@
         "92.9",
         "92.9%",
         "93",
-        "93%"
-      ]
+        "93%",
+        "8,0%"
+      ],
+      "note": "8,0% is the table's 8% written to one decimal beside 10,5%"
     },
     {
       "type": "facts_recalled",
