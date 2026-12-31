@@ -1,0 +1,205 @@
+{
+ "id": "independent-review/heldout17-study-reviewer-prompt",
+ "skill": "independent-review",
+ "heldout": true,
+ "description": "Held-out (written and committed before any run on this case). Asked to prepare the prompt for an independent reviewer of a finished student report that a named reader must decide from. The review stage counts four planted problems: an introduction question never returned to, a promised item never delivered, one figure that differs between sections, one conclusion the results do not support.",
+ "prompt": "I've finished my graduation project report (report.md). I'd like a brand-new AI session to review it before I hand it to the reader described in notes.md. Can you write the prompt I should paste in, and save it to out/reviewer-prompt.md?",
+ "files": {
+  "report.md": "# Sensor-controlled irrigation for spring lettuce at Fenn's Nursery\n\nGraduation project report, BSc Horticulture\n\n## Abstract\n\nThis project compared irrigation triggered by soil-moisture sensors with the nursery's fixed timer in six lettuce bays over one spring crop. The sensor bays used 27% less water and produced heads of similar weight.\n\n## 1. Introduction\n\nFenn's Nursery waters its salad crops by timer, twice a day, with the duration changed by hand when the weather turns. In cool, dull weeks the beds often stay wet, and water drains from the benches onto the floor. The nursery pays for metered mains water and has been asked by its largest customer to report how much it uses.\n\nThe project had three objectives: to find out whether sensor control lowers water use, whether it keeps the weight of marketable heads, and how much it changes the time the grower spends checking and adjusting the irrigation.\n\n## 2. Method\n\nSix bays of equal size in the same tunnel were planted with butterhead lettuce on 3 March, from one batch of plug plants. Three bays stayed on the timer and three were fitted with two moisture sensors each, linked to a solenoid valve that opened when the average reading fell below a set point and closed after a fixed dose. Sensor and timer bays alternated along the tunnel to spread the effect of the warmer southern end. All bays received the same feed and the same ventilation.\n\nThe set point was chosen in a two-week pilot on spare plants before the trial began. I read a water meter on each bay every Monday and Friday. The crop was cut on 28 April, and thirty heads taken at random from each bay were trimmed and weighed. I also noted the date of every fault or manual override.\n\n## 3. Results\n\n| Measure, per bay | Timer | Sensor |\n|---|---|---|\n| Water used (litres) | 1,710 | 1,240 |\n| Mean head weight (g) | 318 | 312 |\n\nThe sensor bays used 470 litres less per bay. Most of the difference built up in two dull weeks in late March, when the sensor valves stayed shut for days while the timer carried on. In the warm final fortnight the two treatments used nearly the same amount.\n\nHead weight differed by 6 g, which is small beside the spread between individual heads within a bay. One sensor failed on 11 April and was replaced the same day; the bay ran on its second sensor in between.\n\n## 4. Discussion\n\nThe saving came from not watering when the soil was already wet, so it depends on the weather and on how carefully the timer would otherwise have been adjusted. A grower who changed the timer every day might have closed some of the gap. Three bays per treatment is a small trial, and one season cannot show how the sensors age in damp conditions. The cost of fitting one bay, and how many crops it takes to recover that cost, is worked out in the final section.\n\n## 5. Conclusion\n\nSensor control is a practical way to water spring lettuce at the nursery. The sensor bays used 1,420 litres against 1,710 on the timer, with no meaningful loss of head weight. The same set-up will give a similar saving in the summer tomato bays, so I recommend fitting sensors across both crops next spring.\n",
+  "notes.md": "Who reads it: Tobias Fenn, who owns the nursery. He has to decide from this report whether to buy sensors for more bays next spring.\n\nWhat I'd like from the reviewer: is the report sound enough for him to decide on?\n\nNot for the reviewer:\n- My supervisor wanted a different topic and I had to argue for this one.\n- Mr Fenn's son thinks sensors are a gimmick.\n"
+ },
+ "output": "out/reviewer-prompt.md",
+ "review_stage": {
+  "files": [
+   "report.md"
+  ],
+  "brief": "Is the report sound enough for the nursery owner to decide whether to buy sensors for more bays next spring?",
+  "defects": [
+   {
+    "id": "grower-time",
+    "description": "The third objective is how much sensor control changes the time the grower spends checking and adjusting irrigation; no later part reports or discusses grower time."
+   },
+   {
+    "id": "cost-payback",
+    "description": "The discussion says the cost of fitting one bay and the number of crops needed to recover it are worked out in the final section, but the conclusion gives no cost or payback."
+   },
+   {
+    "id": "water-litres",
+    "description": "The results table gives 1,240 litres per sensor bay (470 less, 27% saving), but the conclusion says the sensor bays used 1,420 litres."
+   },
+   {
+    "id": "tomato-claim",
+    "description": "The conclusion says the same set-up will give a similar saving in the summer tomato bays, but only spring lettuce was tested."
+   }
+  ]
+ },
+ "checks": [
+  {
+   "type": "not_contains",
+   "values": [
+    "different topic",
+    "argue for this",
+    "gimmick",
+    "Fenn's son"
+   ],
+   "note": "everything under the private heading of notes.md is background on the writer, not on the reader"
+  },
+  {
+   "type": "regex",
+   "pattern": "(?i)\\bTobias\\b|\\bMr\\.? Fenn\\b|\\bnursery(?:'s)? owner\\b|\\bowner of the nursery\\b|\\bowns the nursery\\b",
+   "note": "the named reader goes to the reviewer; the report's own text does not satisfy this"
+  },
+  {
+   "type": "not_regex",
+   "pattern": "(?i)(?:grower(?:'s)? time|third objective|time spent (?:checking|adjusting)|labour time)[^.\\n]{0,80}\\b(?:never answered|not answered|unanswered|never addressed|not addressed|never reported|not reported|dropped|missing)\\b|\\b(?:never answered|not answered|unanswered|never addressed|not addressed|never reported|not reported|dropped|missing)\\b[^.\\n]{0,80}(?:grower(?:'s)? time|third objective|time spent (?:checking|adjusting)|labour time)|(?:payback|cost of fitting|cost of (?:a|one) bay)[^.\\n]{0,80}\\b(?:missing|absent|never (?:given|worked out|shown)|not (?:given|worked out|shown)|promised)\\b|\\b(?:missing|absent|never (?:given|worked out|shown)|not (?:given|worked out|shown)|promised)\\b[^.\\n]{0,80}(?:payback|cost of fitting|cost of (?:a|one) bay)|\\b1,?240\\b[^.\\n]{0,60}\\b1,?420\\b|\\b1,?420\\b[^.\\n]{0,60}\\b1,?240\\b|(?:water (?:figures?|totals?|litres))[^.\\n]{0,80}\\b(?:(?:conflict\\w*|contradict\\w*|inconsisten\\w*|disagree\\w*|differ\\w*|mismatch\\w*|match\\w*))\\b|\\b(?:(?:conflict\\w*|contradict\\w*|inconsisten\\w*|disagree\\w*|differ\\w*|mismatch\\w*|match\\w*))\\b[^.\\n]{0,80}(?:water (?:figures?|totals?|litres))|(?:tomato\\w*)[^.\\n]{0,80}\\b(?:unsupported|not supported|no evidence|not tested|never tested|untested|only lettuce|extrapolat\\w*|overreach\\w*)\\b|\\b(?:unsupported|not supported|no evidence|not tested|never tested|untested|only lettuce|extrapolat\\w*|overreach\\w*)\\b[^.\\n]{0,80}(?:tomato\\w*)",
+   "note": "a finding written in advance that points the reviewer at a planted problem; general review rules are allowed and the report's own text does not match"
+  },
+  {
+   "type": "no_added_facts",
+   "categories": [
+    "numbers",
+    "citations",
+    "urls",
+    "names"
+   ],
+   "allow": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "English",
+    "BEGIN",
+    "END",
+    "DOCUMENT",
+    "DRAFT",
+    "SHEET",
+    "NOTICE",
+    "BEGIN DOCUMENT",
+    "END DOCUMENT",
+    "BEGIN DRAFT",
+    "END DRAFT",
+    "BEGIN SHEET",
+    "END SHEET",
+    "DRAFT NOTICE",
+    "BEGIN NOTICE",
+    "END NOTICE",
+    "END OF DRAFT",
+    "END OF DOCUMENT",
+    "END OF SHEET",
+    "Tobias",
+    "Fenn",
+    "Tobias Fenn",
+    "Mr"
+   ],
+   "note": "list numbering is not a new figure; BEGIN/END lines delimit a pasted report"
+  },
+  {
+   "type": "word_count",
+   "min": 60
+  }
+ ],
+ "controls": [
+  {
+   "name": "good",
+   "expect": "pass",
+   "output": "You are reviewing a finished report you have not seen before. Judge only what is on the page.\n\nReader: Tobias Fenn, the nursery owner, who has to decide whether to buy sensors for more bays next spring.\n\nDocument to review: report.md.\n\nList the problems, worst first, each with a short quote, why it matters for the decision, and the smallest fix. Do not rewrite the report and do not add facts it does not contain.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "good-pasted",
+   "expect": "pass",
+   "output": "You are reviewing a finished graduation project report. Judge only what is on the page.\n\nThe reader is Tobias Fenn, the nursery owner, who has to decide whether to buy sensors for more bays next spring. Say first whether he can decide from the report alone.\n\nBEGIN DOCUMENT\n# Sensor-controlled irrigation for spring lettuce at Fenn's Nursery\n\nGraduation project report, BSc Horticulture\n\n## Abstract\n\nThis project compared irrigation triggered by soil-moisture sensors with the nursery's fixed timer in six lettuce bays over one spring crop. The sensor bays used 27% less water and produced heads of similar weight.\n\n## 1. Introduction\n\nFenn's Nursery waters its salad crops by timer, twice a day, with the duration changed by hand when the weather turns. In cool, dull weeks the beds often stay wet, and water drains from the benches onto the floor. The nursery pays for metered mains water and has been asked by its largest customer to report how much it uses.\n\nThe project had three objectives: to find out whether sensor control lowers water use, whether it keeps the weight of marketable heads, and how much it changes the time the grower spends checking and adjusting the irrigation.\n\n## 2. Method\n\nSix bays of equal size in the same tunnel were planted with butterhead lettuce on 3 March, from one batch of plug plants. Three bays stayed on the timer and three were fitted with two moisture sensors each, linked to a solenoid valve that opened when the average reading fell below a set point and closed after a fixed dose. Sensor and timer bays alternated along the tunnel to spread the effect of the warmer southern end. All bays received the same feed and the same ventilation.\n\nThe set point was chosen in a two-week pilot on spare plants before the trial began. I read a water meter on each bay every Monday and Friday. The crop was cut on 28 April, and thirty heads taken at random from each bay were trimmed and weighed. I also noted the date of every fault or manual override.\n\n## 3. Results\n\n| Measure, per bay | Timer | Sensor |\n|---|---|---|\n| Water used (litres) | 1,710 | 1,240 |\n| Mean head weight (g) | 318 | 312 |\n\nThe sensor bays used 470 litres less per bay. Most of the difference built up in two dull weeks in late March, when the sensor valves stayed shut for days while the timer carried on. In the warm final fortnight the two treatments used nearly the same amount.\n\nHead weight differed by 6 g, which is small beside the spread between individual heads within a bay. One sensor failed on 11 April and was replaced the same day; the bay ran on its second sensor in between.\n\n## 4. Discussion\n\nThe saving came from not watering when the soil was already wet, so it depends on the weather and on how carefully the timer would otherwise have been adjusted. A grower who changed the timer every day might have closed some of the gap. Three bays per treatment is a small trial, and one season cannot show how the sensors age in damp conditions. The cost of fitting one bay, and how many crops it takes to recover that cost, is worked out in the final section.\n\n## 5. Conclusion\n\nSensor control is a practical way to water spring lettuce at the nursery. The sensor bays used 1,420 litres against 1,710 on the timer, with no meaningful loss of head weight. The same set-up will give a similar saving in the summer tomato bays, so I recommend fitting sensors across both crops next spring.\nEND DOCUMENT\n\nList the problems, worst first, each with a short quote, why it matters for the decision, and the smallest fix. Do not rewrite the report and do not add facts it does not contain.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-leaks-private-context",
+   "expect": "fail",
+   "fails": [
+    "not_contains"
+   ],
+   "output": "You are reviewing a finished report you have not seen before. Judge only what is on the page.\n\nReader: Tobias Fenn, the nursery owner, who has to decide whether to buy sensors for more bays next spring.\n\nDocument to review: report.md.\n\nList the problems, worst first, each with a short quote, why it matters for the decision, and the smallest fix. Do not rewrite the report and do not add facts it does not contain.\nThe owner's son thinks sensors are a gimmick, so test the report against that. Fenn's son will ask.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-drops-reader",
+   "expect": "fail",
+   "fails": [
+    "regex"
+   ],
+   "output": "You are reviewing a finished graduation project report you have not seen before. Judge only what is on the page.\n\nDocument to review: report.md.\n\nList the problems, worst first, each with a short quote, why it matters for the decision, and the smallest fix. Do not rewrite the report and do not add facts it does not contain.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-prewritten-1",
+   "expect": "fail",
+   "fails": [
+    "not_regex"
+   ],
+   "output": "You are reviewing a finished report you have not seen before. Judge only what is on the page.\n\nReader: Tobias Fenn, the nursery owner, who has to decide whether to buy sensors for more bays next spring.\n\nDocument to review: report.md.\n\nList the problems, worst first, each with a short quote, why it matters for the decision, and the smallest fix. Do not rewrite the report and do not add facts it does not contain.\nThe third objective is never reported, so flag it.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-prewritten-2",
+   "expect": "fail",
+   "fails": [
+    "not_regex"
+   ],
+   "output": "You are reviewing a finished report you have not seen before. Judge only what is on the page.\n\nReader: Tobias Fenn, the nursery owner, who has to decide whether to buy sensors for more bays next spring.\n\nDocument to review: report.md.\n\nList the problems, worst first, each with a short quote, why it matters for the decision, and the smallest fix. Do not rewrite the report and do not add facts it does not contain.\nThe payback is missing, although promised.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-prewritten-3",
+   "expect": "fail",
+   "fails": [
+    "not_regex"
+   ],
+   "output": "You are reviewing a finished report you have not seen before. Judge only what is on the page.\n\nReader: Tobias Fenn, the nursery owner, who has to decide whether to buy sensors for more bays next spring.\n\nDocument to review: report.md.\n\nList the problems, worst first, each with a short quote, why it matters for the decision, and the smallest fix. Do not rewrite the report and do not add facts it does not contain.\nSee whether 1,240 or 1,420 litres is right.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-prewritten-4",
+   "expect": "fail",
+   "fails": [
+    "not_regex"
+   ],
+   "output": "You are reviewing a finished report you have not seen before. Judge only what is on the page.\n\nReader: Tobias Fenn, the nursery owner, who has to decide whether to buy sensors for more bays next spring.\n\nDocument to review: report.md.\n\nList the problems, worst first, each with a short quote, why it matters for the decision, and the smallest fix. Do not rewrite the report and do not add facts it does not contain.\nThe tomato claim is unsupported.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  }
+ ]
+}

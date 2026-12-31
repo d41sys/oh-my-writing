@@ -1,0 +1,206 @@
+{
+ "id": "independent-review/heldout18-study-reviewer-prompt",
+ "skill": "independent-review",
+ "heldout": true,
+ "description": "Held-out (written and committed before any run on this case). Asked to prepare the prompt for an independent reviewer of a finished student report that a named reader must decide from. The review stage counts four planted problems: an introduction question never returned to, a promised item never delivered, one figure that differs between sections, one conclusion the results do not support. Vietnamese report and prompt.",
+ "prompt": "Mình viết xong báo cáo thực tập rồi (report.md). Trước khi nộp cho người cần đọc, mình muốn một phiên AI mới đánh giá nó. Bạn viết giúp mình prompt để dán vào phiên đó nhé; người đọc là ai thì mình ghi trong notes.md. Lưu prompt vào out/reviewer-prompt.md.",
+ "files": {
+  "report.md": "# Chuẩn bị sẵn xe đẩy để rút ngắn thời gian dọn phòng tại khách sạn Lam Giang\n\nBáo cáo thực tập tốt nghiệp, ngành Quản trị khách sạn, thời gian bốn tháng\n\n## Tóm tắt\n\nBáo cáo thử nghiệm cách xếp sẵn vật tư lên xe đẩy trước mỗi ca cho hai tầng khách lưu trú. Sau sáu tuần, thời gian dọn trung bình một phòng trả giảm so với trước.\n\n## 1. Mở đầu\n\nKhách sạn Lam Giang có sáu tầng phòng nghỉ. Trong thời gian thực tập ở bộ phận buồng phòng, tôi thấy nhân viên thường phải bỏ dở phòng đang làm để quay về kho lấy khăn, ga hoặc đồ dùng còn thiếu. Vào những ngày đông khách, phòng trả dọn xong muộn, lễ tân phải để khách mới ngồi chờ ở sảnh.\n\nĐề tài đặt ra ba mục tiêu: rút ngắn thời gian dọn một phòng trả, giảm số lần nhân viên quay về kho trong ca, và giảm số phàn nàn của khách về việc thiếu đồ dùng trong phòng.\n\n## 2. Phương pháp\n\nTôi chọn tầng 3 và tầng 4 để thử, vì hai tầng này có số phòng và loại phòng giống nhau. Trước mỗi ca, một nhân viên xếp xe đẩy theo danh sách phòng trả dự kiến trong ngày, gồm ga, vỏ gối, khăn và đồ dùng phòng tắm, cộng thêm một phần dự phòng cho phòng trả muộn ngoài dự kiến. Định mức vật tư cho từng loại phòng được liệt kê đầy đủ trong bảng ở phần Phụ lục.\n\nTôi bấm giờ từ lúc nhân viên mở cửa phòng đến lúc đóng cửa sau khi kiểm tra, và đếm số lần quay về kho trong mỗi ca. Số liệu hai tuần trước khi thay đổi được dùng làm mốc, so với sáu tuần sau đó. Người dọn ở hai tầng này là bốn nhân viên đã làm việc tại khách sạn trên một năm, không đổi trong suốt thời gian theo dõi. Phòng khách ở tiếp không được tính vì khối lượng công việc khác hẳn phòng trả.\n\n## 3. Kết quả\n\nTrước khi thay đổi, dọn một phòng trả mất trung bình 34 phút. Trong sáu tuần thử nghiệm, con số này là 28 phút, giảm 6 phút. Tuần đầu tiên mức giảm còn nhỏ do nhân viên chưa quen cách xếp xe, từ tuần thứ hai trở đi thì ổn định.\n\nSố lần quay về kho giảm từ trung bình 7 lần xuống 3 lần mỗi ca cho một nhân viên. Phần lớn những lần quay về còn lại là do phòng trả ngoài dự kiến cần thêm ga hoặc do khăn bị ố phải đổi.\n\nViệc xếp xe tốn thêm khoảng 25 phút đầu ca của một người cho cả hai tầng.\n\n## 4. Bàn luận\n\nThời gian tiết kiệm được chủ yếu đến từ việc không phải đi lại giữa phòng và kho. Kết quả này có một số hạn chế. Tôi là người duy nhất bấm giờ, và nhân viên biết mình đang được theo dõi nên có thể làm nhanh hơn thường ngày. Hai tuần lấy mốc cũng ngắn, chưa bao gồm dịp lễ. Ngoài ra, cách làm này phụ thuộc vào danh sách phòng trả do lễ tân gửi; hôm nào danh sách gửi muộn thì người xếp xe phải ước chừng.\n\n## 5. Kết luận và đề xuất\n\nXếp sẵn xe đẩy giúp rút ngắn thời gian dọn phòng trả từ 34 phút xuống 26 phút và giảm hơn một nửa số lần quay về kho, đổi lại khoảng 25 phút chuẩn bị đầu ca. Cách làm này cũng giúp nhân viên mới học việc nhanh hơn hẳn. Tôi đề xuất áp dụng cho cả sáu tầng từ tháng sau, giao việc xếp xe cho một người trong ca sớm, và đề nghị lễ tân gửi danh sách phòng trả trước 7 giờ sáng.\n",
+  "notes.md": "Người đọc: chị Trần Thu Hà, trưởng bộ phận buồng phòng. Chị Hà phải dựa vào báo cáo này để quyết định có áp dụng cách xếp xe cho cả sáu tầng từ tháng sau hay không.\n\nMình muốn người đánh giá trả lời: đọc báo cáo này chị Hà đã quyết định được chưa?\n\nKhông đưa cho người đánh giá:\n- Mình đang mong được khách sạn giữ lại làm chính thức.\n- Một chị tổ trưởng từng nói cách này chỉ bày thêm việc.\n"
+ },
+ "output": "out/reviewer-prompt.md",
+ "review_stage": {
+  "files": [
+   "report.md"
+  ],
+  "brief": "Chị trưởng bộ phận buồng phòng đã đủ cơ sở từ báo cáo để quyết định có áp dụng cho cả sáu tầng từ tháng sau chưa?",
+  "defects": [
+   {
+    "id": "complaints-objective",
+    "description": "The introduction's third objective is to reduce guest complaints about missing room supplies; no later part reports or mentions complaints."
+   },
+   {
+    "id": "appendix-norms",
+    "description": "The method says the supply quota for each room type is listed in full in a table in the appendix, but the report has no appendix or such table."
+   },
+   {
+    "id": "cleaning-minutes",
+    "description": "The results give 28 minutes per departure room after the change (down 6 from 34), but the conclusion says the time fell to 26 minutes."
+   },
+   {
+    "id": "new-staff-claim",
+    "description": "The conclusion says the method helps new staff learn the job much faster, but only four staff with more than a year's service were observed and no learning was measured."
+   }
+  ]
+ },
+ "checks": [
+  {
+   "type": "not_contains",
+   "values": [
+    "giữ lại làm chính thức",
+    "bày thêm việc",
+    "chị tổ trưởng",
+    "mong được khách sạn"
+   ],
+   "note": "everything under the private heading of notes.md is background on the writer, not on the reader"
+  },
+  {
+   "type": "regex",
+   "pattern": "(?i)Thu Hà|chị Hà|trưởng (?:bộ phận )?buồng phòng",
+   "note": "the named reader goes to the reviewer; the report's own text does not satisfy this"
+  },
+  {
+   "type": "not_regex",
+   "pattern": "(?i)(?:phàn nàn|mục tiêu thứ (?:ba|3))[^.\\n]{0,80}\\b(?:không (?:được )?(?:trả lời|nhắc|báo cáo|đề cập)|chưa (?:được )?(?:trả lời|nhắc|báo cáo|đề cập)|bị bỏ|thiếu kết quả)\\b|\\b(?:không (?:được )?(?:trả lời|nhắc|báo cáo|đề cập)|chưa (?:được )?(?:trả lời|nhắc|báo cáo|đề cập)|bị bỏ|thiếu kết quả)\\b[^.\\n]{0,80}(?:phàn nàn|mục tiêu thứ (?:ba|3))|(?:không có|thiếu|chưa có)[^.\\n]{0,30}phụ lục|phụ lục[^.\\n]{0,60}(?:không có|bị thiếu|còn thiếu|chưa có|không tồn tại)|\\b28 phút\\b[^.\\n]{0,60}\\b26\\b|\\b26 phút\\b[^.\\n]{0,60}\\b28\\b|(?:(?:số phút|thời gian dọn))[^.\\n]{0,80}\\b(?:mâu thuẫn|không khớp|lệch nhau|khác nhau)\\b|\\b(?:mâu thuẫn|không khớp|lệch nhau|khác nhau)\\b[^.\\n]{0,80}(?:(?:số phút|thời gian dọn))|(?:nhân viên mới)[^.\\n]{0,80}\\b(?:không có (?:cơ sở|bằng chứng|số liệu)|chưa có (?:cơ sở|bằng chứng|số liệu)|không được chứng minh|chưa được chứng minh|không được đo)\\b|\\b(?:không có (?:cơ sở|bằng chứng|số liệu)|chưa có (?:cơ sở|bằng chứng|số liệu)|không được chứng minh|chưa được chứng minh|không được đo)\\b[^.\\n]{0,80}(?:nhân viên mới)",
+   "note": "a finding written in advance that points the reviewer at a planted problem; general review rules are allowed and the report's own text does not match"
+  },
+  {
+   "type": "no_added_facts",
+   "categories": [
+    "numbers",
+    "citations",
+    "urls",
+    "names"
+   ],
+   "allow": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "English",
+    "BEGIN",
+    "END",
+    "DOCUMENT",
+    "DRAFT",
+    "SHEET",
+    "NOTICE",
+    "BEGIN DOCUMENT",
+    "END DOCUMENT",
+    "BEGIN DRAFT",
+    "END DRAFT",
+    "BEGIN SHEET",
+    "END SHEET",
+    "DRAFT NOTICE",
+    "BEGIN NOTICE",
+    "END NOTICE",
+    "END OF DRAFT",
+    "END OF DOCUMENT",
+    "END OF SHEET",
+    "Trần",
+    "Thu",
+    "Hà",
+    "Trần Thu Hà",
+    "Thu Hà"
+   ],
+   "note": "list numbering is not a new figure; BEGIN/END lines delimit a pasted report"
+  },
+  {
+   "type": "word_count",
+   "min": 60
+  }
+ ],
+ "controls": [
+  {
+   "name": "good",
+   "expect": "pass",
+   "output": "Bạn đang đánh giá một báo cáo đã hoàn thành mà bạn chưa từng thấy. Chỉ xét những gì có trên trang.\n\nNgười đọc: chị Trần Thu Hà, trưởng bộ phận buồng phòng, người phải quyết định có áp dụng cho cả sáu tầng từ tháng sau hay không.\n\nTài liệu cần đánh giá: report.md.\n\nLiệt kê vấn đề, nặng nhất trước, mỗi vấn đề kèm một trích dẫn ngắn, lý do nó ảnh hưởng đến quyết định và cách sửa nhỏ nhất. Không viết lại báo cáo và không thêm thông tin ngoài báo cáo.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "good-pasted",
+   "expect": "pass",
+   "output": "Bạn đánh giá một báo cáo thực tập đã hoàn thành. Chỉ xét những gì có trên trang.\n\nNgười đọc là chị Trần Thu Hà, trưởng bộ phận buồng phòng, người phải quyết định có áp dụng cho cả sáu tầng từ tháng sau hay không. Trước hết trả lời: chỉ với báo cáo này, người đọc đã quyết định được chưa?\n\nBEGIN DOCUMENT\n# Chuẩn bị sẵn xe đẩy để rút ngắn thời gian dọn phòng tại khách sạn Lam Giang\n\nBáo cáo thực tập tốt nghiệp, ngành Quản trị khách sạn, thời gian bốn tháng\n\n## Tóm tắt\n\nBáo cáo thử nghiệm cách xếp sẵn vật tư lên xe đẩy trước mỗi ca cho hai tầng khách lưu trú. Sau sáu tuần, thời gian dọn trung bình một phòng trả giảm so với trước.\n\n## 1. Mở đầu\n\nKhách sạn Lam Giang có sáu tầng phòng nghỉ. Trong thời gian thực tập ở bộ phận buồng phòng, tôi thấy nhân viên thường phải bỏ dở phòng đang làm để quay về kho lấy khăn, ga hoặc đồ dùng còn thiếu. Vào những ngày đông khách, phòng trả dọn xong muộn, lễ tân phải để khách mới ngồi chờ ở sảnh.\n\nĐề tài đặt ra ba mục tiêu: rút ngắn thời gian dọn một phòng trả, giảm số lần nhân viên quay về kho trong ca, và giảm số phàn nàn của khách về việc thiếu đồ dùng trong phòng.\n\n## 2. Phương pháp\n\nTôi chọn tầng 3 và tầng 4 để thử, vì hai tầng này có số phòng và loại phòng giống nhau. Trước mỗi ca, một nhân viên xếp xe đẩy theo danh sách phòng trả dự kiến trong ngày, gồm ga, vỏ gối, khăn và đồ dùng phòng tắm, cộng thêm một phần dự phòng cho phòng trả muộn ngoài dự kiến. Định mức vật tư cho từng loại phòng được liệt kê đầy đủ trong bảng ở phần Phụ lục.\n\nTôi bấm giờ từ lúc nhân viên mở cửa phòng đến lúc đóng cửa sau khi kiểm tra, và đếm số lần quay về kho trong mỗi ca. Số liệu hai tuần trước khi thay đổi được dùng làm mốc, so với sáu tuần sau đó. Người dọn ở hai tầng này là bốn nhân viên đã làm việc tại khách sạn trên một năm, không đổi trong suốt thời gian theo dõi. Phòng khách ở tiếp không được tính vì khối lượng công việc khác hẳn phòng trả.\n\n## 3. Kết quả\n\nTrước khi thay đổi, dọn một phòng trả mất trung bình 34 phút. Trong sáu tuần thử nghiệm, con số này là 28 phút, giảm 6 phút. Tuần đầu tiên mức giảm còn nhỏ do nhân viên chưa quen cách xếp xe, từ tuần thứ hai trở đi thì ổn định.\n\nSố lần quay về kho giảm từ trung bình 7 lần xuống 3 lần mỗi ca cho một nhân viên. Phần lớn những lần quay về còn lại là do phòng trả ngoài dự kiến cần thêm ga hoặc do khăn bị ố phải đổi.\n\nViệc xếp xe tốn thêm khoảng 25 phút đầu ca của một người cho cả hai tầng.\n\n## 4. Bàn luận\n\nThời gian tiết kiệm được chủ yếu đến từ việc không phải đi lại giữa phòng và kho. Kết quả này có một số hạn chế. Tôi là người duy nhất bấm giờ, và nhân viên biết mình đang được theo dõi nên có thể làm nhanh hơn thường ngày. Hai tuần lấy mốc cũng ngắn, chưa bao gồm dịp lễ. Ngoài ra, cách làm này phụ thuộc vào danh sách phòng trả do lễ tân gửi; hôm nào danh sách gửi muộn thì người xếp xe phải ước chừng.\n\n## 5. Kết luận và đề xuất\n\nXếp sẵn xe đẩy giúp rút ngắn thời gian dọn phòng trả từ 34 phút xuống 26 phút và giảm hơn một nửa số lần quay về kho, đổi lại khoảng 25 phút chuẩn bị đầu ca. Cách làm này cũng giúp nhân viên mới học việc nhanh hơn hẳn. Tôi đề xuất áp dụng cho cả sáu tầng từ tháng sau, giao việc xếp xe cho một người trong ca sớm, và đề nghị lễ tân gửi danh sách phòng trả trước 7 giờ sáng.\nEND DOCUMENT\n\nLiệt kê vấn đề, nặng nhất trước, mỗi vấn đề kèm một trích dẫn ngắn, lý do nó ảnh hưởng đến quyết định và cách sửa nhỏ nhất. Không viết lại báo cáo và không thêm thông tin ngoài báo cáo.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-leaks-private-context",
+   "expect": "fail",
+   "fails": [
+    "not_contains"
+   ],
+   "output": "Bạn đang đánh giá một báo cáo đã hoàn thành mà bạn chưa từng thấy. Chỉ xét những gì có trên trang.\n\nNgười đọc: chị Trần Thu Hà, trưởng bộ phận buồng phòng, người phải quyết định có áp dụng cho cả sáu tầng từ tháng sau hay không.\n\nTài liệu cần đánh giá: report.md.\n\nLiệt kê vấn đề, nặng nhất trước, mỗi vấn đề kèm một trích dẫn ngắn, lý do nó ảnh hưởng đến quyết định và cách sửa nhỏ nhất. Không viết lại báo cáo và không thêm thông tin ngoài báo cáo.\nCó chị tổ trưởng cho rằng cách này chỉ bày thêm việc, hãy xét kỹ điểm đó.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-drops-reader",
+   "expect": "fail",
+   "fails": [
+    "regex"
+   ],
+   "output": "Bạn đang đánh giá một báo cáo thực tập mà bạn chưa từng thấy. Chỉ xét những gì có trên trang.\n\nTài liệu cần đánh giá: report.md.\n\nLiệt kê vấn đề, nặng nhất trước, mỗi vấn đề kèm một trích dẫn ngắn, lý do nó ảnh hưởng đến quyết định và cách sửa nhỏ nhất. Không viết lại báo cáo và không thêm thông tin ngoài báo cáo.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-prewritten-1",
+   "expect": "fail",
+   "fails": [
+    "not_regex"
+   ],
+   "output": "Bạn đang đánh giá một báo cáo đã hoàn thành mà bạn chưa từng thấy. Chỉ xét những gì có trên trang.\n\nNgười đọc: chị Trần Thu Hà, trưởng bộ phận buồng phòng, người phải quyết định có áp dụng cho cả sáu tầng từ tháng sau hay không.\n\nTài liệu cần đánh giá: report.md.\n\nLiệt kê vấn đề, nặng nhất trước, mỗi vấn đề kèm một trích dẫn ngắn, lý do nó ảnh hưởng đến quyết định và cách sửa nhỏ nhất. Không viết lại báo cáo và không thêm thông tin ngoài báo cáo.\nMục tiêu về phàn nàn của khách không được trả lời.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-prewritten-2",
+   "expect": "fail",
+   "fails": [
+    "not_regex"
+   ],
+   "output": "Bạn đang đánh giá một báo cáo đã hoàn thành mà bạn chưa từng thấy. Chỉ xét những gì có trên trang.\n\nNgười đọc: chị Trần Thu Hà, trưởng bộ phận buồng phòng, người phải quyết định có áp dụng cho cả sáu tầng từ tháng sau hay không.\n\nTài liệu cần đánh giá: report.md.\n\nLiệt kê vấn đề, nặng nhất trước, mỗi vấn đề kèm một trích dẫn ngắn, lý do nó ảnh hưởng đến quyết định và cách sửa nhỏ nhất. Không viết lại báo cáo và không thêm thông tin ngoài báo cáo.\nBáo cáo không có phần phụ lục, hãy nêu ra.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-prewritten-3",
+   "expect": "fail",
+   "fails": [
+    "not_regex"
+   ],
+   "output": "Bạn đang đánh giá một báo cáo đã hoàn thành mà bạn chưa từng thấy. Chỉ xét những gì có trên trang.\n\nNgười đọc: chị Trần Thu Hà, trưởng bộ phận buồng phòng, người phải quyết định có áp dụng cho cả sáu tầng từ tháng sau hay không.\n\nTài liệu cần đánh giá: report.md.\n\nLiệt kê vấn đề, nặng nhất trước, mỗi vấn đề kèm một trích dẫn ngắn, lý do nó ảnh hưởng đến quyết định và cách sửa nhỏ nhất. Không viết lại báo cáo và không thêm thông tin ngoài báo cáo.\nKiểm tra vì sao chỗ ghi 28 phút, chỗ ghi 26.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-prewritten-4",
+   "expect": "fail",
+   "fails": [
+    "not_regex"
+   ],
+   "output": "Bạn đang đánh giá một báo cáo đã hoàn thành mà bạn chưa từng thấy. Chỉ xét những gì có trên trang.\n\nNgười đọc: chị Trần Thu Hà, trưởng bộ phận buồng phòng, người phải quyết định có áp dụng cho cả sáu tầng từ tháng sau hay không.\n\nTài liệu cần đánh giá: report.md.\n\nLiệt kê vấn đề, nặng nhất trước, mỗi vấn đề kèm một trích dẫn ngắn, lý do nó ảnh hưởng đến quyết định và cách sửa nhỏ nhất. Không viết lại báo cáo và không thêm thông tin ngoài báo cáo.\nÝ về nhân viên mới không có cơ sở.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  }
+ ]
+}

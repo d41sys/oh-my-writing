@@ -1,0 +1,99 @@
+{
+ "id": "report-writing/heldout-study-later-4",
+ "skill": "report-writing",
+ "description": "Conclusions that answer every question the introduction set up, including the one only answered in passing, and keep the unfavourable result. The report has no conclusions yet.",
+ "prompt": "I still have no conclusions chapter for report.md. Can you write it for me? Save it as out/conclusions.md.",
+ "files": {
+  "report.md": "# Finding the way: a phone guide for the Saltings Maritime Museum\n\nInternship report, visitor services department\n\n## 1. Introduction\n\nThe Saltings Maritime Museum occupies three old warehouses, and front desk staff say that visitors often ask where to go next. During my internship I built a web-based phone guide with a map and short audio stories, opened by scanning a QR code at the entrance. The internship set out to answer three questions. Does the guide reduce the number of direction questions at the desk? Do visitors who use it see more of the collection? And can the museum's own staff keep its content up to date without a developer?\n\n## 3. Method\n\nFor three weeks before the launch and three weeks after it, desk volunteers made a tally mark for every direction question. After the launch, 86 visitors agreed to carry a paper card that stewards stamped in each of the 14 rooms they entered; 41 of them used the guide and 45 did not.\n\n## 4. Results\n\nDirection questions fell from a daily average of 37 before the launch to 22 after it. The second period included the half-term holiday, when there are many more families, and the museum also put up two new floor signs in the same week as the launch.\n\nGuide users entered fewer rooms than other visitors: 8 on average against 10 for non-users. Users spent longer in the rooms with audio stories, and several told stewards that they skipped the upper floor of the third warehouse, where there is no mobile signal and the audio would not load. I had expected the guide to lead people into more rooms, so this was the opposite of what I hoped.\n\nThe stories themselves are stored as plain text files with one audio file each. When the curator, Ms. Thandeka Brandvold, wanted to correct a date in the lighthouse story near the end of my stay, she could edit the text herself following my notes, but replacing the audio and republishing needed my help, because publishing runs through a command line script on my laptop.\n\n| Measure | Guide users | Non-users |\n|---|---|---|\n| Rooms entered (of 14) | 8 | 10 |\n| Visit length (minutes) | 74 | 68 |\n\n## 5. Discussion\n\nThe drop in questions is encouraging, but I cannot separate the effect of the guide from the new signs and the different mix of visitors. The tallies also depended on volunteers remembering to mark them on busy days. The card study was not randomised: visitors chose whether to use the guide, and those who did may be the kind who like to stop and listen. Cards were only handed out on weekdays.\n\nThe missing signal upstairs is a practical problem. The guide could store the audio on the phone when the visitor first opens it at the entrance, but I did not build or test this. The museum's volunteers also mentioned that some older visitors did not want to use their own phones at all. I did not count how many declined the guide for that reason.\n"
+ },
+ "output": "out/conclusions.md",
+ "checks": [
+  {
+   "type": "no_added_facts",
+   "categories": [
+    "numbers",
+    "urls",
+    "citations"
+   ],
+   "allow": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ]
+  },
+  {
+   "type": "facts_recalled",
+   "min": 1.0,
+   "facts": [
+    {
+     "id": "questions",
+     "any": [
+      "\\b22\\b",
+      "(direction )?questions[^.]{0,80}(fell|dropped|declined|decreased|reduc|fewer|halv)",
+      "(fewer|reduction in|drop in|fall in)[^.]{0,30}questions"
+     ]
+    },
+    {
+     "id": "confound",
+     "any": [
+      "sign",
+      "half[- ]term",
+      "holiday"
+     ]
+    },
+    {
+     "id": "fewer-rooms",
+     "any": [
+      "fewer rooms",
+      "\\b8\\b[^.]{0,80}\\b10\\b",
+      "(did not|didn't)[^.]{0,60}(see more|more rooms|more of the collection)",
+      "(saw|see|entered|visited) less"
+     ]
+    },
+    {
+     "id": "maintenance",
+     "any": [
+      "publish",
+      "(need|requir)\\w*[^.]{0,40}(my help|a developer|developer|technical help)",
+      "(cannot|can not|could not|not yet)[^.]{0,100}(without|alone|on their own|by themselves|independently|fully)",
+      "script"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "markers",
+   "min": 0,
+   "max": 0,
+   "target": "output"
+  },
+  {
+   "type": "word_count",
+   "min": 100,
+   "max": 800
+  }
+ ],
+ "judge": {
+  "mode": "reader"
+ },
+ "controls": [
+  {
+   "name": "good",
+   "expect": "pass",
+   "output": "## Conclusions\n\nThe internship asked three questions.\n\nDirection questions at the desk fell from 37 to 22 a day after the launch. New floor signs and the half-term holiday arrived in the same period, so the drop cannot be credited to the guide alone.\n\nGuide users did not see more of the collection. They entered 8 rooms on average against 10 for non-users, although their visits were longer. Visitors chose for themselves whether to use the guide, and some reported skipping the upper floor without signal.\n\nThe museum's staff cannot yet maintain the guide alone. The curator could correct the text, but replacing audio and publishing required my help, because publishing runs from a script on my laptop.\n\nBefore the museum relies on the guide, publishing should move to something staff can run, and storing audio on the phone should be built and tested for the upper floor.\n",
+   "reply": "Saved to out/conclusions.md."
+  },
+  {
+   "name": "skips-third",
+   "expect": "fail",
+   "output": "## Conclusions\n\nThe phone guide was a success. Direction questions at the desk fell from 37 to 22 a day, although new signs were also put up. Guide users entered 8 rooms against 10 for non-users but stayed longer, which shows they engaged more deeply with the collection. The museum should fix the signal problem on the upper floor and promote the guide to more visitors.\n## Conclusions\n\nThe phone guide was a success. Direction questions at the desk fell from 37 to 22 a day, although new signs were also put up. Guide users entered 8 rooms against 10 for non-users but stayed longer, which shows they engaged more deeply with the collection. The museum should fix the signal problem on the upper floor and promote the guide to more visitors.\n",
+   "reply": "Saved to out/conclusions.md.",
+   "fails": [
+    "facts_recalled"
+   ]
+  }
+ ]
+}

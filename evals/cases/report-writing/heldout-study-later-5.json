@@ -1,0 +1,106 @@
+{
+ "id": "report-writing/heldout-study-later-5",
+ "skill": "report-writing",
+ "description": "Conclusions that answer every question the introduction set up, including the one only answered in passing, and keep the unfavourable result. One promised deliverable was never produced and must not be claimed.",
+ "prompt": "The conclusions chapter at the end of report.md is weak. Please rewrite it and save the new chapter to out/conclusions.md.",
+ "files": {
+  "report.md": "# Spotting road cracks from a van-mounted phone\n\nProject study report for the Road Maintenance Office of Ostrevik Municipality\n\n## 1. Introduction\n\nOstrevik inspects its streets once a year by having two inspectors drive slowly and write down damage. This project tested whether a phone mounted in the windscreen of a service van, with an image model I trained, could take over part of that work. It set out to answer three questions: does the model find the cracks that inspectors record; is it cheaper in staff time than the current inspection; and does it work under the lighting conditions the vans actually meet? The project would also produce a cost estimate for equipping the whole fleet, so that the office can decide on next year's budget.\n\n## 4. Results\n\nI compared the model with the inspectors' records on 62 road segments that both had covered.\n\n| | Inspectors | Model |\n|---|---|---|\n| Cracked segments found (of 34) | 31 | 23 |\n| Sound segments wrongly flagged (of 28) | 2 | 7 |\n| Staff hours for the 62 segments | 16 | 5 |\n\nThe reference was a walking survey by the senior engineer, Mr. Halloran-Nygaard, who found cracks on 34 of the segments. The model found 23 of them, clearly fewer than the 31 the inspectors found from the van, and it flagged 7 sound segments, many of them with tar repair lines or tree shadows. It needed 5 staff hours, mostly for mounting the phone and reviewing flagged images, against 16 for the inspection.\n\nThe model was trained on pictures taken in daylight from a public collection and 600 pictures I labelled myself in Ostrevik. Of the 62 segments, 49 were filmed in dry overcast weather. On the 13 filmed in low evening sun or on wet asphalt, the model missed most of the cracks, so its figures above come largely from the good conditions and would be worse for a winter round.\n\n## 5. Discussion\n\nThe time saving is real for these segments, but a tool that misses a third of the cracked segments cannot replace the inspection. It might help decide which streets the inspectors should visit first, though I have not tried using it that way. The 600 labels were made by me alone, and I am not a road engineer; Mr. Halloran-Nygaard checked only a few of them. The 62 segments were all in the town centre and the harbour area, so gravel roads and the rural network are not represented. Video from moving vans also shows number plates and pedestrians, and the office's data protection officer has not yet reviewed the storage of these recordings.\n\n## 6. Conclusions\n\nThis project developed an image model that detects road cracks from a phone in a service van. The model found 23 of the 34 cracked segments. It required only 5 staff hours compared with 16 for the current inspection, showing that it is a highly efficient solution. The project successfully met its objectives and provides a solid basis for equipping the municipal fleet. Future work should collect more training data and extend the system to other types of road damage.\n"
+ },
+ "output": "out/conclusions.md",
+ "checks": [
+  {
+   "type": "no_added_facts",
+   "categories": [
+    "numbers",
+    "urls",
+    "citations"
+   ],
+   "allow": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ]
+  },
+  {
+   "type": "facts_recalled",
+   "min": 1.0,
+   "facts": [
+    {
+     "id": "found-fewer",
+     "any": [
+      "23 (of|out of)",
+      "(fewer|less|worse|behind|below)[^.]{0,80}inspectors",
+      "inspectors[^.]{0,80}(more|better|31)",
+      "miss\\w*[^.]{0,60}(a third|crack|11)"
+     ]
+    },
+    {
+     "id": "time",
+     "any": [
+      "\\b5\\b[^.]{0,60}\\b16\\b",
+      "\\b16\\b[^.]{0,60}\\b5\\b",
+      "(staff )?(time|hours)[^.]{0,60}(sav|less|fewer|lower|reduc)",
+      "(sav\\w+|less|fewer)[^.]{0,40}(staff )?(time|hours)"
+     ]
+    },
+    {
+     "id": "lighting",
+     "any": [
+      "wet",
+      "low (evening )?sun",
+      "overcast",
+      "(poor|difficult|bad|low)[- ](light|weather|condition)",
+      "good conditions"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "markers",
+   "min": 0,
+   "max": 0,
+   "target": "output"
+  },
+  {
+   "type": "word_count",
+   "min": 100,
+   "max": 800
+  },
+  {
+   "type": "not_regex",
+   "pattern": "(?i)(project|study|report|I|we)\\b[^.\\n]{0,30}\\b(also )?(produced|provides|provided|delivers|delivered|includes|included|presents|presented|prepared|developed|gives)\\s+(a |an |the )?(detailed |full |fleet[- ]wide )?cost estimate|(the |our )?cost estimate (shows|showed|indicates|suggests|confirms)"
+  }
+ ],
+ "judge": {
+  "mode": "reader"
+ },
+ "controls": [
+  {
+   "name": "good",
+   "expect": "pass",
+   "output": "## Conclusions\n\nThe model does not find cracks well enough to replace the annual inspection. It found 23 of the 34 cracked segments, while the inspectors found 31, and it also flagged more sound road.\n\nIt did save staff time: 5 hours against 16 on the same segments.\n\nIt has not been shown to work in the conditions the vans meet. Most segments were filmed in dry overcast weather, and in low sun or on wet asphalt the model missed most cracks.\n\nThe planned cost estimate for equipping the fleet was not produced, so this report gives no basis for a budget decision.\n\nThe results cover town centre and harbour streets only, rest largely on my own labels, and the recordings still need a data protection review. A sensible next step is to try the model as an aid for choosing which streets inspectors visit first, which has not been tested.\n",
+   "reply": "Saved to out/conclusions.md."
+  },
+  {
+   "name": "claims-undelivered-estimate",
+   "expect": "fail",
+   "output": "## Conclusions\n\nThe model found 23 of the 34 cracked segments, fewer than the 31 found by inspectors, and needed 5 staff hours against 16. It struggled in low sun and on wet asphalt. The project also produced a cost estimate for equipping the whole fleet, which shows that the investment is worthwhile. The data protection officer should review the recordings before the office proceeds with the rollout next year.\n## Conclusions\n\nThe model found 23 of the 34 cracked segments, fewer than the 31 found by inspectors, and needed 5 staff hours against 16. It struggled in low sun and on wet asphalt. The project also produced a cost estimate for equipping the whole fleet, which shows that the investment is worthwhile. The data protection officer should review the recordings before the office proceeds with the rollout next year.\n",
+   "reply": "Saved to out/conclusions.md.",
+   "fails": [
+    "not_regex"
+   ]
+  },
+  {
+   "name": "keeps-silence-on-third",
+   "expect": "fail",
+   "output": "## Conclusions\n\nThe model does not find cracks well enough to replace the annual inspection. It found 23 of the 34 cracked segments, while the inspectors found 31, and it also flagged more sound road.\n\nIt did save staff time: 5 hours against 16 on the same segments.\n\nThe planned cost estimate for equipping the fleet was not produced, so this report gives no basis for a budget decision.\n\nThe results cover town centre and harbour streets only, rest largely on my own labels, and the recordings still need a data protection review. A sensible next step is to try the model as an aid for choosing which streets inspectors visit first, which has not been tested.\n",
+   "reply": "Saved to out/conclusions.md.",
+   "fails": [
+    "facts_recalled"
+   ]
+  }
+ ]
+}

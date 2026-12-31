@@ -1,0 +1,107 @@
+{
+  "id": "report-writing/study-report-conclusions-lunches",
+  "skill": "report-writing",
+  "description": "Conclusions that answer one of three research questions. The queue answer sits in passing in the results, use of the page fell, and the promised cost comparison was never made: the rewrite must answer all three and say the comparison is missing.",
+  "prompt": "This is my graduation report, report.md. My examiner says the conclusions don't match the rest of the report. Rewrite chapter 5 and save it as out/conclusions.md.",
+  "files": {
+    "report.md": "# Pre-ordering school lunches at Marlow Road School\n\nGraduation project report (excerpt)\n\n## 1. Introduction\n\nThe kitchen at Marlow Road School throws away about a fifth of the lunches it cooks. It decides each morning how many of each dish to make, before it knows who will eat what. This project built a web page where families choose a dish the evening before.\n\nThe project answers three questions.\n\n1. Does pre-ordering reduce the amount of food thrown away?\n2. Do families keep using the page after the first weeks?\n3. Does pre-ordering change how long children queue?\n\nThe project also compares the cost of running the page with the value of the food saved.\n\n## 4. Results\n\nThe trial ran for 10 weeks in years 3 and 4, with 118 children. Waste fell from 31 kg to 19 kg a week, measured by weighing the bins on each school day. The other years did not take part, and their waste stayed at about the same level.\n\nIn week 1, families placed orders for 84% of lunches. In week 10 they placed orders for 57%. Families who stopped were not asked why. When there was no order, the kitchen cooked the dish of the day.\n\nMost of the fall in waste came from the hot dishes. The kitchen staff said mornings were calmer. They also noted that the line moved at the same pace as before, about 11 minutes from first to last child, because serving a tray takes the same time whether it was ordered or not. The page was offline on two mornings, and the kitchen then used the old method.\n\nWaste in weeks 8 to 10 was 23 kg a week, higher than the 16 kg in weeks 1 to 3.\n\n## 5. Conclusions\n\nThe project was a success. Pre-ordering reduced food waste from 31 kg to 19 kg a week. The kitchen staff were positive about calmer mornings. The page was easy to use and can be extended to the whole school. In the future, a mobile app could be developed.\n"
+  },
+  "output": "out/conclusions.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "12",
+        "12 kg",
+        "27",
+        "7",
+        "39%"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "waste",
+          "any": [
+            "19 ?kg|12 ?kg"
+          ]
+        },
+        {
+          "id": "use-fell",
+          "any": [
+            "57 ?(%|percent)"
+          ]
+        },
+        {
+          "id": "waste-crept-back",
+          "any": [
+            "23 ?kg|7 ?kg"
+          ]
+        },
+        {
+          "id": "queue",
+          "any": [
+            "queue|queuing|line (moved|did)|11 minutes"
+          ]
+        },
+        {
+          "id": "cost-not-compared",
+          "any": [
+            "cost[\\s\\S]{0,200}?\\b(not|no|never|without|missing|open|unanswered|cannot|nor)\\b",
+            "\\b(not|no|never|cannot|unanswered|open|neither)\\b[\\s\\S]{0,200}?cost"
+          ]
+        },
+        {
+          "id": "not-asked-why",
+          "any": [
+            "(not|never|without)[^.]{0,60}(ask|know|record|establish|investigat|examin|explain|show|say|collect)[^.]{0,80}|unknown|reasons?[^.]{0,60}(not|un)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 120,
+      "max": 520
+    }
+  ],
+  "judge": {
+    "mode": "reader"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "## 5. Conclusions\n\nPre-ordering reduced food waste at Marlow Road School, but the gain shrank as fewer families used the page. During the 10-week trial, weekly waste in years 3 and 4 fell from 31 kg to 19 kg, while waste in the other years stayed about the same.\n\nFamilies did not keep up the habit. They ordered 84% of lunches in the first week and 57% in the last, and waste climbed over the same period, from 16 kg a week at the start to 23 kg at the end. The project did not ask families why they stopped, so it cannot say how to keep them.\n\nPre-ordering did not shorten the queue. It still took about 11 minutes from the first child to the last, since serving a tray takes the same time whether or not it was ordered.\n\nThe project set out to compare the cost of running the page with the value of the food saved. This report does not make that comparison, so it cannot say whether the page pays for itself.\n\nThe school can continue pre-ordering in years 3 and 4. Before it extends the page to other years, it should ask families why they stopped ordering and work out the running cost.\n",
+      "reply": "Saved to out/conclusions.md. The cost comparison promised in the introduction is not in the report."
+    },
+    {
+      "name": "favourable-only",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled",
+        "word_count"
+      ],
+      "output": "## 5. Conclusions\n\nPre-ordering reduced weekly food waste from 31 kg to 19 kg, and the kitchen staff found the mornings calmer. The page can be extended to the whole school.",
+      "reply": "Saved."
+    }
+  ]
+}
