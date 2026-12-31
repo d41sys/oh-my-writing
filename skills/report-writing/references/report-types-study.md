@@ -1,4 +1,4 @@
-Load when: writing or revising a report on a study or project the author carried out (internship, graduation, thesis project, research assignment, technical study for a host organisation), above all its abstract, introduction and conclusions.
+Load when: writing or revising a report on a study or project the author carried out (internship, graduation, thesis project, research assignment, technical study for a host organisation), above all its abstract, introduction, results, discussion and conclusions.
 
 # Report types: study and project reports
 
@@ -9,6 +9,9 @@ The author did the work and an examiner, supervisor or host reads about it. This
 - Read the conclusions first
 - The abstract
 - The introduction
+- Results and discussion
+- The conclusions
+- Follow each question to its answer
 - How sentences and paragraphs connect
 - Voice
 - Check the opening against the body
@@ -57,6 +60,36 @@ Take the reader from a situation they recognise to the reason this study was nee
 Each step answers the question the step before raises, so keep the steps together: the approach comes directly after the shortcomings it responds to. State the aim once, as soon as the reader knows the problem. If the study belongs to a larger project or programme, say how in one sentence, going from the largest to the smallest part, and get the nesting right: ask when the notes are unclear.
 
 Definitions, formulas, settlement or legal rules and data descriptions belong in the chapter that uses them. The introduction keeps only what the problem cannot be understood without.
+
+## Results and discussion
+
+The reader comes to these chapters with the questions from the introduction. Each passage takes one of them and carries it from the evidence to what it means for the host.
+
+- **Say what the table shows, then give the figure that proves it.** Open on the finding in words, support it with the one or two figures it rests on, and leave the rest in the table. Prose that reads the table aloud makes the reader do the comparing, and the finding disappears among the numbers.
+- **Finish the thought.** After the finding, say what it means for the question or for the host's work before moving to the next one, as far as the study supports it. A result with no consequence reads like a log entry.
+- **Give a result against the study the same treatment as one for it.** Say what did worse, by how much, where or for whom, and what was gained in exchange. The size and the place tell the host whether it matters, and an examiner trusts a report that names them. An excuse ("only slightly", "despite the difficult conditions") hides both.
+- **Give a cause only if the study tested it.** If it did, say what the test showed. If the report suggests a cause it did not test, call it a possible explanation that was not tested, or leave it out. Never supply an explanation of your own, even a hedged one: the author has to defend it. If two results look connected and the report does not link them, put them next to each other and raise the link with the author in the reply. A guessed cause stated as fact is the easiest claim for an examiner to knock down.
+- **Put each limit where it changes the reading, once.** A limit that affects one result goes with that result. A limit that affects several goes in one place, and names the conclusions it touches and how it changes them. Merge repeats, but keep every distinct limit: two that sound alike may restrict different claims.
+
+Example (invented): "The new route did not save time everywhere. It cut the average round from 52 to 45 minutes, but rounds in the old town took 6 minutes longer. The study did not record why, so the narrow streets remain a possible explanation. For the depot, this means the route is ready for the suburbs only."
+
+When results and discussion are separate chapters, the results give the finding and its evidence, and the discussion starts from the finding without listing its figures again.
+
+## The conclusions
+
+Answer the questions in the order the introduction asked them, each in the words of someone who now knows. An answer carries its main evidence and the condition it depends on, and it says "partly" or "no" when that is what the results show. Then say what the host should do, which follows from the answers taken together, including the unfavourable ones. Nothing appears here that the body has not shown.
+
+Write the answers as connected prose: a reader should see how the second answer changes what the first one is worth.
+
+## Follow each question to its answer
+
+Before returning a whole report or its conclusions, list what the text opens: each research question, each aim or contribution announced, each "Chapter 4 examines", each problem raised as a reason for the study. Beside each, note where it is settled. This list is working material and stays out of the report.
+
+- **Answered:** the conclusions give the same answer as the body. Look through the results as well, because an answer given in passing is often missing from the conclusions.
+- **Left open and said so:** this is a sound ending. A question the data could not settle needs one sentence saying so and why, if the report gives the reason.
+- **Dropped:** the text opens it and never comes back. In the conclusions, say plainly that the report does not answer it, and tell the author in the reply. Never write the missing answer or a reason for its absence, and do not quietly delete the question from the introduction.
+
+Count the main conclusion too. Stated where it is found and once more at the close, it helps the reader. Any other repeat has to add a fact, a condition or a consequence, or it goes.
 
 ## How sentences and paragraphs connect
 

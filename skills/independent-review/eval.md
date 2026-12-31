@@ -21,6 +21,7 @@ Answer each check pass or fail. Fix every failure before returning.
 12. Is the reader's restated main point compared with the brief and labelled matches, partly, or misses?
 13. Is every stall classified as text defect, audience boundary, reader limitation, or out of scope, with only text defects fixed?
 14. Were test questions written without containing their own answers?
+14a. In a self-check or triage of a report or article, was each question, aim or promise the text raises followed to its answer, with one that is never picked up again counted as a text defect and one the text openly leaves unanswered counted as sound?
 
 ## Findings and triage
 
