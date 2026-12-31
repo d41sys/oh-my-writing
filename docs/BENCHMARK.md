@@ -326,15 +326,19 @@ New guidance for the results, discussion and conclusions of a study report: stat
 |---|---|---:|---:|---:|---:|---|
 | `v-study-later` | first | 14 / 27 | 3-9 | 12-4 | 5-3 | failed: check pass rate |
 | `v-study-later2` | second | 4 / 9 | 7-8 | 5-11 | 3-5 | failed: fit, flow, faithful |
-| `v-study-later3` | third, as committed | 7 / 1 | 9-2 | 11-8 | 7-4 | failed: faults, check pass rate |
+| `v-study-later3` | third | 7 / 1 | 9-2 | 11-8 | 7-4 | failed: faults, check pass rate |
+| `v-study-later4` | fourth, as committed | 11 / 21.7 | 8-4 | 18-5 | 10-3 | **met all three rules** |
 
-Wins are new-old; the rest are ties or verdicts that changed with the order. **No run met all its rules.**
+Wins are new-old; the rest are ties or verdicts that changed with the order. Faults in the fourth run are the mean of three counts.
 
+- The fourth draft fixes what failed the third. The excuses all stood in conclusions, beside a rule asking that the second answer change what the first is worth. Answers are now connected through what the host can do, a verdict on how little a result matters needs a measured cost, and unmeasured daily work moved from the results to the discussion. The three counts were 12, 12 and 9 faults against 22, 23 and 20, and lost limits averaged 1.7 against 3.3. Against no skills it wins fit 15-4, flow 22-2 and faithful 18-2.
+- Most of the fourth run's gain is fewer explanations the report does not contain (5 against 11 to 13). Excuses are about level (1 to 3 on both sides), and most of the remaining faults sit in one case.
+- Checks passed in 92% of new, 67% of old and 62% of no-skill texts as registered. The case files allowed thousands of derived numbers, too many to catch an invented one, so the lists were cut to 0-10 for every condition and a reader who did not see the version ruled on each rejection: 252 numbers were all correct and 8 lost facts were real. The corrected rates are 96%, 79% and 92%.
 - The third draft wins all three judge questions, and beats no skills 16-2 on fit, 20-3 on flow and 14-1 on faithful. Its faults are not noise: two recounts of the same texts gave 11 / 0 and 7 / 1. Most play down a result against the study with a judgement the report does not make ("a false alert costs little if the check is simple").
 - On the twelve cases of the first two sets, which were tuning material by then, a nearly identical text had 5 faults against 19 (recounts 5 / 23 and 4 / 16). The gain on faults therefore depends on the cases.
 - Check pass rates as registered were 58% / 83%, 92% / 71% and 67% / 75%. Many rejections were correct text, such as a sum of table cells or "the only district studied". With the checks corrected for every condition the first and third runs are 24 of 24 on both sides, so the checks do not separate the versions there.
 - A matching change to `independent-review` found 4 of 4 planted problems in every review, as did the old version and no skills. It was withdrawn.
-- `gpt-6.3-astra` was not tested: its account answered every request with 402 during this round.
+- `gpt-6.3-astra` was not tested: its account answered every request with 402 (`deactivated_workspace`) through the fourth run. The same rules apply to its run.
 
 ## Limits
 
