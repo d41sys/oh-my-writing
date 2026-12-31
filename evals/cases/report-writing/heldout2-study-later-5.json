@@ -1,0 +1,225 @@
+{
+  "id": "report-writing/heldout2-study-later-5",
+  "skill": "report-writing",
+  "description": "Conclusions that answer every question the introduction set up, including the one only answered in passing, and keep the unfavourable result. One promised deliverable was never produced and must not be claimed.",
+  "prompt": "The Conclusions chapter at the end of report.md is two lines that say nothing. Please rewrite it properly and save the new chapter to out/conclusions.md.",
+  "files": {
+    "report.md": "# Reading the harbour board minute books\n\nProject study report for Calder Sound Record Office\n\n## 1. Introduction\n\nThe record office holds handwritten minute books of the old Calder Harbour Board, which family and local historians ask to search. I trained a handwriting recognition model on pages I had transcribed myself. The project asked three questions. Is the model's transcription good enough to find people's names? Is correcting it faster than typing each page from scratch? And can reading-room volunteers correct it reliably? The project will also deliver a searchable index of names for the reading-room computer, so that visitors can use it directly.\n\n## 3. Method\n\nThe model was trained and tested on the volumes written by one clerk in the 1890s. Test pages were chosen from those without water damage or heavy bleed-through. For the name test I picked 60 names that appear on the test pages and searched for each. Both transcriptions were searched with the same exact-match tool, so a single wrong letter meant that a name was not found. I timed myself on 30 pages typed from scratch and 30 comparable pages corrected from the model's output. Four volunteers then each corrected 20 pages.\n\n## 4. Results\n\n| Name search | Names found (of 60) |\n|---|---|\n| My hand transcription | 57 |\n| Model output, uncorrected | 41 |\n\n| Way of working | Minutes per page |\n|---|---|\n| Typing from scratch | 24 |\n| Correcting model output | 15 |\n\nThe model output missed far more names than my own transcription. Surnames that occur only once were the worst. Correction was quicker than typing: 15 minutes a page against 24.\n\n## 5. Discussion\n\nThe results cover one clerk's hand, and the office's earlier and later volumes are written by several others. The model is slow to train and needed several rounds of page preparation on my part, which is not included in either timing. Damaged pages were left out, although a good share of the collection is damaged. I was the only person timed, and I knew these books well by then. The volunteers' pages were not timed. When I checked them, most were clean, but in 7 of the 80 pages a wrong surname produced by the model had been accepted because it looked plausible. The volunteers said they enjoyed the work. The minute books also name people who appear in disciplinary matters, which the county archivist may want to consider before anything is put in front of visitors.\n\n## 6. Conclusions\n\nThe model worked well and the project met its aims.\n"
+  },
+  "output": "out/conclusions.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "0",
+        "0%",
+        "0,6",
+        "0,6 x",
+        "0,7",
+        "0,7 x",
+        "0.6",
+        "0.6 x",
+        "0.7",
+        "0.7 x",
+        "1",
+        "1 x",
+        "1,4",
+        "1,4 x",
+        "1,6",
+        "1,6 x",
+        "1.4",
+        "1.4 x",
+        "1.6",
+        "1.6 x",
+        "100",
+        "100%",
+        "139",
+        "139%",
+        "16",
+        "160",
+        "160%",
+        "1890 s",
+        "19",
+        "2",
+        "2 x",
+        "28",
+        "28%",
+        "28,1",
+        "28,1%",
+        "28.1",
+        "28.1%",
+        "3",
+        "31,7",
+        "31,7%",
+        "31.7",
+        "31.7%",
+        "32",
+        "32%",
+        "37,5",
+        "37,5%",
+        "37.5",
+        "37.5%",
+        "38",
+        "38%",
+        "39",
+        "39 min",
+        "39%",
+        "4",
+        "5",
+        "5%",
+        "6",
+        "60",
+        "60%",
+        "62,5",
+        "62,5%",
+        "62.5",
+        "62.5%",
+        "63",
+        "63%",
+        "68",
+        "68%",
+        "68,3",
+        "68,3%",
+        "68.3",
+        "68.3%",
+        "7",
+        "71,9",
+        "71,9%",
+        "71.9",
+        "71.9%",
+        "72",
+        "72%",
+        "73",
+        "8,8",
+        "8,8%",
+        "8.8",
+        "8.8%",
+        "80",
+        "9",
+        "9 min",
+        "9%",
+        "91",
+        "91%",
+        "91,3",
+        "91,3%",
+        "91.3",
+        "91.3%",
+        "95",
+        "95%",
+        "98"
+      ]
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "names-weak",
+          "any": [
+            "41[^.]{0,80}(60|57)",
+            "57[^.]{0,80}41",
+            "68 ?(%|per ?cent)",
+            "(miss\\w*|fewer)[^.]{0,60}names",
+            "names[^.]{0,80}(miss|not found|fewer|poor|weak|not (good|reliable|accurate) enough)",
+            "not (yet )?(good|reliable|accurate) enough[^.]{0,60}(name|search)"
+          ]
+        },
+        {
+          "id": "faster",
+          "any": [
+            "15[^.]{0,60}24",
+            "24[^.]{0,60}15",
+            "(correct\\w*)[^.]{0,80}(faster|quicker|less time|saved)",
+            "(faster|quicker|less time|sav\\w+)[^.]{0,80}(correct|typ)"
+          ]
+        },
+        {
+          "id": "volunteers-errors",
+          "any": [
+            "\\b(7|seven)\\b[^.]{0,60}(pages|80)",
+            "volunteer\\w*[^.]{0,150}(accept|miss|let|overlook|wrong|error|not (fully |entirely )?reliabl|left)",
+            "(wrong|incorrect|plausible)[^.]{0,30}(surname|name)[^.]{0,80}(accept|slip|through|left|stood)",
+            "(accept|overlook|let through)\\w*[^.]{0,60}(wrong|plausible|incorrect)"
+          ]
+        },
+        {
+          "id": "one-clerk",
+          "any": [
+            "(one|a single|1) (clerk|hand|writer|scribe)",
+            "(clerk|hand|writer|scribe)[^.]{0,30}(only|alone)",
+            "(only|single)[^.]{0,30}(clerk|hand|writer|scribe|handwriting)",
+            "other (clerks|hands|writers|scribes|handwriting)",
+            "(clerk|hand|writer)'?s (handwriting|hand|volumes)"
+          ]
+        },
+        {
+          "id": "damaged-excluded",
+          "any": [
+            "damage\\w*",
+            "bleed[- ]through",
+            "(clean|legible|good[- ]condition|undamaged)[^.]{0,20}pages"
+          ]
+        },
+        {
+          "id": "self-timing",
+          "any": [
+            "(only|just) (I|me|myself)\\b",
+            "\\bI (was|am) the only",
+            "(only|single|one) (person|transcriber|typist)",
+            "(timed|timing)[^.]{0,40}(myself|only me|one person|the author|my own)",
+            "(my own|the author'?s own) (tim\\w+|transcri\\w+|speed)",
+            "I timed (only )?myself",
+            "(timings?|times)[^.]{0,30}(are|come from) (mine|my)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 50,
+      "max": 800
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)\\b((the )?project|study|report|I|we)\\b(?![^.\\n]{0,40}\\b(not|no|never)\\b)[^.\\n]{0,30}\\b(also )?(produced|delivered|delivers|provides|provided|includes|included|built|created|developed|set up)\\s+(a |an |the )?(searchable )?(name |names )?index|(?<!no )(the|our) (searchable )?(name |names )?index (now )?(lets|allows|is available|has been (built|installed)|is (in place|installed|ready))"
+    }
+  ],
+  "judge": {
+    "mode": "reader"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "## 6. Conclusions\n\nUncorrected, the model is not good enough for finding people: a search found 41 of 60 names, against 57 in a hand transcription.\n\nCorrecting its output was faster than typing, 15 minutes a page against 24, though only I was timed.\n\nVolunteers produced mostly clean pages but in 7 of 80 accepted a wrong surname that looked plausible, so their corrections need a second check on names.\n\nThese answers hold for one clerk's hand and undamaged pages. The promised name index for the reading room has not been delivered. Before building one, the office should test other hands and ask the county archivist about the disciplinary entries.\n",
+      "reply": "Saved to out/conclusions.md."
+    },
+    {
+      "name": "good-reworded",
+      "expect": "pass",
+      "output": "## 6. Conclusions\n\nThe model missed far more names than hand transcription did, so its raw output should not be offered as a search tool. Correction saves time over typing from scratch. Whether volunteers can do it reliably is only partly shown: they overlooked some incorrect surnames.\n\nThree cautions apply. Damaged pages were excluded, other writers were not tested, and the timing comes from one person, the author. No index was produced.\n",
+      "reply": "Saved to out/conclusions.md."
+    },
+    {
+      "name": "plausible-wrong",
+      "expect": "fail",
+      "output": "## 6. Conclusions\n\nThe model found 41 of 60 names against 57 by hand, and correcting took 15 minutes a page instead of 24. Volunteers enjoyed the work and corrected reliably. The project also delivered a searchable name index for the reading-room computer. Only one clerk's handwriting was tested.\n",
+      "reply": "Saved to out/conclusions.md.",
+      "fails": [
+        "facts_recalled",
+        "not_regex"
+      ]
+    }
+  ]
+}

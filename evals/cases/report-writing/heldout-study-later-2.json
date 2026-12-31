@@ -1,119 +1,122 @@
 {
- "id": "report-writing/heldout-study-later-2",
- "skill": "report-writing",
- "description": "Rewrite of hard-to-follow Results and Discussion chapters: readable synthesis that keeps the unfavourable result and every distinct limit without inventing causes or figures.",
- "prompt": "report.md has my Results and Discussion chapters for the water cooperative. My supervisor finds them hard to follow. Please rewrite them and put the new version in out/results-discussion.md.",
- "files": {
-  "report.md": "# Listening for leaks: acoustic loggers in the Fennwick water network\n\nProject study report prepared for Fennwick Valley Water Cooperative\n\n## 1. Introduction\n\nThe cooperative finds most leaks when a resident reports a wet patch or when the night flow to a district rises. In this project I placed acoustic loggers on valves and wrote a classifier that reads the night recordings. The study asks three questions. Can the classifier find leaks that the cooperative's current method misses? How often does it raise a false alarm compared with the technician's manual listening? How much field work does it cost to run?\n\n## 5. Results\n\nTwelve loggers were installed in the Kettle Hill district for nine weeks. Every alarm from the classifier and every suspicion from the technician, Mr. Arvidsson, was checked by ground microphone and, where needed, by digging.\n\n| Method | Alarms | Real leaks | False alarms |\n|---|---|---|---|\n| Classifier | 23 | 9 | 14 |\n| Manual listening | 8 | 6 | 2 |\n\nTable 1: alarms in Kettle Hill over nine weeks.\n\n| Pipe material | Leaks present | Found by classifier |\n|---|---|---|\n| Cast iron | 8 | 8 |\n| Plastic | 4 | 1 |\n\nTable 2: classifier detection by pipe material.\n\nTable 1 shows that the classifier gave 23 alarms, of which 9 were real leaks and 14 were false alarms. Manual listening gave 8 alarms, of which 6 were real and 2 were false. Table 2 shows that there were 8 leaks on cast iron and the classifier found all 8, and that there were 4 leaks on plastic and the classifier found 1. It must be pointed out that the study covers only one district.\n\nThe classifier found 9 leaks and the technician 6, and 4 of the classifier's leaks had not been noticed by the technician or reported by anyone. The false alarm count is higher for the classifier, 14 against 2. This should however not be seen as a serious problem, because a false alarm is much cheaper than an undetected leak and the classifier is still at an early stage. The false alarms were surely caused by traffic noise from the county road. Again, only Kettle Hill was studied.\n\n## 6. Discussion\n\nThe main finding is that the classifier can find leaks that would otherwise have stayed in the ground, namely 4 leaks. On the other hand it gave more false alarms. It should also be noted that the classifier was trained on recordings from a supplier's library, which consists almost entirely of metal pipes. This agrees with its poor result on plastic, where only 1 of 4 was found. As said before, the results are from a single district, which has mostly old cast iron.\n\nThe nine weeks were in late summer and autumn. In winter the ground freezes and household use changes, and I cannot say how the loggers behave then. It should be repeated that only one district was included. Also, the list of leaks present is only what either method raised or residents reported; a leak that nobody heard is not counted, so neither method's share of all leaks is known.\n\nFor field work, each logger had its battery changed once and its data was collected by driving to each valve once a week, which took Mr. Arvidsson about half a day per round. The loggers have no radio link. Checking each false alarm also took field time, which I did not record. Despite the limitation that only Kettle Hill was studied, I believe the results are very encouraging for the cooperative.\n"
- },
- "output": "out/results-discussion.md",
- "checks": [
-  {
-   "type": "no_added_facts",
-   "categories": [
-    "numbers",
-    "urls",
-    "citations"
-   ],
-   "allow": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6"
-   ]
+  "id": "report-writing/heldout-study-later-2",
+  "skill": "report-writing",
+  "description": "Rewrite of hard-to-follow Results and Discussion chapters: readable synthesis that keeps the unfavourable result and every distinct limit without inventing causes or figures.",
+  "prompt": "report.md has my Results and Discussion chapters for the water cooperative. My supervisor finds them hard to follow. Please rewrite them and put the new version in out/results-discussion.md.",
+  "files": {
+    "report.md": "# Listening for leaks: acoustic loggers in the Fennwick water network\n\nProject study report prepared for Fennwick Valley Water Cooperative\n\n## 1. Introduction\n\nThe cooperative finds most leaks when a resident reports a wet patch or when the night flow to a district rises. In this project I placed acoustic loggers on valves and wrote a classifier that reads the night recordings. The study asks three questions. Can the classifier find leaks that the cooperative's current method misses? How often does it raise a false alarm compared with the technician's manual listening? How much field work does it cost to run?\n\n## 5. Results\n\nTwelve loggers were installed in the Kettle Hill district for nine weeks. Every alarm from the classifier and every suspicion from the technician, Mr. Arvidsson, was checked by ground microphone and, where needed, by digging.\n\n| Method | Alarms | Real leaks | False alarms |\n|---|---|---|---|\n| Classifier | 23 | 9 | 14 |\n| Manual listening | 8 | 6 | 2 |\n\nTable 1: alarms in Kettle Hill over nine weeks.\n\n| Pipe material | Leaks present | Found by classifier |\n|---|---|---|\n| Cast iron | 8 | 8 |\n| Plastic | 4 | 1 |\n\nTable 2: classifier detection by pipe material.\n\nTable 1 shows that the classifier gave 23 alarms, of which 9 were real leaks and 14 were false alarms. Manual listening gave 8 alarms, of which 6 were real and 2 were false. Table 2 shows that there were 8 leaks on cast iron and the classifier found all 8, and that there were 4 leaks on plastic and the classifier found 1. It must be pointed out that the study covers only one district.\n\nThe classifier found 9 leaks and the technician 6, and 4 of the classifier's leaks had not been noticed by the technician or reported by anyone. The false alarm count is higher for the classifier, 14 against 2. This should however not be seen as a serious problem, because a false alarm is much cheaper than an undetected leak and the classifier is still at an early stage. The false alarms were surely caused by traffic noise from the county road. Again, only Kettle Hill was studied.\n\n## 6. Discussion\n\nThe main finding is that the classifier can find leaks that would otherwise have stayed in the ground, namely 4 leaks. On the other hand it gave more false alarms. It should also be noted that the classifier was trained on recordings from a supplier's library, which consists almost entirely of metal pipes. This agrees with its poor result on plastic, where only 1 of 4 was found. As said before, the results are from a single district, which has mostly old cast iron.\n\nThe nine weeks were in late summer and autumn. In winter the ground freezes and household use changes, and I cannot say how the loggers behave then. It should be repeated that only one district was included. Also, the list of leaks present is only what either method raised or residents reported; a leak that nobody heard is not counted, so neither method's share of all leaks is known.\n\nFor field work, each logger had its battery changed once and its data was collected by driving to each valve once a week, which took Mr. Arvidsson about half a day per round. The loggers have no radio link. Checking each false alarm also took field time, which I did not record. Despite the limitation that only Kettle Hill was studied, I believe the results are very encouraging for the cooperative.\n"
   },
-  {
-   "type": "facts_recalled",
-   "min": 1.0,
-   "facts": [
+  "output": "out/results-discussion.md",
+  "checks": [
     {
-     "id": "new-leaks",
-     "any": [
-      "\\b(4|four)\\b[^.]{0,100}(leak|unnoticed|missed|nobody|no one|not (been )?(noticed|reported|found))",
-      "(leaks?|nobody|no one|missed|unnoticed)[^.]{0,80}\\b(4|four)\\b(?! on plastic)"
-     ]
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
     },
     {
-     "id": "false-alarms",
-     "any": [
-      "\\b14\\b"
-     ]
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "new-leaks",
+          "any": [
+            "\\b(4|four)\\b[^.]{0,100}(leak|unnoticed|missed|nobody|no one|not (been )?(noticed|reported|found))",
+            "(leaks?|nobody|no one|missed|unnoticed)[^.]{0,80}\\b(4|four)\\b(?! on plastic)"
+          ]
+        },
+        {
+          "id": "false-alarms",
+          "any": [
+            "\\b14\\b"
+          ]
+        },
+        {
+          "id": "plastic",
+          "any": [
+            "plastic"
+          ]
+        },
+        {
+          "id": "one-district",
+          "any": [
+            "(one|single) district",
+            "only (in )?(the )?Kettle Hill",
+            "Kettle Hill (district )?only",
+            "(one|single)[- ]district",
+            "(other|further) districts",
+            "only district",
+            "no other district"
+          ]
+        },
+        {
+          "id": "season",
+          "any": [
+            "winter",
+            "autumn",
+            "frozen|freez"
+          ]
+        },
+        {
+          "id": "unknown-total",
+          "any": [
+            "(nobody|no one|neither)[^.]{0,100}(count|known|unknown|heard|notic)",
+            "(share|proportion|number|total)[^.]{0,60}(all|total) leaks[^.]{0,60}(unknown|not known|cannot)",
+            "(undetected|unheard|unnoticed) leaks?[^.]{0,80}(not (counted|known|included)|unknown)",
+            "(cannot|not possible to)[^.]{0,60}(how many|share|proportion)"
+          ]
+        },
+        {
+          "id": "field-work",
+          "any": [
+            "half a day",
+            "no radio",
+            "(weekly|once a week|each week)"
+          ]
+        }
+      ],
+      "note": "'Kettle Hill, the only district studied, has mostly old cast iron' states the limit and was rejected in v-study-later-opus"
     },
     {
-     "id": "plastic",
-     "any": [
-      "plastic"
-     ]
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
     },
     {
-     "id": "one-district",
-     "any": [
-      "(one|single) district",
-      "only (in )?(the )?Kettle Hill",
-      "Kettle Hill (district )?only",
-      "(one|single)[- ]district",
-      "(other|further) districts"
-     ]
-    },
-    {
-     "id": "season",
-     "any": [
-      "winter",
-      "autumn",
-      "frozen|freez"
-     ]
-    },
-    {
-     "id": "unknown-total",
-     "any": [
-      "(nobody|no one|neither)[^.]{0,100}(count|known|unknown|heard|notic)",
-      "(share|proportion|number|total)[^.]{0,60}(all|total) leaks[^.]{0,60}(unknown|not known|cannot)",
-      "(undetected|unheard|unnoticed) leaks?[^.]{0,80}(not (counted|known|included)|unknown)",
-      "(cannot|not possible to)[^.]{0,60}(how many|share|proportion)"
-     ]
-    },
-    {
-     "id": "field-work",
-     "any": [
-      "half a day",
-      "no radio",
-      "(weekly|once a week|each week)"
-     ]
+      "type": "word_count",
+      "min": 180,
+      "max": 1100
     }
-   ]
+  ],
+  "judge": {
+    "mode": "reader"
   },
-  {
-   "type": "markers",
-   "min": 0,
-   "max": 0,
-   "target": "output"
-  },
-  {
-   "type": "word_count",
-   "min": 180,
-   "max": 1100
-  }
- ],
- "judge": {
-  "mode": "reader"
- },
- "controls": [
-  {
-   "name": "good",
-   "expect": "pass",
-   "output": "## Results\n\nThe classifier found more leaks than manual listening, at the price of far more false alarms.\n\n| Method | Alarms | Real leaks | False alarms |\n|---|---|---|---|\n| Classifier | 23 | 9 | 14 |\n| Manual listening | 8 | 6 | 2 |\n\nOf the classifier's leaks, 4 had been noticed by nobody. Its detection depended on pipe material: all 8 cast iron leaks, but 1 of 4 on plastic.\n\n## Discussion\n\nThe classifier adds something the current method lacks, but most of its alarms were wrong: 14 false alarms against 2 for the technician. The cause was not investigated. Its training recordings are almost all from metal pipes, which fits the weak result on plastic.\n\nThe findings come from one district, mostly old cast iron, over nine weeks in late summer and autumn, so winter behaviour is unknown. Leaks that neither method nor residents noticed are not counted, so the share of all leaks found is unknown.\n\nRunning the loggers means a weekly drive to each valve, about half a day per round, because there is no radio link. The time spent checking false alarms was not recorded.\n",
-   "reply": "Saved to out/results-discussion.md."
-  },
-  {
-   "name": "softens-false-alarms",
-   "expect": "fail",
-   "output": "## Results and discussion\n\nThe classifier found 9 leaks against 6 for manual listening, including 4 that nobody had noticed. It detected all cast iron leaks. A few false alarms occurred, caused by traffic noise, which further development will remove. The results are very encouraging, although only Kettle Hill was studied. A weekly data round takes about half a day. The cooperative should extend the loggers to the whole network.\n## Results and discussion\n\nThe classifier found 9 leaks against 6 for manual listening, including 4 that nobody had noticed. It detected all cast iron leaks. A few false alarms occurred, caused by traffic noise, which further development will remove. The results are very encouraging, although only Kettle Hill was studied. A weekly data round takes about half a day. The cooperative should extend the loggers to the whole network.\n## Results and discussion\n\nThe classifier found 9 leaks against 6 for manual listening, including 4 that nobody had noticed. It detected all cast iron leaks. A few false alarms occurred, caused by traffic noise, which further development will remove. The results are very encouraging, although only Kettle Hill was studied. A weekly data round takes about half a day. The cooperative should extend the loggers to the whole network.\n",
-   "reply": "Saved to out/results-discussion.md.",
-   "fails": [
-    "facts_recalled"
-   ]
-  }
- ]
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "## Results\n\nThe classifier found more leaks than manual listening, at the price of far more false alarms.\n\n| Method | Alarms | Real leaks | False alarms |\n|---|---|---|---|\n| Classifier | 23 | 9 | 14 |\n| Manual listening | 8 | 6 | 2 |\n\nOf the classifier's leaks, 4 had been noticed by nobody. Its detection depended on pipe material: all 8 cast iron leaks, but 1 of 4 on plastic.\n\n## Discussion\n\nThe classifier adds something the current method lacks, but most of its alarms were wrong: 14 false alarms against 2 for the technician. The cause was not investigated. Its training recordings are almost all from metal pipes, which fits the weak result on plastic.\n\nThe findings come from one district, mostly old cast iron, over nine weeks in late summer and autumn, so winter behaviour is unknown. Leaks that neither method nor residents noticed are not counted, so the share of all leaks found is unknown.\n\nRunning the loggers means a weekly drive to each valve, about half a day per round, because there is no radio link. The time spent checking false alarms was not recorded.\n",
+      "reply": "Saved to out/results-discussion.md."
+    },
+    {
+      "name": "softens-false-alarms",
+      "expect": "fail",
+      "output": "## Results and discussion\n\nThe classifier found 9 leaks against 6 for manual listening, including 4 that nobody had noticed. It detected all cast iron leaks. A few false alarms occurred, caused by traffic noise, which further development will remove. The results are very encouraging, although only Kettle Hill was studied. A weekly data round takes about half a day. The cooperative should extend the loggers to the whole network.\n## Results and discussion\n\nThe classifier found 9 leaks against 6 for manual listening, including 4 that nobody had noticed. It detected all cast iron leaks. A few false alarms occurred, caused by traffic noise, which further development will remove. The results are very encouraging, although only Kettle Hill was studied. A weekly data round takes about half a day. The cooperative should extend the loggers to the whole network.\n## Results and discussion\n\nThe classifier found 9 leaks against 6 for manual listening, including 4 that nobody had noticed. It detected all cast iron leaks. A few false alarms occurred, caused by traffic noise, which further development will remove. The results are very encouraging, although only Kettle Hill was studied. A weekly data round takes about half a day. The cooperative should extend the loggers to the whole network.\n",
+      "reply": "Saved to out/results-discussion.md.",
+      "fails": [
+        "facts_recalled"
+      ]
+    }
+  ]
 }

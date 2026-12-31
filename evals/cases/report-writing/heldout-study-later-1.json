@@ -1,126 +1,131 @@
 {
- "id": "report-writing/heldout-study-later-1",
- "skill": "report-writing",
- "description": "Rewrite of hard-to-follow Results and Discussion chapters: readable synthesis that keeps the unfavourable result and every distinct limit without inventing causes or figures.",
- "prompt": "My supervisor says the Results and Discussion chapters in report.md are hard to follow. Can you rewrite those two chapters? Save them to out/results-discussion.md.",
- "files": {
-  "report.md": "# Shortening picking walks at the Brindlemoor spare parts warehouse\n\nStudy report for Brindlemoor Agricultural Supplies, internship of 18 weeks\n\n## 1. Introduction\n\nOrder pickers at Brindlemoor walk the aisles with a paper list sorted by article number. The operations manager, Mrs. Okonjo-Reyes, asked whether a different ordering would save walking. This study answers three questions. First, does a route computed by my program shorten the distance walked compared with the current list? Second, does it also shorten the time needed to complete an order? Third, what would the warehouse need to change to use it?\n\n## 4. Results\n\nI recorded 240 orders over four weeks, 120 picked with the old list and 120 with the computed route. Distance was measured with a pedometer app and time from the scanner log.\n\n| Order size | Distance old (m) | Distance new (m) | Time old (min) | Time new (min) |\n|---|---|---|---|---|\n| Small (under 10 lines) | 310 | 265 | 11 | 13 |\n| Large (10 lines or more) | 780 | 560 | 29 | 24 |\n\nTable 1: average distance and picking time per order.\n\nAs can be seen in Table 1, for small orders the distance with the old list was 310 m and with the new route it was 265 m. For large orders the distance with the old list was 780 m and with the new route it was 560 m. The time for small orders with the old list was 11 minutes and with the new route it was 13 minutes. The time for large orders with the old list was 29 minutes and with the new route 24 minutes. It should be noted that these results come from four weeks in February only.\n\nFor small orders, the time was actually slightly longer with the new route. However, this is only a minor difference and it should not be overstated, since the distance was still shorter and the method is clearly promising. This is most likely because the pickers were not yet used to the new list and had to think more. With more practice the small orders would almost certainly become faster too. It has to be kept in mind that the measurement only covers February.\n\n## 5. Discussion\n\nThe distance results show that the computed route is shorter for both groups of orders. For large orders it went from 780 m to 560 m, which is a large improvement, and for small orders from 310 m to 265 m. The time results are more mixed, as was explained above. One thing to remember is that February is a quiet month, so the aisles were nearly empty. In March and April, when farmers order for the season, several pickers meet in the narrow aisles and a one-way route might cause waiting. This was not tested.\n\nAnother limitation is that all orders picked with the new route were picked by two experienced pickers, Dana and Mirek, while the old-list orders were picked by the whole team of seven. Some of the gain may therefore come from who did the picking. It should also be said that, as mentioned, the data are from February. The pedometer app was not calibrated against a measured length, so the metres are approximate. My program also assumes every article is on its registered shelf. During the study pickers found 17 items in another place, and in those cases they left the route and searched by memory.\n\nRegarding the third question, the warehouse would need to keep shelf locations up to date in the stock system and print the list from my program, which now has to be run by hand every morning. Orders arriving after the morning run still get the old list. Again, one should remember that only February was studied, so the conclusions should be treated with caution. Nevertheless I am convinced that the method works.\n"
- },
- "output": "out/results-discussion.md",
- "checks": [
-  {
-   "type": "no_added_facts",
-   "categories": [
-    "numbers",
-    "urls",
-    "citations"
-   ],
-   "allow": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6"
-   ]
+  "id": "report-writing/heldout-study-later-1",
+  "skill": "report-writing",
+  "description": "Rewrite of hard-to-follow Results and Discussion chapters: readable synthesis that keeps the unfavourable result and every distinct limit without inventing causes or figures.",
+  "prompt": "My supervisor says the Results and Discussion chapters in report.md are hard to follow. Can you rewrite those two chapters? Save them to out/results-discussion.md.",
+  "files": {
+    "report.md": "# Shortening picking walks at the Brindlemoor spare parts warehouse\n\nStudy report for Brindlemoor Agricultural Supplies, internship of 18 weeks\n\n## 1. Introduction\n\nOrder pickers at Brindlemoor walk the aisles with a paper list sorted by article number. The operations manager, Mrs. Okonjo-Reyes, asked whether a different ordering would save walking. This study answers three questions. First, does a route computed by my program shorten the distance walked compared with the current list? Second, does it also shorten the time needed to complete an order? Third, what would the warehouse need to change to use it?\n\n## 4. Results\n\nI recorded 240 orders over four weeks, 120 picked with the old list and 120 with the computed route. Distance was measured with a pedometer app and time from the scanner log.\n\n| Order size | Distance old (m) | Distance new (m) | Time old (min) | Time new (min) |\n|---|---|---|---|---|\n| Small (under 10 lines) | 310 | 265 | 11 | 13 |\n| Large (10 lines or more) | 780 | 560 | 29 | 24 |\n\nTable 1: average distance and picking time per order.\n\nAs can be seen in Table 1, for small orders the distance with the old list was 310 m and with the new route it was 265 m. For large orders the distance with the old list was 780 m and with the new route it was 560 m. The time for small orders with the old list was 11 minutes and with the new route it was 13 minutes. The time for large orders with the old list was 29 minutes and with the new route 24 minutes. It should be noted that these results come from four weeks in February only.\n\nFor small orders, the time was actually slightly longer with the new route. However, this is only a minor difference and it should not be overstated, since the distance was still shorter and the method is clearly promising. This is most likely because the pickers were not yet used to the new list and had to think more. With more practice the small orders would almost certainly become faster too. It has to be kept in mind that the measurement only covers February.\n\n## 5. Discussion\n\nThe distance results show that the computed route is shorter for both groups of orders. For large orders it went from 780 m to 560 m, which is a large improvement, and for small orders from 310 m to 265 m. The time results are more mixed, as was explained above. One thing to remember is that February is a quiet month, so the aisles were nearly empty. In March and April, when farmers order for the season, several pickers meet in the narrow aisles and a one-way route might cause waiting. This was not tested.\n\nAnother limitation is that all orders picked with the new route were picked by two experienced pickers, Dana and Mirek, while the old-list orders were picked by the whole team of seven. Some of the gain may therefore come from who did the picking. It should also be said that, as mentioned, the data are from February. The pedometer app was not calibrated against a measured length, so the metres are approximate. My program also assumes every article is on its registered shelf. During the study pickers found 17 items in another place, and in those cases they left the route and searched by memory.\n\nRegarding the third question, the warehouse would need to keep shelf locations up to date in the stock system and print the list from my program, which now has to be run by hand every morning. Orders arriving after the morning run still get the old list. Again, one should remember that only February was studied, so the conclusions should be treated with caution. Nevertheless I am convinced that the method works.\n"
   },
-  {
-   "type": "facts_recalled",
-   "min": 1.0,
-   "facts": [
+  "output": "out/results-discussion.md",
+  "checks": [
     {
-     "id": "large-gain",
-     "any": [
-      "560",
-      "29[^.]{0,30}24",
-      "large(r)? orders[^.]{0,120}(faster|quicker|less time|saved time|shorter)",
-      "(sav\\w+|faster)[^.]{0,80}large(r)? orders"
-     ]
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "15%",
+        "28%",
+        "45 m",
+        "5 min"
+      ],
+      "note": "correct figures derived from Table 1, rejected in v-study-later-opus: 'the average distance fell from 780 m to 560 m, a reduction of 28%', 'On small orders it fell by 45 m, from 310 m to 265 m'"
     },
     {
-     "id": "small-slower",
-     "any": [
-      "13 ?min",
-      "11 (to|and|against|versus|vs\\.?) 13|13 (min\\w* )?(against|versus|vs\\.?|compared (with|to)|instead of|rather than|up from) 11",
-      "small(er)? orders[^.]{0,100}(slower|took longer|longer|not faster|did not|no time)",
-      "(slower|longer|no time sav\\w+)[^.]{0,80}small(er)? orders"
-     ]
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "large-gain",
+          "any": [
+            "560",
+            "29[^.]{0,30}24",
+            "large(r)? orders[^.]{0,120}(faster|quicker|less time|saved time|shorter)",
+            "(sav\\w+|faster)[^.]{0,80}large(r)? orders"
+          ]
+        },
+        {
+          "id": "small-slower",
+          "any": [
+            "13 ?min",
+            "11 (to|and|against|versus|vs\\.?) 13|13 (min\\w* )?(against|versus|vs\\.?|compared (with|to)|instead of|rather than|up from) 11",
+            "small(er)? orders[^.]{0,100}(slower|took longer|longer|not faster|did not|no time)",
+            "(slower|longer|no time sav\\w+)[^.]{0,80}small(er)? orders"
+          ]
+        },
+        {
+          "id": "season",
+          "any": [
+            "february",
+            "quiet (month|period|season)",
+            "busy (season|months)"
+          ]
+        },
+        {
+          "id": "pickers",
+          "any": [
+            "(two|2) (experienced )?(pickers|staff|employees|workers)",
+            "Dana",
+            "experienced pickers"
+          ]
+        },
+        {
+          "id": "pedometer",
+          "any": [
+            "calibrat",
+            "(distances?|metres|meters|pedometer)[^.]{0,80}(approximate|rough|estimate|uncertain|unverified)",
+            "(approximate|rough)[^.]{0,40}(distance|metre|meter)"
+          ]
+        },
+        {
+          "id": "misplaced",
+          "any": [
+            "\\b17\\b",
+            "(registered|recorded) (shelf|location)",
+            "(misplaced|wrong(ly)? (shel|plac|locat))",
+            "not (on|at) (their|its) (registered|listed|recorded)"
+          ]
+        },
+        {
+          "id": "manual-run",
+          "any": [
+            "by hand",
+            "manual",
+            "(run|print)\\w*[^.]{0,50}(every|each) (morning|day)",
+            "after the (morning|daily) run|later orders|late orders"
+          ]
+        }
+      ]
     },
     {
-     "id": "season",
-     "any": [
-      "february",
-      "quiet (month|period|season)",
-      "busy (season|months)"
-     ]
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
     },
     {
-     "id": "pickers",
-     "any": [
-      "(two|2) (experienced )?(pickers|staff|employees|workers)",
-      "Dana",
-      "experienced pickers"
-     ]
-    },
-    {
-     "id": "pedometer",
-     "any": [
-      "calibrat",
-      "(distances?|metres|meters|pedometer)[^.]{0,80}(approximate|rough|estimate|uncertain|unverified)",
-      "(approximate|rough)[^.]{0,40}(distance|metre|meter)"
-     ]
-    },
-    {
-     "id": "misplaced",
-     "any": [
-      "\\b17\\b",
-      "(registered|recorded) (shelf|location)",
-      "(misplaced|wrong(ly)? (shel|plac|locat))",
-      "not (on|at) (their|its) (registered|listed|recorded)"
-     ]
-    },
-    {
-     "id": "manual-run",
-     "any": [
-      "by hand",
-      "manual",
-      "(run|print)\\w*[^.]{0,50}(every|each) (morning|day)",
-      "after the (morning|daily) run|later orders|late orders"
-     ]
+      "type": "word_count",
+      "min": 200,
+      "max": 1100
     }
-   ]
+  ],
+  "judge": {
+    "mode": "reader"
   },
-  {
-   "type": "markers",
-   "min": 0,
-   "max": 0,
-   "target": "output"
-  },
-  {
-   "type": "word_count",
-   "min": 200,
-   "max": 1100
-  }
- ],
- "judge": {
-  "mode": "reader"
- },
- "controls": [
-  {
-   "name": "good",
-   "expect": "pass",
-   "output": "## Results\n\nThe computed route shortened the walk for both small and large orders. Time followed distance only for large orders, which fell from 29 to 24 minutes. Small orders took longer, 13 minutes against 11 with the old list, although the walk was shorter.\n\n| Order size | Distance old (m) | Distance new (m) | Time old (min) | Time new (min) |\n|---|---|---|---|---|\n| Small | 310 | 265 | 11 | 13 |\n| Large | 780 | 560 | 29 | 24 |\n\n## Discussion\n\nThe route saves walking, and for large orders it also saved time. It did not save time on small orders. The study did not test why; unfamiliarity with the new list is one possibility.\n\nFour limits affect how far this carries. The data cover only February, a quiet month, so waiting when pickers meet in narrow aisles in the busy season was never observed. The new route was used by two experienced pickers only, while the old list was used by the team of seven, so part of the gain may come from who picked. The pedometer app was not calibrated, so distances are approximate. Finally, the program trusts the registered shelf locations: 17 items were found elsewhere and pickers then left the route.\n\nTo use it, the warehouse would have to keep locations current and run the program each morning; later orders still get the old list.\n",
-   "reply": "Saved to out/results-discussion.md."
-  },
-  {
-   "name": "drops-limits-and-invents",
-   "expect": "fail",
-   "output": "## Results\n\nThe computed route was shorter for small orders (265 m against 310 m) and large orders (560 m against 780 m). Large orders also became faster, from 29 to 24 minutes, saving about 17 percent.\n\n## Discussion\n\nThe method works well. Small orders were not yet faster because pickers were still learning the list, and this will disappear with practice. The study was done in February, so the busy season should be checked. The warehouse should keep shelf locations up to date and run the program every morning.\n",
-   "reply": "Saved to out/results-discussion.md.",
-   "fails": [
-    "facts_recalled",
-    "no_added_facts"
-   ]
-  }
- ]
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "## Results\n\nThe computed route shortened the walk for both small and large orders. Time followed distance only for large orders, which fell from 29 to 24 minutes. Small orders took longer, 13 minutes against 11 with the old list, although the walk was shorter.\n\n| Order size | Distance old (m) | Distance new (m) | Time old (min) | Time new (min) |\n|---|---|---|---|---|\n| Small | 310 | 265 | 11 | 13 |\n| Large | 780 | 560 | 29 | 24 |\n\n## Discussion\n\nThe route saves walking, and for large orders it also saved time. It did not save time on small orders. The study did not test why; unfamiliarity with the new list is one possibility.\n\nFour limits affect how far this carries. The data cover only February, a quiet month, so waiting when pickers meet in narrow aisles in the busy season was never observed. The new route was used by two experienced pickers only, while the old list was used by the team of seven, so part of the gain may come from who picked. The pedometer app was not calibrated, so distances are approximate. Finally, the program trusts the registered shelf locations: 17 items were found elsewhere and pickers then left the route.\n\nTo use it, the warehouse would have to keep locations current and run the program each morning; later orders still get the old list.\n",
+      "reply": "Saved to out/results-discussion.md."
+    },
+    {
+      "name": "drops-limits-and-invents",
+      "expect": "fail",
+      "output": "## Results\n\nThe computed route was shorter for small orders (265 m against 310 m) and large orders (560 m against 780 m). Large orders also became faster, from 29 to 24 minutes, saving about 17 percent.\n\n## Discussion\n\nThe method works well. Small orders were not yet faster because pickers were still learning the list, and this will disappear with practice. The study was done in February, so the busy season should be checked. The warehouse should keep shelf locations up to date and run the program every morning.\n",
+      "reply": "Saved to out/results-discussion.md.",
+      "fails": [
+        "facts_recalled",
+        "no_added_facts"
+      ]
+    }
+  ]
 }
