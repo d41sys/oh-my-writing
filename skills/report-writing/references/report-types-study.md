@@ -63,29 +63,23 @@ Definitions, formulas, settlement or legal rules and data descriptions belong in
 
 ## Results and discussion
 
-The reader comes to these chapters with the questions from the introduction. The results say what was found. The discussion says what it means, taking the questions in the order the introduction asked them. Where the programme joins the two, each passage goes from the finding to its meaning.
+The reader comes to these chapters with the questions from the introduction. The results say what was found. The discussion says what it means, taking the questions in the order the introduction asked them.
 
-- **Open the results on the main finding**, including the main thing that counts against the study, and point to the table that shows it. Keep possible causes and advice for the discussion, so that a reader can tell what was measured from what you make of it.
-- **End the discussion on a judgement.** Say what the results together mean for the host, and keep the author's own view where the draft gives one, cut back to what the results support. A chapter that stops on its last limit leaves the reader to draw the conclusion.
-- **Say what the table shows, then give the figure that proves it.** Open on the finding in words, support it with the one or two figures it rests on, and leave the rest in the table. Prose that reads the table aloud makes the reader do the comparing, and the finding disappears among the numbers.
-- **Finish the thought.** In the discussion, say what each finding means for the question or for the host's work before moving to the next one, as far as the study supports it. A finding with no consequence reads like a log entry.
-- **Give a result against the study the same treatment as one for it.** Say what did worse, by how much, where or for whom, and what was gained in exchange. The size and the place tell the host whether it matters, and an examiner trusts a report that names them. An excuse ("only slightly", "despite the difficult conditions") hides both.
-- **Give a cause only if the study tested it.** If it did, say what the test showed. If the report suggests a cause it did not test, call it a possible explanation that was not tested, or leave it out. Never supply an explanation of your own, even a hedged one: the author has to defend it. If two results look connected and the report does not link them, put them next to each other and raise the link with the author in the reply. A guessed cause stated as fact is the easiest claim for an examiner to knock down.
-- **Put each limit where it changes the reading, once.** A limit that affects one result goes with that result. A limit that affects several goes in one place, and names the conclusions it touches and how it changes them. Merge repeats, but keep every distinct limit: two that sound alike may restrict different claims.
+- **Move forward; say each finding once.** Open the results with one or two sentences on what came out, for and against the study. Then let each table carry its figures, with a sentence that names the table and says what the reader should see in it. Every question gets its findings here, including the ones about workload, cost or upkeep that have no table. The discussion starts from the meaning, not from a second telling of the result. A finding announced at the top, repeated beside its table and opened again in the discussion sends the reader round in a circle.
+- **Finish the thought.** In the discussion, go from each finding to what it means for the question or for the host's work, as far as the study supports it. Close on what the results mean together, in the author's own view where the draft gives one, cut back to what the results support.
+- **Give a result against the study the same treatment as one for it.** Say what did worse, by how much and where or for whom. The size and the place tell the host whether it matters, and an examiner trusts a report that names them. An excuse ("only slightly", "despite the difficult conditions") hides both.
+- **Give a cause only if the study tested it.** If the report suggests a cause it did not test, call it a possible explanation that was not tested, or leave it out. Never supply an explanation of your own, even a hedged one: the author has to defend it. If two results look connected and the report does not link them, raise the link with the author in the reply.
+- **Put each limit where it changes the reading, once.** A limit that affects one result goes with that result. Limits that affect everything go together in one paragraph that says what they change. Merge repeats, but keep every distinct limit: two that sound alike may restrict different claims.
 
-Example (invented, results and discussion joined): "The new route did not save time everywhere. It cut the average round from 52 to 45 minutes, but rounds in the old town took 6 minutes longer. The study did not record why, so the narrow streets remain a possible explanation. For the depot, this means the route is ready for the suburbs only."
-
-In a separate discussion chapter, start from the finding without listing its figures again.
+Example (invented): "The new route saved time in the suburbs but not in the old town, where rounds took 6 minutes longer. The study did not record why, so the narrow streets remain a possible explanation. For the depot, this means the route is ready for the suburbs only."
 
 ## The conclusions
 
-Answer the questions in the order the introduction asked them, each in the words of someone who now knows. An answer carries its main evidence, and it says "partly" or "no" when that is what the results show. If the chapter opens with an overall answer, keep it to a sentence or two so that the answers after it are not said twice.
+Give the overall answer in a sentence or two, then answer the questions in the order the introduction asked them. Open each paragraph on the answer itself, worded so that the question is clear from it. Say "partly" or "no" when that is what the results show, give the one figure or fact that carries the answer, and move on. A reader should see how the second answer changes what the first one is worth.
 
-Before writing, list the limits the results and discussion name. Each one that affects how far an answer can be trusted goes beside that answer: how the measurements were made and by whom, who or what was included, what was not counted. Conclusions are often the only chapter the host reads, and a limit missing here is a limit the host never learns. Shorten a limit to a clause before dropping it.
+List the limits the results and discussion name before writing. A limit that changes one answer is a clause in that answer. The ones that hold for all of them (who or what was included, how and by whom it was measured) stand together in one short paragraph. A qualification on every sentence buries the answers, and a limit left out is one the host never learns, because this is often the only chapter the host reads.
 
-End on what the host should do and what still has to be tried, most important first. This follows from the answers taken together, including the unfavourable ones. A side issue belongs before it, not in the last sentence. Nothing appears here that the body has not shown.
-
-Write the answers as connected prose: a reader should see how the second answer changes what the first one is worth.
+End on what the host should do, most important first. One to three actions in a few plain sentences are enough. The design of a follow-up study belongs in the recommendations chapter or in the reply. The advice follows from all the answers, including the unfavourable ones, and nothing appears here that the body has not shown.
 
 ## Follow each question to its answer
 
@@ -108,7 +102,7 @@ A string of correct statements is not yet an argument. The reader needs to see w
 
 ## Voice
 
-Follow the programme or the example on first person. Where the convention is impersonal, make the study, the model or the comparison the subject ("the study compares", "the ensemble averages") before reaching for the passive. Use the present for what the report does and what holds, the past for what was done and found. The host reads it too, so spell out each abbreviation at first use in the abstract and again in the introduction.
+Follow the programme or the example on first person. A draft that says "I" (in Vietnamese "em" or "tôi") keeps saying it to the end, including in the advice: the report is told by the person who did the work, not by a consultant about them. Where the convention is impersonal, make the study, the model or the comparison the subject ("the study compares", "the ensemble averages") before reaching for the passive. Use the present for what the report does and what holds, the past for what was done and found. The host reads it too, so spell out each abbreviation at first use in the abstract and again in the introduction.
 
 ## Check the opening against the body
 
