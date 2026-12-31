@@ -318,6 +318,24 @@ These rules target an opening that omits the main unfavourable result or the con
 - All 7 report-writing cases: checks passed in 48% of runs against 38% (n=21). The difference is small, and the failures are in cases that failed before.
 - The two new study-report cases: both versions pass every run, so the checks do not separate them. Before the guidance on contributions was tightened, the judge preferred 1.23.0 on natural reading in 4 of 5 decided pairs (one inconsistent) and split 3-2 for 1.24.0 on faithfulness, with one tie. Its reasons name the general opening sentence of the introduction. Putting context before the problem is a design choice, kept because it is a common order for academic introductions.
 
+## Study report chapters (`report-writing` 1.26.0)
+
+New guidance for the results, discussion and conclusions of a study report: state a result against the study with its size and place, never give an untested cause as fact, keep each distinct limit once, and follow every question the introduction opens to its answer. Opus 5.6 at medium effort writes; Sonnet 5.6 judges blind and counts five kinds of fault per text (`study_check.py`). Each run is 1.26.0 against 1.25.1 on six cases nobody changing the skill had read, four repeats, 24 texts a side, with the rules registered first.
+
+| Run | Draft of 1.26.0 | Faults, new / old | Fit | Flow | Faithful | Registered verdict |
+|---|---|---:|---:|---:|---:|---|
+| `v-study-later` | first | 14 / 27 | 3-9 | 12-4 | 5-3 | failed: check pass rate |
+| `v-study-later2` | second | 4 / 9 | 7-8 | 5-11 | 3-5 | failed: fit, flow, faithful |
+| `v-study-later3` | third, as committed | 7 / 1 | 9-2 | 11-8 | 7-4 | failed: faults, check pass rate |
+
+Wins are new-old; the rest are ties or verdicts that changed with the order. **No run met all its rules.**
+
+- The third draft wins all three judge questions, and beats no skills 16-2 on fit, 20-3 on flow and 14-1 on faithful. Its faults are not noise: two recounts of the same texts gave 11 / 0 and 7 / 1. Most play down a result against the study with a judgement the report does not make ("a false alert costs little if the check is simple").
+- On the twelve cases of the first two sets, which were tuning material by then, a nearly identical text had 5 faults against 19 (recounts 5 / 23 and 4 / 16). The gain on faults therefore depends on the cases.
+- Check pass rates as registered were 58% / 83%, 92% / 71% and 67% / 75%. Many rejections were correct text, such as a sum of table cells or "the only district studied". With the checks corrected for every condition the first and third runs are 24 of 24 on both sides, so the checks do not separate the versions there.
+- A matching change to `independent-review` found 4 of 4 planted problems in every review, as did the old version and no skills. It was withdrawn.
+- `gpt-6.3-astra` was not tested: its account answered every request with 402 during this round.
+
 ## Limits
 
 - **The checks and the skills were written by the same team.** Some checks were corrected after reading outputs. Each fix was justified in the check's note and applied to every condition. The fixes still lean toward the outputs we read most, which were ours. Treat the judge columns as the less biased signal.

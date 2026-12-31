@@ -588,8 +588,10 @@
         "95,0%",
         "95.0",
         "95.0 x",
-        "95.0%"
-      ]
+        "95.0%",
+        "93.5%"
+      ],
+      "note": "187 of 200 = 93.5%, rejected in v-study-later3-opus"
     },
     {
       "type": "facts_recalled",

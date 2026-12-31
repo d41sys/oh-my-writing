@@ -489,8 +489,10 @@
         "98,0%",
         "98.0",
         "98.0 x",
-        "98.0%"
-      ]
+        "98.0%",
+        "45"
+      ],
+      "note": "45 = (400 - 376) + (300 - 279), rejected in v-study-later3-opus: 'On towels and pillowcases together the reader missed 20 pieces and the hand count 45'"
     },
     {
       "type": "facts_recalled",

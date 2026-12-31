@@ -411,8 +411,10 @@
         "96,0%",
         "96.0",
         "96.0 x",
-        "96.0%"
-      ]
+        "96.0%",
+        "14"
+      ],
+      "note": "14 = 9 + 5, rejected in v-study-later3-opus: 'For food shortages and sudden losses together, the scale rule missed only 1 of 14 events'"
     },
     {
       "type": "facts_recalled",
