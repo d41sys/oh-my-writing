@@ -63,21 +63,27 @@ Definitions, formulas, settlement or legal rules and data descriptions belong in
 
 ## Results and discussion
 
-The reader comes to these chapters with the questions from the introduction. Each passage takes one of them and carries it from the evidence to what it means for the host.
+The reader comes to these chapters with the questions from the introduction. The results say what was found. The discussion says what it means, taking the questions in the order the introduction asked them. Where the programme joins the two, each passage goes from the finding to its meaning.
 
+- **Open the results on the main finding**, including the main thing that counts against the study, and point to the table that shows it. Keep possible causes and advice for the discussion, so that a reader can tell what was measured from what you make of it.
+- **End the discussion on a judgement.** Say what the results together mean for the host, and keep the author's own view where the draft gives one, cut back to what the results support. A chapter that stops on its last limit leaves the reader to draw the conclusion.
 - **Say what the table shows, then give the figure that proves it.** Open on the finding in words, support it with the one or two figures it rests on, and leave the rest in the table. Prose that reads the table aloud makes the reader do the comparing, and the finding disappears among the numbers.
-- **Finish the thought.** After the finding, say what it means for the question or for the host's work before moving to the next one, as far as the study supports it. A result with no consequence reads like a log entry.
+- **Finish the thought.** In the discussion, say what each finding means for the question or for the host's work before moving to the next one, as far as the study supports it. A finding with no consequence reads like a log entry.
 - **Give a result against the study the same treatment as one for it.** Say what did worse, by how much, where or for whom, and what was gained in exchange. The size and the place tell the host whether it matters, and an examiner trusts a report that names them. An excuse ("only slightly", "despite the difficult conditions") hides both.
 - **Give a cause only if the study tested it.** If it did, say what the test showed. If the report suggests a cause it did not test, call it a possible explanation that was not tested, or leave it out. Never supply an explanation of your own, even a hedged one: the author has to defend it. If two results look connected and the report does not link them, put them next to each other and raise the link with the author in the reply. A guessed cause stated as fact is the easiest claim for an examiner to knock down.
 - **Put each limit where it changes the reading, once.** A limit that affects one result goes with that result. A limit that affects several goes in one place, and names the conclusions it touches and how it changes them. Merge repeats, but keep every distinct limit: two that sound alike may restrict different claims.
 
-Example (invented): "The new route did not save time everywhere. It cut the average round from 52 to 45 minutes, but rounds in the old town took 6 minutes longer. The study did not record why, so the narrow streets remain a possible explanation. For the depot, this means the route is ready for the suburbs only."
+Example (invented, results and discussion joined): "The new route did not save time everywhere. It cut the average round from 52 to 45 minutes, but rounds in the old town took 6 minutes longer. The study did not record why, so the narrow streets remain a possible explanation. For the depot, this means the route is ready for the suburbs only."
 
-When results and discussion are separate chapters, the results give the finding and its evidence, and the discussion starts from the finding without listing its figures again.
+In a separate discussion chapter, start from the finding without listing its figures again.
 
 ## The conclusions
 
-Answer the questions in the order the introduction asked them, each in the words of someone who now knows. An answer carries its main evidence and the condition it depends on, and it says "partly" or "no" when that is what the results show. Then say what the host should do, which follows from the answers taken together, including the unfavourable ones. Nothing appears here that the body has not shown.
+Answer the questions in the order the introduction asked them, each in the words of someone who now knows. An answer carries its main evidence, and it says "partly" or "no" when that is what the results show. If the chapter opens with an overall answer, keep it to a sentence or two so that the answers after it are not said twice.
+
+Before writing, list the limits the results and discussion name. Each one that affects how far an answer can be trusted goes beside that answer: how the measurements were made and by whom, who or what was included, what was not counted. Conclusions are often the only chapter the host reads, and a limit missing here is a limit the host never learns. Shorten a limit to a clause before dropping it.
+
+End on what the host should do and what still has to be tried, most important first. This follows from the answers taken together, including the unfavourable ones. A side issue belongs before it, not in the last sentence. Nothing appears here that the body has not shown.
 
 Write the answers as connected prose: a reader should see how the second answer changes what the first one is worth.
 

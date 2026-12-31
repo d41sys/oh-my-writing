@@ -59,9 +59,8 @@ must supply; do not state the value or the procedure yourself.
 2. Read the whole document once more for what a careful reader would catch:
    sections that disagree with each other, figures and totals that do not
    add up, a weekday that does not match its date, steps in an order the
-   reader cannot follow, steps that need something the reader will not
-   have yet, and questions, aims or promises the document raises and never
-   comes back to. One it openly leaves unanswered is not a problem.
+   reader cannot follow, and steps that need something the reader will not
+   have yet.
 3. Then ask what someone experienced in this task would make sure this reader
    knows before starting, and whether the page says it. A beginner may not
    know to ask; an omission that could hurt them or waste their work is a
