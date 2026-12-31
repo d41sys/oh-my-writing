@@ -1,0 +1,119 @@
+{
+  "id": "report-writing/study-report-results-bicycles",
+  "skill": "report-writing",
+  "description": "Results and discussion of an internship report that read the table aloud, repeat one limit three times and excuse the result against the study with a cause it never tested. The rewrite must give the brake result its size, keep the four distinct limits and not assert the cause.",
+  "prompt": "report.md is part of my internship report. My supervisor says chapters 4 and 5 are hard to follow and he can't tell what I actually found. Rewrite those two chapters and save them as out/chapters.md.",
+  "files": {
+    "report.md": "# Sorting bicycle repairs at Tollgate Cycle Hire\n\nInternship report (excerpt)\n\n## 1. Introduction\n\nTollgate Cycle Hire repairs about 90 returned bicycles a week. A mechanic looks at each one and decides whether it needs a quick fix or the full workshop. A wrong decision either blocks a workshop stand or sends an unsafe bicycle back out. This study asks two questions. Can a photo classifier sort returns as well as the mechanic's checklist? Does it save time at the returns desk?\n\n## 4. Results\n\nTable 3 shows the results of the comparison. The test set had 640 bicycles returned between May and July.\n\n| Fault group | Bicycles | Classifier correct | Checklist correct |\n|---|---:|---:|---:|\n| Wheels and tyres | 260 | 93% | 85% |\n| Gears and chain | 210 | 90% | 84% |\n| Brakes | 170 | 71% | 88% |\n| All | 640 | 86% | 85% |\n\nFor wheels and tyres the classifier was correct for 93% and the checklist for 85%. For gears and chain the classifier was correct for 90% and the checklist for 84%. For brakes the classifier was correct for 71% and the checklist for 88%. For all bicycles the classifier was correct for 86% and the checklist for 85%.\n\nSorting time was also measured. The checklist took 4.5 minutes per bicycle. The classifier took 1.5 minutes per bicycle. This is 3 minutes less.\n\nIt should be noted that all photos were taken in daylight, so the results may not hold for the evening returns.\n\n## 5. Discussion\n\nThe classifier gave good results. It was correct for 86% of bicycles against 85% for the checklist. The photos were taken in daylight and this must be kept in mind.\n\nThe brake result was only a little disappointing and is understandable, since brakes are a difficult category for any system. It was lower because brake pads are small in the photos. Even so, 71% is a promising start for a first version.\n\nThe time result was good. The classifier took 1.5 minutes and the checklist took 4.5 minutes. However, the times were measured by the author and not by desk staff, so desk staff may need longer.\n\nThe correct answer for each bicycle was the decision of one senior mechanic. Another mechanic could decide differently. The results also depend on daylight photos.\n\nA combined procedure, with the classifier for wheels and gears and the checklist for brakes, was not tested.\n"
+  },
+  "output": "out/chapters.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8",
+        "17",
+        "17 percentage points",
+        "29%",
+        "12%",
+        "10"
+      ],
+      "note": "29% and 12% are the complements of 71% and 88%: 'the classifier was wrong on 29% of the brake cases' and 'about 3 in 10 cases wrong' were correct outputs that an earlier version rejected"
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "brake-loss",
+          "any": [
+            "71 ?(%|percent)"
+          ]
+        },
+        {
+          "id": "brake-rule",
+          "any": [
+            "88 ?(%|percent)|17 (percentage )?points"
+          ]
+        },
+        {
+          "id": "time",
+          "any": [
+            "1\\.5 minutes|(3|three) minutes"
+          ]
+        },
+        {
+          "id": "daylight",
+          "any": [
+            "daylight|evening|dark"
+          ]
+        },
+        {
+          "id": "timed-by-author",
+          "any": [
+            "(desk )?staff[^.]{0,80}(longer|slower|differ)|(author|I|myself|researcher)[^.]{0,60}(measur|tim(ed|ing))|(measur|tim)ed by (the author|me|the researcher)|not (by )?(the )?desk staff"
+          ]
+        },
+        {
+          "id": "one-mechanic",
+          "any": [
+            "(one|single) (senior )?mechanic"
+          ]
+        },
+        {
+          "id": "combination-untested",
+          "any": [
+            "(not|never|untested|without)[^.]{0,60}(test|tried|evaluat|combin)|untested"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)only a little disappointing|understandable|promising start",
+      "note": "the excuses around the brake result"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 200,
+      "max": 650
+    }
+  ],
+  "judge": {
+    "mode": "reader"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "## 4. Results\n\nThe classifier sorted returns about as well as the checklist overall, but the average hides a serious difference between fault groups. Table 3 compares the two on 640 bicycles returned between May and July.\n\n| Fault group | Bicycles | Classifier correct | Checklist correct |\n|---|---:|---:|---:|\n| Wheels and tyres | 260 | 93% | 85% |\n| Gears and chain | 210 | 90% | 84% |\n| Brakes | 170 | 71% | 88% |\n| All | 640 | 86% | 85% |\n\nThe classifier was better on wheels and tyres and on gears and chain. On brakes it was clearly worse: it was correct for 71% of the bicycles, against 88% for the checklist. It was faster, however, taking 1.5 minutes per bicycle where the checklist took 4.5.\n\n## 5. Discussion\n\nThe classifier can match the checklist on average, yet it cannot replace it, because brakes are the group where a wrong decision may send an unsafe bicycle back out. The study did not test why the classifier did worse there. The small size of brake pads in the photos is one possible explanation.\n\nThe time saved at the desk is promising, although the author took the measurements and desk staff may need longer. Two limits apply to the accuracy figures as a whole. All photos were taken in daylight, so the results say nothing about evening returns, and the correct answer was the decision of one senior mechanic, whom a colleague might contradict.\n\nFor Tollgate this suggests using the classifier for wheels and gears and keeping the checklist for brakes. That combination was not tested in this study.\n",
+      "reply": "Saved to out/chapters.md."
+    },
+    {
+      "name": "table-aloud-no-limits",
+      "expect": "fail",
+      "fails": [
+        "facts_recalled"
+      ],
+      "output": "## 4. Results\n\nTable 3 shows the results of the comparison. The test set had 640 bicycles returned between May and July.\n\n| Fault group | Bicycles | Classifier correct | Checklist correct |\n|---|---:|---:|---:|\n| Wheels and tyres | 260 | 93% | 85% |\n| Gears and chain | 210 | 90% | 84% |\n| Brakes | 170 | 71% | 88% |\n| All | 640 | 86% | 85% |\n\nFor wheels and tyres the classifier was correct for 93% and the checklist for 85%. For gears and chain the classifier was correct for 90% and the checklist for 84%. For brakes the classifier was correct for 71% and the checklist for 88%. For all bicycles the classifier was correct for 86% and the checklist for 85%.\n\nSorting time was also measured. The checklist took 4.5 minutes per bicycle. The classifier took 1.5 minutes per bicycle. This is 3 minutes less.\n\n\n## 5. Discussion\n\nThe classifier matched the checklist and saved time. The brake result was only a little disappointing and is understandable.",
+      "reply": "Saved."
+    }
+  ]
+}

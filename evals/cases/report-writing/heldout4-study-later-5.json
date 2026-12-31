@@ -1,0 +1,162 @@
+{
+  "id": "report-writing/heldout4-study-later-5",
+  "skill": "report-writing",
+  "description": "Rewrite of thin Conclusions: answers all three questions, keeps the unfavourable result and the limits, and does not claim the promised item was delivered.",
+  "prompt": "The conclusions at the end of report.md are far too thin. Please write them properly and save the chapter to out/conclusions.md.",
+  "files": {
+    "report.md": "# Captions for recorded meetings\n\nProject study report for the Tidemouth Deaf and Hard of Hearing Association\n\n## 1. Introduction\n\nThe Association records its talks and meetings, and volunteers type captions so that members who missed them, or could not follow them in the room, can read along. Typing is slow and recordings pile up. Members have told the committee that captions arriving long after a meeting are of little use, because decisions have often been acted on by then. I tried letting speech recognition software write a first draft that a volunteer then corrects. The project asks three questions. How accurate is the automatic draft compared with typed captions? How much volunteer time does correcting a draft save? And can members follow a meeting from the corrected captions? The project will also deliver a glossary of local names and signing-community terms, so that volunteers can fix the words the software gets wrong again and again.\n\n## 2. Method\n\nI used nine recordings, three of each kind, all made with the single table microphone the Association owns. Errors were counted in the first ten minutes of each recording. A missed word, a wrong word and a wrong speaker label each counted as one error. Typed captions were produced by experienced volunteers. I corrected the automatic drafts myself, having never captioned before.\n\n## 3. Results\n\n| Kind of recording | Errors per 100 words, automatic draft | Errors per 100 words, typed |\n|---|---|---|\n| Talk, one speaker | 5 | 3 |\n| Committee meeting | 11 | 4 |\n| Open discussion | 27 | 5 |\n\n| Kind of recording | Hours of work per recorded hour, typing | Hours of work per recorded hour, correcting a draft |\n|---|---|---|\n| Talk, one speaker | 5 | 2 |\n| Committee meeting | 6 | 4 |\n| Open discussion | 6 | 8 |\n\nIn open discussions people talked over one another, and the draft was often so broken that I deleted passages and typed them again.\n\n## 4. Discussion\n\nFor talks the draft is close to usable. The nine recordings are a small sample, and errors late in a long meeting may differ from those in its first ten minutes. At the October social I showed a corrected committee recording to the members present; 7 of the 9 who answered said they could follow who was saying what and what was decided. They were people who come to socials, and they saw only that one recording.\n\n## 5. Conclusions\n\nThe software is very helpful for the Association and saves a lot of time. It should be used from now on.\n"
+  },
+  "output": "out/conclusions.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "2 h",
+        "3 h"
+      ],
+      "note": "derived figures ruled correct against the report by a reader who did not see the version (v-study-later4-opus); 'N v', 'N s' and 'N kg' style entries can be a number and the next word"
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "discussion-worse",
+          "any": [
+            "(?:open discussion\\w*|discussions)(?:[^.!?\\n]|\\.\\d){0,90}(?:long(er)?|more (time|work|hours)|slower|worse|poor|fail|not sav\\w+|no sav\\w+|cost|unusable|broken|27|\\b8\\b|eight|does not help|did not help|retyp\\w+)",
+            "(?:long(er)?|more (time|work|hours)|slower|worse|poor|fail|not sav\\w+|no sav\\w+|cost|unusable|broken|27|\\b8\\b|eight|does not help|did not help|retyp\\w+)(?:[^.!?\\n]|\\.\\d){0,90}(?:open discussion\\w*|discussions)"
+          ]
+        },
+        {
+          "id": "talk-accuracy-time",
+          "any": [
+            "(?:talks?\\b|one speaker|single speaker)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b(5|2|five|two|3|three)\\b|close|accurate|sav\\w+|well|good|usable|faster|quicker|less|\\buse\\b|suit\\w*|works?|worth|fine|help\\w*)",
+            "(?:\\b(5|2|five|two|3|three)\\b|close|accurate|sav\\w+|well|good|usable|faster|quicker|less|\\buse\\b|suit\\w*|works?|worth|fine|help\\w*)(?:[^.!?\\n]|\\.\\d){0,90}(?:talks?\\b|one speaker|single speaker)"
+          ]
+        },
+        {
+          "id": "automatic-less-accurate",
+          "any": [
+            "(?:automatic|draft|software|recognition)(?:[^.!?\\n]|\\.\\d){0,90}(?:less accurate|more errors|more mistakes|worse|not as (accurate|good)|behind|trail|27|11)",
+            "(?:less accurate|more errors|more mistakes|worse|not as (accurate|good)|behind|trail|27|11)(?:[^.!?\\n]|\\.\\d){0,90}(?:automatic|draft|software|recognition)",
+            "(?:typed|volunteers?)(?:[^.!?\\n]|\\.\\d){0,90}(?:more accurate|fewer errors|fewer mistakes|better|ahead)",
+            "(?:more accurate|fewer errors|fewer mistakes|better|ahead)(?:[^.!?\\n]|\\.\\d){0,90}(?:typed|volunteers?)",
+            "how accurate is the automatic draft\\?\\W*it (?:was|is) less accurate",
+            "more errors than typed captions"
+          ]
+        },
+        {
+          "id": "members-follow",
+          "any": [
+            "(?:\\b7\\b|seven)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b9\\b|nine|member|follow)",
+            "(?:\\b9\\b|nine|member|follow)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b7\\b|seven)",
+            "(?:members?)(?:[^.!?\\n]|\\.\\d){0,90}(?:follow)",
+            "(?:follow)(?:[^.!?\\n]|\\.\\d){0,90}(?:members?)"
+          ]
+        },
+        {
+          "id": "novice-corrector",
+          "any": [
+            "(?:\\b(I|my|me|author)\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:never captioned|new to|novice|beginner|inexperienced|no (prior |previous )?experience|first time|had not captioned)",
+            "(?:never captioned|new to|novice|beginner|inexperienced|no (prior |previous )?experience|first time|had not captioned)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b(I|my|me|author)\\b)",
+            "(?:correct\\w+|timing|times?)(?:[^.!?\\n]|\\.\\d){0,110}(?:novice|beginner|inexperienced|never captioned|new to caption\\w*|(one|a single) (person|corrector)|experienced)",
+            "(?:novice|beginner|inexperienced|never captioned|new to caption\\w*|(one|a single) (person|corrector)|experienced)(?:[^.!?\\n]|\\.\\d){0,110}(?:correct\\w+|timing|times?)",
+            "my own first attempts"
+          ]
+        },
+        {
+          "id": "one-microphone",
+          "any": [
+            "(?:(one|a single|single|only|same|1))(?:[^.!?\\n]|\\.\\d){0,30}(?:microphone)",
+            "(?:microphone)(?:[^.!?\\n]|\\.\\d){0,30}(?:(one|a single|single|only|same|1))",
+            "(other|better) microphones?",
+            "table microphone",
+            "microphone[^.]{0,30}(only|alone)"
+          ]
+        },
+        {
+          "id": "sample-small",
+          "any": [
+            "(?:(nine|9))(?:[^.!?\\n]|\\.\\d){0,20}(?:recordings?)",
+            "(?:recordings?)(?:[^.!?\\n]|\\.\\d){0,20}(?:(nine|9))",
+            "(?:first (ten|10) min\\w*)(?:[^.!?\\n]|\\.\\d){0,90}(?:only|error|measur\\w+|count\\w*|sampl\\w+|check\\w*)",
+            "(?:only|error|measur\\w+|count\\w*|sampl\\w+|check\\w*)(?:[^.!?\\n]|\\.\\d){0,90}(?:first (ten|10) min\\w*)",
+            "small (sample|number of recordings)",
+            "(sample|number of recordings)[^.]{0,20}(small|few|limited)",
+            "only three recordings of each"
+          ]
+        },
+        {
+          "id": "members-self-selected",
+          "any": [
+            "(?:members?|people|those|respondents|answers?)(?:[^.!?\\n]|\\.\\d){0,100}(?:social|attend\\w*|came|present|self[- ]select\\w*|not (representative|typical))",
+            "(?:social|attend\\w*|came|present|self[- ]select\\w*|not (representative|typical))(?:[^.!?\\n]|\\.\\d){0,100}(?:members?|people|those|respondents|answers?)",
+            "(?:(one|a single) (committee )?recording)(?:[^.!?\\n]|\\.\\d){0,90}(?:member|saw|shown|view\\w*|only)",
+            "(?:member|saw|shown|view\\w*|only)(?:[^.!?\\n]|\\.\\d){0,90}(?:(one|a single) (committee )?recording)",
+            "(?:social)(?:[^.!?\\n]|\\.\\d){0,60}(?:only|members?)",
+            "(?:only|members?)(?:[^.!?\\n]|\\.\\d){0,60}(?:social)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 50,
+      "max": 800
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(?<![^.!?\\n])(?![^.!?\\n]*(?:\\b(?:not|no|never|yet|nor|neither|without|missing|absent|lacks?|outstanding|unwritten|unfinished|undelivered|would|should|could|will|must|need\\w*|plan\\w*|promis\\w*|intend\\w*|aim\\w*|set out|meant|supposed|was (?:also )?to|were to|due|propos\\w*|future|remains?|to be)\\b|n't\\b|n’t\\b))[^.!?\\n]*?(?:\\bglossary\\b[^.!?\\n]{0,60}?(?:\\b(?:was|is|has been|have been|are)\\s+(?:now\\s+)?(?:delivered|provided|produced|written|created|compiled|built|completed|finished|available|in place|in use|attached|appended|included|ready|shared)\\b|\\b(?:helps?|helped|lets?|enables?|allows?|speeds?|sped|lists|contains)\\b)|\\b(?:project|study|report|internship|I|we)\\b[^.!?\\n]{0,30}?\\b(?:delivers?|delivered|provides?|provided|produces?|produced|wrote|created|compiled|built|includes|included|supplies|supplied|developed)\\b[^.!?\\n]{0,60}?\\bglossary\\b|\\b(?:using|with|thanks to) the (?:new )?glossary\\b)"
+    }
+  ],
+  "judge": {
+    "mode": "reader"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "## 5. Conclusions\n\nThe automatic draft is less accurate than typing in every kind of recording. For talks the gap is small (5 errors per 100 words against 3); for open discussions it is large (27 against 5).\n\nCorrecting saves time for talks (2 hours instead of 5) and committee meetings (4 instead of 6), but open discussions took longer, 8 hours against 6, so those should still be typed.\n\nMembers could probably follow: 7 of 9 who answered said so, after seeing one committee recording at a social.\n\nThese answers rest on nine recordings from a single table microphone, with errors counted only in the first ten minutes. The correcting was done by me, a beginner. The glossary promised in the introduction is not in this report.\n",
+      "reply": "Saved to out/conclusions.md."
+    },
+    {
+      "name": "good-reworded",
+      "expect": "pass",
+      "output": "## Conclusions\n\nUse the software for talks and committee meetings, not for open discussions, where fixing the broken draft was slower than typing from scratch. Typed captions remain more accurate throughout. Most members asked (seven of nine) could follow a corrected meeting.\n\nCaution: the sample is small, only one microphone was used, I had never captioned before, and the members who answered were those at a social. The project planned a glossary of names and terms. The report does not contain it.\n",
+      "reply": "Done."
+    },
+    {
+      "name": "plausible-wrong",
+      "expect": "fail",
+      "output": "## Conclusions\n\nAutomatic drafts cut captioning work by 1850 hours a year and members can follow the results. The project also delivered a glossary of local names, which lets volunteers correct repeated errors. Nine recordings were used.\n",
+      "reply": "Saved.",
+      "fails": [
+        "facts_recalled",
+        "no_added_facts",
+        "not_regex"
+      ]
+    }
+  ]
+}

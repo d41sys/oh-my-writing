@@ -1,0 +1,149 @@
+{
+  "id": "report-writing/heldout4-study-later-1",
+  "skill": "report-writing",
+  "description": "Rewrite of hard-to-follow Results and Discussion chapters: readable synthesis that keeps the unfavourable result and every distinct limit without inventing causes or figures.",
+  "prompt": "The Results and Discussion chapters in report.md read like a list and my mentor lost the thread. Please rewrite both and save them to out/results-discussion.md.",
+  "files": {
+    "report.md": "# Using a camera to judge when dough is proved\n\nInternship report for Harrowgate Lane Bakery\n\n## 1. Introduction\n\nAt Harrowgate Lane the head baker decides when each tub of dough has proved enough by looking at it and pressing it. She is interrupted all through the night shift to do this. I mounted a camera above the proving shelf that measures how far the dough has risen and sounds a tone at a set height. I set two questions. Do loaves baked on the camera's call pass as often as loaves baked on the head baker's call? And does the camera cut the time spent checking dough?\n\n## 2. Method\n\nBatches of three doughs were assigned in turn to the camera or to the head baker. After baking, the head baker graded each batch as sellable or not. She knew which method had been used. The trial ran for six weeks in January and February.\n\n## 4. Results\n\nTable 1 shows batches graded sellable.\n\n| Dough | Camera call | Baker call |\n|---|---|---|\n| White tin | 46 of 50 | 43 of 50 |\n| Wholemeal | 35 of 40 | 33 of 40 |\n| Sourdough | 17 of 30 | 26 of 30 |\n| All | 98 of 120 | 102 of 120 |\n\nAs can be seen in Table 1, for white tin the camera call gave 46 sellable batches of 50 and the baker call gave 43 of 50. For wholemeal the camera call gave 35 of 40 and the baker call 33 of 40. For sourdough the camera call gave 17 of 30, while the baker call gave 26 of 30. Over all doughs the figures were 98 of 120 and 102 of 120. It should be remembered that these results are from winter only.\n\nTable 2 shows time spent checking dough per shift.\n\n| Method | Minutes per shift |\n|---|---|\n| Head baker checks | 34 |\n| Camera (answering the tone) | 9 |\n\nAs Table 2 shows, checking by the head baker took 34 minutes a shift and the camera took 9 minutes a shift. Again, only winter shifts were timed.\n\n## 5. Discussion\n\nThe camera performed very well overall. The sourdough result should not be given too much weight, since sourdough is a notoriously difficult dough and even experienced bakers find it hard. It is very likely that the starter was unusually lively during those weeks, which would have confused the camera, although the overall picture remains encouraging. As noted, the trial took place in winter, and results may differ in warmer months. The camera only reads correctly when the tub stands on a marked spot on the shelf, and tubs were sometimes placed off it. The study was carried out in a single bakery. Since the person grading the loaves knew which method had been used, the grades may have been influenced. In conclusion, although the season was winter, the camera shows great promise.\n"
+  },
+  "output": "out/results-discussion.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "13",
+        "25 min",
+        "57%",
+        "82%",
+        "83%",
+        "85%",
+        "86%",
+        "87%",
+        "88%",
+        "92%",
+        "4 min"
+      ],
+      "note": "derived figures ruled correct against the report by a reader who did not see the version (v-study-later4-opus); 'N v', 'N s' and 'N kg' style entries can be a number and the next word"
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "sourdough-worse",
+          "any": [
+            "(?:\\b17\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b26\\b)",
+            "(?:\\b26\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b17\\b)",
+            "(?:57 ?(%|per ?cent))(?:[^.!?\\n]|\\.\\d){0,90}(?:87 ?(%|per ?cent))",
+            "(?:87 ?(%|per ?cent))(?:[^.!?\\n]|\\.\\d){0,90}(?:57 ?(%|per ?cent))",
+            "(?:sourdough)(?:[^.!?\\n]|\\.\\d){0,90}(?:fewer|worse|less|poor|behind|trail|lower|weak|fail|short of|did not|below|beat|far from|well under|not (as|match)|only)",
+            "(?:fewer|worse|less|poor|behind|trail|lower|weak|fail|short of|did not|below|beat|far from|well under|not (as|match)|only)(?:[^.!?\\n]|\\.\\d){0,90}(?:sourdough)"
+          ]
+        },
+        {
+          "id": "time-saved",
+          "any": [
+            "(?:\\b(9|nine)\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b(34|thirty[- ]four)\\b)",
+            "(?:\\b(34|thirty[- ]four)\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b(9|nine)\\b)",
+            "(?:\\b25\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:min|less|sav|fewer)",
+            "(?:min|less|sav|fewer)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b25\\b)",
+            "(?:(quarter|74 ?%|three[- ]quarters))(?:[^.!?\\n]|\\.\\d){0,90}(?:time|check)",
+            "(?:time|check)(?:[^.!?\\n]|\\.\\d){0,90}(?:(quarter|74 ?%|three[- ]quarters))"
+          ]
+        },
+        {
+          "id": "winter-only",
+          "any": [
+            "\\bwinter\\b",
+            "january",
+            "(warm|summer|other season|colder months|cold months)"
+          ]
+        },
+        {
+          "id": "grader-not-blind",
+          "any": [
+            "(?:grad(er|ed|ing|es)|head baker|judg\\w+|scor\\w+|assess\\w+|she)(?:[^.!?\\n]|\\.\\d){0,120}(?:knew|know(ing|n)?\\b|not blind|unblinded|aware|told which|could tell|bias)",
+            "(?:knew|know(ing|n)?\\b|not blind|unblinded|aware|told which|could tell|bias)(?:[^.!?\\n]|\\.\\d){0,120}(?:grad(er|ed|ing|es)|head baker|judg\\w+|scor\\w+|assess\\w+|she)",
+            "not (graded )?blind",
+            "unblinded"
+          ]
+        },
+        {
+          "id": "one-bakery",
+          "any": [
+            "(?:(one|a single|single|1|only one|just one))(?:[^.!?\\n]|\\.\\d){0,20}(?:baker(y|ies)\\b)",
+            "(?:baker(y|ies)\\b)(?:[^.!?\\n]|\\.\\d){0,20}(?:(one|a single|single|1|only one|just one))",
+            "single[- ]site",
+            "other bakeries",
+            "(this|the) bakery (alone|only)",
+            "only (at|in) (this|the) bakery",
+            "(?:one|single)(?:[^.!?\\n]|\\.\\d){0,15}(?:\\b(site|shop|location)\\b)"
+          ]
+        },
+        {
+          "id": "tub-position",
+          "any": [
+            "(?:tubs?)(?:[^.!?\\n]|\\.\\d){0,80}(?:mark\\w*|spot|position\\w*|place\\w*|off\\b|align\\w*|stand\\w*)",
+            "(?:mark\\w*|spot|position\\w*|place\\w*|off\\b|align\\w*|stand\\w*)(?:[^.!?\\n]|\\.\\d){0,80}(?:tubs?)",
+            "(?:camera)(?:[^.!?\\n]|\\.\\d){0,80}(?:marked (spot|place|position))",
+            "(?:marked (spot|place|position))(?:[^.!?\\n]|\\.\\d){0,80}(?:camera)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 50,
+      "max": 1100
+    }
+  ],
+  "judge": {
+    "mode": "reader"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "## 4. Results\n\nFor white tin and wholemeal the camera did at least as well as the head baker: 46 against 43 of 50, and 35 against 33 of 40. Sourdough went clearly the other way, with 17 of 30 batches sellable on the camera's call and 26 on hers. That pulls the totals to 98 and 102 of 120.\n\nChecking took 9 minutes a shift instead of 34.\n\n## 5. Discussion\n\nThe camera cannot yet replace the baker for sourdough; the cause was not tested, though a lively starter is one possibility. For the other two doughs it looks usable and saves 25 minutes a shift.\n\nSeveral things limit this. The trial ran in winter only, in one bakery. The head baker graded the loaves knowing the method. The camera also depends on each tub standing on its marked spot, which did not always happen.\n",
+      "reply": "Saved."
+    },
+    {
+      "name": "good-reworded",
+      "expect": "pass",
+      "output": "## Results\n\nChecking time fell from thirty-four minutes to nine per shift. Loaf quality depended on the dough. The camera was slightly ahead on white and wholemeal but well behind on sourdough (57% sellable against 87%).\n\n## Discussion\n\nUse it for tin loaves, keep the baker on sourdough. Why sourdough failed is unknown. Treat the figures with care: grading was not blind, only a single bakery took part, warmer months were never tried, and a tub off the marked spot gives a wrong reading.\n",
+      "reply": "Saved."
+    },
+    {
+      "name": "plausible-wrong",
+      "expect": "fail",
+      "output": "## Results\n\nThe camera matched the head baker overall, with 98 of 120 sellable batches, and cut checking from 34 to 9 minutes, saving 1300 hours a year.\n\n## Discussion\n\nSourdough was a little difficult because the starter was lively. At 27 degrees in summer the camera should do better. The study was in winter.\n",
+      "reply": "Saved.",
+      "fails": [
+        "facts_recalled",
+        "no_added_facts"
+      ]
+    }
+  ]
+}

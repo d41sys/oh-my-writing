@@ -1,4 +1,4 @@
-Load when: writing or revising a report on a study or project the author carried out (internship, graduation, thesis project, research assignment, technical study for a host organisation), above all its abstract, introduction and conclusions.
+Load when: writing or revising a report on a study or project the author carried out (internship, graduation, thesis project, research assignment, technical study for a host organisation), above all its abstract, introduction, results, discussion and conclusions.
 
 # Report types: study and project reports
 
@@ -9,6 +9,9 @@ The author did the work and an examiner, supervisor or host reads about it. This
 - Read the conclusions first
 - The abstract
 - The introduction
+- Results and discussion
+- The conclusions
+- Follow each question to its answer
 - How sentences and paragraphs connect
 - Voice
 - Check the opening against the body
@@ -58,6 +61,36 @@ Each step answers the question the step before raises, so keep the steps togethe
 
 Definitions, formulas, settlement or legal rules and data descriptions belong in the chapter that uses them. The introduction keeps only what the problem cannot be understood without.
 
+## Results and discussion
+
+The reader comes to these chapters with the questions from the introduction. The results say what was found. The discussion says what it means, taking the questions in the order the introduction asked them, so that a supervisor can find where each one is answered.
+
+- **Move forward; say each finding once.** Open the results with one or two sentences on what came out, for and against the study. Then let each table carry its figures, with a sentence that names the table and says what the reader should see in it. Only what was measured or observed belongs here. What daily use would ask of the host, such as extra work, upkeep or who has to be trained, is not a result unless the study measured it: it goes in the discussion, under the question it answers. The discussion starts from the meaning, not from a second telling of the result. A finding announced at the top, repeated beside its table and opened again in the discussion sends the reader round in a circle.
+- **Finish the thought.** In the discussion, go from each finding to what it means for the question or for the host's work, as far as the study supports it. Close on what the results mean together, in the author's own view where the draft gives one, cut back to what the results support.
+- **Give a result against the study the same treatment as one for it.** Say what did worse, by how much and where or for whom. The size and the place tell the host whether it matters, and an examiner trusts a report that names them. An excuse ("only slightly", "despite the difficult conditions") hides both. So does a verdict on how little it matters ("costs little", "is easy to accept", "a small price"): unless the report measured that cost, the host is the one who can judge it. Worse is "worse", not "no clear benefit" or "not yet better". A gain the report did measure can stand beside the loss as a second fact, and it does not cancel it.
+- **Give a cause only if the study tested it.** "Depends on", "only works when" and "thanks to" claim a cause as much as "because" does. When the table only shows a difference between groups, say where the result was better and where it was worse. If the report suggests a cause it did not test, call it a possible explanation that was not tested, or leave it out. Never supply an explanation of your own, even a hedged one: the author has to defend it. If two results look connected and the report does not link them, raise the link with the author in the reply.
+- **Put each limit where it changes the reading, once.** A limit that affects one result goes with that result. Limits that affect everything go together in one paragraph that says what they change. Merge repeats, but keep every distinct limit: two that sound alike may restrict different claims.
+
+Example (invented): "The new route saved time in the suburbs but not in the old town, where rounds took 6 minutes longer. The study did not record why, so the narrow streets remain a possible explanation. For the depot, this means the route is ready for the suburbs only." It does not go on to say that the old-town delay is a small price for the time saved elsewhere, because nobody measured what the delay costs.
+
+## The conclusions
+
+Give the overall answer in a sentence or two, then answer the questions in the order the introduction asked them. Open each paragraph on the answer itself, worded so that the question is clear from it. Say "partly" or "no" when that is what the results show, give the one figure or fact that carries the answer, and move on. Connect the answers through what the host can and cannot do as a result, not by weighing one against another: a good second answer does not make a bad first one matter less.
+
+List the limits the results and discussion name before writing, including what the author says was not counted, asked or tried. A limit that changes one answer is a clause in that answer. The ones that hold for all of them (who or what was included, how and by whom it was measured) stand together in one short paragraph. A qualification on every sentence buries the answers, and a limit left out is one the host never learns, because this is often the only chapter the host reads.
+
+End on what the host should do, most important first. One to three actions in a few plain sentences are enough. The design of a follow-up study belongs in the recommendations chapter or in the reply. The advice follows from all the answers, including the unfavourable ones, and nothing appears here that the body has not shown.
+
+## Follow each question to its answer
+
+Before returning a whole report or its conclusions, list what the text opens: each research question, each aim or contribution announced, each "Chapter 4 examines", each problem raised as a reason for the study. Beside each, note where it is settled. This list is working material and stays out of the report.
+
+- **Answered:** the conclusions give the same answer as the body. Look through the results as well, because an answer given in passing is often missing from the conclusions.
+- **Left open and said so:** this is a sound ending. A question the data could not settle needs one sentence saying so and why, if the report gives the reason.
+- **Dropped:** the text opens it and never comes back. In the conclusions, say plainly that the report does not answer it, and tell the author in the reply. Never write the missing answer or a reason for its absence, and do not quietly delete the question from the introduction.
+
+Count the main conclusion too. Stated where it is found and once more at the close, it helps the reader. Any other repeat has to add a fact, a condition or a consequence, or it goes.
+
 ## How sentences and paragraphs connect
 
 A string of correct statements is not yet an argument. The reader needs to see why each one follows.
@@ -69,7 +102,7 @@ A string of correct statements is not yet an argument. The reader needs to see w
 
 ## Voice
 
-Follow the programme or the example on first person. Where the convention is impersonal, make the study, the model or the comparison the subject ("the study compares", "the ensemble averages") before reaching for the passive. Use the present for what the report does and what holds, the past for what was done and found. The host reads it too, so spell out each abbreviation at first use in the abstract and again in the introduction.
+Follow the programme or the example on first person. A draft that says "I" (in Vietnamese "em" or "tôi") keeps saying it to the end, including in the advice: the report is told by the person who did the work, not by a consultant about them. Where the convention is impersonal, make the study, the model or the comparison the subject ("the study compares", "the ensemble averages") before reaching for the passive. Use the present for what the report does and what holds, the past for what was done and found. The host reads it too, so spell out each abbreviation at first use in the abstract and again in the introduction.
 
 ## Check the opening against the body
 

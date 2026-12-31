@@ -115,7 +115,7 @@ Each card: reader and question, order of sections, usual length, usual failures.
 - Reader and question: an examiner, supervisor or host; "what was the problem, what did you do, what came out, and what should we do with it?"
 - Order: abstract; introduction (context, problem, current work, approach, contributions, close); background; problem and data; method; results; conclusions and recommendations; reflection if the programme asks (habit; the programme guide wins).
 - Length: set by the programme.
-- Fails: abstract holds only the favourable result; the host's problem arrives after the literature; shortcomings of earlier work that the study never responds to; paragraphs that could be swapped without loss.
+- Fails: abstract holds only the favourable result; the host's problem arrives after the literature; shortcomings of earlier work that the study never responds to; paragraphs that could be swapped without loss; results that read the table aloud; an unfavourable result excused or explained by a cause nobody tested; a research question the conclusions never answer.
 
 ### Market report
 - Reader and question: strategy or investment reader; "how big, how fast, how sure are the numbers?"

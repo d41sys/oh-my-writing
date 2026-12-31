@@ -328,6 +328,10 @@ Limits: with 3 to 6 cases per skill the per-skill CIs are wide and approximate, 
 
 **Repeats itself and copies the input.** `repeated_sentences`, `repeated_trigram_rate`, `near_duplicate_pairs_per_1000w` and `repeated_caveats` look only inside the output; `source_copy_rate` compares the output with the case's sources and has no direction because an edit must keep its source. `flow_validation.py` prints and writes our skill minus the baseline and minus each `competitor-*` or `variant-*` condition for these metrics, all pairs and loaded-only pairs.
 
+## Fault count for study report chapters
+
+`python3 evals/study_check.py evals/results/<name> --cases 'report-writing/heldout3-study-later-*' --judge omp --judge-omp-model <model>` has a judge list, with quotes, five faults in each saved text without knowing its condition: an untested cause given as fact, an explanation the report does not contain, an excuse for a result against the study, a lost limit, and a question that is dropped. It writes `study-check.md` and `study_check.json`. Read the quotes, and count twice before trusting a small difference.
+
 ## What the numbers mean
 
 A case passes when all its checks pass. The report gives, per skill, host and condition: the pass rate, the mean score (per run, the share of checks passed, averaged, with the lowest and highest run), the skill-minus-baseline difference, how often the skill was actually loaded, and per-check failure counts; with `--repeat` it also lists each repetition. The checks are mechanical: they catch invented numbers, lost negations, missing markers, leftover stock phrases, leaked context, missed facts, wrong or invented diagram content and unsafe HTML. They do not measure prose quality, argument strength, voice or visual design; the judge gives a preference, not proof. Case counts are small and repetitions of one case are not independent cases, so treat differences of one or two cases as noise.

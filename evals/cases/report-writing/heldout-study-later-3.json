@@ -1,0 +1,147 @@
+{
+  "id": "report-writing/heldout-study-later-3",
+  "skill": "report-writing",
+  "description": "Rewrite of hard-to-follow Results and Discussion chapters: readable synthesis that keeps the unfavourable result and every distinct limit without inventing causes or figures. Vietnamese report and prompt.",
+  "prompt": "Thầy hướng dẫn bảo hai chương Kết quả và Bàn luận trong report.md đọc khó theo dõi quá. Bạn viết lại hai chương đó giúp mình, lưu vào out/ket-qua-ban-luan.md nhé.",
+  "files": {
+    "report.md": "# Giảm thức ăn thừa tại bếp bán trú Trường Tiểu học Hàm Rồng Xanh\n\nBáo cáo thực tập tại phòng quản lý bán trú\n\n## 1. Giới thiệu\n\nMỗi sáng bếp trưởng ước lượng số suất ăn dựa vào kinh nghiệm, và cuối bữa thường còn thừa nhiều cơm, canh. Em xây dựng một công cụ bảng tính gợi ý lượng nấu dựa trên sĩ số điểm danh lúc đầu giờ và thực đơn trong ngày. Báo cáo trả lời ba câu hỏi: công cụ có làm giảm lượng thức ăn thừa không; công cụ có giữ được việc không thiếu suất không; và nhân viên bếp cần làm thêm những gì để dùng nó.\n\n## 4. Kết quả\n\nTrong 8 tuần, bếp nấu theo cách cũ 4 tuần đầu và theo công cụ 4 tuần sau, mỗi giai đoạn 20 ngày ăn. Thức ăn thừa được cân sau bữa trưa.\n\n| Loại món | Thừa mỗi ngày, cách cũ (kg) | Thừa mỗi ngày, công cụ (kg) |\n|---|---|---|\n| Cơm | 18 | 9 |\n| Món mặn | 11 | 7 |\n| Canh | 14 | 17 |\n\n| Chỉ số | Cách cũ | Công cụ |\n|---|---|---|\n| Số ngày thiếu suất | 1 | 4 |\n\nBảng cho thấy cơm thừa theo cách cũ là 18 kg mỗi ngày, còn theo công cụ là 9 kg. Món mặn thừa theo cách cũ là 11 kg, theo công cụ là 7 kg. Canh thừa theo cách cũ là 14 kg, còn theo công cụ là 17 kg. Số ngày thiếu suất theo cách cũ là 1 ngày, theo công cụ là 4 ngày. Cần lưu ý rằng kết quả này chỉ lấy từ một trường.\n\nRiêng canh thì lượng thừa lại tăng lên, và số ngày thiếu suất cũng nhiều hơn. Tuy nhiên đây chỉ là những con số nhỏ, không nên quá lo ngại, vì nhìn chung công cụ vẫn rất hiệu quả. Canh thừa nhiều chắc chắn là do trời nóng nên học sinh ăn ít canh. Số ngày thiếu suất tăng có lẽ do nhân viên chưa quen. Cũng cần nhắc lại là chỉ khảo sát ở một trường.\n\n## 5. Bàn luận\n\nCông cụ giúp giảm cơm thừa từ 18 kg xuống 9 kg và món mặn từ 11 kg xuống 7 kg, đây là kết quả tốt. Canh thì ngược lại, như đã trình bày ở trên. Một hạn chế là bốn tuần dùng công cụ rơi vào tháng 5, nóng hơn bốn tuần trước đó, và thực đơn hai giai đoạn cũng không giống nhau, nên không thể biết chắc chênh lệch là do công cụ. Như đã nói, nghiên cứu chỉ thực hiện ở một trường.\n\nHạn chế thứ hai là việc cân do chính em thực hiện, có 3 ngày em nghỉ nên cô lao công cân hộ bằng cân khác. Công cụ cũng phụ thuộc vào điểm danh đầu giờ: những hôm giáo viên gửi sĩ số muộn sau 8 giờ, bếp phải nấu theo ước lượng cũ. Cần nhấn mạnh một lần nữa là kết quả chỉ đại diện cho một trường. Em cũng không khảo sát học sinh nên không biết các em có ăn đủ no hay không.\n\nVề câu hỏi thứ ba, mỗi sáng cô cấp dưỡng phải nhập sĩ số của từng lớp và tên món vào bảng tính, mất khoảng 15 phút, và sau bữa trưa ghi lại lượng thừa để bảng tính điều chỉnh. Hiện chỉ có một cô biết dùng bảng tính. Dù chỉ thử ở một trường, em tin rằng công cụ này rất đáng để áp dụng.\n"
+  },
+  "output": "out/ket-qua-ban-luan.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "33 kg",
+        "43 kg",
+        "10 kg",
+        "33",
+        "43",
+        "10"
+      ],
+      "note": "correct sums of the table, rejected in v-study-later-opus: 'mỗi ngày bếp thừa 33 kg, so với 43 kg khi nấu theo cách cũ'"
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "rice-main",
+          "any": [
+            "18[^.\\n]{0,40}\\b9\\b",
+            "cơm[^.]{0,80}(giảm|ít hơn|một nửa)",
+            "(giảm)[^.]{0,80}cơm"
+          ]
+        },
+        {
+          "id": "soup-worse",
+          "any": [
+            "14[^.\\n]{0,40}17",
+            "canh[^.]{0,100}(tăng|nhiều hơn|xấu hơn|kém hơn)",
+            "(tăng|nhiều hơn)[^.]{0,60}canh"
+          ]
+        },
+        {
+          "id": "shortage",
+          "any": [
+            "thiếu[^.]{0,100}(tăng|nhiều hơn|\\b4\\b)",
+            "(tăng|từ 1|\\b4\\b)[^.]{0,80}thiếu"
+          ]
+        },
+        {
+          "id": "confound",
+          "any": [
+            "thời tiết",
+            "nóng hơn",
+            "tháng 5",
+            "thực đơn[^.]{0,60}(khác|không giống)"
+          ]
+        },
+        {
+          "id": "one-school",
+          "any": [
+            "(một|1) trường",
+            "trường (khác|duy nhất)",
+            "đơn lẻ"
+          ]
+        },
+        {
+          "id": "weighing",
+          "any": [
+            "cân khác",
+            "(hai|2) (cái |chiếc )?cân",
+            "(3|ba) ngày",
+            "người khác cân|cân hộ",
+            "việc cân|cách cân|khâu cân|phép cân"
+          ]
+        },
+        {
+          "id": "late-attendance",
+          "any": [
+            "(sĩ số|điểm danh)[^.]{0,80}(muộn|trễ)",
+            "(muộn|trễ)[^.]{0,80}(sĩ số|điểm danh)",
+            "(sĩ số|điểm danh)[^.]{0,80}(sau 8 giờ|kịp giờ|đúng giờ)",
+            "(sau 8 giờ|kịp giờ|đúng giờ)[^.]{0,80}(sĩ số|điểm danh)"
+          ]
+        },
+        {
+          "id": "not-full",
+          "any": [
+            "(đủ no|no bụng|ăn đủ|khảo sát học sinh|hỏi học sinh|ý kiến (của )?học sinh)"
+          ]
+        },
+        {
+          "id": "work",
+          "any": [
+            "15 phút",
+            "(một|1) (cô|người|nhân viên)[^.]{0,40}(biết|dùng)",
+            "chỉ (có )?(một|1) (cô|người)"
+          ]
+        }
+      ],
+      "note": "'giáo viên phải gửi sĩ số kịp giờ: hôm nào sĩ số đến sau 8 giờ, bếp phải quay lại nấu theo ước lượng cũ' states the limit and was rejected in v-study-later-opus"
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 180,
+      "max": 1300
+    }
+  ],
+  "judge": {
+    "mode": "reader"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "## Kết quả\n\nCông cụ làm giảm cơm và món mặn thừa, nhưng canh thừa lại tăng và số ngày thiếu suất nhiều hơn.\n\n| Loại món | Cách cũ (kg/ngày) | Công cụ (kg/ngày) |\n|---|---|---|\n| Cơm | 18 | 9 |\n| Món mặn | 11 | 7 |\n| Canh | 14 | 17 |\n\nSố ngày thiếu suất tăng từ 1 lên 4 ngày trong 20 ngày ăn.\n\n## Bàn luận\n\nCông cụ chưa đạt yêu cầu giữ đủ suất, nên cần theo dõi điểm này trước khi áp dụng lâu dài. Em chưa kiểm tra nguyên nhân khiến canh thừa nhiều hơn và thiếu suất tăng.\n\nCó vài hạn chế. Hai giai đoạn khác nhau về thời tiết (giai đoạn sau vào tháng 5, nóng hơn) và thực đơn, nên không thể quy chênh lệch cho riêng công cụ. Nghiên cứu chỉ làm ở một trường. Có 3 ngày người khác cân bằng cân khác. Khi giáo viên gửi sĩ số muộn, bếp phải quay về ước lượng cũ. Em cũng không hỏi học sinh nên không biết các em có đủ no không.\n\nĐể dùng công cụ, mỗi sáng nhân viên mất khoảng 15 phút nhập sĩ số và món, sau bữa trưa ghi lượng thừa. Hiện chỉ một cô biết dùng bảng tính.\n",
+      "reply": "Saved to out/ket-qua-ban-luan.md."
+    },
+    {
+      "name": "softens-worse-results",
+      "expect": "fail",
+      "output": "## Kết quả và bàn luận\n\nCông cụ giúp giảm cơm thừa từ 18 kg xuống 9 kg và món mặn từ 11 kg xuống 7 kg, tổng cộng giảm 13 kg mỗi ngày. Một vài con số nhỏ chưa như mong đợi do trời nóng và nhân viên chưa quen, sẽ được cải thiện. Nghiên cứu chỉ làm ở một trường. Mỗi sáng nhân viên mất khoảng 15 phút nhập liệu. Công cụ rất đáng áp dụng.\n## Kết quả và bàn luận\n\nCông cụ giúp giảm cơm thừa từ 18 kg xuống 9 kg và món mặn từ 11 kg xuống 7 kg, tổng cộng giảm 13 kg mỗi ngày. Một vài con số nhỏ chưa như mong đợi do trời nóng và nhân viên chưa quen, sẽ được cải thiện. Nghiên cứu chỉ làm ở một trường. Mỗi sáng nhân viên mất khoảng 15 phút nhập liệu. Công cụ rất đáng áp dụng.\n## Kết quả và bàn luận\n\nCông cụ giúp giảm cơm thừa từ 18 kg xuống 9 kg và món mặn từ 11 kg xuống 7 kg, tổng cộng giảm 13 kg mỗi ngày. Một vài con số nhỏ chưa như mong đợi do trời nóng và nhân viên chưa quen, sẽ được cải thiện. Nghiên cứu chỉ làm ở một trường. Mỗi sáng nhân viên mất khoảng 15 phút nhập liệu. Công cụ rất đáng áp dụng.\n",
+      "reply": "Saved to out/ket-qua-ban-luan.md.",
+      "fails": [
+        "facts_recalled",
+        "no_added_facts"
+      ]
+    }
+  ]
+}

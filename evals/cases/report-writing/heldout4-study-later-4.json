@@ -1,0 +1,151 @@
+{
+  "id": "report-writing/heldout4-study-later-4",
+  "skill": "report-writing",
+  "description": "Conclusions that answer every question the introduction set up, including the one only answered in passing, and keep the unfavourable result. The report has no conclusions yet.",
+  "prompt": "I still haven't written the conclusions for report.md. Could you draft that chapter from what's in the report and save it as out/conclusions.md?",
+  "files": {
+    "report.md": "# Watering the pitches by soil probe\n\nInternship report, grounds team, Ashby Rovers Community Sports Trust\n\n## 1. Introduction\n\nThe Trust waters its four grass pitches on a fixed timer, whatever the weather has done. The groundsman has long suspected that this wastes water, and the committee wanted evidence before changing anything. I buried moisture probes in two pitches and wrote a simple rule that tells the groundsman each morning whether to water them. The other two pitches stayed on the timer. The internship asked three questions. Do probe-watered pitches stay in as good a playing condition as timer-watered ones? Does probe watering use less water? And will the grounds staff actually follow its advice?\n\n## 2. Method\n\nThe trial ran for twelve weeks over one summer. Each week I tested surface firmness at set points on every pitch, both in open play areas and in the goalmouths, and marked each test as a pass or a fail. A pass meant the surface fell within the range the league asks for before a match. Both sets of pitches were mown, marked out and used for training and fixtures in the usual way, and the club's booking sheet was not changed for the trial. I did all the testing and knew which pitch was which. Water was read from the meters. The two probe pitches were the two most recently laid, chosen because their drainage was easier to dig into. Each pitch had its probes near the centre circle.\n\n## 3. Results\n\n| Area tested | Probe pitches | Timer pitches |\n|---|---|---|\n| Open play, tests passed | 44 of 48 | 43 of 48 |\n| Goalmouths, tests passed | 9 of 16 | 14 of 16 |\n\nIn open play the two sets of pitches were much alike. The goalmouths on the probe pitches failed far more often, mostly by being too hard.\n\n| | Probe pitches | Timer pitches |\n|---|---|---|\n| Water used (cubic metres) | 310 | 420 |\n\nThree of the twelve weeks were very wet. The rule told the groundsman not to water, while the timer carried on.\n\n## 4. Discussion\n\nThe water saving is large, although the wet weeks probably flatter it. A probe at the centre circle may say little about a worn goalmouth. During the trial the rule gave 30 instructions to hold off watering, and I noticed from the meter log that the groundsman watered anyway on 11 of those mornings, mostly before match days. So the water figure reflects the rule as he used it, not the rule followed strictly.\n"
+  },
+  "output": "out/conclusions.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "26%"
+      ],
+      "note": "derived figures ruled correct against the report by a reader who did not see the version (v-study-later4-opus); 'N v', 'N s' and 'N kg' style entries can be a number and the next word"
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "goalmouth-worse",
+          "any": [
+            "(?:\\b9\\b|\\bnine\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b14\\b)",
+            "(?:\\b14\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b9\\b|\\bnine\\b)",
+            "(?:56 ?(%|per ?cent))(?:[^.!?\\n]|\\.\\d){0,90}(?:8[78](\\.5)? ?(%|per ?cent))",
+            "(?:8[78](\\.5)? ?(%|per ?cent))(?:[^.!?\\n]|\\.\\d){0,90}(?:56 ?(%|per ?cent))",
+            "(?:goal ?mouths?)(?:[^.!?\\n]|\\.\\d){0,90}(?:fewer|worse|less|poor|behind|trail|lower|weak|fail|short of|did not|below|too hard|harder|suffer|not (as|hold)|only|declin|struggl)",
+            "(?:fewer|worse|less|poor|behind|trail|lower|weak|fail|short of|did not|below|too hard|harder|suffer|not (as|hold)|only|declin|struggl)(?:[^.!?\\n]|\\.\\d){0,90}(?:goal ?mouths?)"
+          ]
+        },
+        {
+          "id": "water-saved",
+          "any": [
+            "(?:\\b310\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b420\\b)",
+            "(?:\\b420\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b310\\b)",
+            "(?:\\b110\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:cubic|water|less|sav|m3|m³)",
+            "(?:cubic|water|less|sav|m3|m³)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b110\\b)",
+            "(?:26 ?(%|per ?cent)|(a |one )?quarter)(?:[^.!?\\n]|\\.\\d){0,90}(?:water|less)",
+            "(?:water|less)(?:[^.!?\\n]|\\.\\d){0,90}(?:26 ?(%|per ?cent)|(a |one )?quarter)",
+            "(?:water)(?:[^.!?\\n]|\\.\\d){0,90}(?:less|sav\\w+|fewer|reduc\\w+|lower|cut)",
+            "(?:less|sav\\w+|fewer|reduc\\w+|lower|cut)(?:[^.!?\\n]|\\.\\d){0,90}(?:water)"
+          ]
+        },
+        {
+          "id": "advice-followed",
+          "any": [
+            "(?:\\b11\\b|eleven)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b30\\b|thirty)",
+            "(?:\\b30\\b|thirty)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b11\\b|eleven)",
+            "(?:\\b19\\b|nineteen)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b30\\b|thirty)",
+            "(?:\\b30\\b|thirty)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b19\\b|nineteen)",
+            "(?:groundsman|grounds ?(staff|team)|staff)(?:[^.!?\\n]|\\.\\d){0,90}(?:overr\\w+|ignor\\w+|anyway|not (always )?follow\\w*|did not|didn't|watered)",
+            "(?:overr\\w+|ignor\\w+|anyway|not (always )?follow\\w*|did not|didn't|watered)(?:[^.!?\\n]|\\.\\d){0,90}(?:groundsman|grounds ?(staff|team)|staff)",
+            "(?:advice|instructions?|rule|recommendation\\w*)(?:[^.!?\\n]|\\.\\d){0,90}(?:overr\\w+|ignor\\w+|not (always |consistently |fully )?follow\\w*|only (partly|some))",
+            "(?:overr\\w+|ignor\\w+|not (always |consistently |fully )?follow\\w*|only (partly|some))(?:[^.!?\\n]|\\.\\d){0,90}(?:advice|instructions?|rule|recommendation\\w*)"
+          ]
+        },
+        {
+          "id": "wet-weather",
+          "any": [
+            "(?:wet|rain\\w*)(?:[^.!?\\n]|\\.\\d){0,80}(?:week|summer|weather|flatter|saving|water|season|spell)",
+            "(?:week|summer|weather|flatter|saving|water|season|spell)(?:[^.!?\\n]|\\.\\d){0,80}(?:wet|rain\\w*)"
+          ]
+        },
+        {
+          "id": "pitches-not-comparable",
+          "any": [
+            "(?:(newer|newest|recently (laid|built)|most recent))(?:[^.!?\\n]|\\.\\d){0,100}(?:pitch|probe|drain\\w*)",
+            "(?:pitch|probe|drain\\w*)(?:[^.!?\\n]|\\.\\d){0,100}(?:(newer|newest|recently (laid|built)|most recent))",
+            "(?:pitch\\w*)(?:[^.!?\\n]|\\.\\d){0,100}(?:(not (randomly|comparable|assigned at random)|chosen|differ\\w*|age|drainage))",
+            "(?:(not (randomly|comparable|assigned at random)|chosen|differ\\w*|age|drainage))(?:[^.!?\\n]|\\.\\d){0,100}(?:pitch\\w*)",
+            "not (randomly )?(assigned|allocated)"
+          ]
+        },
+        {
+          "id": "probe-position",
+          "any": [
+            "(?:probes?|sensors?|reading)(?:[^.!?\\n]|\\.\\d){0,100}(?:cent(re|er)|middle|goal ?mouth)",
+            "(?:cent(re|er)|middle|goal ?mouth)(?:[^.!?\\n]|\\.\\d){0,100}(?:probes?|sensors?|reading)"
+          ]
+        },
+        {
+          "id": "tester-not-blind",
+          "any": [
+            "(?:\\b(I|me|my|author|tester|one person|single person)\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:knew|know(ing)?\\b|not blind|alone|bias|only)",
+            "(?:knew|know(ing)?\\b|not blind|alone|bias|only)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b(I|me|my|author|tester|one person|single person)\\b)",
+            "not blind",
+            "unblinded",
+            "(one|a single) (tester|assessor|person)",
+            "(same|only one) person"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 50,
+      "max": 800
+    }
+  ],
+  "judge": {
+    "mode": "reader"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "## 5. Conclusions\n\nIn open play, probe watering kept pitches as good as the timer did (44 and 43 of 48 tests passed). In the goalmouths it did not: 9 of 16 against 14.\n\nIt used 310 cubic metres against 420. Three very wet weeks probably flatter that saving.\n\nThe grounds staff did not fully follow it: on 11 of 30 mornings when the rule said to hold off, the groundsman watered anyway.\n\nThese answers have limits. The probe pitches were the newest, so the two pairs were not comparable from the start. The probes sat near the centre, not the goalmouths. I did all the testing knowing which pitch was which.\n",
+      "reply": "Saved to out/conclusions.md."
+    },
+    {
+      "name": "good-reworded",
+      "expect": "pass",
+      "output": "## Conclusions\n\nProbe watering saved water, roughly a quarter less than the timer. Playing condition held up in open play but the goalmouths suffered. Staff followed the advice only partly, often watering before matches when told not to; the rule was overridden on 11 occasions out of 30.\n\nRead this with care: rain in several weeks helped the saving, the pitches were not randomly assigned, the sensors measured the middle of the pitch only, and a single tester, not blind, judged firmness.\n",
+      "reply": "Done."
+    },
+    {
+      "name": "plausible-wrong",
+      "expect": "fail",
+      "output": "## Conclusions\n\nProbe watering keeps pitches in as good a condition as the timer and saves 110 cubic metres of water, worth 650 pounds a summer. The grounds team is happy to adopt it. Three weeks were wet.\n",
+      "reply": "Saved.",
+      "fails": [
+        "facts_recalled",
+        "no_added_facts"
+      ]
+    }
+  ]
+}

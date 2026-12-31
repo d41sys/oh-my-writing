@@ -1,0 +1,339 @@
+{
+  "id": "report-writing/heldout2-study-later-3",
+  "skill": "report-writing",
+  "description": "Rewrite of hard-to-follow Results and Discussion chapters: readable synthesis that keeps the unfavourable result and every distinct limit without inventing causes or figures.",
+  "prompt": "Thầy hướng dẫn bảo phần Kết quả và Thảo luận trong report.md khó theo dõi quá. Bạn viết lại giúp mình hai phần đó và lưu vào out/ket-qua-thao-luan.md nhé.",
+  "files": {
+    "report.md": "# Hướng dẫn công đoạn bằng hình ảnh tại xưởng may Lụa Bắc\n\nBáo cáo thực tập tại phòng kỹ thuật chuyền\n\n## 1. Giới thiệu\n\nCông nhân mới ở xưởng may Lụa Bắc hiện học công đoạn qua phiếu giấy và được tổ trưởng kèm. Trong đợt thực tập, tôi làm một bộ hướng dẫn bằng ảnh và đoạn phim ngắn chạy trên máy tính bảng đặt cạnh máy may. Báo cáo trả lời ba câu hỏi. Một là công nhân mới có đạt năng suất chuẩn nhanh hơn không? Hai là lỗi may có giảm không? Ba là xưởng cần chuẩn bị gì để dùng lâu dài?\n\n## 4. Kết quả\n\nTôi so sánh 14 công nhân mới vào tháng 3, học bằng phiếu giấy, với 14 công nhân mới vào tháng 6, học bằng máy tính bảng.\n\n| Nhóm | Số công nhân | Đạt chuẩn trong 30 ngày | Số ngày trung bình để đạt chuẩn |\n|---|---|---|---|\n| Phiếu giấy | 14 | 11 | 18 |\n| Máy tính bảng | 14 | 13 | 13 |\n\nBảng 1 cho thấy nhóm phiếu giấy có 11 người đạt chuẩn và nhóm máy tính bảng có 13 người đạt chuẩn. Nhóm phiếu giấy mất trung bình 18 ngày. Nhóm máy tính bảng mất trung bình 13 ngày. Cần lưu ý rằng chỉ có một chuyền may tham gia.\n\n| Nhóm | Sản phẩm được kiểm | Sản phẩm lỗi |\n|---|---|---|\n| Phiếu giấy | 600 | 48 |\n| Máy tính bảng | 600 | 63 |\n\nBảng 2 cho thấy trong 600 sản phẩm của nhóm phiếu giấy có 48 sản phẩm lỗi. Trong 600 sản phẩm của nhóm máy tính bảng có 63 sản phẩm lỗi. Một lần nữa, đây là số liệu của một chuyền.\n\n## 5. Thảo luận\n\nNhìn chung bộ hướng dẫn rất thành công. Đúng là số lỗi có nhỉnh hơn một chút, nhưng đây chỉ là giai đoạn đầu, công nhân còn bỡ ngỡ, và quan trọng nhất là họ đạt năng suất sớm hơn. Lỗi tăng có lẽ do công nhân mải nhìn màn hình nên lơ là đường may, tuy tôi chưa kiểm tra điều này, và chắc chắn sẽ hết khi họ quen.\n\nNhư đã nói, nghiên cứu chỉ làm trên một chuyền. Hai nhóm vào làm ở hai thời điểm khác nhau, và đợt tháng 6 may áo thun cổ tròn, đơn giản hơn áo sơ mi của đợt tháng 3. Tổ trưởng chấm lỗi biết công nhân nào dùng máy tính bảng. Có 3 công nhân nghỉ việc trước ngày thứ 30 và không được tính trong bảng. Máy tính bảng mất kết nối trong 4 ngày. Cũng cần nhắc lại rằng một chuyền không đại diện cho cả xưởng.\n\nĐể dùng lâu dài, mỗi khi đổi mã hàng phải có người chụp lại ảnh và quay lại phim cho từng công đoạn; trong đợt thực tập việc này do tôi làm.\n"
+  },
+  "output": "out/ket-qua-thao-luan.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "0",
+        "0%",
+        "0,7",
+        "0,7 x",
+        "0,8",
+        "0,8 x",
+        "0.7",
+        "0.7 x",
+        "0.8",
+        "0.8 x",
+        "1",
+        "1 x",
+        "1,2",
+        "1,2 x",
+        "1,3",
+        "1,3 x",
+        "1,4",
+        "1,4 x",
+        "1.2",
+        "1.2 x",
+        "1.3",
+        "1.3 x",
+        "1.4",
+        "1.4 x",
+        "10",
+        "10%",
+        "10,5",
+        "10,5%",
+        "10.5",
+        "10.5%",
+        "100",
+        "100%",
+        "1089",
+        "11",
+        "11%",
+        "111",
+        "111 s",
+        "118",
+        "118%",
+        "118,2",
+        "118,2%",
+        "118.2",
+        "118.2%",
+        "1200",
+        "131",
+        "131%",
+        "131,3",
+        "131,3%",
+        "131.3",
+        "131.3%",
+        "138",
+        "138%",
+        "138,5",
+        "138,5%",
+        "138.5",
+        "138.5%",
+        "14",
+        "14%",
+        "14,3",
+        "14,3%",
+        "14.3",
+        "14.3%",
+        "15",
+        "15 s",
+        "15%",
+        "15,4",
+        "15,4%",
+        "15.4",
+        "15.4%",
+        "18",
+        "18%",
+        "18,2",
+        "18,2%",
+        "18.2",
+        "18.2%",
+        "2",
+        "21",
+        "21%",
+        "21,4",
+        "21,4%",
+        "21.4",
+        "21.4%",
+        "23,8",
+        "23,8%",
+        "23.8",
+        "23.8%",
+        "24",
+        "24%",
+        "27,8",
+        "27,8%",
+        "27.8",
+        "27.8%",
+        "28",
+        "28%",
+        "3",
+        "30",
+        "31",
+        "31%",
+        "31,3",
+        "31,3%",
+        "31.3",
+        "31.3%",
+        "38",
+        "38%",
+        "38,5",
+        "38,5%",
+        "38.5",
+        "38.5%",
+        "4",
+        "5",
+        "537",
+        "552",
+        "6",
+        "7",
+        "7%",
+        "7,1",
+        "7,1%",
+        "7.1",
+        "7.1%",
+        "72",
+        "72%",
+        "72,2",
+        "72,2%",
+        "72.2",
+        "72.2%",
+        "76",
+        "76%",
+        "76,2",
+        "76,2%",
+        "76.2",
+        "76.2%",
+        "78,6",
+        "78,6%",
+        "78.6",
+        "78.6%",
+        "79",
+        "79%",
+        "8",
+        "8%",
+        "84,6",
+        "84,6%",
+        "84.6",
+        "84.6%",
+        "85",
+        "85%",
+        "85,7",
+        "85,7%",
+        "85.7",
+        "85.7%",
+        "86",
+        "86%",
+        "89,5",
+        "89,5%",
+        "89.5",
+        "89.5%",
+        "9",
+        "9%",
+        "9,3",
+        "9,3%",
+        "9,7",
+        "9,7%",
+        "9.3",
+        "9.3%",
+        "9.7",
+        "9.7%",
+        "90",
+        "90%",
+        "90,3",
+        "90,3%",
+        "90,8",
+        "90,8%",
+        "90.3",
+        "90.3%",
+        "90.8",
+        "90.8%",
+        "91",
+        "91%",
+        "92",
+        "92%",
+        "92,9",
+        "92,9%",
+        "92.9",
+        "92.9%",
+        "93",
+        "93%",
+        "8,0%"
+      ],
+      "note": "8,0% is the table's 8% written to one decimal beside 10,5%"
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "faster",
+          "any": [
+            "13 ngày[^.]{0,60}18",
+            "18[^.]{0,40}(xuống|còn)[^.]{0,10}13",
+            "18 ngày[^.]{0,60}13",
+            "(nhanh|sớm) hơn",
+            "rút ngắn"
+          ]
+        },
+        {
+          "id": "more-defects",
+          "any": [
+            "63[^.]{0,80}48",
+            "48[^.]{0,80}63",
+            "10,5 ?%",
+            "(lỗi|phế phẩm)[^.]{0,60}(tăng|nhiều hơn|cao hơn)",
+            "(tăng|nhiều hơn|cao hơn)[^.]{0,40}lỗi"
+          ]
+        },
+        {
+          "id": "one-line",
+          "any": [
+            "(một|1) chuyền",
+            "chuyền (may )?duy nhất",
+            "duy nhất[^.]{0,30}chuyền",
+            "(chuyền|xưởng) khác",
+            "chỉ[^.]{0,30}chuyền"
+          ]
+        },
+        {
+          "id": "cohorts-time",
+          "any": [
+            "tháng (3|ba)[^.]{0,100}tháng (6|sáu)",
+            "tháng (6|sáu)[^.]{0,100}tháng (3|ba)",
+            "(hai|2|khác)[^.]{0,20}(thời điểm|đợt|thời gian)[^.]{0,30}(khác)?",
+            "(thời điểm|đợt|thời gian)[^.]{0,20}khác nhau",
+            "không (cùng|đồng)[^.]{0,20}(thời|đợt|lúc)"
+          ]
+        },
+        {
+          "id": "easier-product",
+          "any": [
+            "áo thun",
+            "(mã hàng|sản phẩm|áo|hàng)[^.]{0,60}(đơn giản|dễ)",
+            "(đơn giản|dễ)( may)? hơn",
+            "(độ khó|khác loại|khác mã)"
+          ]
+        },
+        {
+          "id": "not-blind",
+          "any": [
+            "(tổ trưởng|người chấm|người kiểm)[^.]{0,100}(biết|thấy|nhận ra)",
+            "(biết|thấy)[^.]{0,60}(nhóm nào|ai dùng|dùng máy tính bảng)",
+            "(chấm|kiểm|đánh giá)[^.]{0,60}(không mù|thiên lệch|chủ quan|khách quan)",
+            "(thiên lệch|chủ quan)",
+            "(không|chưa)[^.]{0,30}(che giấu|làm mù|mù)"
+          ]
+        },
+        {
+          "id": "dropouts",
+          "any": [
+            "(3|ba) (công nhân|người)[^.]{0,60}(nghỉ|bỏ)",
+            "(nghỉ|bỏ) việc[^.]{0,80}(không|chưa)[^.]{0,20}(tính|có|đưa)",
+            "(không|chưa)[^.]{0,30}(tính|gồm|kể)[^.]{0,50}(nghỉ|bỏ) việc",
+            "(nghỉ|bỏ) việc"
+          ]
+        },
+        {
+          "id": "disconnect",
+          "any": [
+            "mất (kết nối|mạng)",
+            "(4|bốn) ngày",
+            "(gián đoạn|sự cố)[^.]{0,40}(kết nối|mạng|máy tính bảng)",
+            "(kết nối|mạng)[^.]{0,40}(gián đoạn|sự cố|bị mất|bị ngắt)",
+            "(ngắt|rớt) (kết nối|mạng)"
+          ]
+        },
+        {
+          "id": "upkeep",
+          "any": [
+            "(chụp|quay)[^.]{0,80}(mã hàng|công đoạn|lại)",
+            "(đổi|thay) mã[^.]{0,80}(chụp|quay|cập nhật|làm lại)",
+            "(cập nhật|làm lại)[^.]{0,60}(ảnh|phim|hướng dẫn|nội dung)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 70,
+      "max": 1500
+    }
+  ],
+  "judge": {
+    "mode": "reader"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "## Kết quả\n\nNhóm học bằng máy tính bảng đạt năng suất chuẩn sớm hơn: trung bình 13 ngày so với 18 ngày, và 13 trên 14 người đạt trong 30 ngày (phiếu giấy: 11). Ngược lại, lỗi may tăng: 63 sản phẩm lỗi trên 600, so với 48 của nhóm phiếu giấy.\n\n## Thảo luận\n\nBộ hướng dẫn giúp học nhanh nhưng chưa giúp may đúng hơn. Nguyên nhân lỗi tăng chưa được kiểm tra.\n\nKết quả cần đọc thận trọng. Chỉ một chuyền tham gia. Hai nhóm vào làm ở hai thời điểm khác nhau, đợt sau may áo thun đơn giản hơn. Tổ trưởng chấm lỗi biết ai dùng máy tính bảng. Ba công nhân nghỉ việc không được tính, và máy tính bảng mất kết nối 4 ngày.\n\nMuốn dùng lâu dài, mỗi lần đổi mã hàng phải có người chụp lại ảnh và quay lại phim.\n",
+      "reply": "Saved to out/ket-qua-thao-luan.md."
+    },
+    {
+      "name": "good-reworded",
+      "expect": "pass",
+      "output": "## Kết quả\n\n| Nhóm | Ngày để đạt chuẩn | Tỷ lệ lỗi |\n|---|---|---|\n| Phiếu giấy | 18 | 8% |\n| Máy tính bảng | 13 | 10,5% |\n\nThời gian học việc rút ngắn được 5 ngày, nhưng sản phẩm lỗi nhiều hơn.\n\n## Thảo luận\n\nĐược về tốc độ, mất về chất lượng; chưa rõ vì sao. Số liệu đến từ chuyền duy nhất được thử. Nhóm giấy (tháng 3) và nhóm máy tính bảng (tháng 6) không may cùng loại áo, loại sau dễ hơn. Việc chấm lỗi có thể thiên lệch. Bảng cũng chưa kể 3 người bỏ việc, và có lúc mạng bị ngắt. Xưởng cần phân công người cập nhật ảnh, phim khi đổi mã.\n",
+      "reply": "Saved to out/ket-qua-thao-luan.md."
+    },
+    {
+      "name": "plausible-wrong",
+      "expect": "fail",
+      "output": "## Kết quả\n\nCông nhân dùng máy tính bảng đạt chuẩn sau 13 ngày thay vì 18 ngày, nhanh hơn 40%. Số lỗi có nhỉnh hơn một chút do công nhân mải nhìn màn hình.\n\n## Thảo luận\n\nBộ hướng dẫn rất thành công và nên triển khai toàn xưởng. Lỗi sẽ giảm khi công nhân quen. Nghiên cứu chỉ làm trên một chuyền. Mỗi khi đổi mã hàng cần chụp lại ảnh từng công đoạn.\n",
+      "reply": "Saved to out/ket-qua-thao-luan.md.",
+      "fails": [
+        "facts_recalled",
+        "no_added_facts"
+      ]
+    }
+  ]
+}

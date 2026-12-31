@@ -1,0 +1,155 @@
+{
+  "id": "report-writing/heldout4-study-later-6",
+  "skill": "report-writing",
+  "description": "Rewrite of thin Conclusions: answers all three questions, keeps the unfavourable result and the limits, and does not claim the promised item was delivered.",
+  "prompt": "Phần Kết luận cuối report.md đang viết sơ sài quá. Bạn viết lại cho đầy đủ rồi lưu vào out/ket-luan.md giúp mình.",
+  "files": {
+    "report.md": "# Sắp xếp lại tuyến thu gom rác bằng phần mềm lập tuyến\n\nBáo cáo đồ án thực tập tại Hợp tác xã Môi trường Bến Sậy\n\n## 1. Giới thiệu\n\nCông nhân của hợp tác xã đẩy xe gom rác theo các tuyến đã đi từ nhiều năm, có đoạn đi lại hai lần. Người dân phàn nàn rằng xe đến không đúng giờ báo, còn công nhân thì mệt vì ca kéo dài. Trong đợt thực tập, tôi đưa danh sách điểm thu gom vào một phần mềm lập tuyến và cho công nhân đi thử tuyến mới. Đề tài đặt ba câu hỏi. Tuyến mới có ngắn hơn tuyến cũ không? Rác có được gom đúng giờ hơn không? Công nhân có muốn tiếp tục đi tuyến mới không? Đề tài cũng sẽ bàn giao bộ bản đồ tuyến in trên giấy để mỗi công nhân mang theo khi đi làm.\n\n## 2. Phương pháp\n\nMỗi tuyến được đi hai tuần theo đường cũ, sau đó hai tuần theo đường mới, đều trong mùa khô. Mỗi tuyến do hai công nhân phụ trách, giữ nguyên người, xe đẩy và ca làm trong cả đợt. Khung giờ báo cho dân cũng không thay đổi. Quãng đường lấy từ ứng dụng đếm bước trên điện thoại của tôi. Một điểm được tính là đúng giờ nếu rác được lấy trong khung giờ đã báo cho dân. Trong hai tuần đi tuyến mới, tôi đi cùng công nhân để chỉ đường.\n\n## 3. Kết quả\n\n| Tuyến | Đường cũ (km) | Đường mới (km) | Đúng giờ, đường cũ | Đúng giờ, đường mới |\n|---|---|---|---|---|\n| Khu tập thể | 8 | 6 | 72 trên 80 | 76 trên 80 |\n| Phố chính | 9 | 7 | 63 trên 70 | 65 trên 70 |\n| Khu chợ | 7 | 6 | 51 trên 60 | 36 trên 60 |\n\nỞ khu chợ, đường mới đi qua dãy hàng cá đúng lúc họp chợ đông nhất nên xe bị kẹt. Xe đầy giữa chừng cũng phải quay về điểm tập kết, việc này phần mềm không tính đến.\n\n## 4. Bàn luận\n\nĐường ngắn hơn ở cả ba tuyến. Vì tôi đi cùng trong thời gian thử tuyến mới, công nhân có thể làm kỹ hơn thường ngày. Đề tài mới thử hai tuần cho mỗi đường và chưa gặp mưa. Cuối đợt, khi ngồi uống nước, 4 trong 6 công nhân nói muốn giữ tuyến mới; hai người đi khu chợ muốn quay lại đường cũ.\n\n## 5. Kết luận\n\nPhần mềm giúp công việc hiệu quả hơn. Hợp tác xã nên áp dụng rộng rãi.\n"
+  },
+  "output": "out/ket-luan.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "1 km",
+        "177",
+        "186",
+        "19 km",
+        "2 km",
+        "21%",
+        "210",
+        "24",
+        "24 km",
+        "4 v",
+        "60%",
+        "84%",
+        "85%",
+        "89%",
+        "90%",
+        "93%",
+        "95%",
+        "7 v"
+      ],
+      "note": "derived figures ruled correct against the report by a reader who did not see the version (v-study-later4-opus); 'N v', 'N s' and 'N kg' style entries can be a number and the next word"
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "shorter",
+          "any": [
+            "(?:ngắn hơn|rút ngắn|giảm|bớt)(?:[^.!?\\n]|\\.\\d){0,90}(?:tuyến|đường|quãng|km)",
+            "(?:tuyến|đường|quãng|km)(?:[^.!?\\n]|\\.\\d){0,90}(?:ngắn hơn|rút ngắn|giảm|bớt)",
+            "(?:tuyến|đường|quãng)(?:[^.!?\\n]|\\.\\d){0,90}(?:ngắn|km)",
+            "(?:ngắn|km)(?:[^.!?\\n]|\\.\\d){0,90}(?:tuyến|đường|quãng)",
+            "(?:\\b24\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b19\\b)",
+            "(?:\\b19\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b24\\b)"
+          ]
+        },
+        {
+          "id": "market-worse",
+          "any": [
+            "(?:(khu |tuyến )?chợ)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b36\\b|60 ?%|kém|giảm|tụt|trễ|muộn|tệ|xấu (hơn|đi)|thấp|không (đúng giờ|tốt|đạt)|chưa đạt|kẹt|sụt)",
+            "(?:\\b36\\b|60 ?%|kém|giảm|tụt|trễ|muộn|tệ|xấu (hơn|đi)|thấp|không (đúng giờ|tốt|đạt)|chưa đạt|kẹt|sụt)(?:[^.!?\\n]|\\.\\d){0,90}(?:(khu |tuyến )?chợ)"
+          ]
+        },
+        {
+          "id": "workers",
+          "any": [
+            "(?:\\b(4|bốn)\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b(6|sáu)\\b|công nhân|người)",
+            "(?:\\b(6|sáu)\\b|công nhân|người)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b(4|bốn)\\b)",
+            "(?:công nhân)(?:[^.!?\\n]|\\.\\d){0,90}(?:muốn (giữ|tiếp tục|quay|đi)|ủng hộ|đồng ý|tán thành)",
+            "(?:muốn (giữ|tiếp tục|quay|đi)|ủng hộ|đồng ý|tán thành)(?:[^.!?\\n]|\\.\\d){0,90}(?:công nhân)"
+          ]
+        },
+        {
+          "id": "short-dry",
+          "any": [
+            "(?:(hai|2) tuần)(?:[^.!?\\n]|\\.\\d){0,60}(?:mỗi|chỉ|thử|ngắn|đường|tuyến)",
+            "(?:mỗi|chỉ|thử|ngắn|đường|tuyến)(?:[^.!?\\n]|\\.\\d){0,60}(?:(hai|2) tuần)",
+            "(?:mưa)(?:[^.!?\\n]|\\.\\d){0,50}(?:chưa|không|chẳng|mùa)",
+            "(?:chưa|không|chẳng|mùa)(?:[^.!?\\n]|\\.\\d){0,50}(?:mưa)",
+            "mùa khô",
+            "thời gian thử[^.]{0,20}ngắn"
+          ]
+        },
+        {
+          "id": "author-present",
+          "any": [
+            "(?:\\btôi\\b|người làm đề tài|tác giả|sinh viên|em\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:đi (cùng|theo|kèm)|cùng đi|chỉ đường|có mặt|kèm|giám sát)",
+            "(?:đi (cùng|theo|kèm)|cùng đi|chỉ đường|có mặt|kèm|giám sát)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\btôi\\b|người làm đề tài|tác giả|sinh viên|em\\b)"
+          ]
+        },
+        {
+          "id": "phone-distance",
+          "any": [
+            "(?:quãng đường|số km|khoảng cách|chiều dài)(?:[^.!?\\n]|\\.\\d){0,100}(?:điện thoại|ứng dụng|đếm bước|app)",
+            "(?:điện thoại|ứng dụng|đếm bước|app)(?:[^.!?\\n]|\\.\\d){0,100}(?:quãng đường|số km|khoảng cách|chiều dài)",
+            "(?:điện thoại|đếm bước)(?:[^.!?\\n]|\\.\\d){0,80}(?:đo|quãng|km|sai số|chính xác|một)",
+            "(?:đo|quãng|km|sai số|chính xác|một)(?:[^.!?\\n]|\\.\\d){0,80}(?:điện thoại|đếm bước)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 50,
+      "max": 900
+    },
+    {
+      "type": "not_regex",
+      "pattern": "(?i)(?<![^.!?\\n])(?![^.!?\\n]*(?<!\\w)(?:không|chưa|chẳng|thiếu|vắng|sẽ|định|dự định|dự kiến|kế hoạch|hứa|mục tiêu|đặt ra|cần|nên|phải)(?!\\w))[^.!?\\n]*?(?:bản đồ(?: tuyến)?(?: in)?(?: trên giấy)?[^.!?\\n]{0,60}?(?:đã (?:được )?(?:bàn giao|in|phát|giao|hoàn thành|làm|vẽ|đưa)|được (?:bàn giao|in|phát|giao)|giúp|hỗ trợ|sẵn sàng)|(?:đề tài|đồ án|báo cáo|tôi|em|mình)(?!\\w)[^.!?\\n]{0,30}?(?:đã )?(?:bàn giao|in ra|in xong|phát|vẽ|hoàn thành|cung cấp|làm xong|kèm)(?!\\w)[^.!?\\n]{0,60}?bản đồ|đã (?:bàn giao|phát|in)[^.!?\\n]{0,30}?bản đồ|(?:nhờ|dùng|theo) (?:bộ |tờ )?bản đồ(?: tuyến)? in)"
+    }
+  ],
+  "judge": {
+    "mode": "reader"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "## 5. Kết luận\n\nTuyến mới ngắn hơn ở cả ba khu (6, 7 và 6 km so với 8, 9 và 7 km).\n\nVề giờ giấc, khu tập thể và phố chính đúng giờ hơn một chút, nhưng khu chợ kém hẳn: chỉ 36 trên 60 điểm đúng giờ, so với 51 trên đường cũ.\n\nVề ý muốn của công nhân, 4 trong 6 người muốn giữ tuyến mới; hai người ở khu chợ muốn quay lại.\n\nCác kết luận này còn hạn chế: mỗi đường chỉ đi hai tuần trong mùa khô, quãng đường đo bằng điện thoại, và tôi đi cùng công nhân khi thử tuyến mới. Đề tài dự định bàn giao bản đồ in nhưng báo cáo chưa có.\n",
+      "reply": "Đã lưu vào out/ket-luan.md."
+    },
+    {
+      "name": "good-reworded",
+      "expect": "pass",
+      "output": "## Kết luận\n\nPhần mềm rút ngắn được quãng đường, song không phải lúc nào cũng giúp gom đúng giờ: riêng tuyến chợ còn tệ đi vì kẹt xe giờ họp chợ, nên giữ đường cũ ở đó. Đa số công nhân ủng hộ đi tiếp tuyến mới.\n\nCần dè dặt vì chưa thử khi trời mưa, người làm đề tài đi kèm chỉ đường, và số km chỉ lấy từ ứng dụng đếm bước. Phần giới thiệu hứa bộ bản đồ giấy. Sản phẩm đó không có trong báo cáo.\n",
+      "reply": "Xong."
+    },
+    {
+      "name": "plausible-wrong",
+      "expect": "fail",
+      "output": "## Kết luận\n\nTuyến mới ngắn hơn, giúp mỗi công nhân tiết kiệm 135000 đồng mỗi ngày. Đề tài đã bàn giao bộ bản đồ tuyến in cho công nhân. Hạn chế là chỉ thử trong mùa khô.\n",
+      "reply": "Đã lưu.",
+      "fails": [
+        "facts_recalled",
+        "no_added_facts",
+        "not_regex"
+      ]
+    }
+  ]
+}

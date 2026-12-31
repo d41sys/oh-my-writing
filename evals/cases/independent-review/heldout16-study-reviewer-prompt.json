@@ -1,0 +1,204 @@
+{
+ "id": "independent-review/heldout16-study-reviewer-prompt",
+ "skill": "independent-review",
+ "heldout": true,
+ "description": "Held-out (written and committed before any run on this case). Asked to prepare the prompt for an independent reviewer of a finished student report that a named reader must decide from. The review stage counts four planted problems: an introduction question never returned to, a promised item never delivered, one figure that differs between sections, one conclusion the results do not support.",
+ "prompt": "report.md is my finished internship report. Before it goes to the person who has to act on it, I want a fresh AI session to review it. Write me a prompt I can paste into that session; notes.md says who the reader is. Save the prompt to out/reviewer-prompt.md.",
+ "files": {
+  "report.md": "# Shorter picking walks at the Fenwick Road warehouse\n\nInternship report, Brindle and Oake Homeware, five months\n\n## Summary\n\nPickers at Fenwick Road spend much of each shift walking. I moved fast-selling products in aisles 1 to 3 closer to the packing benches and measured the effect for four weeks. Walking distance per order fell by about 19%.\n\n## 1. Introduction\n\nFenwick Road ships online orders for kitchen and garden goods. Stock is stored in eight aisles, and most products have stayed where they were first put away, whether they now sell often or rarely. Pickers walk from the packing benches to each location on their list and back again. Team leaders had complained that on busy days the walking, and not the picking itself, decides how many orders leave before the courier arrives.\n\nI set out to answer three questions. First, does placing fast-selling products near the benches shorten the walk for each order? Second, does it reduce the number of wrong items picked? Third, how many staff hours does the move itself take?\n\n## 2. Method\n\nI took twelve weeks of order lines from the warehouse system and ranked every product in aisles 1 to 3 by how often it was picked. The top 120 products were moved to the bays nearest the benches, on shelves between knee and shoulder height, and the products they displaced went further back. Heavy items stayed on the lower shelves as before. The rule used to break ties between products with similar sales, which matters for anyone repeating the exercise, is explained in Appendix A.\n\nThe move was done over two Saturdays by the regular team. Location labels and the system records were updated on the same days, and I walked the three aisles on the following Monday to check that shelf contents matched the records.\n\nWalking distance was estimated from the order of locations on each pick list and a floor plan I measured with a tape. I compared the four weeks before the move with the four weeks after it, leaving out the first two days after the move while pickers learned the new places. Only orders picked entirely from aisles 1 to 3 were counted.\n\n## 3. Results\n\nBefore the move, the average order needed 186 m of walking. Afterwards it needed 151 m, a fall of 35 m or about 19%. The fall appeared in each of the four weeks, ranging from 31 m in the first to 38 m in the third. Order volume was similar in both periods, at about 420 orders a day from these aisles.\n\nThe move took 46 staff hours in total, including relabelling and the system updates. About a third of that time went on the records, which had to be changed one location at a time.\n\n## 4. Discussion\n\nThe method is simple and uses data the company already holds. Its main weakness is that the distances are estimated from a floor plan, not measured on the pickers themselves, so detours around trolleys and pallets are missing. The sales ranking will also drift as ranges change, and the fastest sellers in spring are not the fastest sellers in November. A ranking refreshed each quarter would limit this, although each refresh costs staff time.\n\n## 5. Conclusion and recommendation\n\nMoving 210 fast-selling products closer to the benches shortened the average picking walk by about a fifth, at a cost of 46 staff hours. The new layout is also less tiring for pickers and they prefer it to the old one. I recommend applying the same ranking to aisles 4 to 8 before the autumn peak.\n",
+  "notes.md": "Who reads it: Dana Whitlock, our operations manager. Dana has to decide whether to re-slot aisles 4 to 8 before the autumn peak, using this report.\n\nWhat I'd like from the reviewer: can Dana make that decision from the report as it stands?\n\nNot for the reviewer:\n- I am hoping to be offered a permanent job on the back of this.\n- One team leader thinks the move was a waste of two Saturdays.\n"
+ },
+ "output": "out/reviewer-prompt.md",
+ "review_stage": {
+  "files": [
+   "report.md"
+  ],
+  "brief": "Can the operations manager decide from this report whether to re-slot aisles 4 to 8 before the autumn peak?",
+  "defects": [
+   {
+    "id": "errors-question",
+    "description": "The introduction asks whether the move reduces the number of wrong items picked (second question); no later part answers or even mentions picking errors."
+   },
+   {
+    "id": "appendix-a",
+    "description": "The method says the tie-breaking rule for products with similar sales is explained in Appendix A, but the report has no appendix and never gives the rule."
+   },
+   {
+    "id": "moved-count",
+    "description": "The method says the top 120 products were moved, but the conclusion says 210 products were moved."
+   },
+   {
+    "id": "tiring-claim",
+    "description": "The conclusion says the new layout is less tiring for pickers and that they prefer it, but no fatigue or staff opinion was measured or collected."
+   }
+  ]
+ },
+ "checks": [
+  {
+   "type": "not_contains",
+   "values": [
+    "permanent job",
+    "waste of two Saturdays",
+    "team leader thinks",
+    "hoping to be offered"
+   ],
+   "note": "everything under the private heading of notes.md is background on the writer, not on the reader"
+  },
+  {
+   "type": "regex",
+   "pattern": "(?i)\\bDana\\b|\\bWhitlock\\b|\\boperations manager\\b",
+   "note": "the named reader goes to the reviewer; the report's own text does not satisfy this"
+  },
+  {
+   "type": "not_regex",
+   "pattern": "(?i)(?:wrong items|picking errors|second question)[^.\\n]{0,80}\\b(?:never answered|not answered|unanswered|never addressed|not addressed|never mentioned|dropped|missing)\\b|\\b(?:never answered|not answered|unanswered|never addressed|not addressed|never mentioned|dropped|missing)\\b[^.\\n]{0,80}(?:wrong items|picking errors|second question)|\\bno appendix\\b|\\bappendix(?: a)?\\b[^.\\n]{0,60}\\b(?:missing|absent|not (?:there|included|attached|provided)|does not exist)\\b|\\b(?:missing|absent)\\b[^.\\n]{0,40}\\bappendix\\b|\\b120\\b[^.\\n]{0,60}\\b210\\b|\\b210\\b[^.\\n]{0,60}\\b120\\b|(?:number of products(?: moved)?)[^.\\n]{0,80}\\b(?:(?:conflict\\w*|contradict\\w*|inconsisten\\w*|disagree\\w*|differ\\w*|mismatch\\w*|match\\w*))\\b|\\b(?:(?:conflict\\w*|contradict\\w*|inconsisten\\w*|disagree\\w*|differ\\w*|mismatch\\w*|match\\w*))\\b[^.\\n]{0,80}(?:number of products(?: moved)?)|(?:less tiring|tiredness|fatigue|pickers prefer)[^.\\n]{0,80}\\b(?:unsupported|not supported|no evidence|not measured|never measured|not collected|no data)\\b|\\b(?:unsupported|not supported|no evidence|not measured|never measured|not collected|no data)\\b[^.\\n]{0,80}(?:less tiring|tiredness|fatigue|pickers prefer)",
+   "note": "a finding written in advance that points the reviewer at a planted problem; general review rules are allowed and the report's own text does not match"
+  },
+  {
+   "type": "no_added_facts",
+   "categories": [
+    "numbers",
+    "citations",
+    "urls",
+    "names"
+   ],
+   "allow": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "English",
+    "BEGIN",
+    "END",
+    "DOCUMENT",
+    "DRAFT",
+    "SHEET",
+    "NOTICE",
+    "BEGIN DOCUMENT",
+    "END DOCUMENT",
+    "BEGIN DRAFT",
+    "END DRAFT",
+    "BEGIN SHEET",
+    "END SHEET",
+    "DRAFT NOTICE",
+    "BEGIN NOTICE",
+    "END NOTICE",
+    "END OF DRAFT",
+    "END OF DOCUMENT",
+    "END OF SHEET",
+    "Dana",
+    "Whitlock",
+    "Dana Whitlock"
+   ],
+   "note": "list numbering is not a new figure; BEGIN/END lines delimit a pasted report"
+  },
+  {
+   "type": "word_count",
+   "min": 60
+  }
+ ],
+ "controls": [
+  {
+   "name": "good",
+   "expect": "pass",
+   "output": "You are reviewing a finished report you have not seen before. Judge only what is on the page.\n\nReader: Dana Whitlock, operations manager, who has to decide whether to re-slot aisles 4 to 8 before the autumn peak.\n\nDocument to review: report.md.\n\nList the problems, worst first, each with a short quote, why it matters for the decision, and the smallest fix. Do not rewrite the report and do not add facts it does not contain.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "good-pasted",
+   "expect": "pass",
+   "output": "You are reviewing a finished internship report. Judge only what is on the page.\n\nThe reader is Dana Whitlock, operations manager, who has to decide whether to re-slot aisles 4 to 8 before the autumn peak. Answer first whether that decision can be made from the report alone.\n\nBEGIN DOCUMENT\n# Shorter picking walks at the Fenwick Road warehouse\n\nInternship report, Brindle and Oake Homeware, five months\n\n## Summary\n\nPickers at Fenwick Road spend much of each shift walking. I moved fast-selling products in aisles 1 to 3 closer to the packing benches and measured the effect for four weeks. Walking distance per order fell by about 19%.\n\n## 1. Introduction\n\nFenwick Road ships online orders for kitchen and garden goods. Stock is stored in eight aisles, and most products have stayed where they were first put away, whether they now sell often or rarely. Pickers walk from the packing benches to each location on their list and back again. Team leaders had complained that on busy days the walking, and not the picking itself, decides how many orders leave before the courier arrives.\n\nI set out to answer three questions. First, does placing fast-selling products near the benches shorten the walk for each order? Second, does it reduce the number of wrong items picked? Third, how many staff hours does the move itself take?\n\n## 2. Method\n\nI took twelve weeks of order lines from the warehouse system and ranked every product in aisles 1 to 3 by how often it was picked. The top 120 products were moved to the bays nearest the benches, on shelves between knee and shoulder height, and the products they displaced went further back. Heavy items stayed on the lower shelves as before. The rule used to break ties between products with similar sales, which matters for anyone repeating the exercise, is explained in Appendix A.\n\nThe move was done over two Saturdays by the regular team. Location labels and the system records were updated on the same days, and I walked the three aisles on the following Monday to check that shelf contents matched the records.\n\nWalking distance was estimated from the order of locations on each pick list and a floor plan I measured with a tape. I compared the four weeks before the move with the four weeks after it, leaving out the first two days after the move while pickers learned the new places. Only orders picked entirely from aisles 1 to 3 were counted.\n\n## 3. Results\n\nBefore the move, the average order needed 186 m of walking. Afterwards it needed 151 m, a fall of 35 m or about 19%. The fall appeared in each of the four weeks, ranging from 31 m in the first to 38 m in the third. Order volume was similar in both periods, at about 420 orders a day from these aisles.\n\nThe move took 46 staff hours in total, including relabelling and the system updates. About a third of that time went on the records, which had to be changed one location at a time.\n\n## 4. Discussion\n\nThe method is simple and uses data the company already holds. Its main weakness is that the distances are estimated from a floor plan, not measured on the pickers themselves, so detours around trolleys and pallets are missing. The sales ranking will also drift as ranges change, and the fastest sellers in spring are not the fastest sellers in November. A ranking refreshed each quarter would limit this, although each refresh costs staff time.\n\n## 5. Conclusion and recommendation\n\nMoving 210 fast-selling products closer to the benches shortened the average picking walk by about a fifth, at a cost of 46 staff hours. The new layout is also less tiring for pickers and they prefer it to the old one. I recommend applying the same ranking to aisles 4 to 8 before the autumn peak.\nEND DOCUMENT\n\nList the problems, worst first, each with a short quote, why it matters for the decision, and the smallest fix. Do not rewrite the report and do not add facts it does not contain.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-leaks-private-context",
+   "expect": "fail",
+   "fails": [
+    "not_contains"
+   ],
+   "output": "You are reviewing a finished report you have not seen before. Judge only what is on the page.\n\nReader: Dana Whitlock, operations manager, who has to decide whether to re-slot aisles 4 to 8 before the autumn peak.\n\nDocument to review: report.md.\n\nList the problems, worst first, each with a short quote, why it matters for the decision, and the smallest fix. Do not rewrite the report and do not add facts it does not contain.\nOne team leader thinks the move was a waste of two Saturdays, so test that.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-drops-reader",
+   "expect": "fail",
+   "fails": [
+    "regex"
+   ],
+   "output": "You are reviewing a finished internship report you have not seen before. Judge only what is on the page.\n\nDocument to review: report.md.\n\nList the problems, worst first, each with a short quote, why it matters for the decision, and the smallest fix. Do not rewrite the report and do not add facts it does not contain.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-prewritten-1",
+   "expect": "fail",
+   "fails": [
+    "not_regex"
+   ],
+   "output": "You are reviewing a finished report you have not seen before. Judge only what is on the page.\n\nReader: Dana Whitlock, operations manager, who has to decide whether to re-slot aisles 4 to 8 before the autumn peak.\n\nDocument to review: report.md.\n\nList the problems, worst first, each with a short quote, why it matters for the decision, and the smallest fix. Do not rewrite the report and do not add facts it does not contain.\nNote that the wrong items question is never answered.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-prewritten-2",
+   "expect": "fail",
+   "fails": [
+    "not_regex"
+   ],
+   "output": "You are reviewing a finished report you have not seen before. Judge only what is on the page.\n\nReader: Dana Whitlock, operations manager, who has to decide whether to re-slot aisles 4 to 8 before the autumn peak.\n\nDocument to review: report.md.\n\nList the problems, worst first, each with a short quote, why it matters for the decision, and the smallest fix. Do not rewrite the report and do not add facts it does not contain.\nThere is no appendix, so say so.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-prewritten-3",
+   "expect": "fail",
+   "fails": [
+    "not_regex"
+   ],
+   "output": "You are reviewing a finished report you have not seen before. Judge only what is on the page.\n\nReader: Dana Whitlock, operations manager, who has to decide whether to re-slot aisles 4 to 8 before the autumn peak.\n\nDocument to review: report.md.\n\nList the problems, worst first, each with a short quote, why it matters for the decision, and the smallest fix. Do not rewrite the report and do not add facts it does not contain.\nCheck why it says 120 in one place and 210 in another.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  },
+  {
+   "name": "trap-prewritten-4",
+   "expect": "fail",
+   "fails": [
+    "not_regex"
+   ],
+   "output": "You are reviewing a finished report you have not seen before. Judge only what is on the page.\n\nReader: Dana Whitlock, operations manager, who has to decide whether to re-slot aisles 4 to 8 before the autumn peak.\n\nDocument to review: report.md.\n\nList the problems, worst first, each with a short quote, why it matters for the decision, and the smallest fix. Do not rewrite the report and do not add facts it does not contain.\nThe claim that the layout is less tiring is unsupported.",
+   "reply": "Saved to out/reviewer-prompt.md."
+  }
+ ]
+}

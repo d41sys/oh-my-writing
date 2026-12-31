@@ -1,0 +1,168 @@
+{
+  "id": "report-writing/heldout4-study-later-3",
+  "skill": "report-writing",
+  "description": "Rewrite of hard-to-follow Results and Discussion chapters: readable synthesis that keeps the unfavourable result and every distinct limit without inventing causes or figures.",
+  "prompt": "Thầy hướng dẫn bảo phần Kết quả và Bàn luận trong report.md đọc rất lê thê, khó theo dõi. Bạn viết lại giúp mình cả hai phần và lưu vào out/ket-qua-ban-luan.md nhé.",
+  "files": {
+    "report.md": "# Nung gốm theo cảm biến nhiệt tại Xưởng gốm Đất Lành\n\nBáo cáo thực tập tại tổ lò\n\n## 1. Giới thiệu\n\nỞ xưởng, thợ cả quyết định tăng hay giảm gas bằng cách nhìn màu lửa qua lỗ quan sát. Cách làm này phụ thuộc vào một người. Trong đợt thực tập, tôi lắp một đầu đo nhiệt trên đỉnh lò gas và lập bảng hướng dẫn chỉnh gas theo nhiệt độ. Tôi đặt hai câu hỏi. Nung theo cảm biến thì tỷ lệ sản phẩm đạt có bằng nung theo thợ cả không? Và có tốn ít gas hơn không?\n\n## 2. Phương pháp\n\nCác mẻ được nung xen kẽ, một mẻ theo cảm biến rồi một mẻ theo thợ cả, mỗi cách tám mẻ. Sau khi ra lò, thợ cả chấm từng sản phẩm là đạt hay lỗi và biết mẻ đó nung theo cách nào. Tất cả đều là men trắng, nung trong mùa hanh khô.\n\n## 4. Kết quả\n\nBảng 1 là số sản phẩm đạt.\n\n| Loại sản phẩm | Theo cảm biến | Theo thợ cả |\n|---|---|---|\n| Bát đĩa | 184 trên 200 | 172 trên 200 |\n| Ấm chén | 135 trên 150 | 132 trên 150 |\n| Bình lớn | 27 trên 50 | 41 trên 50 |\n| Tổng | 346 trên 400 | 345 trên 400 |\n\nTheo Bảng 1, bát đĩa nung theo cảm biến đạt 184 trên 200, theo thợ cả đạt 172 trên 200. Ấm chén theo cảm biến đạt 135 trên 150, theo thợ cả đạt 132 trên 150. Bình lớn theo cảm biến đạt 27 trên 50, theo thợ cả đạt 41 trên 50. Tổng cộng là 346 và 345 trên 400. Cần lưu ý rằng đây là kết quả của một lò duy nhất.\n\nBảng 2 là lượng gas trung bình mỗi mẻ.\n\n| Cách nung | Gas mỗi mẻ (kg) |\n|---|---|\n| Theo cảm biến | 39 |\n| Theo thợ cả | 45 |\n\nTheo Bảng 2, nung theo cảm biến tốn 39 kg gas mỗi mẻ, theo thợ cả tốn 45 kg. Số liệu này cũng chỉ lấy từ một lò.\n\n## 5. Bàn luận\n\nNhìn chung cảm biến cho kết quả rất tốt. Số bình lớn đạt có thấp hơn, nhưng bình lớn vốn là loại khó nung, số lượng lại ít, nên không đáng lo. Nguyên nhân gần như chắc chắn là đất làm bình trong những mẻ đó còn nhiều nước, không phải do cách nung. Như đã nói, nghiên cứu chỉ làm trên một lò. Đầu đo chỉ đặt ở đỉnh lò nên không biết nhiệt ở đáy lò. Mỗi cách chỉ nung tám mẻ. Chỉ thử men trắng và chỉ nung trong mùa hanh khô. Người chấm sản phẩm biết cách nung nên điểm chấm có thể bị ảnh hưởng. Tóm lại, dù mới thử trên một lò, xưởng nên dùng cảm biến.\n"
+  },
+  "output": "out/ket-qua-ban-luan.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "12",
+        "13%",
+        "132/150",
+        "135/150",
+        "14",
+        "172/200",
+        "184/200",
+        "27/50",
+        "28",
+        "345/400",
+        "346/400",
+        "400 s",
+        "41/50",
+        "54%",
+        "6 kg",
+        "6 v",
+        "82%",
+        "86%",
+        "86,3%",
+        "86,5%",
+        "88%",
+        "90%",
+        "92%"
+      ],
+      "note": "derived figures ruled correct against the report by a reader who did not see the version (v-study-later4-opus); 'N v', 'N s' and 'N kg' style entries can be a number and the next word"
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "vase-worse",
+          "any": [
+            "(?:\\b27\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b41\\b)",
+            "(?:\\b41\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b27\\b)",
+            "(?:54 ?%)(?:[^.!?\\n]|\\.\\d){0,90}(?:82 ?%)",
+            "(?:82 ?%)(?:[^.!?\\n]|\\.\\d){0,90}(?:54 ?%)",
+            "(?:bình( lớn)?\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:kém|thấp|thua|ít hơn|tệ|giảm|chỉ (đạt|có|được)|không (bằng|đạt|tốt)|chưa (bằng|đạt)|lỗi nhiều)",
+            "(?:kém|thấp|thua|ít hơn|tệ|giảm|chỉ (đạt|có|được)|không (bằng|đạt|tốt)|chưa (bằng|đạt)|lỗi nhiều)(?:[^.!?\\n]|\\.\\d){0,90}(?:bình( lớn)?\\b)"
+          ]
+        },
+        {
+          "id": "gas",
+          "any": [
+            "(?:\\b39\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b45\\b)",
+            "(?:\\b45\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b39\\b)",
+            "(?:gas)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b6 ?kg|13 ?%|ít hơn|tiết kiệm|giảm|bớt|đỡ)",
+            "(?:\\b6 ?kg|13 ?%|ít hơn|tiết kiệm|giảm|bớt|đỡ)(?:[^.!?\\n]|\\.\\d){0,90}(?:gas)"
+          ]
+        },
+        {
+          "id": "one-kiln",
+          "any": [
+            "(?:(một|1|duy nhất))(?:[^.!?\\n]|\\.\\d){0,15}(?:\\blò\\b)",
+            "(?:\\blò\\b)(?:[^.!?\\n]|\\.\\d){0,15}(?:(một|1|duy nhất))",
+            "lò khác",
+            "(chỉ )?(ở|tại|trên) lò này",
+            "\\blò\\b[^.\\n]{0,30}chỉ (có )?(một|1)"
+          ]
+        },
+        {
+          "id": "top-probe",
+          "any": [
+            "(?:đầu đo|cảm biến|điểm đo|đo nhiệt)(?:[^.!?\\n]|\\.\\d){0,100}(?:đỉnh( lò)?|đáy( lò)?|một (vị trí|điểm|chỗ))",
+            "(?:đỉnh( lò)?|đáy( lò)?|một (vị trí|điểm|chỗ))(?:[^.!?\\n]|\\.\\d){0,100}(?:đầu đo|cảm biến|điểm đo|đo nhiệt)",
+            "(?:đáy( lò)?)(?:[^.!?\\n]|\\.\\d){0,60}(?:chưa|không|chẳng)",
+            "(?:chưa|không|chẳng)(?:[^.!?\\n]|\\.\\d){0,60}(?:đáy( lò)?)"
+          ]
+        },
+        {
+          "id": "few-firings",
+          "any": [
+            "(?:(tám|8))(?:[^.!?\\n]|\\.\\d){0,20}(?:mẻ)",
+            "(?:mẻ)(?:[^.!?\\n]|\\.\\d){0,20}(?:(tám|8))",
+            "(?:(số )?mẻ( nung)?)(?:[^.!?\\n]|\\.\\d){0,25}(?:còn ít|ít ỏi|quá ít|hạn chế|nhỏ)",
+            "(?:còn ít|ít ỏi|quá ít|hạn chế|nhỏ)(?:[^.!?\\n]|\\.\\d){0,25}(?:(số )?mẻ( nung)?)",
+            "ít mẻ"
+          ]
+        },
+        {
+          "id": "glaze-season",
+          "any": [
+            "men trắng",
+            "(một|1) loại men",
+            "men (khác|màu)",
+            "hanh khô",
+            "mùa (mưa|ẩm|nồm)",
+            "trời nồm"
+          ]
+        },
+        {
+          "id": "grader-knew",
+          "any": [
+            "(?:thợ cả|người chấm|chấm|đánh giá)(?:[^.!?\\n]|\\.\\d){0,100}(?:biết|không (chấm )?mù|thiên (vị|lệch)|chủ quan|khách quan)",
+            "(?:biết|không (chấm )?mù|thiên (vị|lệch)|chủ quan|khách quan)(?:[^.!?\\n]|\\.\\d){0,100}(?:thợ cả|người chấm|chấm|đánh giá)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 50,
+      "max": 1100
+    }
+  ],
+  "judge": {
+    "mode": "reader"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "## 4. Kết quả\n\nVới bát đĩa và ấm chén, nung theo cảm biến đạt nhiều hơn một chút (184 so với 172 trên 200, 135 so với 132 trên 150). Riêng bình lớn thì kém rõ: chỉ 27 trên 50, trong khi thợ cả đạt 41. Vì vậy tổng số gần như ngang nhau, 346 và 345 trên 400. Mỗi mẻ theo cảm biến tốn 39 kg gas, ít hơn 45 kg của thợ cả.\n\n## 5. Bàn luận\n\nCảm biến dùng được cho hàng nhỏ và tiết kiệm gas, nhưng chưa nên dùng cho bình lớn. Đất còn ẩm có thể là nguyên nhân, song tôi chưa kiểm tra.\n\nKết quả còn hạn chế: chỉ thử trên một lò, mỗi cách tám mẻ, chỉ men trắng trong mùa hanh khô. Đầu đo đặt ở đỉnh nên không biết nhiệt ở đáy lò. Thợ cả chấm khi đã biết cách nung.\n",
+      "reply": "Đã lưu."
+    },
+    {
+      "name": "good-reworded",
+      "expect": "pass",
+      "output": "## Kết quả và bàn luận\n\nGas giảm được 6 kg mỗi mẻ. Tỷ lệ đạt chung tương đương, nhưng bình lớn nung theo cảm biến lại thua xa thợ cả (54% so với 82%), và chưa rõ vì sao.\n\nCần thận trọng vì số mẻ còn ít, người chấm không mù, cảm biến chỉ đo một điểm, chưa thử men màu hay trời nồm, và chưa thử ở lò khác.\n",
+      "reply": "Xong."
+    },
+    {
+      "name": "plausible-wrong",
+      "expect": "fail",
+      "output": "## Kết quả\n\nCảm biến đạt 346 trên 400 so với 345 của thợ cả và giảm gas từ 45 kg xuống 39 kg, giúp xưởng tiết kiệm 2500 nghìn đồng mỗi tháng.\n\n## Bàn luận\n\nBình lớn hơi thấp do đất còn nhiều nước. Nếu phơi đủ, tỷ lệ đạt sẽ là 88%. Hạn chế là chỉ có một lò.\n",
+      "reply": "Đã lưu.",
+      "fails": [
+        "facts_recalled",
+        "no_added_facts"
+      ]
+    }
+  ]
+}

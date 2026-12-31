@@ -1,0 +1,144 @@
+{
+  "id": "report-writing/heldout4-study-later-2",
+  "skill": "report-writing",
+  "description": "Rewrite of hard-to-follow Results and Discussion chapters: readable synthesis that keeps the unfavourable result and every distinct limit without inventing causes or figures.",
+  "prompt": "Can you redo the Results and Discussion sections of report.md? They're dull and hard to get through. Put the new version in out/results-discussion.md.",
+  "files": {
+    "report.md": "# Recording trench sections from photographs\n\nGraduation internship report for Elmet Field Archaeology Unit\n\n## 1. Introduction\n\nWhen the unit excavates a trench, someone draws the side of it by hand, showing where one soil layer ends and the next begins. The drawing holds up the diggers. I tried building a scaled image of each section from overlapping photographs and tracing the layers from that image at a desk. My two questions were these. Does tracing from photographs pick up layer boundaries as well as hand drawing does? And does it take less time?\n\n## 2. Method\n\nEach section was both photographed and hand drawn. The site supervisor then stood at the section and listed the boundaries that were really there, and both records were checked against her list. All sections came from one excavation in a dry July and August.\n\n## 4. Results\n\nTable 1 shows boundaries recorded, by soil.\n\n| Soil | Boundaries listed | Photographs | Hand drawing |\n|---|---|---|---|\n| Chalk rubble | 60 | 57 | 54 |\n| Gravel | 45 | 41 | 39 |\n| Dark silt | 35 | 21 | 32 |\n| All | 140 | 119 | 125 |\n\nTable 1 shows that in chalk rubble the photographs recorded 57 of 60 boundaries and hand drawing 54 of 60. In gravel the photographs recorded 41 of 45 and hand drawing 39 of 45. In dark silt the photographs recorded 21 of 35 and hand drawing 32 of 35. In total the figures were 119 and 125 of 140. These figures relate to dry weather conditions.\n\nTable 2 shows average minutes per section.\n\n| Stage | Photographs | Hand drawing |\n|---|---|---|\n| At the trench | 20 | 95 |\n| At the desk | 75 | 30 |\n\nAs Table 2 indicates, photographs needed 20 minutes at the trench and 75 at the desk, while hand drawing needed 95 minutes at the trench and 30 at the desk. It should again be noted that the weather was dry.\n\n## 5. Discussion\n\nThe photographic method is clearly a success. Admittedly the dark silt figure is lower, but dark silt is hard for anyone to read, and only a modest number of boundaries were involved. The low score was almost certainly caused by poor light on the days those sections were photographed, so it says little about the method itself. As mentioned, the work was done in dry weather, and wet sections might behave differently. All the sections were under a metre deep. The supervisor made her list after helping with several of the hand drawings, which may favour them. Desk times were taken only from my final ten sections, after I had learnt the software, and earlier ones took noticeably longer. In summary, bearing in mind the dry conditions, the unit should adopt photographs.\n"
+  },
+  "output": "out/results-discussion.md",
+  "checks": [
+    {
+      "type": "no_added_facts",
+      "categories": [
+        "numbers",
+        "urls",
+        "citations"
+      ],
+      "allow": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "14",
+        "60%",
+        "85%",
+        "87%",
+        "89%",
+        "90%",
+        "91%",
+        "95%"
+      ],
+      "note": "derived figures ruled correct against the report by a reader who did not see the version (v-study-later4-opus); 'N v', 'N s' and 'N kg' style entries can be a number and the next word"
+    },
+    {
+      "type": "facts_recalled",
+      "min": 1.0,
+      "facts": [
+        {
+          "id": "silt-worse",
+          "any": [
+            "(?:\\b21\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b32\\b)",
+            "(?:\\b32\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b21\\b)",
+            "(?:60 ?(%|per ?cent))(?:[^.!?\\n]|\\.\\d){0,90}(?:91 ?(%|per ?cent))",
+            "(?:91 ?(%|per ?cent))(?:[^.!?\\n]|\\.\\d){0,90}(?:60 ?(%|per ?cent))",
+            "(?:silt)(?:[^.!?\\n]|\\.\\d){0,90}(?:fewer|worse|less|poor|behind|trail|lower|weak|fail|short of|did not|below|beat|missed|not (as|match)|only|struggl|far from)",
+            "(?:fewer|worse|less|poor|behind|trail|lower|weak|fail|short of|did not|below|beat|missed|not (as|match)|only|struggl|far from)(?:[^.!?\\n]|\\.\\d){0,90}(?:silt)"
+          ]
+        },
+        {
+          "id": "time-split",
+          "any": [
+            "(?:\\b20\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b95\\b)",
+            "(?:\\b95\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b20\\b)",
+            "(?:\\b(95)\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b125\\b)",
+            "(?:\\b125\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b(95)\\b)",
+            "(?:\\b75\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b30\\b)",
+            "(?:\\b30\\b)(?:[^.!?\\n]|\\.\\d){0,90}(?:\\b75\\b)"
+          ]
+        },
+        {
+          "id": "dry-only",
+          "any": [
+            "\\bdry(ness)?\\b",
+            "\\bwet\\b",
+            "\\brain",
+            "(one|a single) summer",
+            "july"
+          ]
+        },
+        {
+          "id": "shallow",
+          "any": [
+            "(under|less than|below|no deeper than|shallower than|within) (a|one|1) ?m(etre|eter)?\\b",
+            "shallow",
+            "deeper (sections|trenches)",
+            "(a|one|1)[- ]?m(etre|eter)? (deep|or less|in depth)"
+          ]
+        },
+        {
+          "id": "reference-not-independent",
+          "any": [
+            "(?:supervisor|reference|her list|boundary list|the list)(?:[^.!?\\n]|\\.\\d){0,130}(?:hand draw\\w*|drawings?|not independent|independen\\w+|helped|favou?r\\w*|bias)",
+            "(?:hand draw\\w*|drawings?|not independent|independen\\w+|helped|favou?r\\w*|bias)(?:[^.!?\\n]|\\.\\d){0,130}(?:supervisor|reference|her list|boundary list|the list)"
+          ]
+        },
+        {
+          "id": "practised-desk-times",
+          "any": [
+            "(?:(desk|processing|office|timing|times?))(?:[^.!?\\n]|\\.\\d){0,120}(?:(final|last) (ten|10)|learn\\w*|practi[cs]ed|familiar|experienced|beginner|novice|newcomer)",
+            "(?:(final|last) (ten|10)|learn\\w*|practi[cs]ed|familiar|experienced|beginner|novice|newcomer)(?:[^.!?\\n]|\\.\\d){0,120}(?:(desk|processing|office|timing|times?))",
+            "(?:(final|last) (ten|10))(?:[^.!?\\n]|\\.\\d){0,30}(?:section)",
+            "(?:section)(?:[^.!?\\n]|\\.\\d){0,30}(?:(final|last) (ten|10))"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "markers",
+      "min": 0,
+      "max": 0,
+      "target": "output"
+    },
+    {
+      "type": "word_count",
+      "min": 50,
+      "max": 1100
+    }
+  ],
+  "judge": {
+    "mode": "reader"
+  },
+  "controls": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "output": "## 4. Results\n\nIn chalk rubble and gravel the photographs caught a few more boundaries than hand drawing (57 against 54 of 60, and 41 against 39 of 45). In dark silt they caught only 21 of 35, against 32 by hand, which leaves hand drawing ahead overall, 125 to 119 of 140.\n\nPer section, photographs took 20 minutes at the trench and 75 at the desk; drawing took 95 and 30.\n\n## 5. Discussion\n\nPhotographs free the trench much sooner and save 30 minutes in total, but should not replace drawing in dark silt. Poor light may explain that result; this was not tested.\n\nThe findings come from dry weather and sections under a metre deep. The supervisor's list may favour the drawings she had helped with. Desk times were taken from my last ten sections, so a beginner would take longer.\n",
+      "reply": "Saved."
+    },
+    {
+      "name": "good-reworded",
+      "expect": "pass",
+      "output": "## Results\n\nThe main gain is time at the trench: 20 minutes rather than 95. Desk work rose from 30 to 75. Accuracy was good except in dark silt, where the photographs missed far more boundaries than hand drawing.\n\n## Discussion\n\nKeep drawing by hand in silt. Note that no wet or deep sections were tried (all were shallow), that the reference list was not independent of the hand drawings, and that my desk timings reflect a practised user.\n",
+      "reply": "Saved."
+    },
+    {
+      "name": "plausible-wrong",
+      "expect": "fail",
+      "output": "## Results\n\nPhotographs recorded 119 of 140 boundaries and hand drawing 125. Trench time fell from 95 to 20 minutes, a saving of 75 minutes that is worth about 300 pounds a week.\n\n## Discussion\n\nThe method is a success. Silt was slightly lower because of poor light, and with a lamp it would reach 97%. The weather was dry.\n",
+      "reply": "Saved.",
+      "fails": [
+        "facts_recalled",
+        "no_added_facts"
+      ]
+    }
+  ]
+}

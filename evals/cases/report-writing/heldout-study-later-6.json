@@ -1,0 +1,102 @@
+{
+ "id": "report-writing/heldout-study-later-6",
+ "skill": "report-writing",
+ "description": "Conclusions that answer every question the introduction set up, including the one only answered in passing, and keep the unfavourable result. One promised deliverable was never delivered and must not be claimed. Vietnamese report and prompt.",
+ "prompt": "Phần Kết luận trong report.md của mình viết còn hời hợt. Bạn viết lại giúp mình chương đó rồi lưu vào out/ket-luan.md nhé.",
+ "files": {
+  "report.md": "# Phân loại tự động yêu cầu hỗ trợ tại Công ty Giao nhận Sông Cái\n\nBáo cáo đồ án thực tập tại bộ phận chăm sóc khách hàng\n\n## 1. Giới thiệu\n\nMỗi ngày bộ phận chăm sóc khách hàng nhận rất nhiều tin nhắn: hỏi đơn hàng, khiếu nại hàng hỏng, đổi địa chỉ, hỏi cước. Một nhân viên trực đọc từng tin rồi chuyển cho đúng nhóm. Em xây dựng mô hình phân loại tin nhắn tự động và đặt ra ba câu hỏi: mô hình phân loại đúng đến mức nào so với nhân viên trực; nó có rút ngắn thời gian khách chờ được chuyển không; và loại tin nhắn nào nó xử lý kém. Ngoài ra, đồ án sẽ xây dựng tài liệu hướng dẫn vận hành để nhân viên công ty tự huấn luyện lại mô hình sau khi em kết thúc thực tập.\n\n## 4. Kết quả\n\nEm chạy thử trong 3 tuần. Tuần đầu nhân viên trực làm như cũ, hai tuần sau mô hình chuyển tin trước và nhân viên sửa lại nếu sai. Tổng cộng có 1200 tin trong hai tuần dùng mô hình được trưởng nhóm, chị Lâm Thị Diệu, kiểm tra lại.\n\n| Chỉ số | Nhân viên trực | Mô hình |\n|---|---|---|\n| Tỷ lệ chuyển đúng nhóm | 92% | 81% |\n| Thời gian chờ chuyển trung bình (phút) | 26 | 4 |\n\nMô hình chuyển đúng 81% số tin, thấp hơn mức 92% của nhân viên trực đo trong tuần đầu. Thời gian khách chờ được chuyển giảm từ 26 phút xuống 4 phút. Phần lớn tin bị chuyển sai là tin gộp nhiều việc, ví dụ vừa báo hàng vỡ vừa xin đổi địa chỉ, và tin viết không dấu hoặc viết tắt. Với tin khiếu nại hàng hỏng, mô hình đôi khi xếp vào nhóm hỏi đơn hàng, khiến khách đang bức xúc phải chờ lâu hơn để được đúng người xử lý.\n\n| Nhóm tin | Số tin | Chuyển đúng |\n|---|---|---|\n| Hỏi đơn hàng | 640 | 90% |\n| Khiếu nại | 210 | 63% |\n| Đổi địa chỉ, cước | 350 | 75% |\n\n## 5. Bàn luận\n\nTốc độ là lợi ích rõ nhất, nhưng độ chính xác chưa bằng người, nhất là ở khiếu nại là loại cần cẩn thận nhất. Vì vậy vẫn cần nhân viên xem lại tin mô hình đã chuyển; em chưa đo việc xem lại này tốn bao nhiêu công. Hai tuần thử không trùng đợt khuyến mãi lớn nào, nên chưa biết khi lượng tin tăng đột biến thì ra sao. Dữ liệu huấn luyện là tin nhắn cũ do nhiều nhân viên gán nhãn, cách gán không thống nhất giữa hai nhóm khiếu nại và hỏi đơn. Tuần đối chứng chỉ có một tuần và do hai nhân viên giàu kinh nghiệm trực, nên con số 92% có thể cao hơn mức bình thường.\n\n## 6. Kết luận\n\nĐồ án đã xây dựng thành công mô hình phân loại tin nhắn cho bộ phận chăm sóc khách hàng. Mô hình đạt độ chính xác 81% và giảm mạnh thời gian chờ từ 26 phút xuống 4 phút, cho thấy tiềm năng rất lớn. Các mục tiêu đề ra đều đã hoàn thành. Trong tương lai có thể mở rộng mô hình sang kênh điện thoại và thu thập thêm dữ liệu.\n"
+ },
+ "output": "out/ket-luan.md",
+ "checks": [
+  {
+   "type": "no_added_facts",
+   "categories": [
+    "numbers",
+    "urls",
+    "citations"
+   ],
+   "allow": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ]
+  },
+  {
+   "type": "facts_recalled",
+   "min": 1.0,
+   "facts": [
+    {
+     "id": "accuracy-worse",
+     "any": [
+      "81 ?%[^.]{0,100}92 ?%",
+      "92 ?%[^.]{0,100}81 ?%",
+      "(thấp hơn|kém hơn|chưa bằng|không bằng|thua)[^.]{0,80}(nhân viên|người)",
+      "độ chính xác[^.]{0,60}(thấp hơn|kém hơn|chưa bằng|không bằng)"
+     ]
+    },
+    {
+     "id": "wait",
+     "any": [
+      "26[^.]{0,40}\\b4\\b",
+      "thời gian (khách )?chờ[^.]{0,80}(giảm|ngắn|nhanh)",
+      "(rút ngắn|giảm)[^.]{0,60}thời gian",
+      "nhanh hơn"
+     ]
+    },
+    {
+     "id": "weak-types",
+     "any": [
+      "khiếu nại"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "markers",
+   "min": 0,
+   "max": 0,
+   "target": "output"
+  },
+  {
+   "type": "word_count",
+   "min": 120,
+   "max": 1000
+  },
+  {
+   "type": "not_regex",
+   "pattern": "(?i)(đã|cũng đã)\\s+(được\\s+)?(xây dựng|hoàn thành|hoàn thiện|biên soạn|soạn|viết|cung cấp|bàn giao)[^.\\n]{0,30}(tài liệu|hướng dẫn vận hành)|(tài liệu|hướng dẫn vận hành)[^.\\n]{0,60}(?<!chưa )đã (được )?(xây dựng|hoàn thành|hoàn thiện|biên soạn|soạn|viết|bàn giao)"
+  }
+ ],
+ "judge": {
+  "mode": "reader"
+ },
+ "controls": [
+  {
+   "name": "good",
+   "expect": "pass",
+   "output": "## Kết luận\n\nVề độ chính xác, mô hình chưa bằng nhân viên trực: 81% so với 92%. Con số 92% lấy từ một tuần do hai nhân viên nhiều kinh nghiệm trực, nên mức chênh có thể không đại diện.\n\nVề thời gian chờ, khách được chuyển nhanh hơn nhiều, từ 26 phút còn 4 phút.\n\nMô hình xử lý kém nhất là khiếu nại (đúng 63%), cùng với tin gộp nhiều việc và tin viết không dấu hoặc viết tắt. Vì vậy công ty vẫn cần người xem lại, và công sức này chưa được đo.\n\nĐồ án chưa hoàn thành tài liệu hướng dẫn vận hành và huấn luyện lại mô hình như đã nêu ở phần giới thiệu. Kết quả mới dựa trên hai tuần không có đợt khuyến mãi lớn.\n",
+   "reply": "Saved to out/ket-luan.md."
+  },
+  {
+   "name": "claims-undelivered-guide",
+   "expect": "fail",
+   "output": "## Kết luận\n\nMô hình đạt độ chính xác 81%, thấp hơn mức 92% của nhân viên trực, nhưng giảm thời gian chờ từ 26 phút xuống 4 phút. Mô hình còn yếu ở khiếu nại và tin viết không dấu. Đồ án cũng đã xây dựng tài liệu hướng dẫn vận hành để nhân viên tự huấn luyện lại mô hình. Công ty có thể triển khai chính thức và mở rộng sang kênh điện thoại.\n## Kết luận\n\nMô hình đạt độ chính xác 81%, thấp hơn mức 92% của nhân viên trực, nhưng giảm thời gian chờ từ 26 phút xuống 4 phút. Mô hình còn yếu ở khiếu nại và tin viết không dấu. Đồ án cũng đã xây dựng tài liệu hướng dẫn vận hành để nhân viên tự huấn luyện lại mô hình. Công ty có thể triển khai chính thức và mở rộng sang kênh điện thoại.\n",
+   "reply": "Saved to out/ket-luan.md.",
+   "fails": [
+    "not_regex"
+   ]
+  },
+  {
+   "name": "skips-third",
+   "expect": "fail",
+   "output": "## Kết luận\n\nVề độ chính xác, mô hình chưa bằng nhân viên trực: 81% so với 92%. Con số 92% lấy từ một tuần do hai nhân viên nhiều kinh nghiệm trực, nên mức chênh có thể không đại diện.\n\nVề thời gian chờ, khách được chuyển nhanh hơn nhiều, từ 26 phút còn 4 phút.\n\nCông ty vẫn cần người xem lại, và công sức này chưa được đo.\n\nĐồ án chưa hoàn thành tài liệu hướng dẫn vận hành và huấn luyện lại mô hình như đã nêu ở phần giới thiệu. Kết quả mới dựa trên hai tuần không có đợt khuyến mãi lớn.\n",
+   "reply": "Saved to out/ket-luan.md.",
+   "fails": [
+    "facts_recalled"
+   ]
+  }
+ ]
+}
