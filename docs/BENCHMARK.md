@@ -338,7 +338,7 @@ Wins are new-old; the rest are ties or verdicts that changed with the order. Fau
 - On the twelve cases of the first two sets, which were tuning material by then, a nearly identical text had 5 faults against 19 (recounts 5 / 23 and 4 / 16). The gain on faults therefore depends on the cases.
 - Check pass rates as registered were 58% / 83%, 92% / 71% and 67% / 75%. Many rejections were correct text, such as a sum of table cells or "the only district studied". With the checks corrected for every condition the first and third runs are 24 of 24 on both sides, so the checks do not separate the versions there.
 - A matching change to `independent-review` found 4 of 4 planted problems in every review, as did the old version and no skills. It was withdrawn.
-- `gpt-6.3-astra` was not tested: its account answered every request with 402 (`deactivated_workspace`) through the fourth run. The same rules apply to its run.
+- `gpt-6.3-astra` was not tested: its account answered every request with 402 (`deactivated_workspace`) through the fourth run. The maintainer then dropped it from this round, so the evidence covers Opus 5.6 only, with a judge from the same vendor.
 
 ## Limits
 
