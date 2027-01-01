@@ -4,8 +4,8 @@ Answer each check pass or fail. Fix every failure before returning.
 
 ## Interview and plan
 
-1. Was every question either proposed with its source or marked open, and was nothing guessed for an open one?
-2. Was permission to run commands asked for, and was nothing run outside it?
+1. Was every question settled from the material with its source or marked open, and was nothing guessed for an open one?
+2. Was permission to run commands asked for, and was nothing run outside it? Did the interview message ask at most five questions and fit on one screen?
 3. Does `brief.md` mark each answer confirmed, corrected, assumed or open?
 4. Was the doc plan shown and approved before any page was written (or, with nobody to ask, are the assumptions listed first in the reply)?
 

@@ -340,6 +340,19 @@ Wins are new-old; the rest are ties or verdicts that changed with the order. Fau
 - A matching change to `independent-review` found 4 of 4 planted problems in every review, as did the old version and no skills. It was withdrawn.
 - `gpt-6.3-astra` was not tested: its account answered every request with 402 (`deactivated_workspace`) through the fourth run. The maintainer then dropped it from this round, so the evidence covers Opus 5.6 only, with a judge from the same vendor.
 
+## Guided commands on real material (`/report` and `/career` 2.0.0)
+
+One run before and one after the change, on the same two sets of private documents, with Opus 5.6 at medium effort through omp. This is a check that the change works, not a benchmark: one author, one run a side, and the same model writes and compares.
+
+- **Questions.** `/report` asked 17 questions and `/career` 15; both now ask 5. The message went from 774 to 376 words and from 766 to 317 (Vietnamese, counted by syllable, so longer than the English target of 250). `/post` and `/docs` asked 5 each in one try.
+- **Overstatement in the report.** Two models compared each section with the earlier version, and one checked every flag against all the material. It confirmed 19 departures before and 3 after; one of the 3 is a figure the new run corrected on purpose from the chart data. The second run also left 88 of 169 paragraphs as they were, against 19 of 168 in the first, so part of the drop comes from rewriting less.
+- **Length.** A report told to keep its length grew 10% before and 4% after.
+- **The letter.** The first new letter was longer than the old one (about 450 words against 365) and toured four matches. After the outline got a word count and a cap of one story and two matches, a third run gave about 360 words and kept to the cap.
+- **A fault found on the way.** The first new `/career` interview listed "has not worked with such data" as an assumption because the history was silent. The interview now treats silence as open.
+- **A fault the third run let through.** A claim that stood only in the old résumé went into the assumptions, was marked confirmed by a general "ok", and passed the truth check into the letter and the CV. "Ok" now settles choices, not facts, and a claim found only in an earlier draft is asked by name or cut back to the history. In a fourth run the command asked about that claim, left it open after "ok", and did not write it.
+
+`/paper` was not run, and `/post` and `/docs` only as far as their questions.
+
 ## Limits
 
 - **The checks and the skills were written by the same team.** Some checks were corrected after reading outputs. Each fix was justified in the check's note and applied to every condition. The fixes still lean toward the outputs we read most, which were ours. Treat the judge columns as the less biased signal.

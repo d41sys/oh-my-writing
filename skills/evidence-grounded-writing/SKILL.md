@@ -4,7 +4,7 @@ description: Use when a text's facts, numbers, comparisons or citations must be 
 license: MIT
 compatibility: Optional helper script needs Python 3.10+ standard library; the skill works without it.
 metadata:
-  version: "1.18.1"
+  version: "1.19.0"
   skill-author: d41sys
 ---
 
@@ -56,7 +56,7 @@ Pick the mode from the request. Modes share steps 1 to 3.
 
 - **Audit** (default when text and evidence are given): ledger plus findings; edit only if asked.
 - **Write from sources**: draft from the evidence map, writing each claim at its supported level; state a gap plainly or leave the sentence out instead of filling it; deliver the text, then (outside the text) a short ledger of what each paragraph rests on and the open questions.
-- **Edit guard** (another skill or the user is revising): compare before and after claim by claim and reject any edit that raises strength, drops a qualifier, changes a number, or turns a negation around.
+- **Edit guard** (another skill or the user is revising): compare before and after claim by claim and reject any edit that raises strength, drops a qualifier, changes a number, or turns a negation around. For a whole rewritten section or document, follow [the rewrite check](references/rewrite-check.md): section by section, on the final wording, by a reader who did not write it.
 - **Synthesis**: group sources by theme, state where they agree and conflict, say what is missing ([sources and synthesis](references/sources-and-synthesis.md)).
 
 ## Rules
@@ -128,6 +128,7 @@ For an edit: the revised text, kept free of markers and notes, plus (in the repl
 | [sources and synthesis](references/sources-and-synthesis.md) | ranking sources, checking a claim against more than one source, writing a literature synthesis, or a "first" or "no prior work" claim |
 | [numbers and statistics](references/numbers-and-statistics.md) | any percentage, rate, average, rounding, table or chart of numbers, or checking a text against result files |
 | [statistical inference and ML evals](references/statistical-inference-and-ml-evals.md) | a p-value, interval, significance claim, subgroup, many comparisons, error bars, or a machine-learning or LLM result |
+| [the rewrite check](references/rewrite-check.md) | a section or document was rewritten from an earlier version, or a finished draft is checked against its notes |
 | [claim_ledger.py](scripts/claim_ledger.py) | a long text needs a screening list of check-worthy sentences |
 
 ## Examples

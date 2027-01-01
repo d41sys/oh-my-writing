@@ -126,7 +126,7 @@ A command chains the skills for one whole document. It runs only when you type i
 What to expect, in order:
 
 1. **Reading.** The agent reads the folder or files you point at. Say which ones if the folder holds more than the project.
-2. **Questions, once.** One message with every question and a proposed answer for each, taken from your material. Reply with corrections only; "ok" accepts the rest. Questions that only you can answer (what is new, which papers to cite, why you want the role) come without a proposal.
+2. **Up to five questions, once.** One short message with the questions only you can answer (what is new, which of two figures is right, why you want the role), and a few lines with what the agent will assume from your material. Reply with corrections only; "ok" accepts the rest, and any question may be skipped. Every other answer is in `brief.md`.
 3. **Storyline.** One page: the main claim, the order of sections, and the evidence for each. Change it now; changing it after the draft costs a rewrite.
 4. **Draft, checks, review.** The agent then works without stopping. Anything it could not support stays in the draft as `[ASK AUTHOR: …]` or `[VERIFY: …]` and is listed in an open-questions file.
 5. **Step log.** `steps.md`, beside the brief, has one line per step: done or skipped, and why. The final reply names any skipped step.

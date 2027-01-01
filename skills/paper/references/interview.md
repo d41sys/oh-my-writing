@@ -31,15 +31,25 @@ Twelve questions. Each row gives the question, where a proposal usually comes fr
 | 11 | Which of your earlier papers should this sound like? Is notation or terminology already fixed? | Earlier drafts or papers in the material | `author-voice`; notation |
 | 12 | Authors, acknowledgements, funding, code and data release, any required statement on AI assistance? Which existing text must stay as it is? | Never proposed. Skipped for an anonymous submission apart from release | Front matter; checklist; draft scope |
 
+## Ask first
+
+When more than five are open, these come first:
+
+1. The contribution in one sentence (3).
+2. The closest earlier work, and whether the search missed one (4).
+3. What was not done or cuts against the story, when result files disagree or a run is missing (6).
+4. The venue, when no template settles it (9).
+5. Whether a reviewer model outside this session may read the draft (8). Not asked or not answered means no.
+
 ## Asking
 
-Send one numbered list, open questions first. A proposal reads like this:
+A question with a proposal reads like this:
 
 > 3. Contribution (proposed from `results/main.csv` and `train.py`): (a) "the method reaches the baseline's accuracy with a third of the labels on both datasets"; (b) a narrower one, "the sampling step alone accounts for the gain", which the ablation in `results/ablation.csv` supports. I would lead with (a). Confirm, pick, or correct?
 
 > 4. Closest work (found by search, log in `paper/work/literature.md`): Chen et al. 2023 study the same question on vision models only [link]; Okafor and Lind 2024 use the same sampling step for a different goal [link]. I found no paper reporting (a). Did the search miss one you know?
 
-Keep each proposal to three lines. When a proposal rests on a result the files do not show was run, say so in the proposal.
+Keep each proposal to three lines. An assumption takes one. When a proposal rests on a result the files do not show was run, say so in the proposal.
 
 ## Never proposed
 

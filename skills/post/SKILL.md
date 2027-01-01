@@ -4,7 +4,7 @@ description: Use when the user's message contains /post or $post, or asks by nam
 license: MIT
 compatibility: Needs the other Oh My Writing skills installed beside it.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   skill-author: d41sys
   kind: command
 ---
@@ -25,7 +25,7 @@ Not for: a one-line caption or an edit of an existing post (ask in plain words; 
 | Step | What happens | Skill | Stop |
 |---|---|---|---|
 | 1. Read | List the material and the artifacts in it | none | |
-| 2. Interview | Propose an answer to each question, ask once | none | wait for answers |
+| 2. Interview | Answer what the material answers, ask up to five questions | none | wait for answers |
 | 3. Storyline | Takeaway, three openings, the beats | `structured-drafting` | wait for approval |
 | 4. Draft | The piece, in the shape its type needs | `post-writing` | |
 | 5. Claim check | Facts, numbers, status and dates | `evidence-grounded-writing` | |
@@ -52,14 +52,14 @@ After each step, add one line to `steps.md` beside `brief.md`: the step, done or
 
 ## Interview
 
-The questions are in [the interview](references/interview.md). Run them this way:
+The questions are in [the interview](references/interview.md). They list what the brief must answer; they are not a form to send. Run them this way:
 
-1. **Read before asking.** Open everything the author pointed at. A question the material already answers is not asked; it is proposed.
-2. **Propose an answer to every question.** Write each one with where it came from (file and line, or "your message"). When the material is silent, write "open" and propose nothing: a guess the author waves through becomes a false fact in the document.
-3. **Ask once, in one message.** Number the questions, open ones first. The author can reply "ok" to accept every proposal, correct one by its number, or skip any. Say that shorthand is fine. Use the host's question form when it has one; otherwise send the list and end the turn.
-4. **Write the answers to `brief.md`.** Mark each one confirmed, corrected, assumed (proposed, not answered) or open. Every later step reads the brief, not the chat.
-5. **Ask again only for a blocker.** One follow-up message at most, for an open answer the storyline cannot be built without. Every other open answer goes to `open-questions.md` as `[ASK AUTHOR: ...]`.
-6. **Nobody to ask.** In a non-interactive run, or when the author says not to ask, keep the proposals as assumed, skip both stops, and open the reply with the assumptions and the open questions.
+1. **Settle what the material settles.** Open everything the author pointed at and answer each question from it, with where the answer came from (file and line, or "your message"). When the material is silent, write "open" and propose nothing: a guess the author waves through becomes a false fact in the document.
+2. **Ask at most five questions, in one message.** Choose the ones only the author can answer and whose answer changes what the document says, beginning with those under "Ask first" in the interview file. Two facts in the material that disagree, with nothing to show which one stands, are such a question. Each question asks one thing in one or two lines, with a proposed answer when the material gives one. A longer list is skimmed or skipped, and the answers that matter are lost with the rest.
+3. **Show what you will assume.** Under the questions, list in up to six short lines the settled answers the author is most likely to change. Each rests on something the material says; what it does not mention is open, not assumed to be absent. "Ok" settles choices such as length, format and angle. It does not make a fact true: a claim that stands only in an earlier draft, or that two sources word differently, is asked by name or left out. Say that "ok" accepts them all and that any question may be skipped. The whole message fits on one screen, about 250 words. Use the host's question form when it has one; otherwise send the message and end the turn.
+4. **Write every answer to `brief.md`.** Mark each one confirmed, corrected, assumed (taken from the material, not confirmed) or open. An open question you did not ask, or the author skipped, goes to `open-questions.md` as `[ASK AUTHOR: ...]`. Permission that was not given is a no. Every later step reads the brief, not the chat.
+5. **Ask again only for a blocker.** At most two questions go with the page the author approves, and only when it cannot be built without them.
+6. **Nobody to ask.** In a non-interactive run, or when the author says not to ask, keep the settled answers as assumed, skip both stops, and open the reply with the assumptions and the open questions.
 
 ## Rules
 

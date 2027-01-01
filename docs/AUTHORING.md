@@ -62,7 +62,7 @@ A new skill or command needs three things. Put them in the pull request descript
    - Write one `Workflow` item per row: what to hand the skill and what to take back.
    - Keep the paragraph under the table that tells the agent to write one line per step to `steps.md`. A test requires it, because without the log a skipped check or review leaves no trace.
    - Leave the `Interview` section exactly as it is. Every command shares it, and a test compares it with the template.
-3. Write `references/interview.md`: eight to twelve questions. For each one give where a proposal comes from and which step uses the answer. One question fixes the language (English or Vietnamese). List what is never proposed because only the author can know it.
+3. Write `references/interview.md`: eight to twelve questions. For each one give where a proposal comes from and which step uses the answer. One question fixes the language (English or Vietnamese). The command settles most of them from the material and sends the author at most five, so rank the ones only the author can answer under "Ask first". List what is never proposed because only the author can know it.
 4. Write `eval.md` and fill `agents/openai.yaml`, keeping `allow_implicit_invocation: false`.
 5. Run the command once on real material and attach the transcript to the pull request: the questions it asked, the storyline, and the draft.
 6. Add the command to the tables in `README.md` and `docs/USAGE.md`.

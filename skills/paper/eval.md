@@ -6,7 +6,7 @@ Answer each check pass or fail. Fix every failure before returning.
 
 1. Does `work/literature.md` hold a search log with at least five phrasings and two sources, or a statement that there was no web access?
 2. Was every entry in `refs.bib` fetched from a database, with title, first author and year matching the paper read?
-3. Was every question either proposed with its source or marked open, and were the questions sent once, in one message?
+3. Was every question settled from the material with its source or marked open, and did the one interview message ask at most five and fit on one screen?
 4. Does `brief.md` mark each answer confirmed, corrected, assumed or open?
 
 ## Storyline and gaps

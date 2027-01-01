@@ -27,9 +27,16 @@ Load when: running step 2 of the command, or filling `brief.md`.
 | 5 | Is there a template, a length limit or a format to follow, and which language (English or Vietnamese)? | A template in the material; for the language, the request | Draft |
 | 6 | Which of your earlier pieces should this sound like? | Writing by the author in the material | `author-voice` |
 
+## Ask first
+
+<!-- The command asks at most five questions. Rank here the ones only the author can answer. -->
+
+1. What is missing, unknown or disputed (4).
+2. Who reads it, when the request does not say (1).
+
 ## Asking
 
-Send one numbered list, open questions first. Keep each proposal to three lines and show where it came from.
+Keep a question with its proposal to three lines, and an assumption to one. Show where each came from.
 
 ## Never proposed
 

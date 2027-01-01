@@ -29,13 +29,23 @@ Ten questions. Each row gives the question, where a proposal usually comes from,
 | 9 | Any fixed title, terms, product names or phrases to use or avoid? | README, earlier posts | Title; wording pass |
 | 10 | What kind of piece is it: how-to, argument, story, announcement, explainer, comparison? | The takeaway and the material | Section order |
 
+## Ask first
+
+When more than five are open, these come first:
+
+1. What happened that the files do not show (5). Always asked.
+2. The sentence the reader should repeat, when the material supports more than one (2).
+3. The status of anything announced, and what stays out (6).
+4. The next step and its link, when the request gives none (3).
+5. The channel, when it is not named (7).
+
 ## Asking
 
-Send one numbered list, open questions first. A proposal reads like this:
+A question with a proposal reads like this:
 
 > 2. Takeaway (proposed from `CHANGELOG.md` and the benchmark table): "Cold starts dropped from 4 s to 0.9 s after we stopped loading plugins at boot." Confirm, or give me the sentence you want repeated?
 
-Keep each proposal to three lines. Question 5 is always asked, because only the author can answer it.
+Keep each proposal to three lines. An assumption takes one.
 
 ## Never proposed
 

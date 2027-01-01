@@ -4,8 +4,8 @@ Answer each check pass or fail. Fix every failure before returning.
 
 ## Interview and storyline
 
-1. Was every question either proposed with its source or marked open, and was nothing guessed for an open one?
-2. Was the author asked what happened to them that the files do not show?
+1. Was every question settled from the material with its source or marked open, and was nothing guessed for an open one?
+2. Was the author asked what happened to them that the files do not show? Did the interview message ask at most five questions and fit on one screen?
 3. Does `brief.md` mark each answer confirmed, corrected, assumed or open?
 4. Was the storyline, with its three openings, shown and approved before drafting (or, with nobody to ask, are the assumptions listed first in the reply)?
 

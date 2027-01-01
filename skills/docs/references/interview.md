@@ -29,13 +29,22 @@ Ten questions. Each row gives the question, where a proposal usually comes from,
 | 9 | Is there a style guide, or existing pages whose terms and tone the new ones should match? | Existing docs, a contributing guide | Wording step |
 | 10 | Is this for a release? Which version, and what changed since the last one? | Changelog, tags, recent commits | Changelog; migration guide |
 
+## Ask first
+
+When more than five are open, these come first:
+
+1. Which commands may be run (5). Always asked, even when the answer looks obvious.
+2. Which parts are public and stable, when the code does not say (4).
+3. Who the reader is, when the code serves more than one (1).
+4. Which pages (3), and which version when this is for a release (10).
+
 ## Asking
 
-Send one numbered list, open questions first. A proposal reads like this:
+A question with a proposal reads like this:
 
 > 5. Commands I may run (proposed from `pyproject.toml` and `Makefile`): `pip install -e .`, `pytest -q`, and the three scripts in `examples/`. I will not run `make publish`. Confirm, or tell me which to skip?
 
-Keep each proposal to three lines. Question 5 is always asked, even when the answer looks obvious.
+Keep each proposal to three lines. An assumption takes one.
 
 ## Never proposed
 
