@@ -18,7 +18,7 @@ Answer each check pass or fail. Fix every failure before returning.
 9. Is each gap or unmet requirement handled the way the author chose?
 10. Are the documents free of markers and notes to the author?
 11. Does the letter tell one story with at most two other matches, within its agreed length, and is no paragraph a list of achievements?
-12. Was the final wording checked against the history, with the conditions of each test or result stated as the fullest source gives them?
+12. Was the final wording checked against the history, with the conditions of each test or result stated as the fullest source gives them, and is every claim found only in an earlier résumé confirmed by name or left out?
 
 ## Reply
 

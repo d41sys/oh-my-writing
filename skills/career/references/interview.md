@@ -35,7 +35,7 @@ When more than five are open, these come first:
 
 1. Why this role (7). Always asked: a letter without it reads as one sent to every employer. Ask for rough words in any language, one line is enough.
 2. When the author can start, when the history shows something that runs past the likely start date (6).
-3. What happened behind the one or two strongest matches (5), not behind all of them.
+3. What happened behind the one or two strongest matches (5), not behind all of them. A strength that the old résumé claims and the history does not comes first.
 4. Whether the author has done the central requirement that the history does not mention (6), all such items in one question.
 5. What must stay out (10). Always asked, in one line.
 6. The posting, when it is missing (1).

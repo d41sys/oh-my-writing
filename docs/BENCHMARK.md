@@ -349,6 +349,7 @@ One run before and one after the change, on the same two sets of private documen
 - **Length.** A report told to keep its length grew 10% before and 4% after.
 - **The letter.** The first new letter was longer than the old one (about 450 words against 365) and toured four matches. After the outline got a word count and a cap of one story and two matches, a third run gave about 360 words and kept to the cap.
 - **A fault found on the way.** The first new `/career` interview listed "has not worked with such data" as an assumption because the history was silent. The interview now treats silence as open.
+- **A fault the third run let through.** A claim that stood only in the old résumé went into the assumptions, was marked confirmed by a general "ok", and passed the truth check into the letter and the CV. "Ok" now settles choices, not facts, and a claim found only in an earlier draft is asked by name or cut back to the history. In a fourth run the command asked about that claim, left it open after "ok", and did not write it.
 
 `/paper` was not run, and `/post` and `/docs` only as far as their questions.
 
