@@ -43,7 +43,7 @@ A command is for a whole document. Type it with your request, for example `/pape
 Every command runs the same way:
 
 1. It reads your material first.
-2. It asks its questions in one message, each with a proposed answer taken from the material. You confirm, correct or skip. It does not propose what only you know (what is new in your work, citations, your reasons); a skipped answer becomes a visible marker, not an invented one.
+2. It asks up to five questions in one short message, those only you can answer (what is new in your work, which of two figures is right, your reasons), and shows what it will assume from the material. You confirm, correct or skip. A skipped answer is listed as an open question, never invented.
 3. It shows a one-page storyline and waits for your approval.
 4. It drafts, checks every claim against your material, fits your voice, and reviews as a reader without your context. Each step is done by the skill named in the command's `Pipeline` table.
 

@@ -54,7 +54,7 @@ Weak openings: "I am writing to apply for..." as the whole content; "I am the pe
 Test: a reader who knows the company can tell which company and which role the opening belongs to within two sentences. Reread the opening as the reader and ask "so what?".
 
 ### 2.5 Evidence paragraphs
-- Pick the two or three strongest matches. Do not tour the whole résumé.
+- Pick the two or three strongest matches. Do not tour the whole résumé. A paragraph that strings together four achievements ("I built..., I compared..., I designed...") is the résumé again: keep the one or two that answer the need the paragraph opened with, say what they have to do with it, and leave the others to the CV.
 - Add what the résumé cannot hold: constraints, stakeholders, trade-offs, project management, stakeholder conversations, job-description analysis tied to the candidate's current context, and why the result mattered—always backed by evidence the record holds.
 - Stay focused on the target's domain; drop unrelated side projects or activities that do not serve this role.
 - Where bold emphasis is used in a cover letter, bold verified metrics and impacts only, never bare scope counts (such as counts of offices or sites) and never run-in paragraph headings.

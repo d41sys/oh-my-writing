@@ -42,7 +42,7 @@ Answer each check pass or fail. Fix every failure before returning.
 
 25. Is each real limit stated once, beside the claim it limits, without blanket caveats and without echoes in a summary, a closing line or a second section of the report, while keeping a dedicated Limitations section (implicit assumptions, failure modes, scope bounds) where an academic venue requires one?
 26. Are health, legal, financial and safety statements in the prose either quoted from or attributed to a supplied source, with `[VERIFY: qualified source for ...]` kept in the ledger and reply, and no confident advice from memory?
-27. Did editing keep every qualifier, negation, number, name, scope word (species, population, setting, period) and the author's voice unless the ledger says it was the defect, and did no edit raise a claim's strength?
+27. Did editing keep every qualifier, negation, number, name, scope word (species, population, setting, period) and the author's voice unless the ledger says it was the defect, and did no edit raise a claim's strength? For a rewritten section or document, were opening sentences, joined sentences and summaries compared with the source section by section, with no reason, ranking or wider scope added?
 28. Is every gap either stated plainly in the reader's text ("the sources do not report X") or left out, and logged in the ledger, reply and (for saved files) `open-questions.md` as an `[ASK AUTHOR: ...]`, `[VERIFY: ...]` or `[UNTESTED]` line, with no invented fact, number, source or experience and no other marker spelling (to-do, citation-needed or confirm tags) left anywhere?
 29. If the text is not English, were only structural checks applied and the limits of lexical checks stated?
 
